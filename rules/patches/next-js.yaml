@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: next-js
+patch:
+  add:
+    - id: own-sourcemap
+      in: asset.sourcemap
+      prefix: 'webpack://_N_E/'

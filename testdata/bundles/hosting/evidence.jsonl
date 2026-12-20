@@ -1,0 +1,4 @@
+{"id": "e1", "in": "dns.cname", "name": null, "path": null, "select": null, "attr": null, "value": "example.pages.dev", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e2", "in": "dns.cname", "name": null, "path": null, "select": null, "attr": null, "value": "example-site.azurestaticapps.net", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e3", "in": "dns.cname", "name": null, "path": null, "select": null, "attr": null, "value": "example-app.azurewebsites.net", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e4", "in": "dns.cname", "name": null, "path": null, "select": null, "attr": null, "value": "example-env.us-east-1.elasticbeanstalk.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}

@@ -1,0 +1,10 @@
+schema: buhin.rule/v1
+id: webpack
+patch:
+  add:
+    - id: own-bundle-chunk
+      in: asset.bundle
+      contains: 'webpackChunk'
+    - id: own-bundle-jsonp
+      in: asset.bundle
+      contains: 'webpackJsonp'

@@ -1,0 +1,10 @@
+schema: buhin.rule/v1
+id: fastly
+patch:
+  add:
+    - id: own-cname
+      in: dns.cname
+      contains: '.fastly.net'
+    - id: own-cname-lb
+      in: dns.cname
+      suffix: '.fastlylb.net'

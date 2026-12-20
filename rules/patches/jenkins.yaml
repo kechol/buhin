@@ -1,0 +1,8 @@
+schema: buhin.rule/v1
+id: jenkins
+patch:
+  add:
+    - id: own-favicon
+      in: asset.favicon.mmh3
+      one_of:
+        - '81586312'

@@ -1,0 +1,5 @@
+{"id": "e1", "in": "dns.mx", "name": null, "path": null, "select": null, "attr": null, "value": "us-smtp-inbound-1.mimecast.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e2", "in": "dns.mx", "name": null, "path": null, "select": null, "attr": null, "value": "mx0a-001234.pphosted.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e3", "in": "dns.mx", "name": null, "path": null, "select": null, "attr": null, "value": "d123456a.ess.barracudanetworks.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e4", "in": "dns.txt", "name": null, "path": null, "select": null, "attr": null, "value": "v=spf1 include:spf.mtasv.net include:spf.mandrillapp.com ~all", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e5", "in": "dns.txt", "name": null, "path": null, "select": null, "attr": null, "value": "google-site-verification=EXAMPLE0verification0token", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}

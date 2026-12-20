@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: shopify
+patch:
+  add:
+    - id: own-cname
+      in: dns.cname
+      equals: 'shops.myshopify.com'

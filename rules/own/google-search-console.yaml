@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: google-search-console
+name: Google Search Console
+categories: [seo]
+detect:
+  any:
+    - id: verification
+      in: dns.txt
+      prefix: 'google-site-verification='
+meta:
+  website: https://search.google.com/search-console
+tests:
+  - bundle: testdata/bundles/mail
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

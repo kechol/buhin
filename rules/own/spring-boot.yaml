@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: spring-boot
+name: Spring Boot
+categories: [web-frameworks]
+detect:
+  any:
+    - id: favicon
+      in: asset.favicon.mmh3
+      one_of:
+        - '116323821'
+relations:
+  implies:
+    - {id: spring}
+    - {id: java}
+meta:
+  website: https://spring.io/projects/spring-boot
+  description: Spring Boot is a Java framework for stand-alone Spring applications.
+tests:
+  - bundle: testdata/bundles/spring-boot
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

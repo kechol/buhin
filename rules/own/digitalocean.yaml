@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: digitalocean
+name: DigitalOcean
+categories: [hosting, paas]
+detect:
+  any:
+    - id: ns
+      in: dns.ns
+      one_of:
+        - 'ns1.digitalocean.com'
+        - 'ns2.digitalocean.com'
+        - 'ns3.digitalocean.com'
+meta:
+  website: https://www.digitalocean.com
+tests:
+  - bundle: testdata/bundles/dns-providers
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: azure-static-web-apps
+name: Azure Static Web Apps
+categories: [paas]
+detect:
+  any:
+    - id: cname
+      in: dns.cname
+      suffix: '.azurestaticapps.net'
+relations:
+  implies:
+    - {id: azure}
+meta:
+  website: https://azure.microsoft.com/products/app-service/static
+tests:
+  - bundle: testdata/bundles/hosting
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

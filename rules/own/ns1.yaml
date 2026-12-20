@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: ns1
+name: NS1
+categories: [hosting]
+detect:
+  any:
+    - id: ns
+      in: dns.ns
+      suffix: '.nsone.net'
+meta:
+  website: https://ns1.com
+tests:
+  - bundle: testdata/bundles/dns-providers
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

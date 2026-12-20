@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: let-s-encrypt
+patch:
+  add:
+    - id: own-caa
+      in: dns.caa
+      contains: 'issue "letsencrypt.org"'

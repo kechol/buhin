@@ -1,0 +1,13 @@
+schema: buhin.rule/v1
+id: akamai
+patch:
+  add:
+    - id: own-cname-edgekey
+      in: dns.cname
+      suffix: '.edgekey.net'
+    - id: own-cname-edgesuite
+      in: dns.cname
+      suffix: '.edgesuite.net'
+    - id: own-cname-akamaiedge
+      in: dns.cname
+      suffix: '.akamaiedge.net'

@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: heroku
+patch:
+  add:
+    - id: own-cname
+      in: dns.cname
+      suffix: '.herokudns.com'

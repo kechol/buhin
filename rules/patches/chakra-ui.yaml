@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: chakra-ui
+patch:
+  add:
+    - id: own-css-var
+      in: css.var
+      prefix: '--chakra-'

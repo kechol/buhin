@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: bootstrap
+patch:
+  add:
+    - id: own-css-var
+      in: css.var
+      prefix: '--bs-'

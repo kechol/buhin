@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: namecheap
+name: Namecheap
+categories: [hosting]
+detect:
+  any:
+    - id: ns
+      in: dns.ns
+      suffix: '.registrar-servers.com'
+meta:
+  website: https://www.namecheap.com
+tests:
+  - bundle: testdata/bundles/dns-providers
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: bunny
+patch:
+  add:
+    - id: own-cname
+      in: dns.cname
+      suffix: '.b-cdn.net'

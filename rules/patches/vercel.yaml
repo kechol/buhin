@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: vercel
+patch:
+  add:
+    - id: own-cname
+      in: dns.cname
+      suffix: '.vercel-dns.com'

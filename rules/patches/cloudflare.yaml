@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: cloudflare
+patch:
+  add:
+    - id: own-cname
+      in: dns.cname
+      suffix: '.cdn.cloudflare.net'

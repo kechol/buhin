@@ -1,0 +1,7 @@
+schema: buhin.rule/v1
+id: netlify
+patch:
+  add:
+    - id: own-cname
+      in: dns.cname
+      suffix: '.netlify.app'

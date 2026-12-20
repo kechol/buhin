@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: mandrill
+name: Mandrill
+categories: [email]
+detect:
+  any:
+    - id: spf
+      in: dns.txt
+      contains: 'include:spf.mandrillapp.com'
+meta:
+  website: https://mailchimp.com/features/transactional-email/
+tests:
+  - bundle: testdata/bundles/mail
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

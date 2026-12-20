@@ -1,0 +1,14 @@
+schema: buhin.rule/v1
+id: github-pages
+patch:
+  add:
+    - id: own-cname
+      in: dns.cname
+      suffix: '.github.io'
+    - id: own-a
+      in: dns.a
+      one_of:
+        - '185.199.108.153'
+        - '185.199.109.153'
+        - '185.199.110.153'
+        - '185.199.111.153'

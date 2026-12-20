@@ -1,0 +1,10 @@
+schema: buhin.rule/v1
+id: bun
+patch:
+  disable: [headers-0]
+  add:
+    - id: own-powered-by
+      in: http.header
+      name: x-powered-by
+      regex: '^Bun\b'
+      case: true

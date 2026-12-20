@@ -1,0 +1,8 @@
+{"id": "e1", "in": "dns.ns", "name": null, "path": null, "select": null, "attr": null, "value": "ns1-01.azure-dns.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e2", "in": "dns.ns", "name": null, "path": null, "select": null, "attr": null, "value": "dns1.p01.nsone.net", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e3", "in": "dns.ns", "name": null, "path": null, "select": null, "attr": null, "value": "ns1.dnsimple.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e4", "in": "dns.ns", "name": null, "path": null, "select": null, "attr": null, "value": "ns0.dnsmadeeasy.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e5", "in": "dns.ns", "name": null, "path": null, "select": null, "attr": null, "value": "pdns196.ultradns.net", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e6", "in": "dns.ns", "name": null, "path": null, "select": null, "attr": null, "value": "ns-123-a.gandi.net", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e7", "in": "dns.ns", "name": null, "path": null, "select": null, "attr": null, "value": "dns1.registrar-servers.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}
+{"id": "e8", "in": "dns.ns", "name": null, "path": null, "select": null, "attr": null, "value": "ns1.digitalocean.com", "url": "dns:example.com", "scope": "first-party", "mode": "passive"}

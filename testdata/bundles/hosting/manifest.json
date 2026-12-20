@@ -1,0 +1,12 @@
+{
+  "schema": "buhin.bundle/v1",
+  "input": "https://www.example.com/",
+  "target": "https://www.example.com/",
+  "final_url": "https://www.example.com/",
+  "scanned_at": "2026-12-21T00:00:00Z",
+  "flags": [],
+  "version": "test",
+  "status": "ok",
+  "status_code": 200,
+  "warnings": []
+}

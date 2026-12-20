@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: aws-elastic-beanstalk
+name: AWS Elastic Beanstalk
+categories: [paas]
+detect:
+  any:
+    - id: cname
+      in: dns.cname
+      suffix: '.elasticbeanstalk.com'
+relations:
+  implies:
+    - {id: amazon-web-services}
+meta:
+  website: https://aws.amazon.com/elasticbeanstalk/
+tests:
+  - bundle: testdata/bundles/hosting
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'
