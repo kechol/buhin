@@ -43,17 +43,6 @@ func newRulesCmd(s *streams) *cobra.Command {
 	return cmd
 }
 
-func newMCPCmd(s *streams) *cobra.Command {
-	return &cobra.Command{
-		Use:   "mcp",
-		Short: "Start as an MCP server (stdio)",
-		Args:  noArgs,
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return notImplemented("mcp")
-		},
-	}
-}
-
 func newDoctorCmd(s *streams) *cobra.Command {
 	return &cobra.Command{
 		Use:   "doctor",

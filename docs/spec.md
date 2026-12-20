@@ -138,7 +138,8 @@ Notes on `show`:
 ### 2.4 mcp
 
 - stdio transport only.
-- It exposes one tool, `scan`. Its arguments are `url` (required) and `render` (boolean, default false). The result has the same content as `--json`.
+- It exposes one tool, `scan`. Its arguments are `url` (required; a URL or host name, never a bundle directory) and `render` (boolean, default false). The result is one text content holding the line `--json` would write for the target, with the default `--timeout`; a target that fails is still a result, with its `status`. A `url` that is not a valid target is a tool error.
+- Notices go to stderr; stdout carries only the protocol.
 - Through MCP, `--active` and buhin's built-in AI judgment are unavailable. Private destinations are always refused.
 
 ### 2.5 doctor

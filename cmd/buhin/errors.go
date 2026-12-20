@@ -33,10 +33,6 @@ func usageError(format string, args ...any) error {
 	return &exitError{code: exitUsage, err: fmt.Errorf(format, args...)}
 }
 
-func notImplemented(feature string) error {
-	return &exitError{code: exitUsage, err: fmt.Errorf("%s is not implemented yet", feature)}
-}
-
 func exitCode(err error, stderr io.Writer) int {
 	if err == nil {
 		return exitOK
