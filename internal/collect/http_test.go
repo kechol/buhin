@@ -7,6 +7,7 @@ import (
 	"compress/gzip"
 	"context"
 	"errors"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/netip"
@@ -14,6 +15,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -195,5 +197,41 @@ func TestUserHeadersStayOnTheTargetHost(t *testing.T) {
 	}
 	if leaked != "" {
 		t.Fatalf("X-Api-Key sent to another host: %q", leaked)
+	}
+}
+
+type countingResolver struct{ n atomic.Int32 }
+
+func (c *countingResolver) LookupNetIP(context.Context, string, string) ([]netip.Addr, error) {
+	c.n.Add(1)
+	return []netip.Addr{netip.MustParseAddr("127.0.0.1")}, nil
+}
+
+func TestFetcherResolvesOncePerConnection(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
+	defer srv.Close()
+	_, port, _ := net.SplitHostPort(srv.Listener.Addr().String())
+	res := &countingResolver{}
+	f := NewFetcher(HTTPOptions{Deny: noDeny, Resolver: res, RequestsPerSecond: 1000})
+	for range 5 {
+		if _, err := f.Get(context.Background(), "http://site.example:"+port+"/"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if n := res.n.Load(); n != 1 {
+		t.Errorf("%d lookups for 5 requests on one connection", n)
+	}
+}
+
+func TestFetcherUserAgentEverywhere(t *testing.T) {
+	var got http.Header
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { got = r.Header }))
+	defer srv.Close()
+	f := NewFetcher(HTTPOptions{Deny: noDeny, Headers: []string{"User-Agent: custom", "Cookie: s=1"}})
+	if _, err := f.GetFor(context.Background(), srv.URL+"/a.js", "https://www.example.com/"); err != nil {
+		t.Fatal(err)
+	}
+	if got.Get("User-Agent") != "custom" || got.Get("Cookie") != "" {
+		t.Errorf("third-party request headers: %v", got)
 	}
 }

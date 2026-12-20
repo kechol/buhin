@@ -144,9 +144,11 @@ func (o *HTTPOptions) defaults() {
 // Fetcher performs the GET requests of one scan run. It is safe for
 // concurrent use; the per-host limits apply across all targets of the run.
 type Fetcher struct {
-	o      HTTPOptions
-	client *http.Client
-	hosts  sync.Map // host -> *hostLimit
+	o       HTTPOptions
+	headers [][2]string // -H as name, value
+	client  *http.Client
+	proxy   func(*http.Request) (*url.URL, error)
+	hosts   sync.Map // host -> *hostLimit
 }
 
 type hostLimit struct {
@@ -172,6 +174,10 @@ type Response struct {
 func NewFetcher(o HTTPOptions) *Fetcher {
 	o.defaults()
 	f := &Fetcher{o: o}
+	for _, h := range o.Headers {
+		name, value, _ := strings.Cut(h, ":")
+		f.headers = append(f.headers, [2]string{strings.TrimSpace(name), strings.TrimSpace(value)})
+	}
 	dialer := &net.Dialer{Timeout: 10 * time.Second}
 	tr := &http.Transport{
 		Proxy:               http.ProxyFromEnvironment,
@@ -199,6 +205,7 @@ func NewFetcher(o HTTPOptions) *Fetcher {
 		tr.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
 	}
 	jar, _ := cookiejar.New(&cookiejar.Options{PublicSuffixList: publicsuffix.List})
+	f.proxy = tr.Proxy
 	f.client = &http.Client{Transport: tr, Jar: jar}
 	return f
 }
@@ -251,18 +258,38 @@ func (f *Fetcher) resolve(ctx context.Context, hostport string) ([]netip.AddrPor
 	return nil, fmt.Errorf("%w: %s resolves only to private, loopback or link-local addresses (use --allow-private)", ErrRefused, host)
 }
 
-// checkURL refuses non-HTTP schemes and denied destinations before a
-// request, which also covers requests sent through a proxy.
-func (f *Fetcher) checkURL(ctx context.Context, u *url.URL) error {
+// checkURL refuses non-HTTP schemes. Destinations are refused when the
+// connection is dialled; a request sent through a proxy dials the proxy,
+// so only then is the destination resolved and checked here.
+func (f *Fetcher) checkURL(req *http.Request) error {
+	u := req.URL
 	if u.Scheme != "http" && u.Scheme != "https" {
 		return fmt.Errorf("%w: scheme %q", ErrRefused, u.Scheme)
+	}
+	if p, err := f.proxy(req); err != nil || p == nil {
+		return err
 	}
 	port := u.Port()
 	if port == "" {
 		port = map[string]string{"http": "80", "https": "443"}[u.Scheme]
 	}
-	_, err := f.resolve(ctx, net.JoinHostPort(u.Hostname(), port))
+	_, err := f.resolve(req.Context(), net.JoinHostPort(u.Hostname(), port))
 	return err
+}
+
+// setHeaders applies the -H values to a request: User-Agent always, the
+// others only on the target's origin, since they may be credentials meant
+// for the target alone, and never over a downgraded connection.
+func (f *Fetcher) setHeaders(req *http.Request, target *url.URL) {
+	same := req.URL.Scheme == target.Scheme && req.URL.Host == target.Host
+	for _, h := range f.headers {
+		switch {
+		case strings.EqualFold(h[0], "User-Agent"), same:
+			req.Header.Set(h[0], h[1])
+		default:
+			req.Header.Del(h[0])
+		}
+	}
 }
 
 // wait applies the per-host concurrency and rate limits; release must be
@@ -296,54 +323,23 @@ func (f *Fetcher) wait(ctx context.Context, host string) (release func(), err er
 	return func() { <-h.sem }, nil
 }
 
-// Get fetches the target URL rawURL with the -H values, following up to
-// MaxRedirects redirects.
+// Get fetches the target URL rawURL, following up to MaxRedirects
+// redirects.
 func (f *Fetcher) Get(ctx context.Context, rawURL string) (*Response, error) {
-	return f.get(ctx, rawURL, true)
+	return f.GetFor(ctx, rawURL, rawURL)
 }
 
-// GetFor fetches a URL the target page references. The -H values are sent
-// only when it has the target's scheme and host, since they may be
-// credentials meant for the target alone.
+// GetFor fetches a URL of the scan of targetURL, such as one its page
+// references; -H values go to targetURL's origin only (setHeaders).
 func (f *Fetcher) GetFor(ctx context.Context, rawURL, targetURL string) (*Response, error) {
-	return f.get(ctx, rawURL, sameOrigin(rawURL, targetURL))
-}
-
-func sameOrigin(a, b string) bool {
-	ua, err1 := url.Parse(a)
-	ub, err2 := url.Parse(b)
-	return err1 == nil && err2 == nil && ua.Scheme == ub.Scheme && ua.Host == ub.Host
-}
-
-func (f *Fetcher) get(ctx context.Context, rawURL string, withHeaders bool) (*Response, error) {
-	u, err := url.Parse(rawURL)
+	target, err := url.Parse(targetURL)
 	if err != nil {
-		return nil, err
-	}
-	if err := f.checkURL(ctx, u); err != nil {
 		return nil, err
 	}
 	resp := &Response{}
 	client := *f.client
-	var headers []string
-	if withHeaders {
-		headers = f.o.Headers
-	}
-	userHeaders := make([]string, 0, len(headers))
-	for _, h := range headers {
-		name, _, _ := strings.Cut(h, ":")
-		if name = strings.TrimSpace(name); !strings.EqualFold(name, "User-Agent") {
-			userHeaders = append(userHeaders, name)
-		}
-	}
 	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
-		// -H values may be credentials meant for the target only, and never
-		// over a downgraded connection.
-		if req.URL.Host != u.Host || req.URL.Scheme != u.Scheme {
-			for _, name := range userHeaders {
-				req.Header.Del(name)
-			}
-		}
+		f.setHeaders(req, target)
 		if req.Response != nil {
 			resp.SetCookies = append(resp.SetCookies, req.Response.Header.Values("Set-Cookie")...)
 		}
@@ -351,23 +347,20 @@ func (f *Fetcher) get(ctx context.Context, rawURL string, withHeaders bool) (*Re
 			resp.Warnings = append(resp.Warnings, fmt.Sprintf("stopped after %d redirects at %s", f.o.MaxRedirects, req.URL))
 			return http.ErrUseLastResponse
 		}
-		if err := f.checkURL(req.Context(), req.URL); err != nil {
-			return err
-		}
-		return nil
+		return f.checkURL(req)
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
 	if err != nil {
 		return nil, err
 	}
+	if err := f.checkURL(req); err != nil {
+		return nil, err
+	}
 	req.Header.Set("User-Agent", UserAgent(f.o.Version))
 	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
 	req.Header.Set("Accept-Encoding", "gzip, deflate")
-	for _, h := range headers {
-		name, value, _ := strings.Cut(h, ":")
-		req.Header.Set(strings.TrimSpace(name), strings.TrimSpace(value))
-	}
-	release, err := f.wait(ctx, u.Host)
+	f.setHeaders(req, target)
+	release, err := f.wait(ctx, req.URL.Host)
 	if err != nil {
 		return nil, err
 	}
