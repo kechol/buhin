@@ -76,19 +76,24 @@ Rules:
 - Make every literal part of a pattern specific to the product, at least 6 characters long, and not made of common words, so that the rule does not match other sites.
 - The id is the product name in lower case with hyphens.`
 
-// BuildProposeRequest asks for a rule for one accepted claim, citing the
-// items the claim rests on.
-func BuildProposeRequest(model string, c Claim, sel *Selected, categories []string) Request {
+// CitedItems are the items of sel behind the evidence claim c cites.
+func CitedItems(c Claim, sel *Selected) []EvidenceItem {
 	var items []EvidenceItem
 	for _, it := range sel.Items {
 		if slices.ContainsFunc(sel.Sources[it.ID], func(id string) bool { return slices.Contains(c.Evidence, id) }) {
 			items = append(items, it)
 		}
 	}
+	return items
+}
+
+// BuildProposeRequest asks for a rule for one accepted claim, citing the
+// items the claim rests on.
+func BuildProposeRequest(model string, c Claim, sel *Selected, categories []string) Request {
 	return Request{
 		Model:    model,
 		System:   proposeSystem,
-		Evidence: items,
+		Evidence: CitedItems(c, sel),
 		Task: fmt.Sprintf("Write a rule for %s (category %s) from the evidence above. Categories: %s.",
 			oneLine(c.Name), c.Category, strings.Join(categories, ", ")),
 		Schema:    json.RawMessage(proposalSchema),

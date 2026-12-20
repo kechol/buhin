@@ -770,7 +770,7 @@ ai:
 
 1. Judge the bundle and obtain the unexplained evidence (performing the identification of 8.2 if needed).
 2. For each identified technology that no rule detected, have the LLM write a buhin-format rule as JSON. The enforced schema is a flat form that strict structured output accepts (`id`, `name`, `categories`, and `signals` of `in`, `name`, `path`, `operator`, `value`, `version`), limited to selectors whose evidence a bundle keeps as matched (no `html.dom`, probes, favicon hashes or JARM); it is converted to the rule format with signal IDs `ai-1`, `ai-2`, ….
-3. Check the following five items and save only rules that pass all of them to `~/.config/buhin/rules/proposed/<id>.yaml`.
+3. Check the following five items and save only rules that pass all of them to `~/.config/buhin/rules/proposed/<id>.yaml`, in canonical form after comment lines that name the technology and the bundle, list the evidence items the rule was written from and state the checks it passed.
    1. It conforms to the schema.
    2. Every regular expression compiles with RE2.
    3. It matches the evidence of the originating bundle (positive example).
@@ -780,7 +780,7 @@ ai:
    A proposal whose `id` is already a rule is rejected too. Each technology gets one line: `proposed <name>: <path>` or `rejected <name>: <reason>`. Without AI configuration, `propose` exits with code 2.
 4. `provenance.origin` is `ai-proposed` and `provenance.license` is `GPL-3.0`, the license of the rules it joins.
 
-`buhin rules review` shows each proposal's rule body, the originating evidence and the validation results, and lets the user approve (move to user rules), edit (open in an editor) or reject (delete). A proposal is not used for judgment until approved.
+`buhin rules review` shows each proposal's file (rule body, originating evidence and the checks it passed at proposal time) and the result of loading it as a user rule now, and asks: approve (move it to `~/.config/buhin/rules/`), edit (open it in `$VISUAL`, else `$EDITOR`, else `vi`, then show it again), reject (delete it), skip, or quit. A proposal that does not load, or whose file name is already a user rule, is not approved; the user rule is never replaced. Off a terminal, `review` only lists each proposal's path and load result. A proposal is not used for judgment until approved.
 
 ---
 

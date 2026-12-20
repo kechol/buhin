@@ -4,7 +4,6 @@ package main
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/spf13/cobra"
 )
@@ -32,24 +31,12 @@ func newRulesCmd(s *streams) *cobra.Command {
 			return cmd.Help()
 		},
 	}
-	sub := func(use, short string, args cobra.PositionalArgs, hidden bool) *cobra.Command {
-		name := strings.Fields(use)[0]
-		return &cobra.Command{
-			Use:    use,
-			Short:  short,
-			Args:   args,
-			Hidden: hidden,
-			RunE: func(cmd *cobra.Command, args []string) error {
-				return notImplemented("rules " + name)
-			},
-		}
-	}
 	cmd.AddCommand(
 		newRulesUpdateCmd(s),
 		newRulesCheckCmd(s),
 		newRulesShowCmd(s),
 		newRulesProposeCmd(s),
-		sub("review", "Approve, edit or reject validated proposals one by one", noArgs, false),
+		newRulesReviewCmd(s),
 		newRulesImportCmd(s),
 		newRulesBuildCmd(s),
 	)

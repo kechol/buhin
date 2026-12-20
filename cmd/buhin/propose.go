@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/kechol/buhin/internal/ai"
 	"github.com/kechol/buhin/internal/config"
@@ -73,7 +74,7 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 		}
 		proposed++
 		name := report.Safe(c.Name)
-		path, err := aj.propose(ctx, c, sel, ev, negatives, rs)
+		path, err := aj.propose(ctx, bundle, c, sel, ev, negatives, rs)
 		if err != nil {
 			fmt.Fprintf(s.out, "rejected %s: %s\n", name, report.Safe(err.Error()))
 			continue
@@ -86,8 +87,10 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 	return nil
 }
 
-// propose has AI write a rule for claim c, checks it and saves it.
-func (a *aiJudge) propose(ctx context.Context, c ai.Claim, sel *ai.Selected, ev []evidence.Evidence, negatives map[string][]evidence.Evidence, rs *loadedRules) (string, error) {
+// propose has AI write a rule for claim c, checks it and saves it. The
+// saved file starts with comments that tell review what the rule came from
+// and which checks it passed.
+func (a *aiJudge) propose(ctx context.Context, bundle string, c ai.Claim, sel *ai.Selected, ev []evidence.Evidence, negatives map[string][]evidence.Evidence, rs *loadedRules) (string, error) {
 	resp, err := ai.Complete(ctx, a.provider, ai.BuildProposeRequest(a.settings.Model, c, sel, a.categories))
 	if err != nil {
 		return "", err
@@ -102,10 +105,21 @@ func (a *aiJudge) propose(ctx context.Context, c ai.Claim, sel *ai.Selected, ev 
 	if err := ai.CheckProposal(r, ev, negatives); err != nil {
 		return "", err
 	}
-	data, err := rules.Format(r)
+	body, err := rules.Format(r)
 	if err != nil {
 		return "", err
 	}
+	var head strings.Builder
+	fmt.Fprintf(&head, "# Proposed by AI for %s from the bundle %s.\n# Evidence:\n", report.Safe(c.Name), report.Safe(bundle))
+	for _, it := range ai.CitedItems(c, sel) {
+		fmt.Fprintf(&head, "#   %s | %s | %s\n", it.ID, it.In, it.Text)
+	}
+	negative := fmt.Sprintf("matches none of %d unrelated bundles", len(negatives))
+	if len(negatives) == 0 {
+		negative = "no unrelated bundles to check"
+	}
+	fmt.Fprintf(&head, "# Checks passed: schema, RE2, matches the bundle, %s, literal length.\n", negative)
+	data := append([]byte(head.String()), body...)
 	if err := os.MkdirAll(proposedDir(), 0o755); err != nil {
 		return "", err
 	}

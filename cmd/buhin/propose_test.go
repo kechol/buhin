@@ -58,7 +58,7 @@ func TestRulesPropose(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"id: examplechat", "origin: ai-proposed", "contains: 'widget.chat.example/v2/'"} {
+	for _, want := range []string{"# Proposed by AI for ExampleChat from the bundle ", "\n#   e1 | html.script.src | https://widget.chat.example/v2/loader.js\n", "# Checks passed: schema, RE2, matches the bundle, no unrelated bundles to check, literal length.\n", "id: examplechat", "origin: ai-proposed", "contains: 'widget.chat.example/v2/'"} {
 		if !strings.Contains(string(data), want) {
 			t.Errorf("rule lacks %q:\n%s", want, data)
 		}
