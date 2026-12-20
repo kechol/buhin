@@ -57,7 +57,7 @@ func mcpScanner(rs *scan.Rules, hopts collect.HTTPOptions, stderr io.Writer) (sc
 	// a client cannot make the server read local files.
 	scanFn = func(ctx context.Context, input string, render bool) ([]byte, error) {
 		start := time.Now()
-		b, err := sc.Collect(ctx, input, scan.Options{Render: render, Timeout: config.TargetTimeout, Version: version})
+		b, err := sc.Collect(ctx, input, scan.Options{Render: render, Timeout: config.TargetTimeout})
 		if err != nil {
 			return nil, err
 		}

@@ -70,7 +70,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 			defer close(done[i])
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			results[i] = o.scanOne(ctx, t, saveDirs[i], sc, co, aj, s.err)
+			results[i] = o.scanOne(ctx, t, saveDirs[i], rs, sc, co, aj, s.err)
 		}()
 	}
 	failed := false
@@ -100,7 +100,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 
 // collectOptions are the collection settings of the run's flags.
 func (o *scanOptions) collectOptions(stderr io.Writer) scan.Options {
-	co := scan.Options{Render: o.render, Active: o.active, Timeout: o.timeout, Headers: o.headers, Version: version}
+	co := scan.Options{Render: o.render, Active: o.active, Timeout: o.timeout}
 	if o.verbose {
 		co.ProbeLog = stderr
 	}
@@ -109,9 +109,8 @@ func (o *scanOptions) collectOptions(stderr io.Writer) scan.Options {
 
 // scanOne produces the result of one target: a bundle directory is judged
 // again, anything else is collected first.
-func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, sc *scan.Scanner, co scan.Options, aj *ai.Judge, stderr io.Writer) *report.Result {
+func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *scan.Rules, sc *scan.Scanner, co scan.Options, aj *ai.Judge, stderr io.Writer) *report.Result {
 	start := time.Now()
-	rs := sc.Rules
 	var b *evidence.Bundle
 	var extra []string
 	if evidence.IsBundle(input) {

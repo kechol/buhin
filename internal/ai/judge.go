@@ -19,8 +19,8 @@ import (
 	"github.com/kechol/buhin/internal/rules"
 )
 
-// Judge is the AI step of judging (spec §8.2); scan uses one when --ai
-// is given.
+// Judge is the AI step of judging (spec §8.2), for scan with --ai and for
+// rules propose.
 type Judge struct {
 	settings    *config.AISettings
 	categories  []string

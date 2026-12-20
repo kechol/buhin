@@ -21,12 +21,16 @@ import (
 	"golang.org/x/net/html"
 )
 
-// Scanner collects inputs into bundles for the pipeline of one target;
-// Judge judges a bundle into a result.
+// Scanner collects inputs into bundles with one set of rules and HTTP
+// options.
 type Scanner struct {
-	Rules           *Rules
+	rules           *Rules
 	plain, rendered collect.Options
 	closeBrowser    func()
+	// headers are the -H values, redacted in bundles.
+	headers []string
+	// version is the buhin version recorded in bundles.
+	version string
 }
 
 // NewScanner prepares collection without and with a browser for
@@ -38,7 +42,7 @@ func NewScanner(rs *Rules, hopts collect.HTTPOptions, notices io.Writer) *Scanne
 	browser := collect.NewBrowser(fetcher, notices)
 	rendered := plain
 	rendered.Browser, rendered.Globals, rendered.DOMQueries = browser, rs.Engine.GlobalPaths(), rs.Engine.DOMQueries()
-	return &Scanner{Rules: rs, plain: plain, rendered: rendered, closeBrowser: browser.Close}
+	return &Scanner{rules: rs, plain: plain, rendered: rendered, closeBrowser: browser.Close, headers: hopts.Headers, version: hopts.Version}
 }
 
 // Close stops the browser, if it started.
@@ -48,10 +52,6 @@ func (s *Scanner) Close() { s.closeBrowser() }
 type Options struct {
 	Render, Active bool
 	Timeout        time.Duration
-	// Headers are the -H values, redacted in the bundle.
-	Headers []string
-	// Version is the buhin version recorded in the bundle.
-	Version string
 	// ProbeLog lists the --active requests sent; nil lists nothing.
 	ProbeLog io.Writer
 }
@@ -87,17 +87,17 @@ func (s *Scanner) Collect(ctx context.Context, input string, o Options) (*eviden
 	if o.Active && c.Status == evidence.StatusOK {
 		s.probe(tctx, c, copts.Fetcher, o.ProbeLog)
 	}
-	return bundle(input, start, c, o), nil
+	return s.bundle(input, start, c, o), nil
 }
 
 // bundle records a collection as a redacted bundle. Live scans are judged
 // from it too, so that judging a saved bundle again gives the same result.
-func bundle(input string, start time.Time, c *collect.Collection, o Options) *evidence.Bundle {
-	red := evidence.NewRedactor(o.Headers)
+func (s *Scanner) bundle(input string, start time.Time, c *collect.Collection, o Options) *evidence.Bundle {
+	red := evidence.NewRedactor(s.headers)
 	b := &evidence.Bundle{
 		Manifest: evidence.Manifest{
 			Schema: evidence.BundleSchema, Input: input, Target: c.Target, FinalURL: c.FinalURL,
-			ScannedAt: start.UTC().Truncate(time.Second), Flags: o.Flags(), Version: o.Version,
+			ScannedAt: start.UTC().Truncate(time.Second), Flags: o.Flags(), Version: s.version,
 			Status: c.Status, Error: c.Error, StatusCode: c.StatusCode, Warnings: slices.Clone(c.Warnings),
 		},
 		Evidence:     evidence.Finalize(c.Evidence, red),
@@ -189,9 +189,9 @@ func ErrorResult(input string, err error, headers []string, rs *Rules) *report.R
 // §4.1).
 func (s *Scanner) probe(ctx context.Context, c *collect.Collection, f *collect.Fetcher, log io.Writer) {
 	page := cmp.Or(c.FinalURL, c.Target)
-	dom, _ := domEvidence(c.HTML, c.RenderedHTML, page, s.Rules)
+	dom, _ := domEvidence(c.HTML, c.RenderedHTML, page, s.rules)
 	ev := slices.Concat(c.Evidence, dom)
-	pev, sent, warnings := collect.Probe(ctx, f, page, c.Target, s.Rules.Engine.ProbePaths(ev))
+	pev, sent, warnings := collect.Probe(ctx, f, page, c.Target, s.rules.Engine.ProbePaths(ev))
 	c.Evidence = append(c.Evidence, pev...)
 	c.Warnings = append(c.Warnings, warnings...)
 	if log != nil {
