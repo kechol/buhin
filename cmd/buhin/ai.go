@@ -73,26 +73,46 @@ func newAIJudge(cats rules.Categories, dryRun, noCache bool, stderr io.Writer) *
 // returns the warnings and, when an LLM was asked, what the call cost. A
 // failure only warns; the rules' judgment stands.
 func (a *aiJudge) apply(ctx context.Context, input string, j *detect.Judgment, ev []evidence.Evidence) ([]string, *report.AI) {
-	var names []string
-	var known []ai.Known
-	for _, d := range j.Technologies {
-		names = append(names, d.Name)
-		known = append(known, ai.Known{ID: d.ID, Name: d.Name})
-	}
-	sel := ai.Select(j.Unexplained, ev, a.settings.MaxInputTokens-ai.PromptTokens(names, a.categories))
 	if a.dryRun {
-		a.printDryRun(input, sel)
+		a.printDryRun(input, a.selectFor(j, ev))
 		return nil, nil
 	}
-	info := &report.AI{Model: a.settings.Model, PromptVersion: ai.PromptVersion}
-	if len(sel.Items) == 0 {
-		return nil, info
+	_, claims, warnings, info := a.identify(ctx, j, ev)
+	mergeClaims(j, ev, claims)
+	return warnings, info
+}
+
+// selectFor selects the evidence of j to send, leaving room in the budget
+// for the rest of the prompt.
+func (a *aiJudge) selectFor(j *detect.Judgment, ev []evidence.Evidence) *ai.Selected {
+	return ai.Select(j.Unexplained, ev, a.settings.MaxInputTokens-ai.PromptTokens(knownNames(j), a.categories))
+}
+
+func knownNames(j *detect.Judgment) []string {
+	var names []string
+	for _, d := range j.Technologies {
+		names = append(names, d.Name)
 	}
-	var warnings []string
+	return names
+}
+
+// identify asks the LLM about the unexplained evidence of j (spec §8.2
+// steps 1 to 4) and returns what was sent with the claims that passed
+// validation. info is nil when nothing could be sent.
+func (a *aiJudge) identify(ctx context.Context, j *detect.Judgment, ev []evidence.Evidence) (sel *ai.Selected, claims []ai.Claim, warnings []string, info *report.AI) {
+	var known []ai.Known
+	for _, d := range j.Technologies {
+		known = append(known, ai.Known{ID: d.ID, Name: d.Name})
+	}
+	sel = a.selectFor(j, ev)
+	info = &report.AI{Model: a.settings.Model, PromptVersion: ai.PromptVersion}
+	if len(sel.Items) == 0 {
+		return sel, nil, nil, info
+	}
 	if sel.Dropped > 0 {
 		warnings = append(warnings, fmt.Sprintf("AI: %d evidence items left out by the input limit", sel.Dropped))
 	}
-	req := ai.BuildRequest(a.settings.Model, sel, names, a.categories)
+	req := ai.BuildRequest(a.settings.Model, sel, knownNames(j), a.categories)
 	resp, cached := ai.Response{}, false
 	if a.cache != nil {
 		resp, cached = a.cache.Get(req)
@@ -102,7 +122,7 @@ func (a *aiJudge) apply(ctx context.Context, input string, j *detect.Judgment, e
 		resp, err = ai.Complete(ctx, a.provider, req)
 		info.InputTokens, info.OutputTokens = resp.InputTokens, resp.OutputTokens
 		if err != nil {
-			return append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
+			return sel, nil, append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
 		}
 		if a.cache != nil {
 			a.cache.Put(req, resp)
@@ -116,13 +136,12 @@ func (a *aiJudge) apply(ctx context.Context, input string, j *detect.Judgment, e
 	}
 	claims, discarded, err := ai.Validate(ctx, resp.JSON, sel, cats, known, a.npm)
 	if err != nil {
-		return append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
+		return sel, nil, append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
 	}
 	if discarded > 0 {
 		warnings = append(warnings, fmt.Sprintf("AI: %d claims discarded by validation", discarded))
 	}
-	mergeClaims(j, ev, claims)
-	return warnings, info
+	return sel, claims, warnings, info
 }
 
 // mergeClaims adds accepted claims to the judgment (spec §8.2 step 5): a

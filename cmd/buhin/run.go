@@ -165,15 +165,8 @@ func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collectio
 // whether the bundle was saved with --ai.
 func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra []string, aj *aiJudge) *report.Result {
 	m := b.Manifest
-	ev, dw := bundleEvidence(b, rs)
+	ev, j, dw := ruleJudgment(b, rs)
 	warnings := slices.Concat(m.Warnings, extra, dw)
-	ev = evidence.Finalize(ev, nil)
-	modes := map[evidence.Mode]bool{evidence.Passive: true, evidence.Assets: true}
-	for _, f := range m.Flags {
-		modes[evidence.Mode(f)] = true
-	}
-	j := rs.engine.Judge(ev, modes)
-	j.Unexplain(ev)
 	flags := slices.DeleteFunc(slices.Clone(m.Flags), func(f string) bool { return f == "ai" })
 	var info *report.AI
 	if aj != nil {
@@ -190,6 +183,20 @@ func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra
 	}, j, ev, warnings)
 	r.AI = info
 	return r
+}
+
+// ruleJudgment judges a bundle's evidence with the rules alone (spec §7.1
+// without AI), in the modes the bundle was collected with.
+func ruleJudgment(b *evidence.Bundle, rs *loadedRules) ([]evidence.Evidence, *detect.Judgment, []string) {
+	ev, warnings := bundleEvidence(b, rs)
+	ev = evidence.Finalize(ev, nil)
+	modes := map[evidence.Mode]bool{evidence.Passive: true, evidence.Assets: true}
+	for _, f := range b.Manifest.Flags {
+		modes[evidence.Mode(f)] = true
+	}
+	j := rs.engine.Judge(ev, modes)
+	j.Unexplain(ev)
+	return ev, j, warnings
 }
 
 // bundleEvidence is the evidence of a bundle together with html.dom

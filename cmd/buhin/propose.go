@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+
+	"github.com/kechol/buhin/internal/ai"
+	"github.com/kechol/buhin/internal/config"
+	"github.com/kechol/buhin/internal/evidence"
+	"github.com/kechol/buhin/internal/report"
+	"github.com/kechol/buhin/internal/rules"
+	"github.com/spf13/cobra"
+)
+
+// proposedDir holds rules proposed by AI until review approves them.
+func proposedDir() string { return filepath.Join(config.UserRulesDir(), "proposed") }
+
+func newRulesProposeCmd(s *streams) *cobra.Command {
+	var negatives []string
+	cmd := &cobra.Command{
+		Use:   "propose <bundle>",
+		Short: "Have AI propose rules from a bundle's unexplained evidence",
+		Args:  exactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			return runPropose(cmd.Context(), args[0], negatives, s)
+		},
+	}
+	cmd.Flags().StringArrayVar(&negatives, "negative", nil, "a directory of unrelated bundles a proposal must not match (repeatable); ./testdata is used when present")
+	return cmd
+}
+
+// runPropose identifies the technologies of a bundle's unexplained
+// evidence and has AI write a rule for each new one; rules that pass the
+// checks of spec §8.7 go to the proposed directory.
+func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *streams) error {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	b, err := evidence.Read(bundle)
+	if err != nil {
+		return &exitError{code: exitUsage, err: err}
+	}
+	rs, err := loadRules()
+	if err != nil {
+		return err
+	}
+	aj := newAIJudge(rs.categories, false, false, s.err)
+	if aj == nil {
+		return &exitError{code: exitUsage, err: errors.New("rules propose needs AI")}
+	}
+	if _, err := os.Stat("testdata"); err == nil {
+		negativeDirs = append(negativeDirs, "testdata")
+	}
+	negatives, err := negativeBundles(negativeDirs, bundle, rs)
+	if err != nil {
+		return &exitError{code: exitUsage, err: err}
+	}
+	ev, j, _ := ruleJudgment(b, rs)
+	sel, claims, warnings, _ := aj.identify(ctx, j, ev)
+	for _, w := range warnings {
+		fmt.Fprintf(s.err, "warning: %s\n", w)
+	}
+	proposed := 0
+	for _, c := range claims {
+		if c.Existing != "" {
+			continue
+		}
+		proposed++
+		name := report.Safe(c.Name)
+		path, err := aj.propose(ctx, c, sel, ev, negatives, rs)
+		if err != nil {
+			fmt.Fprintf(s.out, "rejected %s: %v\n", name, err)
+			continue
+		}
+		fmt.Fprintf(s.out, "proposed %s: %s\n", name, path)
+	}
+	if proposed == 0 {
+		fmt.Fprintln(s.out, "no technology beyond the rules was identified")
+	}
+	return nil
+}
+
+// propose has AI write a rule for claim c, checks it and saves it.
+func (a *aiJudge) propose(ctx context.Context, c ai.Claim, sel *ai.Selected, ev []evidence.Evidence, negatives map[string][]evidence.Evidence, rs *loadedRules) (string, error) {
+	resp, err := ai.Complete(ctx, a.provider, ai.BuildProposeRequest(a.settings.Model, c, sel, a.categories))
+	if err != nil {
+		return "", err
+	}
+	r, err := ai.ProposalRule(resp.JSON)
+	if err != nil {
+		return "", err
+	}
+	if rs.engine.Rule(r.ID) != nil {
+		return "", fmt.Errorf("a rule %q already exists", r.ID)
+	}
+	if err := ai.CheckProposal(r, ev, negatives); err != nil {
+		return "", err
+	}
+	data, err := rules.Format(r)
+	if err != nil {
+		return "", err
+	}
+	if err := os.MkdirAll(proposedDir(), 0o755); err != nil {
+		return "", err
+	}
+	path := filepath.Join(proposedDir(), r.ID+".yaml")
+	return path, os.WriteFile(path, data, 0o644)
+}
+
+// negativeBundles reads every bundle under dirs except the one proposals
+// come from, as the evidence judging would see.
+func negativeBundles(dirs []string, exclude string, rs *loadedRules) (map[string][]evidence.Evidence, error) {
+	skip, _ := filepath.Abs(exclude)
+	out := map[string][]evidence.Evidence{}
+	for _, dir := range dirs {
+		err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+			if err != nil || !d.IsDir() || !evidence.IsBundle(p) {
+				return err
+			}
+			if abs, _ := filepath.Abs(p); abs == skip {
+				return filepath.SkipDir
+			}
+			b, err := evidence.Read(p)
+			if err != nil {
+				return fmt.Errorf("negative bundle %s: %w", p, err)
+			}
+			ev, _ := bundleEvidence(b, rs)
+			out[p] = evidence.Finalize(ev, nil)
+			return filepath.SkipDir
+		})
+		if err != nil {
+			return nil, err
+		}
+	}
+	return out, nil
+}

@@ -769,14 +769,16 @@ ai:
 `buhin rules propose <bundle>`:
 
 1. Judge the bundle and obtain the unexplained evidence (performing the identification of 8.2 if needed).
-2. For each identified technology, have the LLM write a buhin-format rule as JSON (enforcing the JSON Schema).
+2. For each identified technology that no rule detected, have the LLM write a buhin-format rule as JSON. The enforced schema is a flat form that strict structured output accepts (`id`, `name`, `categories`, and `signals` of `in`, `name`, `path`, `operator`, `value`, `version`), limited to selectors whose evidence a bundle keeps as matched (no `html.dom`, probes, favicon hashes or JARM); it is converted to the rule format with signal IDs `ai-1`, `ai-2`, ….
 3. Check the following five items and save only rules that pass all of them to `~/.config/buhin/rules/proposed/<id>.yaml`.
    1. It conforms to the schema.
    2. Every regular expression compiles with RE2.
    3. It matches the evidence of the originating bundle (positive example).
-   4. It doesn't match unrelated local bundles (`testdata/` and directories the user specifies) (negative examples).
-   5. The literal parts of its patterns are not too short (initial value: 6 characters or more) and don't consist only of common words.
-4. `provenance.origin` is `ai-proposed`.
+   4. It doesn't match unrelated local bundles (`testdata/` in the working directory when present, and each directory given with `--negative`) (negative examples).
+   5. The literal parts of its patterns are not too short (initial value: 6 characters or more) and don't consist only of common words. For `exists` the literal is the name; for a regular expression, its longest literal run.
+
+   A proposal whose `id` is already a rule is rejected too. Each technology gets one line: `proposed <name>: <path>` or `rejected <name>: <reason>`. Without AI configuration, `propose` exits with code 2.
+4. `provenance.origin` is `ai-proposed` and `provenance.license` is `GPL-3.0`, the license of the rules it joins.
 
 `buhin rules review` shows each proposal's rule body, the originating evidence and the validation results, and lets the user approve (move to user rules), edit (open in an editor) or reject (delete). A proposal is not used for judgment until approved.
 

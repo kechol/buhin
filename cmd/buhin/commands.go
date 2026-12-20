@@ -48,7 +48,7 @@ func newRulesCmd(s *streams) *cobra.Command {
 		newRulesUpdateCmd(s),
 		newRulesCheckCmd(s),
 		newRulesShowCmd(s),
-		sub("propose <bundle>", "Have AI propose rules from a bundle's unexplained evidence", exactArgs(1), false),
+		newRulesProposeCmd(s),
 		sub("review", "Approve, edit or reject validated proposals one by one", noArgs, false),
 		newRulesImportCmd(s),
 		newRulesBuildCmd(s),
