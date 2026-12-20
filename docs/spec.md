@@ -329,7 +329,7 @@ For cookies, only the name and the formal characteristics of the value (length, 
 
 | File | Content |
 | --- | --- |
-| `manifest.json` | Input, target, final URL, date and time, flags used, buhin version, and what judging the bundle again needs to reproduce the result: status, HTTP status code, warnings, and references to the fetched and rendered HTML in `bodies/` |
+| `manifest.json` | Input, target, final URL, date and time, collection flags used (`render`, `active`; `ai` belongs to judging and is not recorded), buhin version, and what judging the bundle again needs to reproduce the result: status, HTTP status code, warnings, and references to the fetched and rendered HTML in `bodies/` |
 | `evidence.jsonl` | Evidence records (one per line) |
 | `bodies/` | Fetched HTML, JS and CSS bodies (file names are SHA-256) |
 

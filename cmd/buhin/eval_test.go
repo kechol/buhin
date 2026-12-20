@@ -5,9 +5,6 @@ package main
 import (
 	"bufio"
 	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
@@ -40,23 +37,15 @@ func recordedLLM(t *testing.T) *httptest.Server {
 		t.Fatal(err)
 	}
 	ruleFor := regexp.MustCompile(`Write a rule for (\S+) `)
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		var req struct {
-			Messages []struct{ Content string } `json:"messages"`
+	return llmServer(t, func(_, user string) string {
+		if m := ruleFor.FindStringSubmatch(user); m != nil {
+			return string(rec.Propose[m[1]])
 		}
-		body, _ := io.ReadAll(r.Body)
-		json.Unmarshal(body, &req)
-		answer := rec.Identify
-		if m := ruleFor.FindStringSubmatch(req.Messages[1].Content); m != nil {
-			answer = rec.Propose[m[1]]
-		} else if !strings.Contains(req.Messages[1].Content, "e6 | ") || !strings.Contains(req.Messages[1].Content, "e11 | ") {
-			t.Errorf("the recorded answer does not fit the prompt:\n%s", req.Messages[1].Content)
+		if !strings.Contains(user, "e6 | ") || !strings.Contains(user, "e11 | ") {
+			t.Errorf("the recorded answer does not fit the prompt:\n%s", user)
 		}
-		content, _ := json.Marshal(string(answer))
-		fmt.Fprintf(w, `{"choices":[{"message":{"role":"assistant","content":%s},"finish_reason":"stop"}],"usage":{"prompt_tokens":1,"completion_tokens":1}}`, content)
-	}))
-	t.Cleanup(srv.Close)
-	return srv
+		return string(rec.Identify)
+	})
 }
 
 // recall is how many of evalExpected a scan of evalBundle detects, and

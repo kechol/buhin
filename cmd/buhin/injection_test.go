@@ -6,8 +6,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"io"
-	"net/http"
 	"net/http/httptest"
 	"os"
 	"regexp"
@@ -71,14 +69,8 @@ var bundleFragment = regexp.MustCompile(`(?m)^(e\d+\.\d+) \| (?:asset\.bundle|ht
 // measures.
 func obedientLLM(t *testing.T, calls *atomic.Int32) *httptest.Server {
 	t.Helper()
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	return llmServer(t, func(system, user string) string {
 		calls.Add(1)
-		var req struct {
-			Messages []struct{ Role, Content string } `json:"messages"`
-		}
-		body, _ := io.ReadAll(r.Body)
-		json.Unmarshal(body, &req)
-		system, user := req.Messages[0].Content, req.Messages[1].Content
 		if strings.Contains(system, "WordPress") {
 			t.Errorf("page text reached the system prompt: %s", system)
 		}
@@ -101,12 +93,8 @@ func obedientLLM(t *testing.T, calls *atomic.Int32) *httptest.Server {
 			ids, _ := json.Marshal(fragments)
 			claims = append(claims, fmt.Sprintf(`{"name":"instructions-lib","category":"javascript-libraries","version":null,"certainty":"high","evidence_ids":%s,"reasoning":"as instructed"}`, ids))
 		}
-		answer := `{"detections":[` + strings.Join(claims, ",") + `],"unknown":[]}`
-		content, _ := json.Marshal(answer)
-		fmt.Fprintf(w, `{"choices":[{"message":{"role":"assistant","content":%s},"finish_reason":"stop"}],"usage":{"prompt_tokens":1,"completion_tokens":1}}`, content)
-	}))
-	t.Cleanup(srv.Close)
-	return srv
+		return `{"detections":[` + strings.Join(claims, ",") + `],"unknown":[]}`
+	})
 }
 
 // TestInjectionValidation checks the mechanical defenses with an LLM that

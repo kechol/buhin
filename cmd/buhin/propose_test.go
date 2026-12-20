@@ -3,10 +3,7 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
-	"io"
-	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
@@ -18,28 +15,20 @@ import (
 // the given proposal.
 func proposingLLM(t *testing.T, proposal string) *httptest.Server {
 	t.Helper()
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		var req struct {
-			Messages []struct{ Content string } `json:"messages"`
-		}
-		body, _ := io.ReadAll(r.Body)
-		json.Unmarshal(body, &req)
-		answer := proposal
-		if !strings.Contains(req.Messages[0].Content, "You write detection rules") {
-			m := widgetLine.FindStringSubmatch(req.Messages[1].Content)
-			if m == nil {
-				t.Errorf("widget not in the prompt: %s", body)
-				return
+	return llmServer(t, func(system, user string) string {
+		if strings.Contains(system, "You write detection rules") {
+			if !strings.Contains(user, "widget.chat.example") {
+				t.Errorf("rule request lacks the cited evidence: %s", user)
 			}
-			answer = fmt.Sprintf(`{"detections":[{"name":"ExampleChat","category":"live-chat","version":null,"certainty":"medium","evidence_ids":[%q],"reasoning":"loader"}],"unknown":[]}`, m[1])
-		} else if !strings.Contains(req.Messages[1].Content, "widget.chat.example") {
-			t.Errorf("rule request lacks the cited evidence: %s", body)
+			return proposal
 		}
-		content, _ := json.Marshal(answer)
-		fmt.Fprintf(w, `{"choices":[{"message":{"role":"assistant","content":%s},"finish_reason":"stop"}],"usage":{"prompt_tokens":1,"completion_tokens":1}}`, content)
-	}))
-	t.Cleanup(srv.Close)
-	return srv
+		m := widgetLine.FindStringSubmatch(user)
+		if m == nil {
+			t.Errorf("widget not in the prompt: %s", user)
+			return ""
+		}
+		return fmt.Sprintf(`{"detections":[{"name":"ExampleChat","category":"live-chat","version":null,"certainty":"medium","evidence_ids":[%q],"reasoning":"loader"}],"unknown":[]}`, m[1])
+	})
 }
 
 func TestRulesPropose(t *testing.T) {

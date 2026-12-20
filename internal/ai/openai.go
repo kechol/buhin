@@ -72,6 +72,7 @@ func (p *openAIProvider) Complete(ctx context.Context, req Request) (Response, e
 			{Role: "user", Content: userText(req)},
 		},
 		MaxTokens:      req.MaxTokens,
+		Temperature:    0, // spec §8.2: temperature 0 where the provider accepts one
 		ResponseFormat: responseFormat{Type: "json_schema", JSONSchema: jsonSchema{Name: "answer", Strict: true, Schema: req.Schema}},
 	})
 	if err != nil {

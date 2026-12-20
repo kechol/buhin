@@ -249,6 +249,12 @@ func (e *Engine) combine(hits []Hit) float64 {
 	return round(1 - p)
 }
 
+// Combine is the confidence of two independent indications of one
+// technology, rounded like every confidence in a judgment.
+func Combine(a, b float64) float64 {
+	return round(1 - (1-a)*(1-b))
+}
+
 // round keeps confidences stable across platforms and readable in output.
 func round(x float64) float64 {
 	return math.Round(x*1e4) / 1e4

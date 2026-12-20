@@ -41,16 +41,13 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	for _, w := range rs.warnings {
 		fmt.Fprintf(s.err, "warning: %s\n", w)
 	}
-	dnsClient, dnsErr := collect.SystemDNS()
-	fetcher := collect.NewFetcher(collect.HTTPOptions{
+	copts, rendered, closeBrowser := collectors(rs, collect.HTTPOptions{
 		Version: version, Headers: o.headers, Insecure: o.insecure, AllowPrivate: o.allowPrivate,
 		Resolver: hostResolver,
-	})
-	copts := collect.Options{Fetcher: fetcher, DNS: dnsClient, DNSError: dnsErr}
+	}, s.err)
+	defer closeBrowser()
 	if o.render {
-		b := collect.NewBrowser(fetcher, s.err)
-		defer b.Close()
-		copts.Browser, copts.Globals, copts.DOMQueries = b, rs.engine.GlobalPaths(), rs.engine.DOMQueries()
+		copts = rendered
 	}
 	var aj *aiJudge
 	if o.ai {
@@ -96,6 +93,19 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	return nil
 }
 
+// collectors builds the collection options of a run, without and with a
+// browser for --render. The browser starts when first used; closeBrowser
+// stops it.
+func collectors(rs *loadedRules, hopts collect.HTTPOptions, stderr io.Writer) (plain, rendered collect.Options, closeBrowser func()) {
+	dnsClient, dnsErr := collect.SystemDNS()
+	fetcher := collect.NewFetcher(hopts)
+	plain = collect.Options{Fetcher: fetcher, DNS: dnsClient, DNSError: dnsErr}
+	browser := collect.NewBrowser(fetcher, stderr)
+	rendered = plain
+	rendered.Browser, rendered.Globals, rendered.DOMQueries = browser, rs.engine.GlobalPaths(), rs.engine.DOMQueries()
+	return plain, rendered, browser.Close
+}
+
 // scanOne produces the result of one target: a bundle directory is judged
 // again, anything else is collected first.
 func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *loadedRules, copts collect.Options, aj *aiJudge, stderr io.Writer) *report.Result {
@@ -107,12 +117,9 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 		if b, err = evidence.Read(input); err != nil {
 			return o.errorResult(input, err, rs)
 		}
-		// Collection flags have nothing to collect from a bundle; --ai
-		// applies to judging.
+		// Collection flags have nothing to collect from a bundle.
 		for _, f := range o.flags() {
-			if f != "ai" {
-				extra = append(extra, "--"+f+" is ignored when judging a bundle")
-			}
+			extra = append(extra, "--"+f+" is ignored when judging a bundle")
 		}
 	} else {
 		var err error
@@ -168,15 +175,14 @@ func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collectio
 	return b
 }
 
-// judgeBundle numbers the evidence of a bundle and judges it (spec §7).
 // judgeBundle judges a bundle with the rules and, when aj is not nil, the
-// AI step. The ai flag of a result says whether AI judged this time, not
-// whether the bundle was saved with --ai.
+// AI step (spec §7). The result's flags are the bundle's collection flags
+// (render, active), with ai when AI judged it this time.
 func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra []string, aj *aiJudge) *report.Result {
 	m := b.Manifest
 	ev, j, dw := ruleJudgment(b, rs)
 	warnings := slices.Concat(m.Warnings, extra, dw)
-	flags := slices.DeleteFunc(slices.Clone(m.Flags), func(f string) bool { return f == "ai" })
+	flags := slices.DeleteFunc(slices.Clone(m.Flags), func(f string) bool { return f != "render" && f != "active" })
 	var info *report.AI
 	if aj != nil {
 		var aw []string
@@ -244,7 +250,8 @@ func (o *scanOptions) errorResult(input string, err error, rs *loadedRules) *rep
 	}, &detect.Judgment{}, nil, nil)
 }
 
-// flags lists the depth flags of the run in result order.
+// flags lists the collection flags of the run in result order. --ai is
+// not one: it applies to judging, and a result says whether AI judged it.
 func (o *scanOptions) flags() []string {
 	var f []string
 	if o.render {
@@ -252,9 +259,6 @@ func (o *scanOptions) flags() []string {
 	}
 	if o.active {
 		f = append(f, "active")
-	}
-	if o.ai {
-		f = append(f, "ai")
 	}
 	return f
 }

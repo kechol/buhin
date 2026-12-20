@@ -174,11 +174,12 @@ func CheckProposal(r *rules.Rule, positive []evidence.Evidence, negatives map[st
 			}
 		}
 	}
-	if !detects(r, positive) {
+	e := detect.NewEngine([]*rules.Rule{r})
+	if !detects(e, r.ID, positive) {
 		return fmt.Errorf("does not match the evidence it was proposed from")
 	}
 	for name, ev := range negatives {
-		if detects(r, ev) {
+		if detects(e, r.ID, ev) {
 			return fmt.Errorf("matches the unrelated bundle %s", name)
 		}
 	}
@@ -196,9 +197,9 @@ func CheckProposal(r *rules.Rule, positive []evidence.Evidence, negatives map[st
 
 var allModes = map[evidence.Mode]bool{evidence.Passive: true, evidence.Assets: true, evidence.Render: true, evidence.Active: true}
 
-func detects(r *rules.Rule, ev []evidence.Evidence) bool {
-	j := detect.NewEngine([]*rules.Rule{r}).Judge(ev, allModes)
-	return slices.ContainsFunc(j.Technologies, func(d detect.Detection) bool { return d.ID == r.ID })
+func detects(e *detect.Engine, id string, ev []evidence.Evidence) bool {
+	j := e.Judge(ev, allModes)
+	return slices.ContainsFunc(j.Technologies, func(d detect.Detection) bool { return d.ID == id })
 }
 
 // longestLiteral is the longest fixed text a signal requires: its value

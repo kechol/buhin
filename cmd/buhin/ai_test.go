@@ -91,32 +91,48 @@ func chatBundle(t *testing.T) string {
 
 var widgetLine = regexp.MustCompile(`(?m)^(e\d+) \| html\.script\.src \| https://widget\.chat\.example`)
 
-// fakeLLM answers like an OpenAI-compatible server, citing the widget's
-// evidence line; status 0 answers normally.
-func fakeLLM(t *testing.T, status int, calls *atomic.Int32) *httptest.Server {
+// llmServer answers like an OpenAI-compatible server with what answer
+// returns for the system and user messages, reporting 321 input and 45
+// output tokens.
+func llmServer(t *testing.T, answer func(system, user string) string) *httptest.Server {
 	t.Helper()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		calls.Add(1)
-		if status != 0 {
-			http.Error(w, "unavailable", status)
-			return
-		}
 		var req struct {
 			Messages []struct{ Content string } `json:"messages"`
 		}
 		body, _ := io.ReadAll(r.Body)
-		json.Unmarshal(body, &req)
-		m := widgetLine.FindStringSubmatch(req.Messages[len(req.Messages)-1].Content)
-		if m == nil {
-			t.Errorf("widget not in the prompt: %s", body)
+		if err := json.Unmarshal(body, &req); err != nil || len(req.Messages) != 2 {
+			t.Errorf("request %s: %v", body, err)
 			return
 		}
-		answer := fmt.Sprintf(`{"detections":[{"name":"ExampleChat","category":"live-chat","version":null,"certainty":"medium","evidence_ids":[%q],"reasoning":"loader of the vendor"},{"name":"Phantom","category":"cdn","version":null,"certainty":"high","evidence_ids":["e999"],"reasoning":"made up"}],"unknown":[]}`, m[1])
-		content, _ := json.Marshal(answer)
+		content, _ := json.Marshal(answer(req.Messages[0].Content, req.Messages[1].Content))
 		fmt.Fprintf(w, `{"choices":[{"message":{"role":"assistant","content":%s},"finish_reason":"stop"}],"usage":{"prompt_tokens":321,"completion_tokens":45}}`, content)
 	}))
 	t.Cleanup(srv.Close)
 	return srv
+}
+
+// fakeLLM cites the widget's evidence line and a made-up ID; a non-zero
+// status fails every call with it.
+func fakeLLM(t *testing.T, status int, calls *atomic.Int32) *httptest.Server {
+	t.Helper()
+	if status != 0 {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			calls.Add(1)
+			http.Error(w, "unavailable", status)
+		}))
+		t.Cleanup(srv.Close)
+		return srv
+	}
+	return llmServer(t, func(_, user string) string {
+		calls.Add(1)
+		m := widgetLine.FindStringSubmatch(user)
+		if m == nil {
+			t.Errorf("widget not in the prompt: %s", user)
+			return ""
+		}
+		return fmt.Sprintf(`{"detections":[{"name":"ExampleChat","category":"live-chat","version":null,"certainty":"medium","evidence_ids":[%q],"reasoning":"loader of the vendor"},{"name":"Phantom","category":"cdn","version":null,"certainty":"high","evidence_ids":["e999"],"reasoning":"made up"}],"unknown":[]}`, m[1])
+	})
 }
 
 type aiResult struct {

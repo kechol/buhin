@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"io"
 	"maps"
-	"math"
 	"slices"
 	"strings"
 	"sync"
@@ -24,10 +23,11 @@ import (
 // aiJudge is the AI step of judging (spec §8.2); scan uses one when --ai
 // is given.
 type aiJudge struct {
-	settings   *config.AISettings
-	categories []string
-	dryRun     bool
-	provider   ai.Provider
+	settings    *config.AISettings
+	categories  []string
+	categorySet map[string]bool
+	dryRun      bool
+	provider    ai.Provider
 	// cache is nil with --no-cache.
 	cache  *ai.Cache
 	npm    ai.PackageChecker
@@ -44,7 +44,10 @@ var npmRegistry ai.PackageChecker = ai.DefaultRegistry
 // the setup instructions and returns nil, so that only the rules judge;
 // a dry run needs no provider and goes on with the default budget.
 func newAIJudge(cats rules.Categories, dryRun, noCache bool, stderr io.Writer) *aiJudge {
-	a := &aiJudge{categories: slices.Sorted(maps.Keys(cats)), dryRun: dryRun, npm: npmRegistry, stderr: stderr}
+	a := &aiJudge{categories: slices.Sorted(maps.Keys(cats)), categorySet: map[string]bool{}, dryRun: dryRun, npm: npmRegistry, stderr: stderr}
+	for c := range cats {
+		a.categorySet[c] = true
+	}
 	s, err := config.LoadAI()
 	if err == nil && !dryRun {
 		a.provider, err = ai.NewProvider(s)
@@ -73,75 +76,78 @@ func newAIJudge(cats rules.Categories, dryRun, noCache bool, stderr io.Writer) *
 // returns the warnings and, when an LLM was asked, what the call cost. A
 // failure only warns; the rules' judgment stands.
 func (a *aiJudge) apply(ctx context.Context, input string, j *detect.Judgment, ev []evidence.Evidence) ([]string, *report.AI) {
+	known := knownOf(j)
+	sel := a.selectFor(known, j, ev)
 	if a.dryRun {
-		a.printDryRun(input, a.selectFor(j, ev))
+		a.printDryRun(input, sel)
 		return nil, nil
 	}
-	_, claims, warnings, info := a.identify(ctx, j, ev)
+	claims, warnings, info := a.identify(ctx, known, sel)
 	mergeClaims(j, ev, claims)
 	return warnings, info
 }
 
-// selectFor selects the evidence of j to send, leaving room in the budget
-// for the rest of the prompt.
-func (a *aiJudge) selectFor(j *detect.Judgment, ev []evidence.Evidence) *ai.Selected {
-	return ai.Select(j.Unexplained, ev, a.settings.MaxInputTokens-ai.PromptTokens(knownNames(j), a.categories))
-}
-
-func knownNames(j *detect.Judgment) []string {
-	var names []string
-	for _, d := range j.Technologies {
-		names = append(names, d.Name)
-	}
-	return names
-}
-
-// identify asks the LLM about the unexplained evidence of j (spec §8.2
-// steps 1 to 4) and returns what was sent with the claims that passed
-// validation. info is nil when nothing could be sent.
-func (a *aiJudge) identify(ctx context.Context, j *detect.Judgment, ev []evidence.Evidence) (sel *ai.Selected, claims []ai.Claim, warnings []string, info *report.AI) {
+func knownOf(j *detect.Judgment) []ai.Known {
 	var known []ai.Known
 	for _, d := range j.Technologies {
 		known = append(known, ai.Known{ID: d.ID, Name: d.Name})
 	}
-	sel = a.selectFor(j, ev)
+	return known
+}
+
+func names(known []ai.Known) []string {
+	var out []string
+	for _, k := range known {
+		out = append(out, k.Name)
+	}
+	return out
+}
+
+// selectFor selects the unexplained evidence of j to send, leaving room in
+// the budget for the rest of the prompt.
+func (a *aiJudge) selectFor(known []ai.Known, j *detect.Judgment, ev []evidence.Evidence) *ai.Selected {
+	return ai.Select(j.Unexplained, ev, a.settings.MaxInputTokens-ai.PromptTokens(names(known), a.categories))
+}
+
+// identify asks the LLM about the selected evidence (spec §8.2 steps 1 to
+// 4) and returns the claims that passed validation. info is what the call
+// cost; it reports no tokens when nothing was left to send.
+func (a *aiJudge) identify(ctx context.Context, known []ai.Known, sel *ai.Selected) (claims []ai.Claim, warnings []string, info *report.AI) {
 	info = &report.AI{Model: a.settings.Model, PromptVersion: ai.PromptVersion}
 	if len(sel.Items) == 0 {
-		return sel, nil, nil, info
+		return nil, nil, info
 	}
 	if sel.Dropped > 0 {
 		warnings = append(warnings, fmt.Sprintf("AI: %d evidence items left out by the input limit", sel.Dropped))
 	}
-	req := ai.BuildRequest(a.settings.Model, sel, knownNames(j), a.categories)
-	resp, cached := ai.Response{}, false
-	if a.cache != nil {
-		resp, cached = a.cache.Get(req)
-	}
-	if !cached {
-		var err error
-		resp, err = ai.Complete(ctx, a.provider, req)
-		info.InputTokens, info.OutputTokens = resp.InputTokens, resp.OutputTokens
-		if err != nil {
-			return sel, nil, append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
-		}
-		if a.cache != nil {
-			a.cache.Put(req, resp)
-		}
-	} else {
-		info.InputTokens, info.OutputTokens, info.Cached = resp.InputTokens, resp.OutputTokens, true
-	}
-	cats := map[string]bool{}
-	for _, c := range a.categories {
-		cats[c] = true
-	}
-	claims, discarded, err := ai.Validate(ctx, resp.JSON, sel, cats, known, a.npm)
+	resp, cached, err := a.complete(ctx, ai.BuildRequest(a.settings.Model, sel, names(known), a.categories))
+	info.InputTokens, info.OutputTokens, info.Cached = resp.InputTokens, resp.OutputTokens, cached
 	if err != nil {
-		return sel, nil, append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
+		return nil, append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
+	}
+	claims, discarded, err := ai.Validate(ctx, resp.JSON, sel, a.categorySet, known, a.npm)
+	if err != nil {
+		return nil, append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
 	}
 	if discarded > 0 {
 		warnings = append(warnings, fmt.Sprintf("AI: %d claims discarded by validation", discarded))
 	}
-	return sel, claims, warnings, info
+	return claims, warnings, info
+}
+
+// complete answers req from the cache when it can, otherwise from the
+// provider, caching the answer.
+func (a *aiJudge) complete(ctx context.Context, req ai.Request) (resp ai.Response, cached bool, err error) {
+	if a.cache != nil {
+		if resp, ok := a.cache.Get(req); ok {
+			return resp, true, nil
+		}
+	}
+	resp, err = ai.Complete(ctx, a.provider, req)
+	if err == nil && a.cache != nil {
+		a.cache.Put(req, resp)
+	}
+	return resp, false, err
 }
 
 // mergeClaims adds accepted claims to the judgment (spec §8.2 step 5): a
@@ -160,7 +166,7 @@ func mergeClaims(j *detect.Judgment, ev []evidence.Evidence, claims []ai.Claim) 
 		}
 		if i := slices.IndexFunc(j.Technologies, func(d detect.Detection) bool { return c.Existing != "" && d.ID == c.Existing }); i >= 0 {
 			d := &j.Technologies[i]
-			d.Confidence = math.Round((1-(1-d.Confidence)*(1-c.Confidence))*1e4) / 1e4
+			d.Confidence = detect.Combine(d.Confidence, c.Confidence)
 			for _, r := range refs {
 				if !slices.ContainsFunc(d.Refs, func(x detect.Ref) bool { return x.ID == r.ID }) {
 					d.Refs = append(d.Refs, r)

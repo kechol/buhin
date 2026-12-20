@@ -45,18 +45,13 @@ func runMCP(ctx context.Context, s *streams) error {
 	}
 	scan, closeScan := mcpScanner(rs, collect.HTTPOptions{Version: version, Resolver: hostResolver}, s.err)
 	defer closeScan()
-	return mcp.Serve(ctx, version, scan, io.NopCloser(s.in), nopWriteCloser{s.out})
+	return mcp.Serve(ctx, version, scan, s.in, s.out)
 }
 
 // mcpScanner scans one target as `scan --json` would with the given HTTP
 // options and the default timeout.
 func mcpScanner(rs *loadedRules, hopts collect.HTTPOptions, stderr io.Writer) (scan mcp.ScanFunc, closeScan func()) {
-	dnsClient, dnsErr := collect.SystemDNS()
-	fetcher := collect.NewFetcher(hopts)
-	plain := collect.Options{Fetcher: fetcher, DNS: dnsClient, DNSError: dnsErr}
-	browser := collect.NewBrowser(fetcher, stderr)
-	rendered := plain
-	rendered.Browser, rendered.Globals, rendered.DOMQueries = browser, rs.engine.GlobalPaths(), rs.engine.DOMQueries()
+	plain, rendered, closeBrowser := collectors(rs, hopts, stderr)
 	// The input is always collected, never read as a bundle directory, so
 	// a client cannot make the server read local files.
 	scan = func(ctx context.Context, input string, render bool) ([]byte, error) {
@@ -79,9 +74,5 @@ func mcpScanner(rs *loadedRules, hopts collect.HTTPOptions, stderr io.Writer) (s
 		}
 		return bytes.TrimSuffix(out.Bytes(), []byte("\n")), nil
 	}
-	return scan, browser.Close
+	return scan, closeBrowser
 }
-
-type nopWriteCloser struct{ io.Writer }
-
-func (nopWriteCloser) Close() error { return nil }

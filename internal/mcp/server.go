@@ -38,7 +38,11 @@ func NewServer(version string, scan ScanFunc) *sdk.Server {
 }
 
 // Serve runs the server on in and out until the client disconnects or ctx
-// ends.
-func Serve(ctx context.Context, version string, scan ScanFunc, in io.ReadCloser, out io.WriteCloser) error {
-	return NewServer(version, scan).Run(ctx, &sdk.IOTransport{Reader: in, Writer: out})
+// ends. It does not close them.
+func Serve(ctx context.Context, version string, scan ScanFunc, in io.Reader, out io.Writer) error {
+	return NewServer(version, scan).Run(ctx, &sdk.IOTransport{Reader: io.NopCloser(in), Writer: nopWriteCloser{out}})
 }
+
+type nopWriteCloser struct{ io.Writer }
+
+func (nopWriteCloser) Close() error { return nil }

@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/kechol/buhin/internal/ai"
@@ -55,24 +56,31 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 	if aj == nil {
 		return &exitError{code: exitUsage, err: errors.New("rules propose needs AI")}
 	}
+	for _, d := range negativeDirs {
+		if _, err := os.Stat(d); err != nil {
+			return &exitError{code: exitUsage, err: fmt.Errorf("--negative: %w", err)}
+		}
+	}
 	if _, err := os.Stat("testdata"); err == nil {
 		negativeDirs = append(negativeDirs, "testdata")
+	}
+	ev, j, _ := ruleJudgment(b, rs)
+	known := knownOf(j)
+	sel := aj.selectFor(known, j, ev)
+	claims, warnings, _ := aj.identify(ctx, known, sel)
+	for _, w := range warnings {
+		fmt.Fprintf(s.err, "warning: %s\n", report.Safe(w))
+	}
+	claims = slices.DeleteFunc(claims, func(c ai.Claim) bool { return c.Existing != "" })
+	if len(claims) == 0 {
+		fmt.Fprintln(s.out, "no technology beyond the rules was identified")
+		return nil
 	}
 	negatives, err := negativeBundles(negativeDirs, bundle, rs)
 	if err != nil {
 		return &exitError{code: exitUsage, err: err}
 	}
-	ev, j, _ := ruleJudgment(b, rs)
-	sel, claims, warnings, _ := aj.identify(ctx, j, ev)
-	for _, w := range warnings {
-		fmt.Fprintf(s.err, "warning: %s\n", report.Safe(w))
-	}
-	proposed := 0
 	for _, c := range claims {
-		if c.Existing != "" {
-			continue
-		}
-		proposed++
 		name := report.Safe(c.Name)
 		path, err := aj.propose(ctx, bundle, c, sel, ev, negatives, rs)
 		if err != nil {
@@ -80,9 +88,6 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 			continue
 		}
 		fmt.Fprintf(s.out, "proposed %s: %s\n", name, path)
-	}
-	if proposed == 0 {
-		fmt.Fprintln(s.out, "no technology beyond the rules was identified")
 	}
 	return nil
 }
