@@ -20,6 +20,8 @@ type Options struct {
 	DNS      *DNSClient
 	DNSError error
 	Assets   AssetLimits
+	// Browser renders the page with --render; nil otherwise.
+	Browser *Browser
 }
 
 // Collection is everything collected from one target, before redaction.
@@ -30,8 +32,10 @@ type Collection struct {
 	Error      string
 	StatusCode int
 	HTML       string
-	Evidence   []evidence.Evidence
-	Warnings   []string
+	// RenderedHTML is the DOM after rendering, with --render.
+	RenderedHTML string
+	Evidence     []evidence.Evidence
+	Warnings     []string
 }
 
 var schemePrefix = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*://`)
@@ -79,6 +83,15 @@ func Collect(ctx context.Context, target string, o Options) *Collection {
 		c.Status, c.Error = evidence.StatusError, err.Error()
 	} else {
 		c.collectPage(ctx, resp, o)
+	}
+	if o.Browser != nil && c.Status == evidence.StatusOK {
+		if r, err := o.Browser.Render(ctx, target); err != nil {
+			c.Warnings = append(c.Warnings, fmt.Sprintf("render: %v", err))
+		} else {
+			c.RenderedHTML = r.HTML
+			c.Evidence = append(c.Evidence, r.Evidence...)
+			c.Warnings = append(c.Warnings, r.Warnings...)
+		}
 	}
 	wg.Wait()
 	c.Evidence = append(c.Evidence, dnsEv...)

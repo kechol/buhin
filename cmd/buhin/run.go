@@ -37,12 +37,15 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 		fmt.Fprintf(s.err, "warning: %s\n", w)
 	}
 	dnsClient, dnsErr := collect.SystemDNS()
-	copts := collect.Options{
-		Fetcher: collect.NewFetcher(collect.HTTPOptions{
-			Version: version, Headers: o.headers, Insecure: o.insecure, AllowPrivate: o.allowPrivate,
-			Resolver: hostResolver,
-		}),
-		DNS: dnsClient, DNSError: dnsErr,
+	fetcher := collect.NewFetcher(collect.HTTPOptions{
+		Version: version, Headers: o.headers, Insecure: o.insecure, AllowPrivate: o.allowPrivate,
+		Resolver: hostResolver,
+	})
+	copts := collect.Options{Fetcher: fetcher, DNS: dnsClient, DNSError: dnsErr}
+	if o.render {
+		b := collect.NewBrowser(fetcher, s.err)
+		defer b.Close()
+		copts.Browser = b
 	}
 	saveDirs := o.saveDirs(targets)
 	results := make([]*report.Result, len(targets))
@@ -95,6 +98,9 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 		if b, err = evidence.Read(input); err != nil {
 			return o.errorResult(input, err, rs)
 		}
+		if o.render {
+			extra = append(extra, "--render is ignored when judging a bundle")
+		}
 	} else {
 		target, err := collect.NormalizeTarget(input)
 		if err != nil {
@@ -129,8 +135,9 @@ func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collectio
 			ScannedAt: start.UTC().Truncate(time.Second), Flags: o.flags(), Version: version,
 			Status: c.Status, Error: c.Error, StatusCode: c.StatusCode, Warnings: slices.Clone(c.Warnings),
 		},
-		Evidence: evidence.Finalize(c.Evidence, red),
-		HTML:     c.HTML,
+		Evidence:     evidence.Finalize(c.Evidence, red),
+		HTML:         c.HTML,
+		RenderedHTML: c.RenderedHTML,
 	}
 	red.Bundle(b)
 	return b

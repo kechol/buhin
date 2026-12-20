@@ -5,6 +5,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/kechol/buhin/internal/collect"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -188,5 +189,35 @@ func TestScanRedactsURLCredentials(t *testing.T) {
 		if strings.Contains(s, "hunter2") {
 			t.Errorf("%s contains the URL password:\n%s", name, s)
 		}
+	}
+}
+
+func TestScanRender(t *testing.T) {
+	if _, ok := collect.BrowserPath(); !ok {
+		t.Skip("no Chrome or Chromium installed")
+	}
+	useTestRules(t)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/" {
+			w.Header().Set("Content-Type", "text/html")
+			fmt.Fprint(w, `<html><body><script>fetch('/api/v1/items')</script></body></html>`)
+		}
+	}))
+	defer srv.Close()
+	dir := filepath.Join(t.TempDir(), "bundle")
+	code, out, stderr := runCLI(t, "", srv.URL, "--render", "--json", "--allow-private", "--save", dir)
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+	if !strings.Contains(out, `"flags":["render"]`) || !strings.Contains(out, srv.URL+"/api/v1/items") {
+		t.Fatalf("render evidence missing: %s", out)
+	}
+	m, _ := os.ReadFile(filepath.Join(dir, "manifest.json"))
+	if !strings.Contains(string(m), `"rendered_html"`) {
+		t.Fatalf("rendered HTML not saved: %s", m)
+	}
+	_, again, _ := runCLI(t, "", dir, "--render", "--json")
+	if !strings.Contains(again, "--render is ignored when judging a bundle") {
+		t.Fatalf("no warning for --render on a bundle: %s", again)
 	}
 }

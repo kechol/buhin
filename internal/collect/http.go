@@ -297,6 +297,33 @@ func (f *Fetcher) checkURL(req *http.Request) error {
 	return err
 }
 
+// allowed refuses what a request to u may not reach: schemes other than
+// HTTP(S) and WebSocket, and denied destinations (resolved here, so the
+// answer can change before another client connects; spec §10).
+func (f *Fetcher) allowed(ctx context.Context, u *url.URL) error {
+	switch u.Scheme {
+	case "http", "https", "ws", "wss":
+	default:
+		return fmt.Errorf("%w: scheme %q", ErrRefused, u.Scheme)
+	}
+	port := u.Port()
+	if port == "" {
+		port = map[string]string{"http": "80", "ws": "80", "https": "443", "wss": "443"}[u.Scheme]
+	}
+	_, err := f.resolve(ctx, net.JoinHostPort(u.Hostname(), port))
+	return err
+}
+
+// userAgent is the User-Agent requests carry: a -H value, else the default.
+func (f *Fetcher) userAgent() string {
+	for _, h := range f.headers {
+		if strings.EqualFold(h[0], "User-Agent") {
+			return h[1]
+		}
+	}
+	return UserAgent(f.o.Version)
+}
+
 // hostPort is the host:port a URL connects to.
 func hostPort(u *url.URL) string {
 	port := u.Port()

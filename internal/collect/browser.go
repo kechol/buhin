@@ -1,0 +1,248 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+package collect
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"net/url"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/go-rod/rod"
+	"github.com/go-rod/rod/lib/launcher"
+	"github.com/go-rod/rod/lib/proto"
+	"github.com/kechol/buhin/internal/evidence"
+)
+
+// Browser renders pages in one shared headless browser process, with an
+// isolated (incognito) context per target (spec §4.4). It is started on the
+// first Render and stopped by Close.
+type Browser struct {
+	f      *Fetcher
+	notice io.Writer
+
+	mu       sync.Mutex
+	launcher *launcher.Launcher
+	browser  *rod.Browser
+	err      error
+}
+
+// NewBrowser creates a Browser whose requests follow the destination and
+// header rules of f. Messages about downloading a browser go to notice.
+func NewBrowser(f *Fetcher, notice io.Writer) *Browser {
+	return &Browser{f: f, notice: notice}
+}
+
+// BrowserPath returns an installed Chrome or Chromium, if any.
+func BrowserPath() (string, bool) { return launcher.LookPath() }
+
+func (b *Browser) start() (*rod.Browser, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.browser != nil || b.err != nil {
+		return b.browser, b.err
+	}
+	bin, ok := BrowserPath()
+	if !ok {
+		fmt.Fprintln(b.notice, "no Chrome or Chromium found; downloading Chromium into the cache")
+		var err error
+		if bin, err = launcher.NewBrowser().Get(); err != nil {
+			b.err = fmt.Errorf("browser: %w", err)
+			return nil, b.err
+		}
+	}
+	l := launcher.New().Bin(bin).Headless(true).NoSandbox(false).Leakless(true)
+	u, err := l.Launch()
+	if err != nil {
+		l.Kill()
+		l.Cleanup()
+		b.err = fmt.Errorf("browser: %w", err)
+		return nil, b.err
+	}
+	br := rod.New().ControlURL(u)
+	if err := br.Connect(); err != nil {
+		l.Kill()
+		l.Cleanup()
+		b.err = fmt.Errorf("browser: %w", err)
+		return nil, b.err
+	}
+	b.launcher, b.browser = l, br
+	return br, nil
+}
+
+// Close stops the browser process and removes its profile directory.
+func (b *Browser) Close() {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.browser != nil {
+		b.browser.Close()
+	}
+	if b.launcher != nil {
+		b.launcher.Kill()
+		b.launcher.Cleanup()
+	}
+	b.browser, b.launcher = nil, nil
+}
+
+// PID returns the browser process id, or 0 when not running.
+func (b *Browser) PID() int {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.launcher == nil {
+		return 0
+	}
+	return b.launcher.PID()
+}
+
+// Rendered is what rendering a page produced.
+type Rendered struct {
+	HTML     string
+	Evidence []evidence.Evidence
+	Warnings []string
+}
+
+// renderIdle and renderStable bound how long the page must stay quiet.
+const (
+	renderIdle   = 500 * time.Millisecond
+	renderStable = 300 * time.Millisecond
+)
+
+// Render loads target in a fresh incognito context, waits for the network
+// and the DOM to settle without interacting, and records the requests made,
+// their response headers, the rendered DOM and the cookies (spec §4.4).
+// Every request is checked like the HTTP fetcher's: denied destinations
+// fail, and -H values other than User-Agent go only to the target's origin.
+func (b *Browser) Render(ctx context.Context, target string) (*Rendered, error) {
+	br, err := b.start()
+	if err != nil {
+		return nil, err
+	}
+	tu, err := url.Parse(target)
+	if err != nil {
+		return nil, err
+	}
+	inc, err := br.Context(ctx).Incognito()
+	if err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	defer inc.Close()
+	err = proto.BrowserSetDownloadBehavior{
+		Behavior: proto.BrowserSetDownloadBehaviorBehaviorDeny, BrowserContextID: inc.BrowserContextID,
+	}.Call(inc)
+	if err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	page, err := inc.Page(proto.TargetCreateTarget{})
+	if err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	defer page.Close()
+	if err := (proto.NetworkSetUserAgentOverride{UserAgent: b.f.userAgent()}).Call(page); err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+
+	out := &Rendered{}
+	var mu sync.Mutex
+	domain := evidence.RegistrableDomain(tu.Hostname())
+	// Event loops run until the page's context is cancelled on return.
+	ectx, stopEvents := context.WithCancel(ctx)
+	defer stopEvents()
+	events := page.Context(ectx)
+	go events.EachEvent(func(e *proto.FetchRequestPaused) {
+		go b.decide(ctx, page, e, tu, func(w string) {
+			mu.Lock()
+			out.Warnings = append(out.Warnings, w)
+			mu.Unlock()
+		})
+	})()
+	if err := (proto.FetchEnable{Patterns: []*proto.FetchRequestPattern{{URLPattern: "*"}}}).Call(page); err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+
+	go events.EachEvent(func(e *proto.NetworkResponseReceived) {
+		r := e.Response
+		scope := evidence.ScopeOf(domain, r.URL)
+		mu.Lock()
+		defer mu.Unlock()
+		out.Evidence = append(out.Evidence, evidence.Evidence{In: "net.request", Value: r.URL, URL: target, Scope: scope, Mode: evidence.Render})
+		for name, v := range r.Headers {
+			out.Evidence = append(out.Evidence, evidence.Evidence{
+				In: "http.header", Name: strings.ToLower(name), Value: v.String(), URL: r.URL, Scope: scope, Mode: evidence.Render,
+			})
+		}
+	})()
+
+	p := page.Context(ctx)
+	idle := p.WaitRequestIdle(renderIdle, nil, nil, nil)
+	if err := p.Navigate(target); err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	if err := p.WaitLoad(); err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	idle()
+	if err := p.WaitStable(renderStable); err != nil && !errors.Is(err, context.DeadlineExceeded) {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	if ctx.Err() != nil {
+		return nil, fmt.Errorf("browser: %w", ctx.Err())
+	}
+	if out.HTML, err = p.HTML(); err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	cookies, err := inc.Context(ctx).GetCookies()
+	if err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	for _, c := range cookies {
+		host := strings.TrimPrefix(c.Domain, ".")
+		out.Evidence = append(out.Evidence, evidence.Evidence{
+			In: "http.cookie", Name: c.Name, Value: c.Value, URL: "https://" + host + c.Path,
+			Scope: evidence.ScopeOf(domain, "https://"+host+"/"), Mode: evidence.Render,
+		})
+	}
+	return out, nil
+}
+
+// decide lets a paused browser request continue or fails it: denied
+// destinations fail, and -H values other than User-Agent are added only to
+// requests on the target's origin that are not redirect hops, since the
+// chain before a hop is not known here (see Fetcher.setHeaders).
+func (b *Browser) decide(ctx context.Context, page *rod.Page, e *proto.FetchRequestPaused, target *url.URL, warn func(string)) {
+	u, err := url.Parse(e.Request.URL)
+	if err == nil {
+		err = b.f.allowed(ctx, u)
+	}
+	if err != nil {
+		warn(fmt.Sprintf("browser request to %s refused: %v", e.Request.URL, err))
+		proto.FetchFailRequest{RequestID: e.RequestID, ErrorReason: proto.NetworkErrorReasonBlockedByClient}.Call(page)
+		return
+	}
+	headers := map[string]string{}
+	for name, v := range e.Request.Headers {
+		headers[name] = v.String()
+	}
+	same := e.RedirectedRequestID == "" && sameOrigin(u, target)
+	for _, h := range b.f.headers {
+		if strings.EqualFold(h[0], "User-Agent") || !same {
+			continue
+		}
+		for name := range headers {
+			if strings.EqualFold(name, h[0]) {
+				delete(headers, name)
+			}
+		}
+		headers[h[0]] = h[1]
+	}
+	entries := make([]*proto.FetchHeaderEntry, 0, len(headers))
+	for name, v := range headers {
+		entries = append(entries, &proto.FetchHeaderEntry{Name: name, Value: v})
+	}
+	proto.FetchContinueRequest{RequestID: e.RequestID, Headers: entries}.Call(page)
+}

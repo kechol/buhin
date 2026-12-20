@@ -69,7 +69,7 @@ func (o *scanOptions) validate() error {
 	for _, f := range []struct {
 		name string
 		on   bool
-	}{{"--render", o.render}, {"--active", o.active}, {"--ai", o.ai}} {
+	}{{"--active", o.active}, {"--ai", o.ai}} {
 		if f.on {
 			return notImplemented(f.name)
 		}
