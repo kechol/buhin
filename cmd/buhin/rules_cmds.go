@@ -27,7 +27,6 @@ import (
 
 // packURL is where `rules update` downloads the latest pack; the checksum
 // is at packURL + ".sha256".
-// TODO(spec§12): the release owner follows the provisional module path (D-012).
 var packURL = "https://github.com/kechol/buhin/releases/latest/download/pack.json.gz"
 
 // maxPackBytes bounds a downloaded pack.

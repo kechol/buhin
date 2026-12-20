@@ -31,7 +31,6 @@ import (
 )
 
 // RepositoryURL appears in the default User-Agent (spec §4.2).
-// TODO(spec§12): follows the provisional module path (D-012).
 const RepositoryURL = "https://github.com/kechol/buhin"
 
 // UserAgent is the default User-Agent for a buhin version.

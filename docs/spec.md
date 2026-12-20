@@ -191,7 +191,7 @@ buhin/
 ```
 
 - No library API is published for external use (`internal/` only).
-- The Go module path is not decided yet (the GitHub `buhin` account has already been registered for the project; the path is fixed once the owner name is decided).
+- The Go module path is `github.com/kechol/buhin`, and the repository is `https://github.com/kechol/buhin`.
 
 ---
 
@@ -973,7 +973,6 @@ Regular tests never access real sites. HTTP uses `httptest` servers and the brow
 
 | Question | Status |
 | --- | --- |
-| Go module path and repository owner name | Undecided (the GitHub `buhin` account has already been registered for the project) |
 | GPL-3.0 qualifier | Decide after checking the imported sources |
 | Conversion rate of upstream rules | Not measured. Check with a converter prototype |
 | Existing tools used for the ground truth | Not selected |
