@@ -15,6 +15,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -26,9 +27,14 @@ import (
 //	go test ./cmd/buhin -run Golden -regenerate  collect the bundles again
 //	                                              from testdata/sites, then
 //	                                              rewrite expected.json
+//	    -site <name>                              only that site's bundle
+//
+// A site whose site.json lists flags (such as --render) is scanned with
+// them; regenerating it needs what they need, such as a browser.
 var (
 	update     = flag.Bool("update", false, "rewrite the expected results of golden tests")
 	regenerate = flag.Bool("regenerate", false, "collect the golden bundles again from testdata/sites")
+	onlySite   = flag.String("site", "", "with -regenerate, collect only this site")
 )
 
 const (
@@ -37,13 +43,12 @@ const (
 )
 
 type siteConfig struct {
+	Flags   []string                  `json:"flags"`
 	Headers map[string]map[string]any `json:"headers"`
 	Status  map[string]int            `json:"status"`
 }
 
-// siteHandler serves testdata/sites/<name>/files with the headers and
-// statuses of site.json. No Date header is sent so bundles stay stable.
-func siteHandler(t *testing.T, dir string) http.Handler {
+func readSiteConfig(t *testing.T, dir string) siteConfig {
 	data, err := os.ReadFile(filepath.Join(dir, "site.json"))
 	if err != nil {
 		t.Fatal(err)
@@ -52,6 +57,12 @@ func siteHandler(t *testing.T, dir string) http.Handler {
 	if err := json.Unmarshal(data, &cfg); err != nil {
 		t.Fatal(err)
 	}
+	return cfg
+}
+
+// siteHandler serves testdata/sites/<name>/files with the headers and
+// statuses of site.json. No Date header is sent so bundles stay stable.
+func siteHandler(cfg siteConfig, dir string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header()["Date"] = nil
 		p := r.URL.Path
@@ -101,12 +112,18 @@ func regenerateBundles(t *testing.T) {
 	hostResolver = offline{}
 	defer func() { hostResolver = saved }()
 	for _, s := range sites {
-		srv := httptest.NewServer(siteHandler(t, filepath.Join(sitesDir, s.Name())))
+		if *onlySite != "" && s.Name() != *onlySite {
+			continue
+		}
+		site := filepath.Join(sitesDir, s.Name())
+		cfg := readSiteConfig(t, site)
+		srv := httptest.NewServer(siteHandler(cfg, site))
 		dir := filepath.Join(goldenDir, s.Name(), "bundle")
 		if err := os.RemoveAll(dir); err != nil {
 			t.Fatal(err)
 		}
-		if code, _, stderr := runCLI(t, "", srv.URL+"/", "--allow-private", "--json", "--save", dir); code == exitUsage {
+		args := slices.Concat([]string{srv.URL + "/", "--allow-private", "--json", "--save", dir}, cfg.Flags)
+		if code, _, stderr := runCLI(t, "", args...); code == exitUsage {
 			t.Fatalf("%s: %s", s.Name(), stderr)
 		}
 		srv.Close()

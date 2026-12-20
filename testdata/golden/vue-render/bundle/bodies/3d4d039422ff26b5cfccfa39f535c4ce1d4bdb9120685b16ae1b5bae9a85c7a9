@@ -1,0 +1,4 @@
+<html lang="en"><head><meta charset="UTF-8"><title>Sample client-rendered app</title>
+<script defer="" src="/assets/app-7f3e2a.js"></script>
+</head><body><div id="app"><div class="vue-app"><h1>Items</h1></div></div>
+</body></html>

@@ -1,0 +1,20 @@
+{"id":"e1","in":"asset.bundle","name":null,"path":null,"select":null,"value":"window.Vue = { version: '3.4.21', createApp: function () {} };\ndocument.getElementById('app').innerHTML = '<div class=\"vue-app\"><h1>Items</h1></div>';\ndocument.cookie = 'session_hint=1; path=/';\nfetch('/api/items').catch(function () {});\n","url":"http://127.0.0.1:63431/assets/app-7f3e2a.js","scope":"first-party","mode":"assets"}
+{"id":"e2","in":"html.raw","name":null,"path":null,"select":null,"value":"<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Sample client-rendered app</title>\n<script defer src=\"/assets/app-7f3e2a.js\"></script>\n</head><body><div id=\"app\"></div></body></html>\n","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"passive"}
+{"id":"e3","in":"html.script.src","name":null,"path":null,"select":null,"value":"http://127.0.0.1:63431/assets/app-7f3e2a.js","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"passive"}
+{"id":"e4","in":"html.text","name":null,"path":null,"select":null,"value":"Sample client-rendered app","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"passive"}
+{"id":"e5","in":"http.cookie","name":"session_hint","path":null,"select":null,"value":"[redacted len=1 chars=0]","url":"https://127.0.0.1/","scope":"first-party","mode":"render"}
+{"id":"e6","in":"http.header","name":"content-length","path":null,"select":null,"value":"19","url":"http://127.0.0.1:63431/api/items","scope":"first-party","mode":"render"}
+{"id":"e7","in":"http.header","name":"content-length","path":null,"select":null,"value":"201","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"passive"}
+{"id":"e8","in":"http.header","name":"content-length","path":null,"select":null,"value":"238","url":"http://127.0.0.1:63431/assets/app-7f3e2a.js","scope":"first-party","mode":"render"}
+{"id":"e9","in":"http.header","name":"content-type","path":null,"select":null,"value":"text/html; charset=utf-8","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"passive"}
+{"id":"e10","in":"http.header","name":"content-type","path":null,"select":null,"value":"text/javascript; charset=utf-8","url":"http://127.0.0.1:63431/assets/app-7f3e2a.js","scope":"first-party","mode":"render"}
+{"id":"e11","in":"http.header","name":"content-type","path":null,"select":null,"value":"text/plain; charset=utf-8","url":"http://127.0.0.1:63431/api/items","scope":"first-party","mode":"render"}
+{"id":"e12","in":"http.header","name":"date","path":null,"select":null,"value":"Sun, 20 Dec 2026 18:38:49 GMT","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"render"}
+{"id":"e13","in":"http.header","name":"x-content-type-options","path":null,"select":null,"value":"nosniff","url":"http://127.0.0.1:63431/api/items","scope":"first-party","mode":"render"}
+{"id":"e14","in":"js.global","name":null,"path":"Vue","select":null,"value":"","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"render"}
+{"id":"e15","in":"js.global","name":null,"path":"Vue.version","select":null,"value":"3.4.21","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"render"}
+{"id":"e16","in":"net.request","name":null,"path":null,"select":null,"value":"http://127.0.0.1:63431/","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"render"}
+{"id":"e17","in":"net.request","name":null,"path":null,"select":null,"value":"http://127.0.0.1:63431/api/items","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"render"}
+{"id":"e18","in":"net.request","name":null,"path":null,"select":null,"value":"http://127.0.0.1:63431/assets/app-7f3e2a.js","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"render"}
+{"id":"e19","in":"net.request","name":null,"path":null,"select":null,"value":"http://127.0.0.1:63431/favicon.ico","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"render"}
+{"id":"e20","in":"page.url","name":null,"path":null,"select":null,"value":"http://127.0.0.1:63431/","url":"http://127.0.0.1:63431/","scope":"first-party","mode":"passive"}

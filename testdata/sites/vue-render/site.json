@@ -1,0 +1,6 @@
+{
+  "description": "Client-rendered Vue app whose framework shows only after JavaScript runs; collected with --render",
+  "flags": ["--render"],
+  "headers": {},
+  "status": {}
+}

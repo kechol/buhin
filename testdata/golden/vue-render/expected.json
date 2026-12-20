@@ -1,0 +1,82 @@
+{
+  "flags": [
+    "render"
+  ],
+  "identifiers": [],
+  "input": "../../testdata/golden/vue-render/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T18:38:47Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:63431/",
+  "technologies": [
+    {
+      "categories": [
+        "javascript-frameworks"
+      ],
+      "confidence": 0.974,
+      "evidence": [
+        {
+          "id": "e2",
+          "in": "html.dom",
+          "rule": "vue-js#dom-0",
+          "select": ".vue-app",
+          "value": "Items"
+        },
+        {
+          "id": "e22",
+          "in": "js.global",
+          "path": "Vue",
+          "rule": "vue-js#js-0"
+        },
+        {
+          "id": "e23",
+          "in": "js.global",
+          "path": "Vue.version",
+          "rule": "vue-js#js-1",
+          "value": "3.4.21"
+        }
+      ],
+      "id": "vue-js",
+      "name": "Vue.js",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "3.4.21"
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e11",
+      "in": "html.script.src",
+      "value": "http://127.0.0.1:63431/assets/app-7f3e2a.js"
+    },
+    {
+      "id": "e13",
+      "in": "http.cookie",
+      "name": "session_hint",
+      "value": "[redacted len=1 chars=0]"
+    },
+    {
+      "id": "e24",
+      "in": "net.request",
+      "value": "http://127.0.0.1:63431/"
+    },
+    {
+      "id": "e25",
+      "in": "net.request",
+      "value": "http://127.0.0.1:63431/api/items"
+    },
+    {
+      "id": "e26",
+      "in": "net.request",
+      "value": "http://127.0.0.1:63431/assets/app-7f3e2a.js"
+    },
+    {
+      "id": "e27",
+      "in": "net.request",
+      "value": "http://127.0.0.1:63431/favicon.ico"
+    }
+  ],
+  "warnings": []
+}
