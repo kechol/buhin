@@ -39,3 +39,26 @@ func TestFormatRoundTrip(t *testing.T) {
 		}
 	}
 }
+
+func TestFormatFileKeepsComments(t *testing.T) {
+	data, err := os.ReadFile("testdata/next-js.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := FormatFile("next-js.yaml", data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []string{"# all group: matches when both match", "# a match cancels the detection", "# own / imported / user / ai-proposed"} {
+		if !strings.Contains(string(out), c) {
+			t.Errorf("comment %q lost:\n%s", c, out)
+		}
+	}
+	again, err := FormatFile("next-js.yaml", out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(again) != string(out) {
+		t.Fatalf("not idempotent:\n%s\n---\n%s", out, again)
+	}
+}

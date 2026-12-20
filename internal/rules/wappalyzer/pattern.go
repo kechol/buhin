@@ -70,51 +70,24 @@ func fromJS(expr string) string {
 
 func isLetter(c byte) bool { return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' }
 
-// literal returns the text a pattern matches when it has no metacharacters
-// once escaped punctuation is unescaped.
-func literal(expr string) (string, bool) {
-	var b strings.Builder
-	for i := 0; i < len(expr); i++ {
-		c := expr[i]
-		switch {
-		case c == '\\':
-			if i+1 >= len(expr) {
-				return "", false
-			}
-			next := expr[i+1]
-			if isLetter(next) || next >= '0' && next <= '9' {
-				return "", false
-			}
-			b.WriteByte(next)
-			i++
-		case strings.IndexByte(`.^$*+?()[]{}|`, c) >= 0:
-			return "", false
-		default:
-			b.WriteByte(c)
-		}
-	}
-	return b.String(), true
-}
-
 // setOperator chooses the operator of spec §6.7: exists for an empty
-// pattern, contains for a literal, equals for ^literal$, otherwise regex.
+// pattern, contains or equals for a literal, otherwise regex.
 func setOperator(s *rules.Signal, expr string) (downgraded string) {
 	if expr == "" {
 		s.Exists = true
 		return "exists"
 	}
-	if lit, ok := literal(expr); ok {
+	op, lit, _ := rules.StringOperator(expr)
+	switch op {
+	case "contains":
 		s.Contains = lit
-		return "contains"
+	case "equals":
+		s.Equals = &lit
+	default:
+		s.Regex = expr
+		return "regex"
 	}
-	if strings.HasPrefix(expr, "^") && strings.HasSuffix(expr, "$") && !strings.HasSuffix(expr, `\$`) {
-		if lit, ok := literal(expr[1 : len(expr)-1]); ok {
-			s.Equals = &lit
-			return "equals"
-		}
-	}
-	s.Regex = expr
-	return "regex"
+	return op
 }
 
 var backref = regexp.MustCompile(`\\(\d)`)

@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"slices"
+	"strconv"
 
 	"go.yaml.in/yaml/v3"
 )
@@ -74,6 +75,92 @@ func style(n *yaml.Node, key string) {
 				n.Content[i].Style = yaml.SingleQuotedStyle
 			}
 			style(n.Content[i+1], child)
+		}
+	}
+}
+
+// FormatFile rewrites a rule file in the canonical form of Format and keeps
+// its comments, attached by their position in the document (mapping keys
+// and sequence indexes).
+func FormatFile(file string, data []byte) ([]byte, error) {
+	r, err := ParseYAML(file, data)
+	if err != nil {
+		return nil, err
+	}
+	canon, err := Format(r)
+	if err != nil {
+		return nil, err
+	}
+	orig, err := parseStrictYAML(file, data)
+	if err != nil {
+		return nil, err
+	}
+	comments := map[string][3]string{}
+	collectComments(orig, "", comments)
+	if len(comments) == 0 {
+		return canon, nil
+	}
+	var doc yaml.Node
+	if err := yaml.Unmarshal(canon, &doc); err != nil {
+		return nil, err
+	}
+	applyComments(doc.Content[0], "", comments)
+	var buf bytes.Buffer
+	enc := yaml.NewEncoder(&buf)
+	enc.SetIndent(2)
+	if err := enc.Encode(doc.Content[0]); err != nil {
+		return nil, err
+	}
+	if err := enc.Close(); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+func nodeComments(n *yaml.Node) [3]string { return [3]string{n.HeadComment, n.LineComment, n.FootComment} }
+
+func setComments(n *yaml.Node, c [3]string) {
+	n.HeadComment, n.LineComment, n.FootComment = c[0], c[1], c[2]
+}
+
+// collectComments records the comments of n and its descendants by path;
+// a mapping key's own comments are stored under path + "#key".
+func collectComments(n *yaml.Node, path string, out map[string][3]string) {
+	if c := nodeComments(n); c != ([3]string{}) {
+		out[path] = c
+	}
+	switch n.Kind {
+	case yaml.MappingNode:
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			p := path + "/" + n.Content[i].Value
+			if c := nodeComments(n.Content[i]); c != ([3]string{}) {
+				out[p+"#key"] = c
+			}
+			collectComments(n.Content[i+1], p, out)
+		}
+	case yaml.SequenceNode:
+		for i, c := range n.Content {
+			collectComments(c, path+"/"+strconv.Itoa(i), out)
+		}
+	}
+}
+
+func applyComments(n *yaml.Node, path string, in map[string][3]string) {
+	if c, ok := in[path]; ok {
+		setComments(n, c)
+	}
+	switch n.Kind {
+	case yaml.MappingNode:
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			p := path + "/" + n.Content[i].Value
+			if c, ok := in[p+"#key"]; ok {
+				setComments(n.Content[i], c)
+			}
+			applyComments(n.Content[i+1], p, in)
+		}
+	case yaml.SequenceNode:
+		for i, c := range n.Content {
+			applyComments(c, path+"/"+strconv.Itoa(i), in)
 		}
 	}
 }

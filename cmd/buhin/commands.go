@@ -45,9 +45,9 @@ func newRulesCmd(s *streams) *cobra.Command {
 		}
 	}
 	cmd.AddCommand(
-		sub("update", "Fetch the latest distributed pack and verify its checksum", noArgs, false),
-		sub("check [path...]", "Format rules, check schemas and regular expressions, and run tests", cobra.ArbitraryArgs, false),
-		sub("show <id>", "Show a technology's rule definition (after patches) and its origin", exactArgs(1), false),
+		newRulesUpdateCmd(s),
+		newRulesCheckCmd(s),
+		newRulesShowCmd(s),
 		sub("propose <bundle>", "Have AI propose rules from a bundle's unexplained evidence", exactArgs(1), false),
 		sub("review", "Approve, edit or reject validated proposals one by one", noArgs, false),
 		newRulesImportCmd(s),

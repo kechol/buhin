@@ -116,11 +116,22 @@ For maintainers (not shown in the regular help):
 | `import --from wappalyzer <dir> --out <dir>` | Convert Wappalyzer-format rules to the buhin format |
 | `build <rules-dir> --out <file>` | Validate rules and compile them into a pack |
 
+Notes on `update`:
+
+- It downloads `pack.json.gz` and `pack.json.gz.sha256` from the latest GitHub release, checks the SHA-256 of the download against the published one and the pack's own checksum, and only then replaces `~/.local/share/buhin/pack.json.gz` (atomically). A mismatch installs nothing.
+
 Notes on `check`:
 
-- With `--no-fix`, it does not format and fails if formatting would change anything (for CI).
-- It warns about signals that use `regex` where a string operator would do.
-- It reports the list of regular expressions routed to the fallback engine.
+- Paths may be files or directories (searched for `*.yaml`). Without paths it checks the user rules, skipping `proposed/`.
+- Formatting keeps comments. With `--no-fix`, it does not format and fails if formatting would change anything (for CI).
+- Rules are checked against the categories of the pack in use, and patches against its rules.
+- A test bundle path is resolved next to the rule file first, then from the working directory. Tests judge the bundle with the pack's rules plus the checked rules, so relations behave as in a scan.
+- It warns about signals that use `regex` where a string operator would do, and lists the regular expressions routed to the fallback engine.
+- It prints a summary line and exits with 1 when any error or test failure was found.
+
+Notes on `show`:
+
+- It prints the rule after patches in canonical form, preceded by comment lines naming its origin: the pack and its source, and each user rule or patch applied.
 
 ### 2.4 mcp
 
