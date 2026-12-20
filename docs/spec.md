@@ -96,7 +96,9 @@ A failure of AI judgment is only a warning and does not affect the exit code.
 
 - The input is the output of `--json` (one target).
 - Technologies are matched by `id` (or by `name` when there is no `id`), and additions, removals and version changes are output. A change in confidence alone is not a difference.
-- `--json` outputs the difference as JSON.
+- An input file holding more than one result, or something other than a `buhin/v1` result, is an error.
+- Text output lists one technology per line, sorted by name: `+ <name> <version>` for an addition, `- <name> <version>` for a removal and `~ <name> <old version> -> <new version>` for a version change (`(none)` for no version). No difference prints nothing.
+- `--json` outputs the difference as JSON: `{"schema": "buhin-diff/v1", "added": [...], "removed": [...], "changed": [...]}`, where added and removed items are `{id, name, version}` and changed items are `{id, name, old_version, new_version}` (`null` for a missing id or version), each sorted by name.
 - Exit codes: 0 = no difference, 1 = difference, 2 = error.
 
 ### 2.3 rules

@@ -16,7 +16,7 @@ func newDiffCmd(s *streams) *cobra.Command {
 		Short: "Output the difference between two results",
 		Args:  exactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return notImplemented("diff")
+			return runDiff(args[0], args[1], asJSON, s)
 		},
 	}
 	cmd.Flags().BoolVar(&asJSON, "json", false, "output the difference as JSON")
