@@ -760,7 +760,8 @@ ai:
 - When `--ai` is given without configuration, buhin warns with instructions for setting it up and outputs only the rule-based judgment.
 - The AI layer's time limit is 60 seconds (initial value), counted separately from the scan's `--timeout`.
 - A response that does not conform to the schema is retried once; a second violation is an error. A refusal or a response cut off by `max_tokens` is an error. HTTP-level retries are left to the provider SDK.
-- Responses are cached in `~/.cache/buhin/ai/`, keyed by "hash of the compressed evidence, model, prompt version" (valid for 30 days). This is the only cache buhin keeps.
+- Responses are cached in `~/.cache/buhin/ai/`, keyed by "hash of the compressed evidence, model, prompt version" (valid for 30 days). This is the only cache buhin keeps. An answer from the cache is validated again, and `ai` then reports the token counts of the original call with `"cached": true`.
+- When nothing is left to send, no query is made and `ai` reports zero tokens. The `ai` flag and field appear when AI judged the target this time; a bundle saved with `--ai` and judged again without it has neither.
 
 ### 8.7 Rule proposals
 

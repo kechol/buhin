@@ -66,9 +66,6 @@ func newScanCmd(s *streams) *cobra.Command {
 }
 
 func (o *scanOptions) validate() error {
-	if o.ai && !o.dryRun {
-		return notImplemented("--ai")
-	}
 	if o.dryRun && !o.ai {
 		return usageError("--dry-run is used with --ai")
 	}

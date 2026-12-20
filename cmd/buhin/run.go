@@ -54,7 +54,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	}
 	var aj *aiJudge
 	if o.ai {
-		aj = newAIJudge(rs.categories, o.dryRun, s.err)
+		aj = newAIJudge(rs.categories, o.dryRun, o.noCache, s.err)
 	}
 	saveDirs := o.saveDirs(targets)
 	results := make([]*report.Result, len(targets))
@@ -135,7 +135,7 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 			fmt.Fprintf(stderr, "saved bundle of %s to %s\n", shown, saveDir)
 		}
 	}
-	r := judgeBundle(b, rs, extra, aj)
+	r := judgeBundle(ctx, b, rs, extra, aj)
 	r.Input = shown
 	r.Elapsed = time.Since(start)
 	return r
@@ -161,8 +161,9 @@ func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collectio
 
 // judgeBundle numbers the evidence of a bundle and judges it (spec §7).
 // judgeBundle judges a bundle with the rules and, when aj is not nil, the
-// AI step.
-func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string, aj *aiJudge) *report.Result {
+// AI step. The ai flag of a result says whether AI judged this time, not
+// whether the bundle was saved with --ai.
+func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra []string, aj *aiJudge) *report.Result {
 	m := b.Manifest
 	ev, dw := bundleEvidence(b, rs)
 	warnings := slices.Concat(m.Warnings, extra, dw)
@@ -173,13 +174,22 @@ func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string, aj *aiJudg
 	}
 	j := rs.engine.Judge(ev, modes)
 	j.Unexplain(ev)
+	flags := slices.DeleteFunc(slices.Clone(m.Flags), func(f string) bool { return f == "ai" })
+	var info *report.AI
 	if aj != nil {
-		aj.apply(m.Input, j, ev)
+		var aw []string
+		aw, info = aj.apply(ctx, m.Input, j, ev)
+		warnings = append(warnings, aw...)
 	}
-	return report.New(report.Meta{
+	if info != nil {
+		flags = append(flags, "ai")
+	}
+	r := report.New(report.Meta{
 		Input: m.Input, Target: m.Target, Status: m.Status, Error: m.Error,
-		ScannedAt: m.ScannedAt, Flags: m.Flags, Rules: rs.version, StatusCode: m.StatusCode,
+		ScannedAt: m.ScannedAt, Flags: flags, Rules: rs.version, StatusCode: m.StatusCode,
 	}, j, ev, warnings)
+	r.AI = info
+	return r
 }
 
 // bundleEvidence is the evidence of a bundle together with html.dom

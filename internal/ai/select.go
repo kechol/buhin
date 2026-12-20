@@ -9,7 +9,6 @@ import (
 	"regexp"
 	"slices"
 	"strings"
-	"unicode/utf8"
 
 	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/evidence"
@@ -58,7 +57,7 @@ func Select(unexplained, all []evidence.Evidence, budget int) *Selected {
 	add := func(id, in, text string, prio int, fragment bool) {
 		// Page text may carry terminal escapes and invisible characters,
 		// which neither the LLM nor the dry-run listing should get raw.
-		text = truncate(report.Safe(red.Text(oneLine(text))), config.AIValueMaxChars)
+		text = report.Truncate(report.Safe(red.Text(oneLine(text))), config.AIValueMaxChars)
 		if text == "" {
 			return
 		}
@@ -144,14 +143,6 @@ func stripQuery(raw string) string {
 	}
 	u.RawQuery, u.Fragment = "", ""
 	return u.String()
-}
-
-func truncate(s string, n int) string {
-	if utf8.RuneCountInString(s) <= n {
-		return s
-	}
-	r := []rune(s)
-	return string(r[:n-1]) + "…"
 }
 
 // itemLine is how an item appears in the evidence block.
