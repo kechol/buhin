@@ -32,8 +32,10 @@ type AssetLimits struct {
 }
 
 // Assets fetches what the page references and robots.txt, and turns them
-// into evidence of the assets mode (spec §4.1, §5.2).
-func (f *Fetcher) Assets(ctx context.Context, p *Page, pageURL, domain string, lim AssetLimits) (out []evidence.Evidence, warnings []string) {
+// into evidence of the assets mode (spec §4.1, §5.2). pageURL is where the
+// page was served from; the -H values go only to targetURL's origin, which
+// differs from pageURL's after a cross-origin redirect.
+func (f *Fetcher) Assets(ctx context.Context, p *Page, pageURL, targetURL, domain string, lim AssetLimits) (out []evidence.Evidence, warnings []string) {
 	if lim.MaxFiles == 0 {
 		lim.MaxFiles = config.MaxAssetFiles
 	}
@@ -65,7 +67,7 @@ func (f *Fetcher) Assets(ctx context.Context, p *Page, pageURL, domain string, l
 			return nil, false
 		}
 		files++
-		r, err := f.GetFor(ctx, u, pageURL)
+		r, err := f.GetFor(ctx, u, targetURL)
 		if err != nil {
 			warnings = append(warnings, fmt.Sprintf("asset %s: %v", u, err))
 			return nil, false
@@ -116,9 +118,9 @@ func (f *Fetcher) Assets(ctx context.Context, p *Page, pageURL, domain string, l
 	if skipped > 0 {
 		warnings = append(warnings, fmt.Sprintf("%d assets not fetched: limit of %d files or %d bytes reached", skipped, lim.MaxFiles, lim.MaxBytes))
 	}
-	out = append(out, f.favicon(ctx, p, pageURL, domain, &warnings)...)
+	out = append(out, f.favicon(ctx, p, pageURL, targetURL, domain, &warnings)...)
 	if robots := originURL(pageURL, "/robots.txt"); robots != "" {
-		if r, err := f.GetFor(ctx, robots, pageURL); err == nil && r.StatusCode == http.StatusOK {
+		if r, err := f.GetFor(ctx, robots, targetURL); err == nil && r.StatusCode == http.StatusOK {
 			add("asset.file", "", "/robots.txt", string(r.Body), robots)
 		}
 	}
@@ -177,14 +179,14 @@ const maxIconLinks = 3
 
 // favicon tries /favicon.ico, then the page's first icon links, and records
 // the hashes of the first image found.
-func (f *Fetcher) favicon(ctx context.Context, p *Page, pageURL, domain string, warnings *[]string) []evidence.Evidence {
+func (f *Fetcher) favicon(ctx context.Context, p *Page, pageURL, targetURL, domain string, warnings *[]string) []evidence.Evidence {
 	candidates := []string{originURL(pageURL, "/favicon.ico")}
 	candidates = append(candidates, p.Icons[:min(len(p.Icons), maxIconLinks)]...)
 	for _, c := range candidates {
 		if c == "" {
 			continue
 		}
-		r, err := f.GetFor(ctx, c, pageURL)
+		r, err := f.GetFor(ctx, c, targetURL)
 		if err != nil {
 			*warnings = append(*warnings, fmt.Sprintf("favicon %s: %v", c, err))
 			continue

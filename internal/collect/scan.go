@@ -114,7 +114,7 @@ func (c *Collection) collectPage(ctx context.Context, resp *Response, o Options)
 	if c.Status == StatusBlocked {
 		return
 	}
-	assetEv, assetWarn := o.Fetcher.Assets(ctx, page, resp.URL, domain, o.Assets)
+	assetEv, assetWarn := o.Fetcher.Assets(ctx, page, resp.URL, c.Target, domain, o.Assets)
 	c.Evidence = append(c.Evidence, assetEv...)
 	c.Warnings = append(c.Warnings, assetWarn...)
 }

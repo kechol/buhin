@@ -69,7 +69,7 @@ func TestAssets(t *testing.T) {
 		Styles:  []string{srv.URL + "/s.css"},
 		Icons:   []string{srv.URL + "/icon.png"},
 	}
-	ev, warnings := f.Assets(context.Background(), p, srv.URL+"/", "127.0.0.1", AssetLimits{MaxFiles: 5})
+	ev, warnings := f.Assets(context.Background(), p, srv.URL+"/", srv.URL+"/", "127.0.0.1", AssetLimits{MaxFiles: 5})
 	got := map[string][]string{}
 	for _, e := range ev {
 		got[e.In] = append(got[e.In], e.Value)
@@ -112,8 +112,15 @@ func TestAssetsSendHeadersToTargetOnly(t *testing.T) {
 	f := NewFetcher(HTTPOptions{Deny: noDeny, Headers: []string{"X-Api-Key: s3cr3t"}, RequestsPerSecond: 1000})
 	icons := []string{other.URL + "/1.png", other.URL + "/2.png", other.URL + "/3.png", other.URL + "/4.png", other.URL + "/5.png"}
 	p := &Page{Scripts: []string{other.URL + "/x.js", target.URL + "/y.js"}, Icons: icons}
-	f.Assets(context.Background(), p, target.URL+"/", "127.0.0.1", AssetLimits{})
+	f.Assets(context.Background(), p, target.URL+"/", target.URL+"/", "127.0.0.1", AssetLimits{})
 	if leaked != "" || sent == "" {
 		t.Fatalf("leaked %q, sent to target %q", leaked, sent)
+	}
+	// After a redirect to another origin, that origin's assets get no -H.
+	leaked, sent = "", ""
+	redirected := &Page{Scripts: []string{other.URL + "/z.js"}}
+	f.Assets(context.Background(), redirected, other.URL+"/", target.URL+"/", "127.0.0.1", AssetLimits{})
+	if leaked != "" {
+		t.Fatalf("leaked %q to the redirect destination", leaked)
 	}
 }
