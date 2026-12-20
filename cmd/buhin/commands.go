@@ -73,7 +73,7 @@ func newDoctorCmd(s *streams) *cobra.Command {
 		Short: "Diagnose the browser, the rule pack and the LLM configuration",
 		Args:  noArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return notImplemented("doctor")
+			return runDoctor(s)
 		},
 	}
 }

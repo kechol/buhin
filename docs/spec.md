@@ -145,6 +145,9 @@ Notes on `show`:
 
 Checks and shows: whether Chrome/Chromium is present and its path, the rule pack's version and date, the check results of user rules, and the AI configuration (provider, model, and whether the environment variable for the API key is set; the key's value is never shown).
 
+- One labelled line per item: `browser` (an installed Chrome/Chromium, else a Chromium `--render` downloaded, else that it will download one), `rule pack` (version, build date, rule count, embedded or downloaded), `user rules` (the summary of `rules check --no-fix` on the user rules directory, followed by its errors and warnings) and `AI` (from the configuration file; a key not in 8.6 is an error).
+- The exit code is 0 unless doctor itself cannot write its output.
+
 ---
 
 ## 3. Processing flow
