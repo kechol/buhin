@@ -153,3 +153,16 @@ func TestRulesCheckRepositoryPatches(t *testing.T) {
 		t.Fatalf("bad patch: exit %d %s", code, stderr)
 	}
 }
+
+func TestRulesCheckOwnRequiresRE2(t *testing.T) {
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	root := t.TempDir()
+	os.WriteFile(filepath.Join(root, "categories.yaml"), []byte("schema: buhin.categories/v1\ncategories:\n  cms: {name: CMS}\n"), 0o644)
+	os.MkdirAll(filepath.Join(root, "own"), 0o755)
+	file := filepath.Join(root, "own", "acme.yaml")
+	os.WriteFile(file, []byte("schema: buhin.rule/v1\nid: acme\nname: Acme\ncategories: [cms]\ndetect:\n  any:\n    - {id: html, in: html.raw, regex: 'acme(?=-widget)'}\nprovenance: {origin: own, license: GPL-3.0-only}\n"), 0o644)
+	code, _, stderr := runCLI(t, "", "rules", "check", "--no-fix", file)
+	if code != exitPartial || !strings.Contains(stderr, "must compile with RE2") {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+}

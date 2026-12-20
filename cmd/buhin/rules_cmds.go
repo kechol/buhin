@@ -176,13 +176,11 @@ func (c *checker) warn(file, format string, args ...any) {
 	fmt.Fprintf(c.errOut, "%s: warning: %s\n", file, fmt.Sprintf(format, args...))
 }
 
-// repoRoot returns the rules directory of the repository layout
-// (categories.yaml beside imported/, own/ and patches/) that holds file, or
-// "" for a user rule.
+// repoRoot returns the directory of the repository layout
+// (rules.LoadLayers) that holds file, or "" for a user rule.
 func repoRoot(file string) string {
 	dir := filepath.Dir(file)
-	switch filepath.Base(dir) {
-	case "imported", "own", "patches":
+	if slices.Contains(rules.LayerDirs, filepath.Base(dir)) {
 		root := filepath.Dir(dir)
 		if _, err := os.Stat(filepath.Join(root, "categories.yaml")); err == nil {
 			return root
@@ -215,20 +213,16 @@ func (c *checker) context(files []string) (cats rules.Categories, base []*rules.
 			return all
 		}, nil
 	}
-	if cats, err = rules.LoadCategories(filepath.Join(root, "categories.yaml")); err != nil {
+	layers, err := rules.LoadLayers(root)
+	if layers == nil {
 		return nil, nil, nil, err
 	}
-	var layers [3][]*rules.Rule
-	for i, sub := range []string{"imported", "own", "patches"} {
-		list, err := rules.LoadDir(filepath.Join(root, sub), cats)
-		if err != nil && !errors.Is(err, os.ErrNotExist) {
-			fmt.Fprintf(c.errOut, "warning: %v\n", err)
-		}
-		layers[i] = list
+	if err != nil {
+		fmt.Fprintf(c.errOut, "warning: %v\n", err)
 	}
-	base, _ = rules.Overlay(layers[0], layers[1])
-	return cats, base, func([]*rules.Rule) []*rules.Rule {
-		all, err := rules.Overlay(layers[0], layers[1], layers[2])
+	base, _ = layers.Base()
+	return layers.Categories, base, func([]*rules.Rule) []*rules.Rule {
+		all, err := layers.Full()
 		if err != nil {
 			fmt.Fprintf(c.errOut, "warning: %v\n", err)
 		}
@@ -319,14 +313,12 @@ func (c *checker) checkFile(file string, cats rules.Categories) *rules.Rule {
 		c.fail(file, "%v", err)
 		return nil
 	}
-	var sigs []rules.Signal
-	if r.Detect != nil {
-		sigs = append(slices.Clone(r.Detect.Any), r.Detect.None...)
+	if repoRoot(file) != "" && filepath.Base(filepath.Dir(file)) == "own" {
+		if err := rules.RequireRE2(r); err != nil {
+			c.fail(file, "%v", err)
+		}
 	}
-	if r.Patch != nil {
-		sigs = append(sigs, r.Patch.Add...)
-	}
-	for _, s := range flatten(sigs) {
+	for _, s := range r.Signals() {
 		m, err := detect.Compile(&s)
 		if err != nil {
 			c.fail(file, "signal %s: %v", s.ID, err)
@@ -340,18 +332,6 @@ func (c *checker) checkFile(file string, cats rules.Categories) *rules.Rule {
 		}
 	}
 	return r
-}
-
-func flatten(sigs []rules.Signal) []rules.Signal {
-	var out []rules.Signal
-	for _, s := range sigs {
-		if s.IsGroup() {
-			out = append(out, flatten(s.All)...)
-		} else {
-			out = append(out, s)
-		}
-	}
-	return out
 }
 
 // runRuleTest judges a test bundle, resolved next to the rule file first

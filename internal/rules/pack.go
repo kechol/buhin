@@ -38,27 +38,59 @@ type Pack struct {
 	Meta       map[string]*Meta `json:"meta"`
 }
 
-// BuildPack loads dir/categories.yaml and the rules of dir/imported,
-// dir/own and dir/patches, layers them, and returns the pack. Every error
-// is fatal: a pack is never built from rules that fail to load or apply.
-// Rules in own/ must compile with RE2 (spec §6.3).
-func BuildPack(dir, version string, built time.Time) (*Pack, error) {
+// Layers are the rules of the repository layout: categories.yaml beside
+// imported/, own/ and patches/, applied in that order.
+type Layers struct {
+	Categories Categories
+	Imported   []*Rule
+	Own        []*Rule
+	Patches    []*Rule
+}
+
+// LayerDirs are the subdirectories of the repository layout, in order.
+var LayerDirs = []string{"imported", "own", "patches"}
+
+// LoadLayers loads the repository layout under dir. A missing layer
+// directory is empty. Rules that fail to load are left out and their
+// errors returned with the layers; only unreadable categories are fatal.
+func LoadLayers(dir string) (*Layers, error) {
 	cats, err := LoadCategories(filepath.Join(dir, "categories.yaml"))
 	if err != nil {
 		return nil, err
 	}
-	var layers [][]*Rule
-	for _, sub := range []string{"imported", "own", "patches"} {
-		list, err := LoadDir(filepath.Join(dir, sub), cats)
+	l := &Layers{Categories: cats}
+	var errs []error
+	for i, dst := range []*[]*Rule{&l.Imported, &l.Own, &l.Patches} {
+		list, err := LoadDir(filepath.Join(dir, LayerDirs[i]), cats)
 		if err != nil && !errors.Is(err, os.ErrNotExist) {
-			return nil, err
+			errs = append(errs, err)
 		}
-		layers = append(layers, list)
+		*dst = list
 	}
-	if err := requireRE2(layers[1]); err != nil {
+	return l, errors.Join(errs...)
+}
+
+// Base is imported/ overlaid with own/: the rules patches apply to.
+func (l *Layers) Base() ([]*Rule, error) { return Overlay(l.Imported, l.Own) }
+
+// Full is every layer applied.
+func (l *Layers) Full() ([]*Rule, error) { return Overlay(l.Imported, l.Own, l.Patches) }
+
+// BuildPack builds the pack from the repository layout under dir. Every
+// error is fatal: a pack is never built from rules that fail to load or
+// apply, or from own rules that need the fallback engine (spec §6.3).
+func BuildPack(dir, version string, built time.Time) (*Pack, error) {
+	layers, err := LoadLayers(dir)
+	if err != nil {
 		return nil, err
 	}
-	list, err := Overlay(layers...)
+	for _, r := range layers.Own {
+		if err := RequireRE2(r); err != nil {
+			return nil, err
+		}
+	}
+	cats := layers.Categories
+	list, err := layers.Full()
 	if err != nil {
 		return nil, err
 	}
@@ -90,27 +122,15 @@ func BuildPack(dir, version string, built time.Time) (*Pack, error) {
 	return p, nil
 }
 
-// requireRE2 rejects own rules whose regexes need the fallback engine.
-func requireRE2(list []*Rule) error {
+// RequireRE2 rejects a rule whose regexes need the fallback engine, as
+// own rules must not (spec §6.3). It uses the parser regexp.Compile uses.
+func RequireRE2(r *Rule) error {
 	var errs []error
-	var check func(id string, sigs []Signal)
-	check = func(id string, sigs []Signal) {
-		for _, s := range sigs {
-			if s.Regex != "" {
-				if _, err := syntax.Parse(s.Regex, syntax.Perl); err != nil {
-					errs = append(errs, fmt.Errorf("own rule %s#%s: regex must compile with RE2: %v", id, s.ID, err))
-				}
+	for _, s := range r.Signals() {
+		if s.Regex != "" {
+			if _, err := syntax.Parse(s.Regex, syntax.Perl); err != nil {
+				errs = append(errs, fmt.Errorf("own rule %s#%s: regex must compile with RE2: %v", r.ID, s.ID, err))
 			}
-			check(id, s.All)
-		}
-	}
-	for _, r := range list {
-		if r.Detect != nil {
-			check(r.ID, r.Detect.Any)
-			check(r.ID, r.Detect.None)
-		}
-		if r.Patch != nil {
-			check(r.ID, r.Patch.Add)
 		}
 	}
 	return errors.Join(errs...)

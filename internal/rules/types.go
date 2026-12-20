@@ -51,6 +51,30 @@ type Signal struct {
 // IsGroup reports whether s is an all group.
 func (s *Signal) IsGroup() bool { return len(s.All) > 0 }
 
+// Signals returns every non-group signal of the rule: detect.any,
+// detect.none and patch.add, with group members in place of their groups.
+func (r *Rule) Signals() []Signal {
+	var out []Signal
+	var walk func([]Signal)
+	walk = func(sigs []Signal) {
+		for _, s := range sigs {
+			if s.IsGroup() {
+				walk(s.All)
+			} else {
+				out = append(out, s)
+			}
+		}
+	}
+	if r.Detect != nil {
+		walk(r.Detect.Any)
+		walk(r.Detect.None)
+	}
+	if r.Patch != nil {
+		walk(r.Patch.Add)
+	}
+	return out
+}
+
 // Operator returns the name of the signal's operator (spec §6.3).
 func (s *Signal) Operator() string {
 	switch {
