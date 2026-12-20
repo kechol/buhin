@@ -30,8 +30,8 @@
 - **D-011** (2026-12-21, Accepted) Regular tests never access real sites; use `httptest` servers and local test pages
 - **D-012** (2026-12-21, Accepted) Use `github.com/kechol/buhin` as the Go module path
 - **D-013** (2026-12-21, Accepted) License buhin and its rules as `GPL-3.0-only`
-- **D-014** (2026-12-21, Proposed) Adopt spf13/cobra, dlclark/regexp2, golang.org/x/net, andybalholm/cascadia, go.yaml.in/yaml/v3, santhosh-tekuri/jsonschema/v6, miekg/dns, go-rod/rod, hdm/jarm-go, anthropics/anthropic-sdk-go and modelcontextprotocol/go-sdk; do not adopt projectdiscovery/cdncheck
-- **D-015** (2026-12-21, Proposed) Allow a rule without `detect`; such a rule is detected only through `relations.implies` of other rules
-- **D-016** (2026-12-21, Proposed) Depend directly on golang.org/x/text, which santhosh-tekuri/jsonschema/v6 already requires, to render schema validation messages
-- **D-017** (2026-12-21, Proposed) Add an optional `identifier: {type, value}` to signals, where `value` is a template like `version`, to fill `identifiers` in results
-- **D-018** (2026-12-21, Proposed) A bundle manifest records only the collection flags `render` and `active`; a result has the `ai` flag only when AI judged it in that run
+- **D-014** (2026-12-21, Accepted) Adopt spf13/cobra, dlclark/regexp2, golang.org/x/net, andybalholm/cascadia, go.yaml.in/yaml/v3, santhosh-tekuri/jsonschema/v6, miekg/dns, go-rod/rod, hdm/jarm-go, anthropics/anthropic-sdk-go and modelcontextprotocol/go-sdk; do not adopt projectdiscovery/cdncheck
+- **D-015** (2026-12-21, Accepted) Allow a rule without `detect`; such a rule is detected only through `relations.implies` of other rules
+- **D-016** (2026-12-21, Accepted) Depend directly on golang.org/x/text, which santhosh-tekuri/jsonschema/v6 already requires, to render schema validation messages
+- **D-017** (2026-12-21, Accepted) Add an optional `identifier: {type, value}` to signals, where `value` is a template like `version`, to fill `identifiers` in results
+- **D-018** (2026-12-21, Accepted) A bundle manifest records only the collection flags `render` and `active`; a result has the `ai` flag only when AI judged it in that run
