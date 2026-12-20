@@ -876,7 +876,7 @@ live-chat
 | Leaking sensitive information | Redaction when saving bundles and when sending to the LLM. API keys never appear in logs |
 | Tampering with rule distribution | Verify checksums in `rules update` |
 
-- Values passed with `-H` are sent to the target's origin only, decided for every request and redirect hop: assets, source maps and icons on other origins, and redirects to another host or scheme, go without them, and so does a request reached through a redirect chain that started on another origin. A `User-Agent` set with `-H` applies to every request.
+- Values passed with `-H` are sent to the target's origin only, decided for every request and redirect hop: assets, source maps and icons on other origins, and redirects to another host or scheme, go without them, and so does every request of a redirect chain that has been on another origin. A `User-Agent` set with `-H` applies to every request.
 - The refused ranges also include carrier-grade NAT, benchmarking, reserved and multicast ranges. IPv6 is allowed only in global unicast (`2000::/3`) outside `2001::/23` (which includes Teredo) and 6to4 (`2002::/16`); the well-known NAT64 prefix `64:ff9b::/96` is judged by its embedded IPv4 address.
 - With a proxy (`HTTPS_PROXY` / `HTTP_PROXY`), the proxy resolves names itself, so buhin's check of the resolved address cannot rule out a DNS answer that changes between the check and the proxy's lookup. The proxy is trusted infrastructure chosen by the user.
 - TLS certificate verification is on by default.
