@@ -16,6 +16,7 @@ import (
 	"github.com/go-rod/rod/lib/proto"
 	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/evidence"
+	"golang.org/x/net/html"
 )
 
 // Browser renders pages in one shared headless browser process, with an
@@ -133,7 +134,7 @@ const (
 // their response headers, the rendered DOM and the cookies (spec §4.4).
 // Every request is checked like the HTTP fetcher's: denied destinations
 // fail, and -H values other than User-Agent go only to the target's origin.
-func (b *Browser) Render(ctx context.Context, target string, globals []string) (*Rendered, error) {
+func (b *Browser) Render(ctx context.Context, target string, globals []string, dom [][2]string) (*Rendered, error) {
 	br, err := b.start()
 	if err != nil {
 		return nil, err
@@ -219,6 +220,9 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string) (
 	}
 	if out.HTML, err = p.HTML(); err != nil {
 		return nil, fmt.Errorf("browser: %w", err)
+	}
+	if len(dom) > 0 {
+		frameDOM(p, target, domain, dom, config.RenderFrameDepth, out)
 	}
 	values, err := readGlobals(p, globals)
 	if err != nil {
@@ -320,4 +324,42 @@ func readGlobals(p *rod.Page, paths []string) (map[string]string, error) {
 		out[k] = v.Str()
 	}
 	return out, nil
+}
+
+// frameDOM evaluates the html.dom queries in the frames of p, down to depth
+// levels, as evidence scoped by each frame's URL: what a third-party iframe
+// holds counts as third party (spec §5.1). The top document is not read
+// here: it is stored in the bundle and evaluated when judging.
+func frameDOM(p *rod.Page, parentURL, domain string, queries [][2]string, depth int, out *Rendered) {
+	if depth == 0 {
+		return
+	}
+	frames, err := p.Elements("iframe, frame")
+	if err != nil {
+		out.Warnings = append(out.Warnings, fmt.Sprintf("frames of %s: %v", parentURL, err))
+		return
+	}
+	for _, el := range frames {
+		f, err := el.Frame()
+		if err != nil {
+			continue
+		}
+		res, err := f.Eval(`() => [location.href, document.documentElement ? document.documentElement.outerHTML : ""]`)
+		if err != nil {
+			out.Warnings = append(out.Warnings, fmt.Sprintf("frame in %s: %v", parentURL, err))
+			continue
+		}
+		v := res.Value.Arr()
+		frameURL, src := v[0].Str(), v[1].Str()
+		// about:blank and srcdoc frames belong to the document that made them.
+		if !strings.HasPrefix(frameURL, "http:") && !strings.HasPrefix(frameURL, "https:") {
+			frameURL = parentURL
+		}
+		if doc, err := html.Parse(strings.NewReader(src)); err == nil {
+			ev, w := DOMEvidence(doc, queries, frameURL, evidence.ScopeOf(domain, frameURL), evidence.Render)
+			out.Evidence = append(out.Evidence, ev...)
+			out.Warnings = append(out.Warnings, w...)
+		}
+		frameDOM(f, frameURL, domain, queries, depth-1, out)
+	}
 }

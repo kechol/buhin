@@ -15,6 +15,8 @@ const (
 	// §4.4 the longest a rendered page is waited on to settle; a page
 	// that keeps polling is read as it is then.
 	RenderSettleMax = 10 * time.Second
+	// §4.4 how deep nested frames are read for html.dom when rendering.
+	RenderFrameDepth = 3
 
 	// §4.2 common limits.
 	MaxConnsPerHost          = 2

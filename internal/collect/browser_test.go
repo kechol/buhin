@@ -68,7 +68,7 @@ document.getElementById('app').innerHTML = '<span class="rendered">hi</span>';
 	defer b.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	r, err := b.Render(ctx, site.URL+"/", nil)
+	r, err := b.Render(ctx, site.URL+"/", nil, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +111,7 @@ func TestRenderTimeoutLeavesNoProcess(t *testing.T) {
 	b := NewBrowser(NewFetcher(HTTPOptions{Deny: noDeny}), io.Discard)
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
-	if _, err := b.Render(ctx, site.URL+"/", nil); err == nil {
+	if _, err := b.Render(ctx, site.URL+"/", nil, nil); err == nil {
 		t.Fatal("render of a page that never settles finished")
 	}
 	pid := b.PID()
@@ -147,7 +147,7 @@ Object.defineProperty(window, 'trap', {get() { throw new Error('no'); }});
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	paths := []string{"Acme.version", "Acme.init", "Acme.config", "flagged", "Missing.deep.path", "trap.x", "Acme.version.length"}
-	r, err := b.Render(ctx, site.URL+"/", paths)
+	r, err := b.Render(ctx, site.URL+"/", paths, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -219,7 +219,7 @@ new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
 	defer b.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	if _, err := b.Render(ctx, site.URL+"/", nil); err != nil {
+	if _, err := b.Render(ctx, site.URL+"/", nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	time.Sleep(500 * time.Millisecond)
@@ -314,5 +314,42 @@ func TestBrowserProxyUsesTheUserProxy(t *testing.T) {
 	}
 	if internalHits.Load() != 0 {
 		t.Fatal("denied destination reached")
+	}
+}
+
+func TestRenderFrameDOM(t *testing.T) {
+	needBrowser(t)
+	widget := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `<html><body><script>document.body.innerHTML += '<div id="chat-widget"></div>'</script></body></html>`)
+	}))
+	defer widget.Close()
+	// localhost and 127.0.0.1 are different registrable domains, and
+	// different sites, so the widget runs in its own process.
+	widgetURL := strings.Replace(widget.URL, "127.0.0.1", "localhost", 1) + "/"
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/own" {
+			fmt.Fprint(w, `<html><body><script>document.body.innerHTML += '<div id="own-panel"></div>'</script></body></html>`)
+			return
+		}
+		fmt.Fprintf(w, `<html><body><iframe src="/own"></iframe><iframe src="%s"></iframe></body></html>`, widgetURL)
+	}))
+	defer site.Close()
+	b := NewBrowser(NewFetcher(HTTPOptions{Deny: noDeny}), io.Discard)
+	defer b.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	r, err := b.Render(ctx, site.URL+"/", nil, [][2]string{{"#chat-widget", ""}, {"#own-panel", ""}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	scopes := map[string]evidence.Scope{}
+	for _, e := range r.Evidence {
+		if e.In == "html.dom" && e.Mode == evidence.Render {
+			scopes[e.Select] = e.Scope
+		}
+	}
+	want := map[string]evidence.Scope{"#chat-widget": evidence.ThirdParty, "#own-panel": evidence.FirstParty}
+	if !maps.Equal(scopes, want) {
+		t.Fatalf("frame html.dom scopes = %v, want %v (warnings %v)", scopes, want, r.Warnings)
 	}
 }

@@ -21,9 +21,11 @@ type Options struct {
 	DNSError error
 	Assets   AssetLimits
 	// Browser renders the page with --render; nil otherwise. Globals are
-	// the js.global paths to read there.
-	Browser *Browser
-	Globals []string
+	// the js.global paths to read there and DOMQueries the html.dom queries
+	// to evaluate in its frames.
+	Browser    *Browser
+	Globals    []string
+	DOMQueries [][2]string
 }
 
 // Collection is everything collected from one target, before redaction.
@@ -87,7 +89,7 @@ func Collect(ctx context.Context, target string, o Options) *Collection {
 		c.collectPage(ctx, resp, o)
 	}
 	if o.Browser != nil && c.Status == evidence.StatusOK {
-		if r, err := o.Browser.Render(ctx, target, o.Globals); err != nil {
+		if r, err := o.Browser.Render(ctx, target, o.Globals, o.DOMQueries); err != nil {
 			c.Warnings = append(c.Warnings, fmt.Sprintf("render: %v", err))
 		} else {
 			c.RenderedHTML = r.HTML

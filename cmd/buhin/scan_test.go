@@ -229,3 +229,40 @@ func TestScanRender(t *testing.T) {
 		t.Fatalf("no warning for --render on a bundle: %s", again)
 	}
 }
+
+func TestScanRenderedDOM(t *testing.T) {
+	if _, ok := collect.BrowserPath(); !ok {
+		t.Skip("no Chrome or Chromium installed")
+	}
+	useTestRules(t)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		fmt.Fprint(w, `<html><body><script>
+const s = document.createElement('script'); s.id = '__NEXT_DATA__'; s.type = 'application/json'; s.textContent = '{}';
+document.body.appendChild(s);
+</script></body></html>`)
+	}))
+	defer srv.Close()
+	_, plain, _ := runCLI(t, "", srv.URL, "--json", "--allow-private")
+	if strings.Contains(plain, `"id":"next-js"`) {
+		t.Fatalf("client-side element matched without --render: %s", plain)
+	}
+	dir := filepath.Join(t.TempDir(), "bundle")
+	code, rendered, stderr := runCLI(t, "", srv.URL, "--render", "--json", "--allow-private", "--save", dir)
+	if code != exitOK || !strings.Contains(rendered, `"id":"next-js"`) {
+		t.Fatalf("client-side element not matched with --render (exit %d): %s %s", code, rendered, stderr)
+	}
+	_, again, _ := runCLI(t, "", dir, "--json")
+	detections := func(out string) string {
+		var r struct {
+			Detections json.RawMessage `json:"detections"`
+		}
+		if err := json.Unmarshal([]byte(out), &r); err != nil {
+			t.Fatalf("%v: %s", err, out)
+		}
+		return string(r.Detections)
+	}
+	if detections(again) != detections(rendered) {
+		t.Fatalf("judged again from the bundle:\n%s\nwant\n%s", detections(again), detections(rendered))
+	}
+}

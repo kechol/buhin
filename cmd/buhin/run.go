@@ -45,7 +45,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	if o.render {
 		b := collect.NewBrowser(fetcher, s.err)
 		defer b.Close()
-		copts.Browser, copts.Globals = b, rs.engine.GlobalPaths()
+		copts.Browser, copts.Globals, copts.DOMQueries = b, rs.engine.GlobalPaths(), rs.engine.DOMQueries()
 	}
 	saveDirs := o.saveDirs(targets)
 	results := make([]*report.Result, len(targets))
@@ -143,17 +143,23 @@ func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collectio
 	return b
 }
 
-// judgeBundle evaluates html.dom against the stored HTML, numbers the
-// evidence and judges it (spec §5.2, §7).
+// judgeBundle evaluates html.dom against the stored HTML and rendered DOM,
+// numbers the evidence and judges it (spec §5.2, §7).
 func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string) *report.Result {
 	m := b.Manifest
-	ev := b.Evidence
+	ev := slices.Clone(b.Evidence)
 	warnings := slices.Concat(m.Warnings, extra)
-	if b.HTML != "" {
-		if doc, err := html.Parse(strings.NewReader(b.HTML)); err == nil {
-			page := cmp.Or(m.FinalURL, m.Target)
-			dom, w := collect.DOMEvidence(doc, rs.engine.DOMQueries(), page, evidence.FirstParty, evidence.Passive)
-			ev = append(slices.Clone(ev), dom...)
+	page := cmp.Or(m.FinalURL, m.Target)
+	for _, d := range []struct {
+		src  string
+		mode evidence.Mode
+	}{{b.HTML, evidence.Passive}, {b.RenderedHTML, evidence.Render}} {
+		if d.src == "" {
+			continue
+		}
+		if doc, err := html.Parse(strings.NewReader(d.src)); err == nil {
+			dom, w := collect.DOMEvidence(doc, rs.engine.DOMQueries(), page, evidence.FirstParty, d.mode)
+			ev = append(ev, dom...)
 			warnings = append(warnings, w...)
 		}
 	}
