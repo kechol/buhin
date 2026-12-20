@@ -280,12 +280,15 @@ func (f *Fetcher) checkURL(req *http.Request) error {
 func sameOrigin(a, b *url.URL) bool { return a.Scheme == b.Scheme && a.Host == b.Host }
 
 // setHeaders applies the -H values to a request: User-Agent always, the
-// others only to requests on the target's origin in a chain that started
-// there. They may be credentials meant for the target alone, so they never
-// go over a downgraded connection, and a third party cannot redirect to the
-// target to have them sent.
-func (f *Fetcher) setHeaders(req *http.Request, target *url.URL, started bool) {
-	same := started && sameOrigin(req.URL, target)
+// others only when it and every earlier request of its redirect chain are
+// on the target's origin. They may be credentials meant for the target
+// alone, so they never go over a downgraded connection, and no other
+// origin can redirect to the target to have them sent.
+func (f *Fetcher) setHeaders(req *http.Request, target *url.URL, via []*http.Request) {
+	same := sameOrigin(req.URL, target)
+	for _, v := range via {
+		same = same && sameOrigin(v.URL, target)
+	}
 	for _, h := range f.headers {
 		switch {
 		case strings.EqualFold(h[0], "User-Agent"), same:
@@ -343,7 +346,7 @@ func (f *Fetcher) GetFor(ctx context.Context, rawURL, targetURL string) (*Respon
 	resp := &Response{}
 	client := *f.client
 	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
-		f.setHeaders(req, target, sameOrigin(via[0].URL, target))
+		f.setHeaders(req, target, via)
 		if req.Response != nil {
 			resp.SetCookies = append(resp.SetCookies, req.Response.Header.Values("Set-Cookie")...)
 		}
@@ -363,7 +366,7 @@ func (f *Fetcher) GetFor(ctx context.Context, rawURL, targetURL string) (*Respon
 	req.Header.Set("User-Agent", UserAgent(f.o.Version))
 	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
 	req.Header.Set("Accept-Encoding", "gzip, deflate")
-	f.setHeaders(req, target, sameOrigin(req.URL, target))
+	f.setHeaders(req, target, nil)
 	release, err := f.wait(ctx, req.URL.Host)
 	if err != nil {
 		return nil, err

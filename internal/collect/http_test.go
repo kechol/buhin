@@ -258,3 +258,38 @@ func TestUserHeadersNotSentViaThirdPartyRedirect(t *testing.T) {
 		t.Fatalf("requests on the target: %v, want %v", got, want)
 	}
 }
+
+func TestUserHeadersNotSentAfterLeavingTheTarget(t *testing.T) {
+	var got []string
+	var target *httptest.Server
+	target = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = append(got, r.URL.Path+"="+r.Header.Get("X-Api-Key"))
+		if r.URL.Path == "/" {
+			// To another origin, which sends the client back.
+			http.Redirect(w, r, strings.Replace(target.URL, "127.0.0.1", "localhost", 1)+"/away", http.StatusFound)
+		}
+	}))
+	defer target.Close()
+	f := NewFetcher(HTTPOptions{Deny: noDeny, Headers: []string{"X-Api-Key: s3cr3t"}, RequestsPerSecond: 1000})
+	// localhost:port/away is another origin; make it redirect back.
+	f.client.Transport = redirectBack{f.client.Transport, target.URL + "/admin"}
+	if _, err := f.Get(context.Background(), target.URL+"/"); err != nil {
+		t.Fatal(err)
+	}
+	if want := []string{"/=s3cr3t", "/admin="}; !slices.Equal(got, want) {
+		t.Fatalf("requests on the target: %v, want %v", got, want)
+	}
+}
+
+// redirectBack answers every request to localhost with a redirect to to.
+type redirectBack struct {
+	http.RoundTripper
+	to string
+}
+
+func (b redirectBack) RoundTrip(r *http.Request) (*http.Response, error) {
+	if r.URL.Hostname() == "localhost" {
+		return &http.Response{StatusCode: http.StatusFound, Header: http.Header{"Location": {b.to}}, Body: http.NoBody, Request: r}, nil
+	}
+	return b.RoundTripper.RoundTrip(r)
+}
