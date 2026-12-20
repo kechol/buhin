@@ -17,6 +17,8 @@ const (
 	RenderSettleMax = 10 * time.Second
 	// §4.4 how deep nested frames are read for html.dom when rendering.
 	RenderFrameDepth = 3
+	// §4.1 the time limit of each of the ten JARM handshakes.
+	JARMProbeTimeout = 5 * time.Second
 
 	// §4.2 common limits.
 	MaxConnsPerHost          = 2

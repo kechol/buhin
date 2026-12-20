@@ -4,10 +4,15 @@ package collect
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/netip"
+	"net/url"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -92,4 +97,54 @@ func TestProbeRobotsRefetched(t *testing.T) {
 	if got := requested(); len(got) != 2 || got[0] != "/robots.txt" || !strings.HasPrefix(got[1], "/buhin-") {
 		t.Fatalf("requested %v", got)
 	}
+}
+
+func TestJARM(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
+	defer srv.Close()
+	host, port := hostAndPort(t, srv.URL)
+	f := NewFetcher(HTTPOptions{Deny: noDeny, RequestsPerSecond: 1000})
+	h, err := JARM(context.Background(), f, host, port)
+	if err != nil || len(h) != 62 || strings.Trim(h, "0") == "" {
+		t.Fatalf("JARM = %q, %v", h, err)
+	}
+	if again, _ := JARM(context.Background(), f, host, port); again != h {
+		t.Errorf("JARM not stable: %s then %s", h, again)
+	}
+	refused := NewFetcher(HTTPOptions{Deny: func(netip.AddrPort) bool { return true }})
+	if _, err := JARM(context.Background(), refused, host, port); !errors.Is(err, ErrRefused) {
+		t.Errorf("denied destination: %v", err)
+	}
+}
+
+func TestProbeJARMFailureWarns(t *testing.T) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			c.Close()
+		}
+	}()
+	robots := ""
+	ev, _, warnings := Probe(context.Background(), NewFetcher(HTTPOptions{Deny: noDeny, RequestsPerSecond: 1000}), "https://"+ln.Addr().String()+"/", "https://"+ln.Addr().String()+"/", &robots, nil)
+	if slices.ContainsFunc(ev, func(e evidence.Evidence) bool { return e.In == "tls.jarm" }) {
+		t.Fatalf("JARM evidence without TLS: %v", ev)
+	}
+	if !slices.ContainsFunc(warnings, func(w string) bool { return strings.Contains(w, "JARM") }) {
+		t.Fatalf("no JARM warning: %v", warnings)
+	}
+}
+
+func hostAndPort(t *testing.T, rawURL string) (string, int) {
+	t.Helper()
+	u, _ := url.Parse(rawURL)
+	port, _ := strconv.Atoi(u.Port())
+	return u.Hostname(), port
 }

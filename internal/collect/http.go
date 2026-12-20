@@ -302,6 +302,24 @@ func (f *Fetcher) dial(ctx context.Context, network, addr string) (net.Conn, err
 	return nil, errors.Join(errs...)
 }
 
+// connect opens a TCP connection to hostPort for TLS, as an HTTPS request
+// would reach it: through the user's proxy, with a tunnel, when one applies
+// and the destination passes checkURL, else with dial.
+func (f *Fetcher) connect(ctx context.Context, hostPort string) (net.Conn, error) {
+	req := (&http.Request{URL: &url.URL{Scheme: "https", Host: hostPort}, Header: http.Header{}}).WithContext(ctx)
+	up, err := f.proxy(req)
+	if err != nil {
+		return nil, err
+	}
+	if up == nil {
+		return f.dial(ctx, "tcp", hostPort)
+	}
+	if err := f.checkURL(req); err != nil {
+		return nil, err
+	}
+	return tunnelVia(ctx, up, hostPort)
+}
+
 // allowed refuses what a request to u may not reach: schemes other than
 // HTTP(S) and WebSocket, and denied destinations (resolved here, so the
 // answer can change before another client connects; spec §10).

@@ -7,6 +7,7 @@ require (
 	github.com/andybalholm/cascadia v1.3.5
 	github.com/dlclark/regexp2 v1.12.0
 	github.com/go-rod/rod v0.116.2
+	github.com/hdm/jarm-go v0.0.8
 	github.com/miekg/dns v1.1.74
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/spf13/cobra v1.10.2

@@ -103,7 +103,7 @@ func (p *browserProxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 // tunnel serves CONNECT, used for HTTPS and WebSockets.
 func (p *browserProxy) tunnel(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
-	upstream, err := p.connect(ctx, r.Host)
+	upstream, err := p.f.connect(ctx, r.Host)
 	cancel()
 	if err != nil {
 		http.Error(w, "buhin: "+err.Error(), http.StatusForbidden)
@@ -138,24 +138,6 @@ func (p *browserProxy) tunnel(w http.ResponseWriter, r *http.Request) {
 		client.Close()
 	})
 	wg.Wait()
-}
-
-// connect opens a connection to host:port for a CONNECT tunnel, through the
-// user's proxy when one applies to HTTPS (the browser tunnels HTTPS and
-// WebSockets alike).
-func (p *browserProxy) connect(ctx context.Context, hostPort string) (net.Conn, error) {
-	req := (&http.Request{URL: &url.URL{Scheme: "https", Host: hostPort}, Header: http.Header{}}).WithContext(ctx)
-	up, err := p.f.proxy(req)
-	if err != nil {
-		return nil, err
-	}
-	if up == nil {
-		return p.f.dial(ctx, "tcp", hostPort)
-	}
-	if err := p.f.checkURL(req); err != nil {
-		return nil, err
-	}
-	return tunnelVia(ctx, up, hostPort)
 }
 
 // tunnelVia asks an HTTP or HTTPS proxy for a tunnel to hostPort.
