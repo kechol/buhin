@@ -64,7 +64,7 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 	ev, j, _ := ruleJudgment(b, rs)
 	sel, claims, warnings, _ := aj.identify(ctx, j, ev)
 	for _, w := range warnings {
-		fmt.Fprintf(s.err, "warning: %s\n", w)
+		fmt.Fprintf(s.err, "warning: %s\n", report.Safe(w))
 	}
 	proposed := 0
 	for _, c := range claims {
@@ -75,7 +75,7 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 		name := report.Safe(c.Name)
 		path, err := aj.propose(ctx, c, sel, ev, negatives, rs)
 		if err != nil {
-			fmt.Fprintf(s.out, "rejected %s: %v\n", name, err)
+			fmt.Fprintf(s.out, "rejected %s: %s\n", name, report.Safe(err.Error()))
 			continue
 		}
 		fmt.Fprintf(s.out, "proposed %s: %s\n", name, path)
