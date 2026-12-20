@@ -3,6 +3,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -59,22 +60,20 @@ func runDoctor(s *streams) error {
 		}
 	}
 
-	switch f, err := config.LoadFile(); {
+	switch a, err := config.LoadAI(); {
+	case errors.Is(err, config.ErrAINotConfigured):
+		line("AI", "not configured: %s", config.AISetupHint())
 	case err != nil:
 		line("AI", "error: %v", err)
-	case f == nil:
-		line("AI", "not configured (%s not found)", config.FilePath())
-	case f.AI.Provider == "":
-		line("AI", "not configured (%s has no ai.provider)", config.FilePath())
 	default:
 		key := "no api_key_env"
-		if f.AI.APIKeyEnv != "" {
-			key = fmt.Sprintf("API key in %s: not set", f.AI.APIKeyEnv)
-			if os.Getenv(f.AI.APIKeyEnv) != "" {
-				key = fmt.Sprintf("API key in %s: set", f.AI.APIKeyEnv)
+		if a.APIKeyEnv != "" {
+			key = fmt.Sprintf("API key in %s: not set", a.APIKeyEnv)
+			if a.APIKey() != "" {
+				key = fmt.Sprintf("API key in %s: set", a.APIKeyEnv)
 			}
 		}
-		line("AI", "provider %s, model %s, %s", f.AI.Provider, f.AI.Model, key)
+		line("AI", "provider %s, model %s, %s", a.Provider, a.Model, key)
 	}
 	_, err = fmt.Fprint(s.out, b.String())
 	return err

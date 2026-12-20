@@ -145,7 +145,7 @@ Notes on `show`:
 
 Checks and shows: whether Chrome/Chromium is present and its path, the rule pack's version and date, the check results of user rules, and the AI configuration (provider, model, and whether the environment variable for the API key is set; the key's value is never shown).
 
-- One labelled line per item: `browser` (an installed Chrome/Chromium, else a Chromium `--render` downloaded, else that it will download one), `rule pack` (version, build date, rule count, embedded or downloaded), `user rules` (the summary of `rules check --no-fix` on the user rules directory, followed by its errors and warnings) and `AI` (from the configuration file; a key not in 8.6 is an error).
+- One labelled line per item: `browser` (an installed Chrome/Chromium, else a Chromium `--render` downloaded, else that it will download one), `rule pack` (version, build date, rule count, embedded or downloaded), `user rules` (the summary of `rules check --no-fix` on the user rules directory, followed by its errors and warnings) and `AI` (the settings in effect after 8.6's precedence; a configuration-file key not in 8.6 is an error).
 - The exit code is 0 unless doctor itself cannot write its output.
 
 ---
@@ -753,7 +753,8 @@ ai:
   # base_url: http://localhost:11434/v1
 ```
 
-- Precedence: command-line arguments > environment variables (`BUHIN_*`) > configuration file > defaults.
+- Precedence: command-line arguments > environment variables (`BUHIN_*`) > configuration file > defaults. The variables are `BUHIN_AI_PROVIDER`, `BUHIN_AI_MODEL`, `BUHIN_AI_API_KEY_ENV`, `BUHIN_AI_BASE_URL` and `BUHIN_AI_MAX_INPUT_TOKENS`; no command-line argument sets these values.
+- `provider` and `model` are required. `api_key_env` is required for `anthropic` and optional for `openai-compatible` (a local server may need no key). Any other provider, or a `max_input_tokens` that is not a positive number, is an error.
 - The API key is never written in the configuration file; it is read from the environment variable named by `api_key_env`. It never appears in logs.
 - When `--ai` is given without configuration, buhin warns with instructions for setting it up and outputs only the rule-based judgment.
 - The AI layer's time limit is 60 seconds (initial value), counted separately from the scan's `--timeout`.
