@@ -66,6 +66,7 @@ func newAIJudge(cats rules.Categories, dryRun, noCache bool, stderr io.Writer) *
 	a.settings = s
 	if !noCache {
 		c := ai.DefaultCache()
+		c.Scope = s.Provider + " " + s.BaseURL
 		a.cache = &c
 	}
 	return a
@@ -82,7 +83,10 @@ func (a *aiJudge) apply(ctx context.Context, input string, j *detect.Judgment, e
 		a.printDryRun(input, sel)
 		return nil, nil
 	}
-	claims, warnings, info := a.identify(ctx, known, sel)
+	claims, warnings, info, err := a.identify(ctx, known, sel)
+	if err != nil {
+		warnings = append(warnings, fmt.Sprintf("AI judgment failed: %v", err))
+	}
 	mergeClaims(j, ev, claims)
 	return warnings, info
 }
@@ -111,11 +115,12 @@ func (a *aiJudge) selectFor(known []ai.Known, j *detect.Judgment, ev []evidence.
 
 // identify asks the LLM about the selected evidence (spec §8.2 steps 1 to
 // 4) and returns the claims that passed validation. info is what the call
-// cost; it reports no tokens when nothing was left to send.
-func (a *aiJudge) identify(ctx context.Context, known []ai.Known, sel *ai.Selected) (claims []ai.Claim, warnings []string, info *report.AI) {
+// cost; it reports no tokens when nothing was left to send. err is a call
+// or answer that failed.
+func (a *aiJudge) identify(ctx context.Context, known []ai.Known, sel *ai.Selected) (claims []ai.Claim, warnings []string, info *report.AI, err error) {
 	info = &report.AI{Model: a.settings.Model, PromptVersion: ai.PromptVersion}
 	if len(sel.Items) == 0 {
-		return nil, nil, info
+		return nil, nil, info, nil
 	}
 	if sel.Dropped > 0 {
 		warnings = append(warnings, fmt.Sprintf("AI: %d evidence items left out by the input limit", sel.Dropped))
@@ -123,16 +128,16 @@ func (a *aiJudge) identify(ctx context.Context, known []ai.Known, sel *ai.Select
 	resp, cached, err := a.complete(ctx, ai.BuildRequest(a.settings.Model, sel, names(known), a.categories))
 	info.InputTokens, info.OutputTokens, info.Cached = resp.InputTokens, resp.OutputTokens, cached
 	if err != nil {
-		return nil, append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
+		return nil, warnings, info, err
 	}
 	claims, discarded, err := ai.Validate(ctx, resp.JSON, sel, a.categorySet, known, a.npm)
 	if err != nil {
-		return nil, append(warnings, fmt.Sprintf("AI judgment failed: %v", err)), info
+		return nil, warnings, info, err
 	}
 	if discarded > 0 {
 		warnings = append(warnings, fmt.Sprintf("AI: %d claims discarded by validation", discarded))
 	}
-	return claims, warnings, info
+	return claims, warnings, info, nil
 }
 
 // complete answers req from the cache when it can, otherwise from the

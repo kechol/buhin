@@ -67,9 +67,12 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 	ev, j, _ := ruleJudgment(b, rs)
 	known := knownOf(j)
 	sel := aj.selectFor(known, j, ev)
-	claims, warnings, _ := aj.identify(ctx, known, sel)
+	claims, warnings, _, err := aj.identify(ctx, known, sel)
 	for _, w := range warnings {
 		fmt.Fprintf(s.err, "warning: %s\n", report.Safe(w))
+	}
+	if err != nil {
+		return &exitError{code: exitPartial, err: fmt.Errorf("AI identification failed: %s", report.Safe(err.Error()))}
 	}
 	claims = slices.DeleteFunc(claims, func(c ai.Claim) bool { return c.Existing != "" })
 	if len(claims) == 0 {
@@ -103,6 +106,11 @@ func (a *aiJudge) propose(ctx context.Context, bundle string, c ai.Claim, sel *a
 	r, err := ai.ProposalRule(resp.JSON)
 	if err != nil {
 		return "", err
+	}
+	for _, cat := range r.Categories {
+		if !a.categorySet[cat] {
+			return "", fmt.Errorf("unknown category %q", cat)
+		}
 	}
 	if rs.engine.Rule(r.ID) != nil {
 		return "", fmt.Errorf("a rule %q already exists", r.ID)

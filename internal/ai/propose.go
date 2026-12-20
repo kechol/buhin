@@ -14,6 +14,7 @@ import (
 	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/evidence"
+	"github.com/kechol/buhin/internal/report"
 	"github.com/kechol/buhin/internal/rules"
 )
 
@@ -87,6 +88,9 @@ func CitedItems(c Claim, sel *Selected) []EvidenceItem {
 	return items
 }
 
+// proposeNameMaxChars bounds the technology name quoted in a rule request.
+const proposeNameMaxChars = 80
+
 // BuildProposeRequest asks for a rule for one accepted claim, citing the
 // items the claim rests on.
 func BuildProposeRequest(model string, c Claim, sel *Selected, categories []string) Request {
@@ -94,8 +98,10 @@ func BuildProposeRequest(model string, c Claim, sel *Selected, categories []stri
 		Model:    model,
 		System:   proposeSystem,
 		Evidence: CitedItems(c, sel),
-		Task: fmt.Sprintf("Write a rule for %s (category %s) from the evidence above. Categories: %s.",
-			oneLine(c.Name), c.Category, strings.Join(categories, ", ")),
+		// The name comes from an answer that page content may have shaped,
+		// so it is quoted and short, never free text in the instruction.
+		Task: fmt.Sprintf("Write a rule for the technology %q (category %s) from the evidence above. Categories: %s.",
+			report.Truncate(oneLine(c.Name), proposeNameMaxChars), c.Category, strings.Join(categories, ", ")),
 		Schema:    json.RawMessage(proposalSchema),
 		MaxTokens: answerMaxTokens,
 	}
@@ -184,7 +190,7 @@ func CheckProposal(r *rules.Rule, positive []evidence.Evidence, negatives map[st
 		}
 	}
 	for _, s := range r.Detect.Any {
-		lit := longestLiteral(s)
+		lit := requiredLiteral(s)
 		if len([]rune(lit)) < config.ProposeMinLiteral {
 			return fmt.Errorf("signal %s: literal %q is shorter than %d characters", s.ID, lit, config.ProposeMinLiteral)
 		}
@@ -202,61 +208,71 @@ func detects(e *detect.Engine, id string, ev []evidence.Evidence) bool {
 	return slices.ContainsFunc(j.Technologies, func(d detect.Detection) bool { return d.ID == id })
 }
 
-// longestLiteral is the longest fixed text a signal requires: its value
-// for string operators, the longest literal run of a regex, or the name
-// for exists.
-func longestLiteral(s rules.Signal) string {
-	var cands []string
+// requiredLiteral is the longest fixed text every match of a signal
+// contains: the value of a string operator, the shortest member of one_of,
+// for a regular expression the longest literal it cannot match without,
+// and for exists the name or path.
+func requiredLiteral(s rules.Signal) string {
 	switch {
 	case s.Exists:
-		cands = []string{s.Name}
-	case s.Equals != nil:
-		cands = []string{*s.Equals}
-	case s.Regex != "":
-		cands = regexLiterals(s.Regex)
-	default:
-		cands = append(slices.Clone(s.OneOf), s.Prefix, s.Suffix, s.Contains)
-	}
-	best := ""
-	for _, c := range cands {
-		if len([]rune(c)) > len([]rune(best)) {
-			best = c
+		if s.Name != "" {
+			return s.Name
 		}
+		return s.Path
+	case s.Equals != nil:
+		return *s.Equals
+	case s.Regex != "":
+		re, err := syntax.Parse(s.Regex, syntax.Perl)
+		if err != nil {
+			return ""
+		}
+		return string(regexRequired(re.Simplify()))
+	case len(s.OneOf) > 0:
+		return slices.MinFunc(s.OneOf, func(a, b string) int { return len([]rune(a)) - len([]rune(b)) })
 	}
-	return best
+	return s.Prefix + s.Suffix + s.Contains
 }
 
-func regexLiterals(expr string) []string {
-	re, err := syntax.Parse(expr, syntax.Perl)
-	if err != nil {
-		return nil
+// regexRequired is the longest literal run that every match of re
+// contains: optional parts count for nothing and an alternation for its
+// weakest branch.
+func regexRequired(re *syntax.Regexp) []rune {
+	longer := func(a, b []rune) []rune {
+		if len(b) > len(a) {
+			return b
+		}
+		return a
 	}
-	var out []string
-	var walk func(*syntax.Regexp)
-	walk = func(re *syntax.Regexp) {
-		switch re.Op {
-		case syntax.OpLiteral:
-			out = append(out, string(re.Rune))
-		case syntax.OpConcat:
-			var run []rune
-			for _, sub := range re.Sub {
-				if sub.Op == syntax.OpLiteral {
-					run = append(run, sub.Rune...)
-					continue
-				}
-				out = append(out, string(run))
-				run = nil
-				walk(sub)
+	switch re.Op {
+	case syntax.OpLiteral:
+		return re.Rune
+	case syntax.OpCapture, syntax.OpPlus:
+		return regexRequired(re.Sub[0])
+	case syntax.OpRepeat:
+		if re.Min > 0 {
+			return regexRequired(re.Sub[0])
+		}
+	case syntax.OpConcat:
+		var best, run []rune
+		for _, sub := range re.Sub {
+			if sub.Op == syntax.OpLiteral {
+				run = append(run, sub.Rune...)
+				continue
 			}
-			out = append(out, string(run))
-		default:
-			for _, sub := range re.Sub {
-				walk(sub)
+			best = longer(longer(best, run), regexRequired(sub))
+			run = nil
+		}
+		return longer(best, run)
+	case syntax.OpAlternate:
+		weakest := regexRequired(re.Sub[0])
+		for _, sub := range re.Sub[1:] {
+			if r := regexRequired(sub); len(r) < len(weakest) {
+				weakest = r
 			}
 		}
+		return weakest
 	}
-	walk(re.Simplify())
-	return out
+	return nil
 }
 
 func onlyCommonWords(s string) bool {

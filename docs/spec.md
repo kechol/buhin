@@ -762,7 +762,7 @@ ai:
 - When `--ai` is given without configuration, buhin warns with instructions for setting it up and outputs only the rule-based judgment.
 - The AI layer's time limit is 60 seconds (initial value), counted separately from the scan's `--timeout`.
 - A response that does not conform to the schema is retried once; a second violation is an error. A refusal or a response cut off by `max_tokens` is an error. HTTP-level retries are left to the provider SDK.
-- Responses are cached in `~/.cache/buhin/ai/`, keyed by "hash of the compressed evidence, model, prompt version" (valid for 30 days). This is the only cache buhin keeps. An answer from the cache is validated again, and `ai` then reports the token counts of the original call with `"cached": true`.
+- Responses are cached in `~/.cache/buhin/ai/`, keyed by "hash of the provider and base URL, compressed evidence, model, prompt version" (valid for 30 days). This is the only cache buhin keeps. An answer from the cache is validated again, and `ai` then reports the token counts of the original call with `"cached": true`.
 - When nothing is left to send, no query is made and `ai` reports zero tokens. The `ai` flag and field appear when AI judged the target this time; a bundle saved with `--ai` and judged again without it has neither.
 
 ### 8.7 Rule proposals
@@ -774,11 +774,11 @@ ai:
 3. Check the following five items and save only rules that pass all of them to `~/.config/buhin/rules/proposed/<id>.yaml`, in canonical form after comment lines that name the technology and the bundle, list the evidence items the rule was written from and state the checks it passed.
    1. It conforms to the schema.
    2. Every regular expression compiles with RE2.
-   3. It matches the evidence of the originating bundle (positive example).
-   4. It doesn't match unrelated local bundles (`testdata/` in the working directory when present, and each directory given with `--negative`) (negative examples).
-   5. The literal parts of its patterns are not too short (initial value: 6 characters or more) and don't consist only of common words. For `exists` the literal is the name; for a regular expression, its longest literal run.
+   3. It matches the evidence of the originating bundle.
+   4. It doesn't match unrelated local bundles (negative bundles: those under `testdata/` in the working directory when present, and under each directory given with `--negative`). They are read only when some technology needs a rule.
+   5. The literal parts of its patterns are not too short (initial value: 6 characters or more) and don't consist only of common words. The literal of a signal is the fixed text every match contains: the value of a string operator, the shortest member of `one_of`, the name (or path) for `exists`, and for a regular expression its longest literal run outside optional parts, taking the weakest branch of an alternation.
 
-   A proposal whose `id` is already a rule is rejected too. Each technology gets one line: `proposed <name>: <path>` or `rejected <name>: <reason>`. Without AI configuration, `propose` exits with code 2.
+   A proposal whose `id` is already a rule, or that names a category not in the pack, is rejected too. Each technology gets one line: `proposed <name>: <path>` or `rejected <name>: <reason>`. Without AI configuration, `propose` exits with code 2; when the identification call fails, it exits with code 1.
 4. `provenance.origin` is `ai-proposed` and `provenance.license` is `GPL-3.0`, the license of the rules it joins.
 
 `buhin rules review` shows each proposal's file (rule body, originating evidence and the checks it passed at proposal time) and the result of loading it as a user rule now, and asks: approve (move it to `~/.config/buhin/rules/`), edit (open it in `$VISUAL`, else `$EDITOR`, else `vi`, then show it again), reject (delete it), skip, or quit. A proposal that does not load, or whose file name is already a user rule, is not approved; the user rule is never replaced. Off a terminal, `review` only lists each proposal's path and load result. A proposal is not used for judgment until approved.

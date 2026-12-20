@@ -80,7 +80,7 @@ func (r *reviewer) review(path string) (quit bool, err error) {
 		if err != nil {
 			return false, err
 		}
-		fmt.Fprintf(r.out, "\n== %s\n%s\ncheck: %s\n[a]pprove, [e]dit, [r]eject, [s]kip, [q]uit? ", path, report.Safe(string(data)), r.status(path))
+		fmt.Fprintf(r.out, "\n== %s\n%s\ncheck: %s\n[a]pprove, [e]dit, [r]eject, [s]kip, [q]uit? ", path, safeLines(string(data)), r.status(path))
 		line, err := r.in.ReadString('\n')
 		if err != nil && line == "" {
 			fmt.Fprintln(r.out)
@@ -113,6 +113,16 @@ func (r *reviewer) review(path string) (quit bool, err error) {
 	}
 }
 
+// safeLines escapes a file's text for the terminal line by line, so that
+// its line breaks stay.
+func safeLines(s string) string {
+	lines := strings.Split(s, "\n")
+	for i, l := range lines {
+		lines[i] = report.Safe(l)
+	}
+	return strings.Join(lines, "\n")
+}
+
 // approve moves a proposal that loads as a user rule into the user rules,
 // where the next scan uses it. An existing user rule is never replaced.
 func (r *reviewer) approve(path string) (string, error) {
@@ -135,10 +145,10 @@ func runEditor(path string) error {
 	if editor == "" {
 		editor = os.Getenv("EDITOR")
 	}
-	if editor == "" {
-		editor = "vi"
-	}
 	args := strings.Fields(editor)
+	if len(args) == 0 {
+		args = []string{"vi"}
+	}
 	cmd := exec.Command(args[0], append(args[1:], path)...)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	return cmd.Run()

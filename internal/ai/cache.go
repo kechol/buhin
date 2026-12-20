@@ -15,9 +15,11 @@ import (
 
 // Cache keeps answers in ~/.cache/buhin/ai/ for config.AICacheTTL, keyed by
 // everything that shapes them (spec §8.6): the model, the prompt and its
-// version, and the compressed evidence.
+// version, and the compressed evidence. Scope names the endpoint, so that
+// two providers serving the same model name keep apart.
 type Cache struct {
-	Dir string
+	Dir   string
+	Scope string
 }
 
 // DefaultCache is the AI response cache under the XDG cache directory.
@@ -25,9 +27,10 @@ func DefaultCache() Cache { return Cache{Dir: filepath.Join(config.CacheDir(), "
 
 func (c Cache) path(req Request) string {
 	data, _ := json.Marshal(struct {
+		Scope         string
 		PromptVersion int
 		Request       Request
-	}{PromptVersion, req})
+	}{c.Scope, PromptVersion, req})
 	sum := sha256.Sum256(data)
 	return filepath.Join(c.Dir, hex.EncodeToString(sum[:])+".json")
 }

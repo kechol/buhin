@@ -4,10 +4,12 @@ package main
 
 import (
 	"fmt"
+	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
@@ -79,5 +81,25 @@ func TestRulesProposeNeedsAI(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	if code, _, stderr := runCLI(t, "", "rules", "propose", chatBundle(t)); code != exitUsage || !strings.Contains(stderr, "AI is not configured") {
 		t.Errorf("exit %d: %s", code, stderr)
+	}
+}
+
+func TestRulesProposeUnknownCategory(t *testing.T) {
+	odd := `{"id":"examplechat","name":"ExampleChat","categories":["chat-widgets"],"signals":[{"in":"html.script.src","name":null,"path":null,"operator":"contains","value":"widget.chat.example/v2/","version":null}]}`
+	aiConfig(t, proposingLLM(t, odd))
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	code, out, stderr := runCLI(t, "", "rules", "propose", chatBundle(t))
+	if code != exitOK || !strings.Contains(out, `rejected ExampleChat: unknown category "chat-widgets"`) {
+		t.Errorf("exit %d: %s%s", code, out, stderr)
+	}
+}
+
+func TestRulesProposeFailure(t *testing.T) {
+	var calls atomic.Int32
+	aiConfig(t, fakeLLM(t, http.StatusServiceUnavailable, &calls))
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	code, out, stderr := runCLI(t, "", "rules", "propose", chatBundle(t))
+	if code != exitPartial || !strings.Contains(stderr, "AI identification failed") || strings.Contains(out, "no technology") {
+		t.Errorf("exit %d: %s%s", code, out, stderr)
 	}
 }

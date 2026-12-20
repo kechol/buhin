@@ -64,6 +64,15 @@ func TestValidate(t *testing.T) {
 	}
 }
 
+func TestValidateEmptyPackageName(t *testing.T) {
+	sel := &Selected{Sources: map[string][]string{"e7.1": {"e7"}}, Fragments: map[string]bool{"e7.1": true}}
+	answer := `{"detections":[{"name":"日本語","category":"javascript-libraries","version":null,"certainty":"medium","evidence_ids":["e7.1"],"reasoning":"literal"}],"unknown":[]}`
+	claims, discarded, err := Validate(context.Background(), json.RawMessage(answer), sel, map[string]bool{"javascript-libraries": true}, nil, fakeNPM{"": nil})
+	if err != nil || len(claims) != 0 || discarded != 1 {
+		t.Errorf("claims %v, discarded %d, error %v", claims, discarded, err)
+	}
+}
+
 func TestValidateRejectsMalformed(t *testing.T) {
 	if _, _, err := Validate(context.Background(), json.RawMessage(`not json`), &Selected{}, nil, nil, fakeNPM{}); !errors.Is(err, ErrSchema) {
 		t.Errorf("error %v", err)

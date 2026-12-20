@@ -71,7 +71,10 @@ func Validate(ctx context.Context, raw json.RawMessage, sel *Selected, categorie
 			continue
 		}
 		if fragmentsOnly {
-			if exists, err := npm.Exists(ctx, packageName(name)); err != nil || !exists {
+			// A name with no letters or digits has an empty slug, and the
+			// registry's root answers for it.
+			pkg := packageName(name)
+			if exists, err := npm.Exists(ctx, pkg); pkg == "" || err != nil || !exists {
 				discarded++
 				continue
 			}

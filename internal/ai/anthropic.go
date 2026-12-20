@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
@@ -40,7 +41,7 @@ func (p *anthropicProvider) Complete(ctx context.Context, req Request) (Response
 	if err != nil {
 		return Response{}, err
 	}
-	client := anthropic.NewClient(append(p.opts, option.WithAPIKey(key))...)
+	client := anthropic.NewClient(append(slices.Clone(p.opts), option.WithAPIKey(key))...)
 	msg, err := client.Messages.New(ctx, anthropic.MessageNewParams{
 		Model:        req.Model,
 		MaxTokens:    int64(req.MaxTokens),

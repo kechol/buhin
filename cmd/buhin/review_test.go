@@ -59,7 +59,7 @@ func TestRulesReview(t *testing.T) {
 	approved := writeProposal(t, "examplechat")
 	rejected := writeProposal(t, "otherchat")
 	out := reviewWith(t, "a\nr\n", nil)
-	for _, want := range []string{"# Proposed by AI for ExampleChat", "check: ok", "approved: " + filepath.Join(config.UserRulesDir(), "examplechat.yaml"), "rejected: " + rejected} {
+	for _, want := range []string{"# Proposed by AI for ExampleChat", "\nschema: buhin.rule/v1\nid: examplechat\n", "check: ok", "approved: " + filepath.Join(config.UserRulesDir(), "examplechat.yaml"), "rejected: " + rejected} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output lacks %q:\n%s", want, out)
 		}

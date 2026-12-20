@@ -36,7 +36,7 @@ func recordedLLM(t *testing.T) *httptest.Server {
 	if err := json.Unmarshal(data, &rec); err != nil {
 		t.Fatal(err)
 	}
-	ruleFor := regexp.MustCompile(`Write a rule for (\S+) `)
+	ruleFor := regexp.MustCompile(`Write a rule for the technology "([^"]+)"`)
 	return llmServer(t, func(_, user string) string {
 		if m := ruleFor.FindStringSubmatch(user); m != nil {
 			return string(rec.Propose[m[1]])
