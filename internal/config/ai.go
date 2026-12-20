@@ -78,6 +78,9 @@ func (s *AISettings) check() error {
 	if s.Provider == "anthropic" && s.APIKeyEnv == "" {
 		return errors.New("ai.api_key_env is not set")
 	}
+	if s.Provider == "openai-compatible" && s.BaseURL == "" {
+		return errors.New("ai.base_url is not set")
+	}
 	if s.MaxInputTokens <= 0 {
 		return fmt.Errorf("ai.max_input_tokens must be positive, not %d", s.MaxInputTokens)
 	}

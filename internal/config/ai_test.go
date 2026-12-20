@@ -71,8 +71,9 @@ func TestLoadAIErrors(t *testing.T) {
 		{"ai:\n  provider: other\n  model: m\n", "", "unknown ai.provider"},
 		{"ai:\n  provider: anthropic\n", "", "ai.model is not set"},
 		{"ai:\n  provider: anthropic\n  model: m\n", "", "ai.api_key_env is not set"},
-		{"ai:\n  provider: openai-compatible\n  model: m\n", "x", "BUHIN_AI_MAX_INPUT_TOKENS"},
-		{"ai:\n  provider: openai-compatible\n  model: m\n  max_input_tokens: -1\n", "", "must be positive"},
+		{"ai:\n  provider: openai-compatible\n  model: m\n", "", "ai.base_url is not set"},
+		{"ai:\n  provider: openai-compatible\n  model: m\n  base_url: http://x\n", "x", "BUHIN_AI_MAX_INPUT_TOKENS"},
+		{"ai:\n  provider: openai-compatible\n  model: m\n  base_url: http://x\n  max_input_tokens: -1\n", "", "must be positive"},
 	} {
 		writeConfig(t, c.body)
 		if c.env != "" {

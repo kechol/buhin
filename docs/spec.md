@@ -661,7 +661,7 @@ Evidence passed to the LLM:
 
 1. **Selection and compression**: merge duplicates in the unexplained evidence, truncate values to 200 characters (initial value) and apply the redaction of 5.3.
 2. **Budget**: select in priority order to fit the input token limit (initial value 8,000). The priority is "third-party hosts > non-standard headers > cookies > JS globals > bundle fragments > others".
-3. **Query**: enforce a JSON schema and query once at temperature 0.
+3. **Query**: enforce a JSON schema and query once, at temperature 0 where the provider accepts a temperature (current Claude models reject sampling parameters, so `anthropic` sends none).
 4. **Validation** (8.4)
 5. **Integration**: add the accepted claims as detections with `source: "ai"`. When rule-based evidence exists for the same technology, add to the probabilistic combination (`source` is then `rule`).
 
@@ -738,7 +738,7 @@ type Request struct {
 
 | Adapter | Target | How structured output is obtained |
 | --- | --- | --- |
-| `anthropic` | Anthropic API | Pass the schema in a tool definition and force the tool call |
+| `anthropic` | Anthropic API | Structured outputs: the schema in `output_config.format` (current Claude models reject a forced tool call) |
 | `openai-compatible` | OpenAI-compatible APIs, internal gateways, local inference servers | Response format with a JSON schema |
 
 Configuration file (needed only when using AI):
@@ -754,11 +754,11 @@ ai:
 ```
 
 - Precedence: command-line arguments > environment variables (`BUHIN_*`) > configuration file > defaults. The variables are `BUHIN_AI_PROVIDER`, `BUHIN_AI_MODEL`, `BUHIN_AI_API_KEY_ENV`, `BUHIN_AI_BASE_URL` and `BUHIN_AI_MAX_INPUT_TOKENS`; no command-line argument sets these values.
-- `provider` and `model` are required. `api_key_env` is required for `anthropic` and optional for `openai-compatible` (a local server may need no key). Any other provider, or a `max_input_tokens` that is not a positive number, is an error.
+- `provider` and `model` are required. `api_key_env` is required for `anthropic` and optional for `openai-compatible` (a local server may need no key). `base_url` is required for `openai-compatible`, which has no default endpoint; for `anthropic` it overrides the API's. Any other provider, or a `max_input_tokens` that is not a positive number, is an error.
 - The API key is never written in the configuration file; it is read from the environment variable named by `api_key_env`. It never appears in logs.
 - When `--ai` is given without configuration, buhin warns with instructions for setting it up and outputs only the rule-based judgment.
 - The AI layer's time limit is 60 seconds (initial value), counted separately from the scan's `--timeout`.
-- A schema violation is retried once.
+- A response that does not conform to the schema is retried once; a second violation is an error. A refusal or a response cut off by `max_tokens` is an error. HTTP-level retries are left to the provider SDK.
 - Responses are cached in `~/.cache/buhin/ai/`, keyed by "hash of the compressed evidence, model, prompt version" (valid for 30 days). This is the only cache buhin keeps.
 
 ### 8.7 Rule proposals
