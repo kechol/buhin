@@ -52,7 +52,7 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 	if err != nil {
 		return err
 	}
-	aj := newAIJudge(rs.categories, false, false, s.err)
+	aj := ai.NewJudge(rs.categories, false, false, npmRegistry, s.err)
 	if aj == nil {
 		return &exitError{code: exitUsage, err: errors.New("rules propose needs AI")}
 	}
@@ -65,9 +65,7 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 		negativeDirs = append(negativeDirs, "testdata")
 	}
 	ev, j, _ := ruleJudgment(b, rs)
-	known := knownOf(j)
-	sel := aj.selectFor(known, j, ev)
-	claims, warnings, _, err := aj.identify(ctx, known, sel)
+	claims, sel, warnings, err := aj.Identify(ctx, j, ev)
 	for _, w := range warnings {
 		fmt.Fprintf(s.err, "warning: %s\n", report.Safe(w))
 	}
@@ -85,7 +83,7 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 	}
 	for _, c := range claims {
 		name := report.Safe(c.Name)
-		path, err := aj.propose(ctx, bundle, c, sel, ev, negatives, rs)
+		path, err := propose(ctx, aj, bundle, c, sel, ev, negatives, rs)
 		if err != nil {
 			fmt.Fprintf(s.out, "rejected %s: %s\n", name, report.Safe(err.Error()))
 			continue
@@ -98,24 +96,9 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 // propose has AI write a rule for claim c, checks it and saves it. The
 // saved file starts with comments that tell review what the rule came from
 // and which checks it passed.
-func (a *aiJudge) propose(ctx context.Context, bundle string, c ai.Claim, sel *ai.Selected, ev []evidence.Evidence, negatives map[string][]evidence.Evidence, rs *loadedRules) (string, error) {
-	resp, err := ai.Complete(ctx, a.provider, ai.BuildProposeRequest(a.settings.Model, c, sel, a.categories))
+func propose(ctx context.Context, aj *ai.Judge, bundle string, c ai.Claim, sel *ai.Selected, ev []evidence.Evidence, negatives map[string][]evidence.Evidence, rs *loadedRules) (string, error) {
+	r, err := aj.Propose(ctx, c, sel, ev, negatives, func(id string) bool { return rs.engine.Rule(id) != nil })
 	if err != nil {
-		return "", err
-	}
-	r, err := ai.ProposalRule(resp.JSON)
-	if err != nil {
-		return "", err
-	}
-	for _, cat := range r.Categories {
-		if !a.categorySet[cat] {
-			return "", fmt.Errorf("unknown category %q", cat)
-		}
-	}
-	if rs.engine.Rule(r.ID) != nil {
-		return "", fmt.Errorf("a rule %q already exists", r.ID)
-	}
-	if err := ai.CheckProposal(r, ev, negatives); err != nil {
 		return "", err
 	}
 	body, err := rules.Format(r)

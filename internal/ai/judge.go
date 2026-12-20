@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
-package main
+package ai
 
 import (
 	"context"
@@ -12,7 +12,6 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/kechol/buhin/internal/ai"
 	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/evidence"
@@ -20,37 +19,34 @@ import (
 	"github.com/kechol/buhin/internal/rules"
 )
 
-// aiJudge is the AI step of judging (spec §8.2); scan uses one when --ai
+// Judge is the AI step of judging (spec §8.2); scan uses one when --ai
 // is given.
-type aiJudge struct {
+type Judge struct {
 	settings    *config.AISettings
 	categories  []string
 	categorySet map[string]bool
 	dryRun      bool
-	provider    ai.Provider
+	provider    Provider
 	// cache is nil with --no-cache.
-	cache  *ai.Cache
-	npm    ai.PackageChecker
+	cache  *Cache
+	npm    PackageChecker
 	stderr io.Writer
 	// mu keeps the dry-run output of parallel targets apart.
 	mu sync.Mutex
 }
 
-// npmRegistry answers the npm lookups of validation; tests replace it to
-// stay off the network.
-var npmRegistry ai.PackageChecker = ai.DefaultRegistry
-
-// newAIJudge loads the AI settings. Without usable settings it warns with
+// NewJudge loads the AI settings. Without usable settings it warns with
 // the setup instructions and returns nil, so that only the rules judge;
-// a dry run needs no provider and goes on with the default budget.
-func newAIJudge(cats rules.Categories, dryRun, noCache bool, stderr io.Writer) *aiJudge {
-	a := &aiJudge{categories: slices.Sorted(maps.Keys(cats)), categorySet: map[string]bool{}, dryRun: dryRun, npm: npmRegistry, stderr: stderr}
+// a dry run needs no provider and goes on with the default budget. npm
+// answers the package lookups of validation.
+func NewJudge(cats rules.Categories, dryRun, noCache bool, npm PackageChecker, stderr io.Writer) *Judge {
+	a := &Judge{categories: slices.Sorted(maps.Keys(cats)), categorySet: map[string]bool{}, dryRun: dryRun, npm: npm, stderr: stderr}
 	for c := range cats {
 		a.categorySet[c] = true
 	}
 	s, err := config.LoadAI()
 	if err == nil && !dryRun {
-		a.provider, err = ai.NewProvider(s)
+		a.provider, err = NewProvider(s)
 	}
 	if err != nil {
 		if !errors.Is(err, config.ErrAINotConfigured) {
@@ -65,18 +61,18 @@ func newAIJudge(cats rules.Categories, dryRun, noCache bool, stderr io.Writer) *
 	}
 	a.settings = s
 	if !noCache {
-		c := ai.DefaultCache()
+		c := DefaultCache()
 		c.Scope = s.Provider + " " + s.BaseURL
 		a.cache = &c
 	}
 	return a
 }
 
-// apply runs the AI step for one target on the judgment j of ev: it adds
+// Apply runs the AI step for one target on the judgment j of ev: it adds
 // the accepted claims to j and records the evidence left unexplained. It
 // returns the warnings and, when an LLM was asked, what the call cost. A
 // failure only warns; the rules' judgment stands.
-func (a *aiJudge) apply(ctx context.Context, input string, j *detect.Judgment, ev []evidence.Evidence) ([]string, *report.AI) {
+func (a *Judge) Apply(ctx context.Context, input string, j *detect.Judgment, ev []evidence.Evidence) ([]string, *report.AI) {
 	known := knownOf(j)
 	sel := a.selectFor(known, j, ev)
 	if a.dryRun {
@@ -91,15 +87,15 @@ func (a *aiJudge) apply(ctx context.Context, input string, j *detect.Judgment, e
 	return warnings, info
 }
 
-func knownOf(j *detect.Judgment) []ai.Known {
-	var known []ai.Known
+func knownOf(j *detect.Judgment) []Known {
+	var known []Known
 	for _, d := range j.Technologies {
-		known = append(known, ai.Known{ID: d.ID, Name: d.Name})
+		known = append(known, Known{ID: d.ID, Name: d.Name})
 	}
 	return known
 }
 
-func names(known []ai.Known) []string {
+func names(known []Known) []string {
 	var out []string
 	for _, k := range known {
 		out = append(out, k.Name)
@@ -109,28 +105,28 @@ func names(known []ai.Known) []string {
 
 // selectFor selects the unexplained evidence of j to send, leaving room in
 // the budget for the rest of the prompt.
-func (a *aiJudge) selectFor(known []ai.Known, j *detect.Judgment, ev []evidence.Evidence) *ai.Selected {
-	return ai.Select(j.Unexplained, ev, a.settings.MaxInputTokens-ai.PromptTokens(names(known), a.categories))
+func (a *Judge) selectFor(known []Known, j *detect.Judgment, ev []evidence.Evidence) *Selected {
+	return Select(j.Unexplained, ev, a.settings.MaxInputTokens-PromptTokens(names(known), a.categories))
 }
 
 // identify asks the LLM about the selected evidence (spec §8.2 steps 1 to
 // 4) and returns the claims that passed validation. info is what the call
 // cost; it reports no tokens when nothing was left to send. err is a call
 // or answer that failed.
-func (a *aiJudge) identify(ctx context.Context, known []ai.Known, sel *ai.Selected) (claims []ai.Claim, warnings []string, info *report.AI, err error) {
-	info = &report.AI{Model: a.settings.Model, PromptVersion: ai.PromptVersion}
+func (a *Judge) identify(ctx context.Context, known []Known, sel *Selected) (claims []Claim, warnings []string, info *report.AI, err error) {
+	info = &report.AI{Model: a.settings.Model, PromptVersion: PromptVersion}
 	if len(sel.Items) == 0 {
 		return nil, nil, info, nil
 	}
 	if sel.Dropped > 0 {
 		warnings = append(warnings, fmt.Sprintf("AI: %d evidence items left out by the input limit", sel.Dropped))
 	}
-	resp, cached, err := a.complete(ctx, ai.BuildRequest(a.settings.Model, sel, names(known), a.categories))
+	resp, cached, err := a.complete(ctx, BuildRequest(a.settings.Model, sel, names(known), a.categories))
 	info.InputTokens, info.OutputTokens, info.Cached = resp.InputTokens, resp.OutputTokens, cached
 	if err != nil {
 		return nil, warnings, info, err
 	}
-	claims, discarded, err := ai.Validate(ctx, resp.JSON, sel, a.categorySet, known, a.npm)
+	claims, discarded, err := Validate(ctx, resp.JSON, sel, a.categorySet, known, a.npm)
 	if err != nil {
 		return nil, warnings, info, err
 	}
@@ -140,15 +136,50 @@ func (a *aiJudge) identify(ctx context.Context, known []ai.Known, sel *ai.Select
 	return claims, warnings, info, nil
 }
 
+// Identify asks the LLM about the evidence the rules left unexplained in
+// j, without changing j, for rules propose. sel is what was sent.
+func (a *Judge) Identify(ctx context.Context, j *detect.Judgment, ev []evidence.Evidence) (claims []Claim, sel *Selected, warnings []string, err error) {
+	known := knownOf(j)
+	sel = a.selectFor(known, j, ev)
+	claims, warnings, _, err = a.identify(ctx, known, sel)
+	return claims, sel, warnings, err
+}
+
+// Propose has the LLM write a rule for claim c and checks it (spec §8.7):
+// its categories must be known, exists must not know its id, and it must
+// pass CheckProposal against ev and the negative bundles.
+func (a *Judge) Propose(ctx context.Context, c Claim, sel *Selected, ev []evidence.Evidence, negatives map[string][]evidence.Evidence, exists func(id string) bool) (*rules.Rule, error) {
+	resp, err := Complete(ctx, a.provider, BuildProposeRequest(a.settings.Model, c, sel, a.categories))
+	if err != nil {
+		return nil, err
+	}
+	r, err := ProposalRule(resp.JSON)
+	if err != nil {
+		return nil, err
+	}
+	for _, cat := range r.Categories {
+		if !a.categorySet[cat] {
+			return nil, fmt.Errorf("unknown category %q", cat)
+		}
+	}
+	if exists(r.ID) {
+		return nil, fmt.Errorf("a rule %q already exists", r.ID)
+	}
+	if err := CheckProposal(r, ev, negatives); err != nil {
+		return nil, err
+	}
+	return r, nil
+}
+
 // complete answers req from the cache when it can, otherwise from the
 // provider, caching the answer.
-func (a *aiJudge) complete(ctx context.Context, req ai.Request) (resp ai.Response, cached bool, err error) {
+func (a *Judge) complete(ctx context.Context, req Request) (resp Response, cached bool, err error) {
 	if a.cache != nil {
 		if resp, ok := a.cache.Get(req); ok {
 			return resp, true, nil
 		}
 	}
-	resp, err = ai.Complete(ctx, a.provider, req)
+	resp, err = Complete(ctx, a.provider, req)
 	if err == nil && a.cache != nil {
 		a.cache.Put(req, resp)
 	}
@@ -159,7 +190,7 @@ func (a *aiJudge) complete(ctx context.Context, req ai.Request) (resp ai.Respons
 // claim for a technology the rules detected joins its combination, any
 // other becomes a detection with source ai. The unexplained evidence is
 // then what neither the rules nor AI cite.
-func mergeClaims(j *detect.Judgment, ev []evidence.Evidence, claims []ai.Claim) {
+func mergeClaims(j *detect.Judgment, ev []evidence.Evidence, claims []Claim) {
 	scope := map[string]evidence.Scope{}
 	for _, x := range ev {
 		scope[x.ID] = x.Scope
@@ -192,7 +223,7 @@ func mergeClaims(j *detect.Judgment, ev []evidence.Evidence, claims []ai.Claim) 
 	j.Unexplain(ev)
 }
 
-func (a *aiJudge) printDryRun(input string, sel *ai.Selected) {
+func (a *Judge) printDryRun(input string, sel *Selected) {
 	var b strings.Builder
 	fmt.Fprintf(&b, "--ai --dry-run: %s: %d evidence items, about %d input tokens", report.Safe(input), len(sel.Items), sel.Tokens)
 	if sel.Dropped > 0 {

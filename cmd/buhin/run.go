@@ -14,12 +14,17 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kechol/buhin/internal/ai"
 	"github.com/kechol/buhin/internal/collect"
 	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/evidence"
 	"github.com/kechol/buhin/internal/report"
 	"golang.org/x/net/html"
 )
+
+// npmRegistry answers the npm lookups of AI validation; tests replace it
+// to stay off the network.
+var npmRegistry ai.PackageChecker = ai.DefaultRegistry
 
 // hostResolver resolves the host names scan connects to; nil is the
 // system resolver. Golden-site generation replaces it to stay off the
@@ -47,9 +52,9 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	}, s.err)
 	defer sc.close()
 	co := o.collectOptions(s.err)
-	var aj *aiJudge
+	var aj *ai.Judge
 	if o.ai {
-		aj = newAIJudge(rs.categories, o.dryRun, o.noCache, s.err)
+		aj = ai.NewJudge(rs.categories, o.dryRun, o.noCache, npmRegistry, s.err)
 	}
 	saveDirs := o.saveDirs(targets)
 	results := make([]*report.Result, len(targets))
@@ -147,7 +152,7 @@ func (o *scanOptions) collectOptions(stderr io.Writer) collectOptions {
 
 // scanOne produces the result of one target: a bundle directory is judged
 // again, anything else is collected first.
-func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, sc *scanner, co collectOptions, aj *aiJudge, stderr io.Writer) *report.Result {
+func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, sc *scanner, co collectOptions, aj *ai.Judge, stderr io.Writer) *report.Result {
 	start := time.Now()
 	rs := sc.rules
 	var b *evidence.Bundle
@@ -223,7 +228,7 @@ func bundle(input string, start time.Time, c *collect.Collection, o collectOptio
 // judgeBundle judges a bundle with the rules and, when aj is not nil, the
 // AI step (spec §7). The result's flags are the bundle's collection flags
 // (render, active), with ai when AI judged it this time.
-func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra []string, aj *aiJudge) *report.Result {
+func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra []string, aj *ai.Judge) *report.Result {
 	m := b.Manifest
 	ev, j, dw := ruleJudgment(b, rs)
 	warnings := slices.Concat(m.Warnings, extra, dw)
@@ -231,7 +236,7 @@ func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra
 	var info *report.AI
 	if aj != nil {
 		var aw []string
-		aw, info = aj.apply(ctx, m.Input, j, ev)
+		aw, info = aj.Apply(ctx, m.Input, j, ev)
 		warnings = append(warnings, aw...)
 	}
 	if info != nil {
