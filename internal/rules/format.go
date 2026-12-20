@@ -117,7 +117,9 @@ func FormatFile(file string, data []byte) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-func nodeComments(n *yaml.Node) [3]string { return [3]string{n.HeadComment, n.LineComment, n.FootComment} }
+func nodeComments(n *yaml.Node) [3]string {
+	return [3]string{n.HeadComment, n.LineComment, n.FootComment}
+}
 
 func setComments(n *yaml.Node, c [3]string) {
 	n.HeadComment, n.LineComment, n.FootComment = c[0], c[1], c[2]
