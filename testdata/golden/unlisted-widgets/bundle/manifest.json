@@ -1,0 +1,15 @@
+{
+  "schema": "buhin.bundle/v1",
+  "input": "http://127.0.0.1:55618/",
+  "target": "http://127.0.0.1:55618/",
+  "final_url": "http://127.0.0.1:55618/",
+  "scanned_at": "2026-12-20T19:29:24Z",
+  "flags": [],
+  "version": "dev",
+  "status": "ok",
+  "status_code": 200,
+  "warnings": [
+    "asset https://widget.chat.example/v2/loader.js: Get \"https://widget.chat.example/v2/loader.js\": network disabled for golden sites"
+  ],
+  "html": "a6975578e335c87f916f116736184d6a646a79456d53b83c3e977aef9f5b3a97"
+}

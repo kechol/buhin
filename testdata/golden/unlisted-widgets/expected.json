@@ -1,0 +1,51 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/unlisted-widgets/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T19:29:24Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:55618/",
+  "technologies": [
+    {
+      "categories": [
+        "web-servers",
+        "reverse-proxies"
+      ],
+      "confidence": 0.7,
+      "cpe": "cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e10",
+          "in": "http.header",
+          "name": "server",
+          "rule": "nginx#headers-0",
+          "value": "nginx"
+        }
+      ],
+      "id": "nginx",
+      "name": "Nginx",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e6",
+      "in": "html.script.src",
+      "value": "https://widget.chat.example/v2/loader.js"
+    },
+    {
+      "id": "e11",
+      "in": "http.header",
+      "name": "x-served-by",
+      "value": "quillcache-edge-nrt4"
+    }
+  ],
+  "warnings": [
+    "asset https://widget.chat.example/v2/loader.js: Get \"https://widget.chat.example/v2/loader.js\": network disabled for golden sites"
+  ]
+}

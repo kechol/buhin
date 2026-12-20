@@ -1,0 +1,18 @@
+{
+  "description": "Recorded LLM answers for the unlisted-widgets golden bundle: the identification of its unexplained evidence and one rule proposal per technology",
+  "identify": {
+    "detections": [
+      {"name": "ExampleChat", "category": "live-chat", "version": null, "certainty": "medium", "evidence_ids": ["e6"], "reasoning": "The loader script of the ExampleChat widget, served from its own domain."},
+      {"name": "QuillCache", "category": "cdn", "version": null, "certainty": "medium", "evidence_ids": ["e11"], "reasoning": "x-served-by names a QuillCache edge node."}
+    ],
+    "unknown": []
+  },
+  "propose": {
+    "ExampleChat": {"id": "examplechat", "name": "ExampleChat", "categories": ["live-chat"], "signals": [
+      {"in": "html.script.src", "name": null, "path": null, "operator": "contains", "value": "widget.chat.example/", "version": null}
+    ]},
+    "QuillCache": {"id": "quillcache", "name": "QuillCache", "categories": ["cdn"], "signals": [
+      {"in": "http.header", "name": "x-served-by", "path": null, "operator": "prefix", "value": "quillcache-", "version": null}
+    ]}
+  }
+}

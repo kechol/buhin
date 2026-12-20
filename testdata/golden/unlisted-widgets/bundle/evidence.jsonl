@@ -1,0 +1,8 @@
+{"id":"e1","in":"html.raw","name":null,"path":null,"select":null,"value":"<!doctype html><html><head><meta charset=\"utf-8\"><title>Sample Support</title>\n<script async src=\"https://widget.chat.example/v2/loader.js\" data-account=\"sample\"></script>\n</head><body><h1>Support</h1><p>Ask us anything.</p></body></html>\n","url":"http://127.0.0.1:55618/","scope":"first-party","mode":"passive"}
+{"id":"e2","in":"html.script.src","name":null,"path":null,"select":null,"value":"https://widget.chat.example/v2/loader.js","url":"http://127.0.0.1:55618/","scope":"third-party","mode":"passive"}
+{"id":"e3","in":"html.text","name":null,"path":null,"select":null,"value":"Sample Support Support Ask us anything.","url":"http://127.0.0.1:55618/","scope":"first-party","mode":"passive"}
+{"id":"e4","in":"http.header","name":"content-length","path":null,"select":null,"value":"239","url":"http://127.0.0.1:55618/","scope":"first-party","mode":"passive"}
+{"id":"e5","in":"http.header","name":"content-type","path":null,"select":null,"value":"text/html; charset=utf-8","url":"http://127.0.0.1:55618/","scope":"first-party","mode":"passive"}
+{"id":"e6","in":"http.header","name":"server","path":null,"select":null,"value":"nginx","url":"http://127.0.0.1:55618/","scope":"first-party","mode":"passive"}
+{"id":"e7","in":"http.header","name":"x-served-by","path":null,"select":null,"value":"quillcache-edge-nrt4","url":"http://127.0.0.1:55618/","scope":"first-party","mode":"passive"}
+{"id":"e8","in":"page.url","name":null,"path":null,"select":null,"value":"http://127.0.0.1:55618/","url":"http://127.0.0.1:55618/","scope":"first-party","mode":"passive"}

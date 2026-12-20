@@ -1,0 +1,10 @@
+{
+  "description": "Page using two fictional services no rule knows: the ExampleChat widget and the QuillCache edge cache; the evaluation set for --ai and rule proposals",
+  "headers": {
+    "/": {
+      "Server": "nginx",
+      "X-Served-By": "quillcache-edge-nrt4"
+    }
+  },
+  "status": {}
+}
