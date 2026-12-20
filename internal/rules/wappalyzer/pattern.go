@@ -128,7 +128,7 @@ func expandTernary(expr, version string) ([]branch, bool, error) {
 			return nil, true, err
 		}
 		if forced != nil {
-			out = append(out, branch{b.suffix, forced.String(), versionTemplate(b.version)})
+			out = append(out, branch{b.suffix, forced.String(), versionTemplate(renumber(forced, b.version))})
 		}
 	}
 	if len(out) == 0 {
@@ -138,6 +138,30 @@ func expandTernary(expr, version string) ([]branch, bool, error) {
 		out[0].suffix = ""
 	}
 	return out, true, nil
+}
+
+// renumber rewrites the \N references of version for re, whose groups
+// String() numbers again in order once force removed some; a reference to
+// a removed group becomes empty.
+func renumber(re *syntax.Regexp, version string) string {
+	number := map[int]int{}
+	var walk func(*syntax.Regexp)
+	walk = func(r *syntax.Regexp) {
+		if r.Op == syntax.OpCapture {
+			number[r.Cap] = len(number) + 1
+		}
+		for _, s := range r.Sub {
+			walk(s)
+		}
+	}
+	walk(re)
+	return backref.ReplaceAllStringFunc(version, func(ref string) string {
+		old, _ := strconv.Atoi(ref[1:])
+		if n, ok := number[old]; ok {
+			return `\` + strconv.Itoa(n)
+		}
+		return ""
+	})
 }
 
 func hasCapture(re *syntax.Regexp, group int) bool {

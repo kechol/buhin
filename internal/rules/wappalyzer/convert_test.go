@@ -5,6 +5,7 @@ package wappalyzer
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -173,3 +174,23 @@ func describe(s rules.Signal) string {
 }
 
 func strconvF(f float64) string { return strconv.FormatFloat(f, 'f', 2, 64) }
+
+func TestExpandTernaryRenumbersGroups(t *testing.T) {
+	got, ok, err := expandTernary(`v(\d+)|(\d+\.\d+)`, `\1?\1:\2`)
+	if !ok || err != nil || len(got) != 2 {
+		t.Fatalf("%v %v %v", got, ok, err)
+	}
+	for _, c := range []struct {
+		b        branch
+		in, want string
+	}{
+		{got[0], "v14", "14"},
+		{got[1], "2.5", "2.5"},
+	} {
+		re := regexp.MustCompile(c.b.expr)
+		m := re.FindStringSubmatchIndex(c.in)
+		if v := string(re.ExpandString(nil, c.b.version, c.in, m)); v != c.want {
+			t.Errorf("%s %q version %q on %q = %q, want %q", c.b.suffix, c.b.expr, c.b.version, c.in, v, c.want)
+		}
+	}
+}
