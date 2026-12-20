@@ -5,7 +5,7 @@
 package main
 
 import (
-	"fmt"
+	"io"
 	"os"
 )
 
@@ -13,10 +13,12 @@ import (
 var version = "dev"
 
 func main() {
-	if len(os.Args) == 2 && os.Args[1] == "version" {
-		fmt.Printf("buhin %s\n", version)
-		return
-	}
-	fmt.Fprintln(os.Stderr, "usage: buhin version")
-	os.Exit(2)
+	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
+}
+
+// run executes the command line and returns the exit code (spec §2.1).
+func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	root := newRootCmd(stdin, stdout, stderr)
+	root.SetArgs(routeArgs(root, args))
+	return exitCode(root.Execute(), stderr)
 }
