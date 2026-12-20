@@ -159,7 +159,6 @@ type Fetcher struct {
 	headers [][2]string // -H as name, value
 	client  *http.Client
 	proxy   func(*http.Request) (*url.URL, error)
-	proxies sync.Map // host:port of proxies in use -> true
 	hosts   sync.Map // host -> *hostLimit
 }
 
@@ -191,46 +190,47 @@ func NewFetcher(o HTTPOptions) *Fetcher {
 		f.headers = append(f.headers, [2]string{strings.TrimSpace(name), strings.TrimSpace(value)})
 	}
 	dialer := &net.Dialer{Timeout: 10 * time.Second}
-	tr := &http.Transport{
-		Proxy: func(req *http.Request) (*url.URL, error) {
-			p, err := o.Proxy(req)
-			if p != nil {
-				f.proxies.Store(hostPort(p), true)
-			}
-			return p, err
-		},
+	base := http.Transport{
 		DisableCompression:  true,
 		MaxConnsPerHost:     o.MaxConnsPerHost,
 		IdleConnTimeout:     30 * time.Second,
 		TLSHandshakeTimeout: 10 * time.Second,
-		DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
-			// The proxy is infrastructure the user chose, usually on a
-			// private address; the destination behind it is checked in
-			// checkURL.
-			if _, ok := f.proxies.Load(addr); ok {
-				return dialer.DialContext(ctx, network, addr)
-			}
-			allowed, err := f.resolve(ctx, addr)
-			if err != nil {
-				return nil, err
-			}
-			var errs []error
-			for _, ap := range allowed {
-				c, err := dialer.DialContext(ctx, network, ap.String())
-				if err == nil {
-					return c, nil
-				}
-				errs = append(errs, err)
-			}
-			return nil, errors.Join(errs...)
-		},
 	}
 	if o.Insecure {
-		tr.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
+		base.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
 	}
+	// Direct requests refuse denied destinations when dialling.
+	direct := base.Clone()
+	direct.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
+		allowed, err := f.resolve(ctx, addr)
+		if err != nil {
+			return nil, err
+		}
+		var errs []error
+		for _, ap := range allowed {
+			c, err := dialer.DialContext(ctx, network, ap.String())
+			if err == nil {
+				return c, nil
+			}
+			errs = append(errs, err)
+		}
+		return nil, errors.Join(errs...)
+	}
+	// Proxied requests dial only the proxy, infrastructure the user chose
+	// and usually on a private address; the destination behind it is
+	// checked in checkURL.
+	proxied := base.Clone()
+	proxied.Proxy = func(req *http.Request) (*url.URL, error) {
+		p, err := o.Proxy(req)
+		if err == nil && p == nil {
+			err = errors.New("no proxy for a proxied request")
+		}
+		return p, err
+	}
+	proxied.DialContext = dialer.DialContext
 	jar, _ := cookiejar.New(&cookiejar.Options{PublicSuffixList: publicsuffix.List})
-	f.proxy = tr.Proxy
-	f.client = &http.Client{Transport: limited{f, tr}, Jar: jar}
+	f.proxy = o.Proxy
+	f.client = &http.Client{Transport: limited{f, direct, proxied}, Jar: jar}
 	return f
 }
 
@@ -282,23 +282,18 @@ func (f *Fetcher) resolve(ctx context.Context, hostport string) ([]netip.AddrPor
 	return nil, fmt.Errorf("%w: %s resolves only to private, loopback or link-local addresses (use --allow-private)", ErrRefused, host)
 }
 
-// checkURL refuses non-HTTP schemes. Destinations are refused when the
-// connection is dialled, except where the dialler cannot see them: behind
-// a proxy, and on a proxy's own address, which the dialler lets through.
-// Those are resolved and checked here.
+// checkURL refuses non-HTTP schemes. Direct requests have their
+// destination refused when dialled; a proxied request dials the proxy, so
+// its destination is resolved and checked here.
 func (f *Fetcher) checkURL(req *http.Request) error {
 	u := req.URL
 	if u.Scheme != "http" && u.Scheme != "https" {
 		return fmt.Errorf("%w: scheme %q", ErrRefused, u.Scheme)
 	}
-	p, err := f.proxy(req)
-	if err != nil {
+	if p, err := f.proxy(req); err != nil || p == nil {
 		return err
 	}
-	if _, proxyAddr := f.proxies.Load(hostPort(u)); p == nil && !proxyAddr {
-		return nil
-	}
-	_, err = f.resolve(req.Context(), hostPort(u))
+	_, err := f.resolve(req.Context(), hostPort(u))
 	return err
 }
 
@@ -311,19 +306,27 @@ func hostPort(u *url.URL) string {
 	return net.JoinHostPort(u.Hostname(), port)
 }
 
-// limited applies the per-host limits (wait) to every request, redirect
-// hops included, holding the connection slot until the body is closed.
+// limited sends each request, redirect hops included, through the direct
+// or the proxied transport, applying the per-host limits (wait) and holding
+// the connection slot until the body is closed.
 type limited struct {
-	f    *Fetcher
-	next http.RoundTripper
+	f       *Fetcher
+	direct  http.RoundTripper
+	proxied http.RoundTripper
 }
 
 func (l limited) RoundTrip(req *http.Request) (*http.Response, error) {
+	next := l.direct
+	if p, err := l.f.proxy(req); err != nil {
+		return nil, err
+	} else if p != nil {
+		next = l.proxied
+	}
 	release, err := l.f.wait(req.Context(), req.URL.Host)
 	if err != nil {
 		return nil, err
 	}
-	resp, err := l.next.RoundTrip(req)
+	resp, err := next.RoundTrip(req)
 	if err != nil {
 		release()
 		return nil, err
