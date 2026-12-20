@@ -77,4 +77,7 @@ const (
 
 	// §8.7 rule proposals.
 	ProposeMinLiteral = 6
+
+	// §9.1 evidence values in results are cut to this many characters.
+	OutputValueMaxChars = 200
 )

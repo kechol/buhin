@@ -815,6 +815,7 @@ Defined by `schema/result.v1.schema.json`. One target per line.
 | `ai` | object | Only when `--ai` was used |
 
 - `technologies` is sorted by confidence in descending order, then by `name` in ascending order.
+- Evidence values in a result are cut to 200 (initial value) characters, ending in `…`; the bundle keeps the full value. Implied technologies cite `{"rule": "implied-by:<technology-id>"}` without an evidence ID.
 - For the same input (same bundle, same rules), the output must be byte-for-byte identical except for `scanned_at` (without `--ai`).
 
 ### 9.2 text
@@ -833,7 +834,8 @@ live-chat
 ● confirmed  ◐ likely  ○ possible    unexplained evidence: 2 (show with -v)
 ```
 
-- Group by category and attach the one or two highest-weight pieces of evidence to each detection.
+- Group by each technology's first category; groups are ordered by their highest confidence. Attach the one or two highest-weight pieces of evidence with different selectors to each detection, and the count of the rest.
+- The header shows the HTTP status code (or `blocked` / `error`), the depth flags used and the elapsed time.
 - Use colors only on a terminal, and respect `NO_COLOR`.
 - With several targets, separate targets with a blank line.
 

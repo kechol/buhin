@@ -23,8 +23,9 @@ const (
 // Ref is one piece of evidence cited by a detection. Rule is
 // "technology#signal", or "implied-by:<technology>" with no evidence ID.
 type Ref struct {
-	ID   string
-	Rule string
+	ID     string
+	Rule   string
+	Weight float64
 }
 
 // Detection is one technology reported for a target.
@@ -155,8 +156,9 @@ func (e *Engine) detection(rm RuleMatch, byID map[string]*evidence.Evidence) *De
 	d.Confidence = e.combine(rm.Hits)
 	bestWeight := -1.0
 	for _, h := range rm.Hits {
+		w := e.hitWeight(h)
 		for _, id := range h.Evidence {
-			d.Refs = append(d.Refs, Ref{ID: id, Rule: r.ID + "#" + h.Signal})
+			d.Refs = append(d.Refs, Ref{ID: id, Rule: r.ID + "#" + h.Signal, Weight: w})
 			if x := byID[id]; x != nil && x.Scope == evidence.FirstParty {
 				d.Scope = evidence.FirstParty
 			}
@@ -164,7 +166,6 @@ func (e *Engine) detection(rm RuleMatch, byID map[string]*evidence.Evidence) *De
 		if h.Version == "" {
 			continue
 		}
-		w := e.hitWeight(h)
 		if h.VersionWeight != nil {
 			w = *h.VersionWeight
 		}

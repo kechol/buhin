@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:buhin:schema:result.v1",
+  "title": "buhin scan result (buhin/v1)",
+  "description": "The JSON output of one target (docs/spec.md §9.1).",
+  "type": "object",
+  "required": ["schema", "input", "target", "status", "scanned_at", "flags", "rules", "technologies", "identifiers", "suppressed", "unexplained", "warnings"],
+  "properties": {
+    "schema": { "const": "buhin/v1" },
+    "input": { "type": "string" },
+    "target": { "type": "string" },
+    "status": { "enum": ["ok", "blocked", "error"] },
+    "error": { "type": "string" },
+    "scanned_at": { "type": "string", "format": "date-time" },
+    "flags": { "type": "array", "items": { "enum": ["render", "active", "ai"] }, "uniqueItems": true },
+    "rules": { "type": "string" },
+    "technologies": { "type": "array", "items": { "$ref": "#/$defs/technology", "unevaluatedProperties": false } },
+    "identifiers": { "type": "array", "items": { "$ref": "#/$defs/identifier" } },
+    "suppressed": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/technology" }],
+        "required": ["reason"],
+        "unevaluatedProperties": false
+      }
+    },
+    "unexplained": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "ai": {
+      "type": "object",
+      "required": ["model", "prompt_version", "input_tokens", "output_tokens"],
+      "properties": {
+        "model": { "type": "string" },
+        "prompt_version": { "type": "integer" },
+        "input_tokens": { "type": "integer" },
+        "output_tokens": { "type": "integer" },
+        "cached": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "if": { "properties": { "status": { "const": "error" } } },
+  "then": { "required": ["error"] },
+  "$defs": {
+    "technology": {
+      "type": "object",
+      "required": ["id", "name", "categories", "version", "confidence", "source", "scope", "evidence"],
+      "properties": {
+        "id": { "type": ["string", "null"] },
+        "name": { "type": "string" },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "version": { "type": ["string", "null"] },
+        "cpe": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "source": { "enum": ["rule", "implied", "ai"] },
+        "scope": { "enum": ["first-party", "third-party"] },
+        "reason": { "type": "string" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+      },
+      "if": { "properties": { "source": { "const": "ai" } } },
+      "then": { "required": ["reason"] }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^e[0-9]+$" },
+        "rule": { "type": "string" },
+        "in": { "type": "string" },
+        "name": { "type": "string" },
+        "path": { "type": "string" },
+        "select": { "type": "string" },
+        "attr": { "type": "string" },
+        "value": { "type": "string" },
+        "url": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "identifier": {
+      "type": "object",
+      "required": ["type", "value", "evidence"],
+      "properties": {
+        "type": { "type": "string" },
+        "value": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

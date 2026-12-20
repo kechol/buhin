@@ -10,3 +10,8 @@ import _ "embed"
 //
 //go:embed rule.v1.schema.json
 var RuleV1 []byte
+
+// ResultV1 is result.v1.schema.json.
+//
+//go:embed result.v1.schema.json
+var ResultV1 []byte
