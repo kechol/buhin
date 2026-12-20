@@ -6,6 +6,8 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
+
+	"github.com/kechol/buhin/internal/scan"
 )
 
 func newDiffCmd(s *streams) *cobra.Command {
@@ -63,7 +65,7 @@ func newVersionCmd(s *streams) *cobra.Command {
 			if _, err := fmt.Fprintf(s.out, "buhin %s\n", version); err != nil {
 				return err
 			}
-			p, source, _, err := loadPack()
+			p, source, _, err := scan.LoadPack()
 			if err != nil {
 				return err
 			}

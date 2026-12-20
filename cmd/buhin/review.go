@@ -28,7 +28,7 @@ func newRulesReviewCmd(s *streams) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			r := &reviewer{in: bufio.NewReader(s.in), out: s.out, cats: rs.categories, edit: runEditor}
+			r := &reviewer{in: bufio.NewReader(s.in), out: s.out, cats: rs.Categories, edit: runEditor}
 			return r.run(isTerminal(s.in) && isTerminal(s.out))
 		},
 	}

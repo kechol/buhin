@@ -96,7 +96,7 @@ func TestEvalUnlistedTechnologies(t *testing.T) {
 		t.Fatal(err)
 	}
 	var review strings.Builder
-	rv := &reviewer{in: bufio.NewReader(strings.NewReader(strings.Repeat("a\n", n))), out: &review, cats: rs.categories}
+	rv := &reviewer{in: bufio.NewReader(strings.NewReader(strings.Repeat("a\n", n))), out: &review, cats: rs.Categories}
 	if err := rv.run(true); err != nil || strings.Count(review.String(), "approved: ") != n {
 		t.Fatalf("review: %v\n%s", err, review.String())
 	}

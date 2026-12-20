@@ -19,8 +19,13 @@ import (
 	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/evidence"
 	"github.com/kechol/buhin/internal/report"
+	"github.com/kechol/buhin/internal/scan"
 	"golang.org/x/net/html"
 )
+
+// loadRules loads the rules a scan judges with. It is a variable so tests
+// can supply rules.
+var loadRules = scan.LoadRules
 
 // npmRegistry answers the npm lookups of AI validation; tests replace it
 // to stay off the network.
@@ -43,7 +48,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	if err != nil {
 		return err
 	}
-	for _, w := range rs.warnings {
+	for _, w := range rs.Warnings {
 		fmt.Fprintf(s.err, "warning: %s\n", w)
 	}
 	sc := newScanner(rs, collect.HTTPOptions{
@@ -54,7 +59,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	co := o.collectOptions(s.err)
 	var aj *ai.Judge
 	if o.ai {
-		aj = ai.NewJudge(rs.categories, o.dryRun, o.noCache, npmRegistry, s.err)
+		aj = ai.NewJudge(rs.Categories, o.dryRun, o.noCache, npmRegistry, s.err)
 	}
 	saveDirs := o.saveDirs(targets)
 	results := make([]*report.Result, len(targets))
@@ -99,20 +104,20 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 // scanner runs the pipeline of one target (spec §3): it collects an
 // input into a bundle, and judgeBundle judges a bundle into a result.
 type scanner struct {
-	rules           *loadedRules
+	rules           *scan.Rules
 	plain, rendered collect.Options
 	closeBrowser    func()
 }
 
 // newScanner prepares collection without and with a browser for
 // --render. The browser starts when first used; close stops it.
-func newScanner(rs *loadedRules, hopts collect.HTTPOptions, notices io.Writer) *scanner {
+func newScanner(rs *scan.Rules, hopts collect.HTTPOptions, notices io.Writer) *scanner {
 	dnsClient, dnsErr := collect.SystemDNS()
 	fetcher := collect.NewFetcher(hopts)
 	plain := collect.Options{Fetcher: fetcher, DNS: dnsClient, DNSError: dnsErr}
 	browser := collect.NewBrowser(fetcher, notices)
 	rendered := plain
-	rendered.Browser, rendered.Globals, rendered.DOMQueries = browser, rs.engine.GlobalPaths(), rs.engine.DOMQueries()
+	rendered.Browser, rendered.Globals, rendered.DOMQueries = browser, rs.Engine.GlobalPaths(), rs.Engine.DOMQueries()
 	return &scanner{rules: rs, plain: plain, rendered: rendered, closeBrowser: browser.Close}
 }
 
@@ -228,7 +233,7 @@ func bundle(input string, start time.Time, c *collect.Collection, o collectOptio
 // judgeBundle judges a bundle with the rules and, when aj is not nil, the
 // AI step (spec §7). The result's flags are the bundle's collection flags
 // (render, active), with ai when AI judged it this time.
-func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra []string, aj *ai.Judge) *report.Result {
+func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *scan.Rules, extra []string, aj *ai.Judge) *report.Result {
 	m := b.Manifest
 	ev, j, dw := ruleJudgment(b, rs)
 	warnings := slices.Concat(m.Warnings, extra, dw)
@@ -244,7 +249,7 @@ func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra
 	}
 	r := report.New(report.Meta{
 		Input: m.Input, Target: m.Target, Status: m.Status, Error: m.Error,
-		ScannedAt: m.ScannedAt, Flags: flags, Rules: rs.version, StatusCode: m.StatusCode,
+		ScannedAt: m.ScannedAt, Flags: flags, Rules: rs.Version, StatusCode: m.StatusCode,
 	}, j, ev, warnings)
 	r.AI = info
 	return r
@@ -252,34 +257,34 @@ func judgeBundle(ctx context.Context, b *evidence.Bundle, rs *loadedRules, extra
 
 // ruleJudgment judges a bundle's evidence with the rules alone (spec §7.1
 // without AI), in the modes the bundle was collected with.
-func ruleJudgment(b *evidence.Bundle, rs *loadedRules) ([]evidence.Evidence, *detect.Judgment, []string) {
+func ruleJudgment(b *evidence.Bundle, rs *scan.Rules) ([]evidence.Evidence, *detect.Judgment, []string) {
 	ev, warnings := bundleEvidence(b, rs)
 	ev = evidence.Finalize(ev, nil)
 	modes := map[evidence.Mode]bool{evidence.Passive: true, evidence.Assets: true}
 	for _, f := range b.Manifest.Flags {
 		modes[evidence.Mode(f)] = true
 	}
-	j := rs.engine.Judge(ev, modes)
+	j := rs.Engine.Judge(ev, modes)
 	j.Unexplain(ev)
 	return ev, j, warnings
 }
 
 // bundleEvidence is the evidence of a bundle together with html.dom
 // evaluated against its stored HTML and rendered DOM (spec §5.2).
-func bundleEvidence(b *evidence.Bundle, rs *loadedRules) ([]evidence.Evidence, []string) {
+func bundleEvidence(b *evidence.Bundle, rs *scan.Rules) ([]evidence.Evidence, []string) {
 	dom, warnings := domEvidence(b.HTML, b.RenderedHTML, cmp.Or(b.Manifest.FinalURL, b.Manifest.Target), rs)
 	return slices.Concat(b.Evidence, dom), warnings
 }
 
 // domEvidence evaluates html.dom against the fetched HTML (mode passive)
 // and the rendered DOM (mode render) of the page at pageURL.
-func domEvidence(fetched, rendered, pageURL string, rs *loadedRules) (ev []evidence.Evidence, warnings []string) {
+func domEvidence(fetched, rendered, pageURL string, rs *scan.Rules) (ev []evidence.Evidence, warnings []string) {
 	add := func(src string, mode evidence.Mode) {
 		if src == "" {
 			return
 		}
 		if doc, err := html.Parse(strings.NewReader(src)); err == nil {
-			dom, w := collect.DOMEvidence(doc, rs.engine.DOMQueries(), pageURL, evidence.FirstParty, mode)
+			dom, w := collect.DOMEvidence(doc, rs.Engine.DOMQueries(), pageURL, evidence.FirstParty, mode)
 			ev = append(ev, dom...)
 			warnings = append(warnings, w...)
 		}
@@ -291,12 +296,12 @@ func domEvidence(fetched, rendered, pageURL string, rs *loadedRules) (ev []evide
 
 // errorResult is the result of a target that could not be scanned, with
 // the input and error redacted like a bundle.
-func errorResult(input string, err error, headers []string, rs *loadedRules) *report.Result {
+func errorResult(input string, err error, headers []string, rs *scan.Rules) *report.Result {
 	red := evidence.NewRedactor(headers)
 	input = red.Text(input)
 	return report.New(report.Meta{
 		Input: input, Target: input, Status: evidence.StatusError, Error: red.Text(err.Error()),
-		ScannedAt: time.Now().UTC().Truncate(time.Second), Rules: rs.version,
+		ScannedAt: time.Now().UTC().Truncate(time.Second), Rules: rs.Version,
 	}, &detect.Judgment{}, nil, nil)
 }
 

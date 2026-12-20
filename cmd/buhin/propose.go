@@ -17,6 +17,7 @@ import (
 	"github.com/kechol/buhin/internal/evidence"
 	"github.com/kechol/buhin/internal/report"
 	"github.com/kechol/buhin/internal/rules"
+	"github.com/kechol/buhin/internal/scan"
 	"github.com/spf13/cobra"
 )
 
@@ -52,7 +53,7 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 	if err != nil {
 		return err
 	}
-	aj := ai.NewJudge(rs.categories, false, false, npmRegistry, s.err)
+	aj := ai.NewJudge(rs.Categories, false, false, npmRegistry, s.err)
 	if aj == nil {
 		return &exitError{code: exitUsage, err: errors.New("rules propose needs AI")}
 	}
@@ -96,8 +97,8 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 // propose has AI write a rule for claim c, checks it and saves it. The
 // saved file starts with comments that tell review what the rule came from
 // and which checks it passed.
-func propose(ctx context.Context, aj *ai.Judge, bundle string, c ai.Claim, sel *ai.Selected, ev []evidence.Evidence, negatives map[string][]evidence.Evidence, rs *loadedRules) (string, error) {
-	r, err := aj.Propose(ctx, c, sel, ev, negatives, func(id string) bool { return rs.engine.Rule(id) != nil })
+func propose(ctx context.Context, aj *ai.Judge, bundle string, c ai.Claim, sel *ai.Selected, ev []evidence.Evidence, negatives map[string][]evidence.Evidence, rs *scan.Rules) (string, error) {
+	r, err := aj.Propose(ctx, c, sel, ev, negatives, func(id string) bool { return rs.Engine.Rule(id) != nil })
 	if err != nil {
 		return "", err
 	}
@@ -125,7 +126,7 @@ func propose(ctx context.Context, aj *ai.Judge, bundle string, c ai.Claim, sel *
 
 // negativeBundles reads every bundle under dirs except the one proposals
 // come from, as the evidence judging would see.
-func negativeBundles(dirs []string, exclude string, rs *loadedRules) (map[string][]evidence.Evidence, error) {
+func negativeBundles(dirs []string, exclude string, rs *scan.Rules) (map[string][]evidence.Evidence, error) {
 	skip, _ := filepath.Abs(exclude)
 	out := map[string][]evidence.Evidence{}
 	for _, dir := range dirs {

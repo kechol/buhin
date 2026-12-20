@@ -46,7 +46,7 @@ func reviewWith(t *testing.T, answers string, edit func(string) error) string {
 		t.Fatal(err)
 	}
 	var out strings.Builder
-	r := &reviewer{in: bufio.NewReader(strings.NewReader(answers)), out: &out, cats: rs.categories, edit: edit}
+	r := &reviewer{in: bufio.NewReader(strings.NewReader(answers)), out: &out, cats: rs.Categories, edit: edit}
 	if err := r.run(true); err != nil {
 		t.Fatal(err)
 	}

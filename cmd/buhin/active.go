@@ -64,7 +64,7 @@ func (s *scanner) probe(ctx context.Context, c *collect.Collection, f *collect.F
 	page := cmp.Or(c.FinalURL, c.Target)
 	dom, _ := domEvidence(c.HTML, c.RenderedHTML, page, s.rules)
 	ev := slices.Concat(c.Evidence, dom)
-	pev, sent, warnings := collect.Probe(ctx, f, page, c.Target, s.rules.engine.ProbePaths(ev))
+	pev, sent, warnings := collect.Probe(ctx, f, page, c.Target, s.rules.Engine.ProbePaths(ev))
 	c.Evidence = append(c.Evidence, pev...)
 	c.Warnings = append(c.Warnings, warnings...)
 	if log != nil {

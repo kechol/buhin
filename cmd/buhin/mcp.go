@@ -14,6 +14,7 @@ import (
 	"github.com/kechol/buhin/internal/evidence"
 	"github.com/kechol/buhin/internal/mcp"
 	"github.com/kechol/buhin/internal/report"
+	"github.com/kechol/buhin/internal/scan"
 	"github.com/spf13/cobra"
 )
 
@@ -40,7 +41,7 @@ func runMCP(ctx context.Context, s *streams) error {
 	if err != nil {
 		return err
 	}
-	for _, w := range rs.warnings {
+	for _, w := range rs.Warnings {
 		fmt.Fprintf(s.err, "warning: %s\n", w)
 	}
 	scan, closeScan := mcpScanner(rs, collect.HTTPOptions{Version: version, Resolver: hostResolver}, s.err)
@@ -50,7 +51,7 @@ func runMCP(ctx context.Context, s *streams) error {
 
 // mcpScanner scans one target as `scan --json` would with the given HTTP
 // options and the default timeout.
-func mcpScanner(rs *loadedRules, hopts collect.HTTPOptions, stderr io.Writer) (scan mcp.ScanFunc, closeScan func()) {
+func mcpScanner(rs *scan.Rules, hopts collect.HTTPOptions, stderr io.Writer) (scan mcp.ScanFunc, closeScan func()) {
 	sc := newScanner(rs, hopts, stderr)
 	// The input is always collected, never read as a bundle directory, so
 	// a client cannot make the server read local files.

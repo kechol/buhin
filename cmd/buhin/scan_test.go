@@ -15,6 +15,7 @@ import (
 
 	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/rules"
+	"github.com/kechol/buhin/internal/scan"
 )
 
 const testRule = `schema: buhin.rule/v1
@@ -60,8 +61,8 @@ func useRules(t *testing.T, docs ...string) {
 		rs = append(rs, r)
 	}
 	saved := loadRules
-	loadRules = func() (*loadedRules, error) {
-		return &loadedRules{engine: detect.NewEngine(rs), version: "test"}, nil
+	loadRules = func() (*scan.Rules, error) {
+		return &scan.Rules{Engine: detect.NewEngine(rs), Version: "test"}, nil
 	}
 	t.Cleanup(func() { loadRules = saved })
 }
@@ -303,5 +304,18 @@ func TestScanIdentifiersWithThePack(t *testing.T) {
 	_, text, _ := runCLI(t, "", srv.URL, "--allow-private")
 	if !strings.Contains(text, "\nidentifiers\n  gtm GTM-TEST123\n") {
 		t.Fatalf("text output lacks the identifier:\n%s", text)
+	}
+}
+
+func TestScanWithEmbeddedPackOnly(t *testing.T) {
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	srv := testSite(t)
+	code, out, stderr := runCLI(t, "", srv.URL, "--json", "--allow-private")
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+	if !strings.Contains(out, `"id":"next-js"`) {
+		t.Fatalf("Next.js not detected with the embedded pack: %s", out)
 	}
 }

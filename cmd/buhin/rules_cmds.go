@@ -22,6 +22,7 @@ import (
 	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/evidence"
 	"github.com/kechol/buhin/internal/rules"
+	"github.com/kechol/buhin/internal/scan"
 	"github.com/spf13/cobra"
 )
 
@@ -56,10 +57,10 @@ func newRulesUpdateCmd(s *streams) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := writeAtomic(packPath(), gz); err != nil {
+			if err := writeAtomic(scan.PackPath(), gz); err != nil {
 				return err
 			}
-			fmt.Fprintf(s.out, "installed rule pack %s (built %s, %d rules) to %s\n", p.Version, p.Built, len(p.Rules), packPath())
+			fmt.Fprintf(s.out, "installed rule pack %s (built %s, %d rules) to %s\n", p.Version, p.Built, len(p.Rules), scan.PackPath())
 			return nil
 		},
 	}
@@ -201,7 +202,7 @@ func (c *checker) context(files []string) (cats rules.Categories, base []*rules.
 		}
 	}
 	if root == "" {
-		p, _, _, err := loadPack()
+		p, _, _, err := scan.LoadPack()
 		if err != nil {
 			return nil, nil, nil, err
 		}
@@ -259,7 +260,7 @@ func (c *checker) run(files []string) error {
 		}
 		checked = append(checked, l.rule)
 	}
-	rs := &loadedRules{engine: detect.NewEngine(full(checked))}
+	rs := &scan.Rules{Engine: detect.NewEngine(full(checked))}
 	tests, failed := 0, 0
 	for _, l := range list {
 		if l.rule == nil {
@@ -336,7 +337,7 @@ func (c *checker) checkFile(file string, cats rules.Categories) *rules.Rule {
 
 // runRuleTest judges a test bundle, resolved next to the rule file first
 // and then from the working directory, and compares the expectation.
-func runRuleTest(rs *loadedRules, file, id string, t rules.Test) string {
+func runRuleTest(rs *scan.Rules, file, id string, t rules.Test) string {
 	dir := filepath.Join(filepath.Dir(file), t.Bundle)
 	if !evidence.IsBundle(dir) {
 		dir = t.Bundle
@@ -372,7 +373,7 @@ func newRulesShowCmd(s *streams) *cobra.Command {
 		Args:  exactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			id := args[0]
-			p, source, _, err := loadPack()
+			p, source, _, err := scan.LoadPack()
 			if err != nil {
 				return err
 			}

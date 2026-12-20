@@ -157,7 +157,7 @@ func TestEvalUnlistedLive(t *testing.T) {
 		t.Fatal(err)
 	}
 	var review strings.Builder
-	rv := &reviewer{in: bufio.NewReader(strings.NewReader(strings.Repeat("a\n", 10))), out: &review, cats: rs.categories}
+	rv := &reviewer{in: bufio.NewReader(strings.NewReader(strings.Repeat("a\n", 10))), out: &review, cats: rs.Categories}
 	if err := rv.run(true); err != nil {
 		t.Fatal(err)
 	}

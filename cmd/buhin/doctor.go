@@ -13,6 +13,7 @@ import (
 
 	"github.com/kechol/buhin/internal/collect"
 	"github.com/kechol/buhin/internal/config"
+	"github.com/kechol/buhin/internal/scan"
 )
 
 // runDoctor shows what scans depend on (spec §2.5): the browser, the rule
@@ -31,7 +32,7 @@ func runDoctor(s *streams) error {
 		line("browser", "not found; --render downloads Chromium on first use")
 	}
 
-	if p, source, warnings, err := loadPack(); err != nil {
+	if p, source, warnings, err := scan.LoadPack(); err != nil {
 		line("rule pack", "error: %v", err)
 	} else {
 		line("rule pack", "%s, built %s, %d rules (%s)", p.Version, p.Built, len(p.Rules), source)

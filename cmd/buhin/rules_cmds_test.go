@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/kechol/buhin/internal/evidence"
+	"github.com/kechol/buhin/internal/scan"
 	rulepack "github.com/kechol/buhin/rules"
 )
 
@@ -40,7 +41,7 @@ func TestRulesUpdate(t *testing.T) {
 	if code == exitOK || !strings.Contains(stderr, "checksum mismatch") {
 		t.Fatalf("bad checksum: exit %d %s", code, stderr)
 	}
-	if _, err := os.Stat(packPath()); err == nil {
+	if _, err := os.Stat(scan.PackPath()); err == nil {
 		t.Fatal("a pack with a bad checksum was installed")
 	}
 	packURL = srv.URL + "/good/pack.json.gz"
@@ -48,7 +49,7 @@ func TestRulesUpdate(t *testing.T) {
 	if code != exitOK || !strings.Contains(out, "installed rule pack") {
 		t.Fatalf("exit %d: %s %s", code, out, stderr)
 	}
-	if got, _ := os.ReadFile(packPath()); string(got) != string(rulepack.Pack) {
+	if got, _ := os.ReadFile(scan.PackPath()); string(got) != string(rulepack.Pack) {
 		t.Fatal("installed pack differs")
 	}
 }
