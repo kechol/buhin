@@ -190,6 +190,27 @@ func (e *Engine) DOMQueries() [][2]string { return e.domQuery }
 // GlobalPaths lists every js.global path the rules reference (spec §4.4).
 func (e *Engine) GlobalPaths() []string { return e.globals }
 
+// ProbePaths lists the probe.* paths of the rules that matched, unsuppressed,
+// in the first pass over ev, which holds no probe evidence yet (spec §3.3).
+func (e *Engine) ProbePaths(ev []evidence.Evidence) []string {
+	var paths []string
+	for _, rm := range e.Match(ev, nil, firstPass).Rules {
+		if rm.Suppressed != nil {
+			continue
+		}
+		cr := e.byID[rm.Technology]
+		for _, it := range cr.any {
+			for _, s := range it.signals {
+				if strings.HasPrefix(s.sig.In, "probe.") {
+					paths = append(paths, s.sig.Path)
+				}
+			}
+		}
+	}
+	slices.Sort(paths)
+	return slices.Compact(paths)
+}
+
 // Rule returns a compiled rule's definition by id.
 func (e *Engine) Rule(id string) *rules.Rule {
 	if cr := e.byID[id]; cr != nil {

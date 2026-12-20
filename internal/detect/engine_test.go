@@ -148,3 +148,29 @@ func TestIncludeFilterAndQueries(t *testing.T) {
 		t.Errorf("GlobalPaths %v", g)
 	}
 }
+
+func TestProbePaths(t *testing.T) {
+	rs := []*rules.Rule{
+		rule(t, "magento", []string{
+			"{id: cookie, in: http.cookie, name: frontend, exists: true}",
+			"{id: probe-0, in: probe.body, path: /magento_version, contains: magento}",
+		}, ""),
+		rule(t, "sitecore", []string{
+			"{id: header, in: http.header, name: x-sitecore, exists: true}",
+			"{id: probe-0, in: probe.body, path: /layouts/System/VisitorIdentification.aspx, contains: sc_Contact}",
+		}, ""),
+		rule(t, "probe-only", []string{"{id: probe-0, in: probe.header, name: server, path: /status, exists: true}"}, ""),
+		rule(t, "needs-php", []string{
+			"{id: cookie, in: http.cookie, name: frontend, exists: true}",
+			"{id: probe-0, in: probe.body, path: /needs, exists: true}",
+		}, "relations: {requires: [php]}\n"),
+	}
+	e := NewEngine(rs)
+	got := e.ProbePaths([]evidence.Evidence{ev("http.cookie", "frontend", "x")})
+	if !slices.Equal(got, []string{"/magento_version"}) {
+		t.Fatalf("ProbePaths = %v, want only the first-pass rule whose other signal matched", got)
+	}
+	if got := e.ProbePaths(nil); len(got) != 0 {
+		t.Fatalf("ProbePaths without matches = %v", got)
+	}
+}

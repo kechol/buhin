@@ -57,6 +57,13 @@ type Judgment struct {
 	Warnings     []string
 }
 
+func hasRequires(r *rules.Rule) bool {
+	return r.Relations != nil && (len(r.Relations.Requires) > 0 || len(r.Relations.RequiresCategory) > 0)
+}
+
+// firstPass selects the rules of the first matching pass (spec §3.3).
+func firstPass(r *rules.Rule) bool { return !hasRequires(r) }
+
 // Judge runs steps 1 to 5 and 7 of spec §7.1. AI judgment (step 6) is
 // applied by the caller between Judge and Unexplain.
 func (e *Engine) Judge(ev []evidence.Evidence, modes map[evidence.Mode]bool) *Judgment {
@@ -65,10 +72,7 @@ func (e *Engine) Judge(ev []evidence.Evidence, modes map[evidence.Mode]bool) *Ju
 		byID[ev[i].ID] = &ev[i]
 	}
 	j := &Judgment{}
-	hasRequires := func(r *rules.Rule) bool {
-		return r.Relations != nil && (len(r.Relations.Requires) > 0 || len(r.Relations.RequiresCategory) > 0)
-	}
-	first := e.Match(ev, modes, func(r *rules.Rule) bool { return !hasRequires(r) })
+	first := e.Match(ev, modes, firstPass)
 	j.Warnings = append(j.Warnings, first.Warnings...)
 	direct := map[string]float64{}
 	for _, rm := range first.Rules {

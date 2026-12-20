@@ -29,6 +29,11 @@ var hostResolver collect.HostResolver
 // run scans every target with -c in parallel and writes the results in
 // input order as they become available.
 func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) error {
+	if o.active && slices.ContainsFunc(targets, func(t string) bool { return !evidence.IsBundle(t) }) {
+		if err := confirmActive(s.in, s.err, isTerminal(s.in) && isTerminal(s.err)); err != nil {
+			return err
+		}
+	}
 	rs, err := loadRules()
 	if err != nil {
 		return err
@@ -98,8 +103,13 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 		if b, err = evidence.Read(input); err != nil {
 			return o.errorResult(input, err, rs)
 		}
-		if o.render {
-			extra = append(extra, "--render is ignored when judging a bundle")
+		for _, f := range []struct {
+			name string
+			on   bool
+		}{{"--render", o.render}, {"--active", o.active}} {
+			if f.on {
+				extra = append(extra, f.name+" is ignored when judging a bundle")
+			}
 		}
 	} else {
 		target, err := collect.NormalizeTarget(input)
@@ -108,6 +118,9 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 		}
 		tctx, cancel := context.WithTimeout(ctx, o.timeout)
 		c := collect.Collect(tctx, target, copts)
+		if o.active && c.Status == evidence.StatusOK {
+			o.probe(tctx, input, start, c, rs, copts.Fetcher, stderr)
+		}
 		cancel()
 		b = o.bundle(input, start, c)
 	}
@@ -143,12 +156,29 @@ func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collectio
 	return b
 }
 
-// judgeBundle evaluates html.dom against the stored HTML and rendered DOM,
-// numbers the evidence and judges it (spec §5.2, §7).
+// judgeBundle numbers the evidence of a bundle and judges it (spec §7).
 func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string) *report.Result {
 	m := b.Manifest
-	ev := slices.Clone(b.Evidence)
-	warnings := slices.Concat(m.Warnings, extra)
+	ev, dw := bundleEvidence(b, rs)
+	warnings := slices.Concat(m.Warnings, extra, dw)
+	ev = evidence.Finalize(ev, nil)
+	modes := map[evidence.Mode]bool{evidence.Passive: true, evidence.Assets: true}
+	for _, f := range m.Flags {
+		modes[evidence.Mode(f)] = true
+	}
+	j := rs.engine.Judge(ev, modes)
+	j.Unexplain(ev)
+	return report.New(report.Meta{
+		Input: m.Input, Target: m.Target, Status: m.Status, Error: m.Error,
+		ScannedAt: m.ScannedAt, Flags: m.Flags, Rules: rs.version, StatusCode: m.StatusCode,
+	}, j, ev, warnings)
+}
+
+// bundleEvidence is the evidence of a bundle together with html.dom
+// evaluated against its stored HTML and rendered DOM (spec §5.2).
+func bundleEvidence(b *evidence.Bundle, rs *loadedRules) (ev []evidence.Evidence, warnings []string) {
+	m := b.Manifest
+	ev = slices.Clone(b.Evidence)
 	page := cmp.Or(m.FinalURL, m.Target)
 	for _, d := range []struct {
 		src  string
@@ -163,17 +193,7 @@ func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string) *report.Re
 			warnings = append(warnings, w...)
 		}
 	}
-	ev = evidence.Finalize(ev, nil)
-	modes := map[evidence.Mode]bool{evidence.Passive: true, evidence.Assets: true}
-	for _, f := range m.Flags {
-		modes[evidence.Mode(f)] = true
-	}
-	j := rs.engine.Judge(ev, modes)
-	j.Unexplain(ev)
-	return report.New(report.Meta{
-		Input: m.Input, Target: m.Target, Status: m.Status, Error: m.Error,
-		ScannedAt: m.ScannedAt, Flags: m.Flags, Rules: rs.version, StatusCode: m.StatusCode,
-	}, j, ev, warnings)
+	return ev, warnings
 }
 
 // errorResult is the result of a target that could not be scanned, with
@@ -237,10 +257,5 @@ func (o *scanOptions) saveDirs(targets []string) []string {
 
 // colorOutput colours text output on a terminal unless NO_COLOR is set.
 func (o *scanOptions) colorOutput(w io.Writer) bool {
-	f, ok := w.(*os.File)
-	if !ok || os.Getenv("NO_COLOR") != "" {
-		return false
-	}
-	st, err := f.Stat()
-	return err == nil && st.Mode()&os.ModeCharDevice != 0
+	return os.Getenv("NO_COLOR") == "" && isTerminal(w)
 }

@@ -46,15 +46,22 @@ provenance:
 `
 
 // useTestRules makes scans judge with testRule.
-func useTestRules(t *testing.T) {
+func useTestRules(t *testing.T) { useRules(t, testRule) }
+
+// useRules makes scan load the given rule documents.
+func useRules(t *testing.T, docs ...string) {
 	t.Helper()
-	r, err := rules.ParseYAML("next-js.yaml", []byte(testRule))
-	if err != nil {
-		t.Fatal(err)
+	var rs []*rules.Rule
+	for _, d := range docs {
+		r, err := rules.ParseYAML("test.yaml", []byte(d))
+		if err != nil {
+			t.Fatal(err)
+		}
+		rs = append(rs, r)
 	}
 	saved := loadRules
 	loadRules = func() (*loadedRules, error) {
-		return &loadedRules{engine: detect.NewEngine([]*rules.Rule{r}), version: "test"}, nil
+		return &loadedRules{engine: detect.NewEngine(rs), version: "test"}, nil
 	}
 	t.Cleanup(func() { loadRules = saved })
 }

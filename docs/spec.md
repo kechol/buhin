@@ -80,7 +80,7 @@ How a target is interpreted:
 - When the target is a bundle, `--render` and `--active` are ignored (with a warning). `--ai` still applies.
 - Proxies follow the environment variables `HTTPS_PROXY` / `HTTP_PROXY` / `NO_PROXY`.
 - Results go to standard output; progress and warnings go to standard error.
-- The first time `--active` is used on a terminal, buhin asks the user to confirm that targets are limited to ones they manage or have permission to scan, and records the consent in the config directory. When not on a terminal, it warns and continues.
+- The first time `--active` is used on a terminal, buhin asks the user to confirm that targets are limited to ones they manage or have permission to scan, and records the consent in the config directory (`active-consent`); declining exits with code 2. When not on a terminal, it warns and continues.
 
 Exit codes:
 
@@ -215,7 +215,8 @@ buhin/
 
 - Private, loopback and link-local destinations are refused by default. Both the IP after name resolution and every redirect destination are checked when connecting; a request sent through a proxy has its destination checked before the request instead, and the connection to the proxy itself is not refused. `--allow-private` lifts this.
 - Responses are requested with `Accept-Encoding: gzip, deflate` and decompressed by buhin, so the response size limit applies to the bytes received and the decompressed size limit to the result. Cookies set along a redirect chain are sent on to the next hop and all become `http.cookie` evidence.
-- Active mode respects `Disallow` in `robots.txt`. It never bypasses authentication, attempts vulnerabilities or brute-forces paths.
+- Active mode respects `Disallow` in `robots.txt` (RFC 9309): the groups for the product token `buhin`, else those for `*`; the longest matching pattern decides and `Allow` wins a tie. When the assets step got no `robots.txt` with status 200, active mode requests it again; a server error or no response then sends no probes, with a warning. It never bypasses authentication, attempts vulnerabilities or brute-forces paths.
+- Probes go to the origin of the final URL. A response to a rule path becomes `probe.body` / `probe.header` evidence when its status is below 400. The nonexistent path is `/buhin-<16 random hex digits>`, and its response (the error page) is always recorded, with that path. With `-v`, every request active mode sent or skipped is listed on standard error.
 
 ### 4.3 Detecting blocks
 
