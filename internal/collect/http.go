@@ -158,7 +158,9 @@ type Response struct {
 	Body       []byte
 	// SetCookies holds every Set-Cookie seen along the redirect chain.
 	SetCookies []string
-	Warnings   []string
+	// TLS is the state of the connection that served the final response.
+	TLS      *tls.ConnectionState
+	Warnings []string
 }
 
 // NewFetcher creates a Fetcher.
@@ -373,6 +375,7 @@ func (f *Fetcher) get(ctx context.Context, rawURL string, withHeaders bool) (*Re
 	resp.URL = r.Request.URL.String()
 	resp.StatusCode = r.StatusCode
 	resp.Header = r.Header
+	resp.TLS = r.TLS
 	resp.SetCookies = append(resp.SetCookies, r.Header.Values("Set-Cookie")...)
 	raw, err := io.ReadAll(io.LimitReader(r.Body, f.o.MaxResponseBytes+1))
 	if err != nil && len(raw) == 0 {

@@ -143,7 +143,7 @@ collection → evidence → judgment (rule matching → relation resolution → 
 ```
 
 - One pipeline runs per target, with `-c` pipelines in parallel.
-- HTTP and DNS/TLS start at the same time. Assets are fetched after the HTML response. The `--render` browser starts independently.
+- HTTP and DNS start at the same time. The TLS certificate is read from the connection that served the page. Assets are fetched after the HTML response. The `--render` browser starts independently.
 - If part of the collection fails, judgment continues with the remaining evidence and the failure is recorded in `warnings`.
 - Matching runs in two passes. The first pass evaluates rules without `requires`; the second evaluates rules with `requires` / `requires_category`. `--active` probes are sent only for rules where another signal of the same technology matched in the first pass.
 
@@ -282,6 +282,8 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 
 - `html.dom` doesn't keep every element as evidence. Every (`select`, `attr`) pair the loaded rules use is evaluated against the DOM, and each matched element becomes one evidence: its `attr` value when `attr` is given (elements without the attribute are skipped), otherwise its text with white space collapsed. At most 50 (initial value) elements are kept per pair. The bundle stores the HTML body, which is evaluated again when judging from the bundle.
 - A signal whose required mode produced no evidence is treated as "not evaluated", not as "not matched".
+- DNS queries go to the recursive resolvers of `/etc/resolv.conf`; where none is configured, DNS evidence is skipped with a warning. The target host is queried for A, AAAA, CNAME, NS, MX, TXT and CAA, and its registrable domain, when different, for NS, MX, TXT and CAA. The CNAME chain in A and AAAA answers is recorded too. Names are lower-cased without the trailing dot, TXT strings are joined, CAA is `<flag> <tag> "<value>"`, and `url` is `dns:<queried name>`.
+- `tls.cert.issuer` is the issuer's distinguished name (for example `CN=R11,O=Let's Encrypt,C=US`); `tls.cert.san` has one evidence per DNS name or IP address, at most 100.
 - The favicon mmh3 is the signed 32-bit MurmurHash3 of the image encoded in base64 (a line break every 76 characters and at the end). buhin tries `/favicon.ico` first and otherwise follows up to three icon links in the HTML.
 
 ### 5.3 Redaction
@@ -878,7 +880,6 @@ Go (the latest stable release). Dependencies are limited to licenses compatible 
 | JSON Schema | A JSON Schema validation library for Go |
 | DNS | miekg/dns |
 | Headless browser | go-rod/rod |
-| CDN and cloud IP detection | projectdiscovery/cdncheck |
 | JARM | hdm/jarm-go |
 | LLM | Anthropic's Go SDK. OpenAI-compatible APIs through the standard HTTP client |
 | MCP | The MCP Go SDK |
