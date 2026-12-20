@@ -12,6 +12,7 @@ import (
 	"net/http/httptest"
 	"net/netip"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -233,5 +234,27 @@ func TestFetcherUserAgentEverywhere(t *testing.T) {
 	}
 	if got.Get("User-Agent") != "custom" || got.Get("Cookie") != "" {
 		t.Errorf("third-party request headers: %v", got)
+	}
+}
+
+func TestUserHeadersNotSentViaThirdPartyRedirect(t *testing.T) {
+	var got []string
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = append(got, r.URL.Path+"="+r.Header.Get("X-Api-Key"))
+	}))
+	defer target.Close()
+	// A third-party asset (on localhost) redirecting to the target origin.
+	third := httptest.NewServer(http.RedirectHandler(target.URL+"/admin", http.StatusFound))
+	defer third.Close()
+	f := NewFetcher(HTTPOptions{Deny: noDeny, Headers: []string{"X-Api-Key: s3cr3t"}, RequestsPerSecond: 1000})
+	asset := strings.Replace(third.URL, "127.0.0.1", "localhost", 1) + "/a.js"
+	if _, err := f.GetFor(context.Background(), asset, target.URL+"/"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.GetFor(context.Background(), target.URL+"/b.js", target.URL+"/"); err != nil {
+		t.Fatal(err)
+	}
+	if want := []string{"/admin=", "/b.js=s3cr3t"}; !slices.Equal(got, want) {
+		t.Fatalf("requests on the target: %v, want %v", got, want)
 	}
 }
