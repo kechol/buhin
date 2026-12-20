@@ -283,17 +283,22 @@ func (f *Fetcher) resolve(ctx context.Context, hostport string) ([]netip.AddrPor
 }
 
 // checkURL refuses non-HTTP schemes. Destinations are refused when the
-// connection is dialled; a request sent through a proxy dials the proxy,
-// so only then is the destination resolved and checked here.
+// connection is dialled, except where the dialler cannot see them: behind
+// a proxy, and on a proxy's own address, which the dialler lets through.
+// Those are resolved and checked here.
 func (f *Fetcher) checkURL(req *http.Request) error {
 	u := req.URL
 	if u.Scheme != "http" && u.Scheme != "https" {
 		return fmt.Errorf("%w: scheme %q", ErrRefused, u.Scheme)
 	}
-	if p, err := f.proxy(req); err != nil || p == nil {
+	p, err := f.proxy(req)
+	if err != nil {
 		return err
 	}
-	_, err := f.resolve(req.Context(), hostPort(u))
+	if _, proxyAddr := f.proxies.Load(hostPort(u)); p == nil && !proxyAddr {
+		return nil
+	}
+	_, err = f.resolve(req.Context(), hostPort(u))
 	return err
 }
 

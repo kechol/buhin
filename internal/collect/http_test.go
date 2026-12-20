@@ -315,6 +315,21 @@ func TestFetcherThroughPrivateProxy(t *testing.T) {
 	if err != nil || string(r.Body) != "via proxy site.example" {
 		t.Fatalf("through a loopback proxy: %v %v", err, r)
 	}
+	// The proxy's own address reached directly (no proxy for that request)
+	// is still checked, though the dialler lets proxy addresses through.
+	direct := func(r *http.Request) (*url.URL, error) {
+		if r.URL.Host == "site.example" {
+			return pu, nil
+		}
+		return nil, nil
+	}
+	f = NewFetcher(HTTPOptions{Proxy: direct, Resolver: fixedResolver("93.184.215.14"), RequestsPerSecond: 1000})
+	if _, err := f.Get(context.Background(), "http://site.example/"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.Get(context.Background(), proxy.URL+"/"); !errors.Is(err, ErrRefused) {
+		t.Fatalf("proxy address reached directly: %v", err)
+	}
 	// A private destination is still refused before reaching the proxy.
 	f = NewFetcher(HTTPOptions{Proxy: viaProxy, Resolver: fixedResolver("10.0.0.1"), RequestsPerSecond: 1000})
 	if _, err := f.Get(context.Background(), "http://internal.example/"); !errors.Is(err, ErrRefused) {
