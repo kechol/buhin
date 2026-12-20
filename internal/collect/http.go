@@ -1,0 +1,359 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+package collect
+
+import (
+	"bytes"
+	"compress/flate"
+	"compress/gzip"
+	"context"
+	"crypto/tls"
+	"crypto/x509"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"net/http/cookiejar"
+	"net/netip"
+	"net/url"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/kechol/buhin/internal/config"
+	"github.com/kechol/buhin/internal/evidence"
+	"golang.org/x/net/publicsuffix"
+)
+
+// RepositoryURL appears in the default User-Agent (spec §4.2).
+// TODO(spec§12): follows the provisional module path (D-012).
+const RepositoryURL = "https://github.com/kechol/buhin"
+
+// UserAgent is the default User-Agent for a buhin version.
+func UserAgent(version string) string {
+	return fmt.Sprintf("buhin/%s (+%s)", version, RepositoryURL)
+}
+
+// ErrRefused is returned when a destination is a private, loopback or
+// link-local address and --allow-private is not set.
+var ErrRefused = errors.New("destination refused")
+
+// DenyPrivate reports whether an address is private, loopback, link-local or
+// unspecified (spec §4.2).
+func DenyPrivate(a netip.AddrPort) bool {
+	ip := a.Addr().Unmap()
+	return ip.IsPrivate() || ip.IsLoopback() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() || ip.IsUnspecified()
+}
+
+// HTTPOptions configures a Fetcher. Zero limits use the initial values of
+// spec §4.2.
+type HTTPOptions struct {
+	Version      string
+	Headers      []string
+	Insecure     bool
+	AllowPrivate bool
+	// Deny decides which destinations are refused; tests replace it.
+	Deny func(netip.AddrPort) bool
+	// Resolver resolves host names; nil means net.DefaultResolver.
+	Resolver *net.Resolver
+
+	MaxResponseBytes     int64
+	MaxDecompressedBytes int64
+	MaxRedirects         int
+	MaxConnsPerHost      int
+	RequestsPerSecond    float64
+}
+
+func (o *HTTPOptions) defaults() {
+	if o.Deny == nil {
+		o.Deny = DenyPrivate
+	}
+	if o.Resolver == nil {
+		o.Resolver = net.DefaultResolver
+	}
+	if o.MaxResponseBytes == 0 {
+		o.MaxResponseBytes = config.MaxResponseBytes
+	}
+	if o.MaxDecompressedBytes == 0 {
+		o.MaxDecompressedBytes = config.MaxDecompressedBytes
+	}
+	if o.MaxRedirects == 0 {
+		o.MaxRedirects = config.MaxRedirects
+	}
+	if o.MaxConnsPerHost == 0 {
+		o.MaxConnsPerHost = config.MaxConnsPerHost
+	}
+	if o.RequestsPerSecond == 0 {
+		o.RequestsPerSecond = config.RequestsPerSecondPerHost
+	}
+}
+
+// Fetcher performs the GET requests of one scan run. It is safe for
+// concurrent use; the per-host limits apply across all targets of the run.
+type Fetcher struct {
+	o      HTTPOptions
+	client *http.Client
+	hosts  sync.Map // host -> *hostLimit
+}
+
+type hostLimit struct {
+	sem  chan struct{}
+	mu   sync.Mutex
+	next time.Time
+}
+
+// Response is a fetched URL.
+type Response struct {
+	URL        string
+	StatusCode int
+	Header     http.Header
+	Body       []byte
+	// SetCookies holds every Set-Cookie seen along the redirect chain.
+	SetCookies []string
+	Warnings   []string
+}
+
+// NewFetcher creates a Fetcher.
+func NewFetcher(o HTTPOptions) *Fetcher {
+	o.defaults()
+	f := &Fetcher{o: o}
+	dialer := &net.Dialer{Timeout: 10 * time.Second}
+	tr := &http.Transport{
+		Proxy:               http.ProxyFromEnvironment,
+		DisableCompression:  true,
+		MaxConnsPerHost:     o.MaxConnsPerHost,
+		IdleConnTimeout:     30 * time.Second,
+		TLSHandshakeTimeout: 10 * time.Second,
+		DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
+			ap, err := f.resolve(ctx, addr)
+			if err != nil {
+				return nil, err
+			}
+			return dialer.DialContext(ctx, network, ap.String())
+		},
+	}
+	if o.Insecure {
+		tr.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
+	}
+	jar, _ := cookiejar.New(&cookiejar.Options{PublicSuffixList: publicsuffix.List})
+	f.client = &http.Client{Transport: tr, Jar: jar}
+	return f
+}
+
+// verifyChain verifies what --insecure skipped, so that the problem can be
+// reported as a warning.
+func verifyChain(cs *tls.ConnectionState, host string) error {
+	if len(cs.PeerCertificates) == 0 {
+		return errors.New("no certificate")
+	}
+	opts := x509.VerifyOptions{DNSName: host, Intermediates: x509.NewCertPool()}
+	for _, c := range cs.PeerCertificates[1:] {
+		opts.Intermediates.AddCert(c)
+	}
+	_, err := cs.PeerCertificates[0].Verify(opts)
+	return err
+}
+
+// resolve returns the first allowed address of host:port, refusing denied
+// ones unless private destinations are allowed.
+func (f *Fetcher) resolve(ctx context.Context, hostport string) (netip.AddrPort, error) {
+	host, portStr, err := net.SplitHostPort(hostport)
+	if err != nil {
+		return netip.AddrPort{}, err
+	}
+	port, err := strconv.Atoi(portStr)
+	if err != nil {
+		return netip.AddrPort{}, err
+	}
+	var addrs []netip.Addr
+	if a, err := netip.ParseAddr(host); err == nil {
+		addrs = []netip.Addr{a}
+	} else {
+		ips, err := f.o.Resolver.LookupNetIP(ctx, "ip", host)
+		if err != nil {
+			return netip.AddrPort{}, err
+		}
+		addrs = ips
+	}
+	for _, a := range addrs {
+		ap := netip.AddrPortFrom(a.Unmap(), uint16(port))
+		if f.o.AllowPrivate || !f.o.Deny(ap) {
+			return ap, nil
+		}
+	}
+	return netip.AddrPort{}, fmt.Errorf("%w: %s resolves only to private, loopback or link-local addresses (use --allow-private)", ErrRefused, host)
+}
+
+// checkURL refuses non-HTTP schemes and denied destinations before a
+// request, which also covers requests sent through a proxy.
+func (f *Fetcher) checkURL(ctx context.Context, u *url.URL) error {
+	if u.Scheme != "http" && u.Scheme != "https" {
+		return fmt.Errorf("%w: scheme %q", ErrRefused, u.Scheme)
+	}
+	port := u.Port()
+	if port == "" {
+		port = map[string]string{"http": "80", "https": "443"}[u.Scheme]
+	}
+	_, err := f.resolve(ctx, net.JoinHostPort(u.Hostname(), port))
+	return err
+}
+
+// wait applies the per-host concurrency and rate limits; release must be
+// called when the request is done.
+func (f *Fetcher) wait(ctx context.Context, host string) (release func(), err error) {
+	v, _ := f.hosts.LoadOrStore(host, &hostLimit{sem: make(chan struct{}, f.o.MaxConnsPerHost)})
+	h := v.(*hostLimit)
+	select {
+	case h.sem <- struct{}{}:
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
+	h.mu.Lock()
+	now := time.Now()
+	at := h.next
+	if at.Before(now) {
+		at = now
+	}
+	h.next = at.Add(time.Duration(float64(time.Second) / f.o.RequestsPerSecond))
+	h.mu.Unlock()
+	if d := time.Until(at); d > 0 {
+		t := time.NewTimer(d)
+		select {
+		case <-t.C:
+		case <-ctx.Done():
+			t.Stop()
+			<-h.sem
+			return nil, ctx.Err()
+		}
+	}
+	return func() { <-h.sem }, nil
+}
+
+// Get fetches rawURL, following up to MaxRedirects redirects.
+func (f *Fetcher) Get(ctx context.Context, rawURL string) (*Response, error) {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return nil, err
+	}
+	if err := f.checkURL(ctx, u); err != nil {
+		return nil, err
+	}
+	resp := &Response{}
+	client := *f.client
+	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		if req.Response != nil {
+			resp.SetCookies = append(resp.SetCookies, req.Response.Header.Values("Set-Cookie")...)
+		}
+		if len(via) > f.o.MaxRedirects {
+			resp.Warnings = append(resp.Warnings, fmt.Sprintf("stopped after %d redirects at %s", f.o.MaxRedirects, req.URL))
+			return http.ErrUseLastResponse
+		}
+		if err := f.checkURL(req.Context(), req.URL); err != nil {
+			return err
+		}
+		return nil
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", UserAgent(f.o.Version))
+	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+	req.Header.Set("Accept-Encoding", "gzip, deflate")
+	for _, h := range f.o.Headers {
+		name, value, _ := strings.Cut(h, ":")
+		req.Header.Set(strings.TrimSpace(name), strings.TrimSpace(value))
+	}
+	release, err := f.wait(ctx, u.Host)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
+	r, err := client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer r.Body.Close()
+	resp.URL = r.Request.URL.String()
+	resp.StatusCode = r.StatusCode
+	resp.Header = r.Header
+	resp.SetCookies = append(resp.SetCookies, r.Header.Values("Set-Cookie")...)
+	raw, err := io.ReadAll(io.LimitReader(r.Body, f.o.MaxResponseBytes+1))
+	if err != nil && len(raw) == 0 {
+		return nil, err
+	}
+	if int64(len(raw)) > f.o.MaxResponseBytes {
+		raw = raw[:f.o.MaxResponseBytes]
+		resp.Warnings = append(resp.Warnings, fmt.Sprintf("response of %s truncated at %d bytes", resp.URL, f.o.MaxResponseBytes))
+	}
+	resp.Body, err = f.decode(r.Header.Get("Content-Encoding"), raw)
+	if err != nil {
+		resp.Warnings = append(resp.Warnings, fmt.Sprintf("%s: %v", resp.URL, err))
+	}
+	if f.o.Insecure && r.TLS != nil {
+		host := r.Request.URL.Hostname()
+		if err := verifyChain(r.TLS, host); err != nil {
+			resp.Warnings = append(resp.Warnings, fmt.Sprintf("TLS certificate of %s not verified (--insecure): %v", host, err))
+		}
+	}
+	return resp, nil
+}
+
+// decode undoes gzip or deflate, stopping at MaxDecompressedBytes.
+func (f *Fetcher) decode(encoding string, raw []byte) ([]byte, error) {
+	var r io.Reader
+	switch strings.ToLower(strings.TrimSpace(encoding)) {
+	case "", "identity":
+		return raw, nil
+	case "gzip", "x-gzip":
+		zr, err := gzip.NewReader(bytes.NewReader(raw))
+		if err != nil {
+			return raw, fmt.Errorf("gzip: %w", err)
+		}
+		r = zr
+	case "deflate":
+		r = flate.NewReader(bytes.NewReader(raw))
+	default:
+		return raw, fmt.Errorf("unsupported content encoding %q", encoding)
+	}
+	out, err := io.ReadAll(io.LimitReader(r, f.o.MaxDecompressedBytes+1))
+	if int64(len(out)) > f.o.MaxDecompressedBytes {
+		return out[:f.o.MaxDecompressedBytes], fmt.Errorf("decompressed body truncated at %d bytes", f.o.MaxDecompressedBytes)
+	}
+	if err != nil && !errors.Is(err, io.ErrUnexpectedEOF) {
+		return out, err
+	}
+	return out, nil
+}
+
+// HTTPEvidence turns the response of the target page into http.header,
+// http.cookie and page.url evidence.
+func HTTPEvidence(resp *Response, scope evidence.Scope) []evidence.Evidence {
+	var out []evidence.Evidence
+	add := func(in, name, value string) {
+		out = append(out, evidence.Evidence{In: in, Name: name, Value: value, URL: resp.URL, Scope: scope, Mode: evidence.Passive})
+	}
+	names := make([]string, 0, len(resp.Header))
+	for name := range resp.Header {
+		names = append(names, name)
+	}
+	slices.Sort(names)
+	for _, name := range names {
+		if strings.EqualFold(name, "Set-Cookie") {
+			continue
+		}
+		for _, v := range resp.Header[name] {
+			add("http.header", strings.ToLower(name), v)
+		}
+	}
+	for _, c := range resp.SetCookies {
+		if parsed, err := http.ParseSetCookie(c); err == nil {
+			add("http.cookie", parsed.Name, parsed.Value)
+		}
+	}
+	add("page.url", "", resp.URL)
+	return out
+}

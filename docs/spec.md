@@ -197,7 +197,8 @@ buhin/
 | Asset fetch limit | 20 JS and CSS files and 10MB in total. Same-site files first |
 | Render wait | Until the network is idle or 8 seconds pass |
 
-- Private, loopback and link-local destinations are refused by default. Both the IP after name resolution and every redirect destination are checked. `--allow-private` lifts this.
+- Private, loopback and link-local destinations are refused by default. Both the IP after name resolution and every redirect destination are checked, before the request (which also covers requests sent through a proxy) and again when connecting. `--allow-private` lifts this.
+- Responses are requested with `Accept-Encoding: gzip, deflate` and decompressed by buhin, so the response size limit applies to the bytes received and the decompressed size limit to the result. Cookies set along a redirect chain are sent on to the next hop and all become `http.cookie` evidence.
 - Active mode respects `Disallow` in `robots.txt`. It never bypasses authentication, attempts vulnerabilities or brute-forces paths.
 
 ### 4.3 Detecting blocks

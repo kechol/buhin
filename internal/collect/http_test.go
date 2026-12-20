@@ -1,0 +1,174 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+package collect
+
+import (
+	"bytes"
+	"compress/gzip"
+	"context"
+	"errors"
+	"net/http"
+	"net/http/httptest"
+	"net/netip"
+	"net/url"
+	"strconv"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/kechol/buhin/internal/evidence"
+)
+
+func port(t *testing.T, s *httptest.Server) uint16 {
+	t.Helper()
+	u, _ := url.Parse(s.URL)
+	p, _ := strconv.Atoi(u.Port())
+	return uint16(p)
+}
+
+// denyPort refuses one port only, standing in for "this destination is
+// private" in tests that must run on loopback.
+func denyPort(p uint16) func(netip.AddrPort) bool {
+	return func(a netip.AddrPort) bool { return a.Port() == p }
+}
+
+func TestRedirectToRefusedDestination(t *testing.T) {
+	internal := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("secret")) }))
+	defer internal.Close()
+	public := httptest.NewServer(http.RedirectHandler(internal.URL, http.StatusFound))
+	defer public.Close()
+	f := NewFetcher(HTTPOptions{Deny: denyPort(port(t, internal))})
+	if _, err := f.Get(context.Background(), public.URL); !errors.Is(err, ErrRefused) {
+		t.Fatalf("redirect to refused destination: err = %v", err)
+	}
+	if _, err := f.Get(context.Background(), internal.URL); !errors.Is(err, ErrRefused) {
+		t.Fatalf("direct request to refused destination: err = %v", err)
+	}
+	allowed := NewFetcher(HTTPOptions{Deny: denyPort(port(t, internal)), AllowPrivate: true})
+	if r, err := allowed.Get(context.Background(), public.URL); err != nil || string(r.Body) != "secret" {
+		t.Fatalf("--allow-private: %v %v", r, err)
+	}
+	if !DenyPrivate(netip.MustParseAddrPort("127.0.0.1:80")) || !DenyPrivate(netip.MustParseAddrPort("[fe80::1]:80")) ||
+		!DenyPrivate(netip.MustParseAddrPort("10.1.2.3:80")) || DenyPrivate(netip.MustParseAddrPort("93.184.216.34:443")) {
+		t.Fatal("DenyPrivate classification")
+	}
+}
+
+func noDeny(netip.AddrPort) bool { return false }
+
+func TestLimitsWarn(t *testing.T) {
+	big := strings.Repeat("a", 2000)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/big":
+			w.Write([]byte(big))
+		case "/bomb":
+			var buf bytes.Buffer
+			zw := gzip.NewWriter(&buf)
+			zw.Write([]byte(big))
+			zw.Close()
+			w.Header().Set("Content-Encoding", "gzip")
+			w.Write(buf.Bytes())
+		case "/loop":
+			http.Redirect(w, r, "/loop", http.StatusFound)
+		}
+	}))
+	defer srv.Close()
+	f := NewFetcher(HTTPOptions{Deny: noDeny, MaxResponseBytes: 1000, MaxDecompressedBytes: 1500, MaxRedirects: 3, RequestsPerSecond: 1000})
+	ctx := context.Background()
+	r, err := f.Get(ctx, srv.URL+"/big")
+	if err != nil || len(r.Body) != 1000 || !strings.Contains(strings.Join(r.Warnings, ""), "truncated at 1000") {
+		t.Fatalf("size limit: %v %d %v", err, len(r.Body), r.Warnings)
+	}
+	r, err = f.Get(ctx, srv.URL+"/bomb")
+	if err != nil || len(r.Body) != 1500 || !strings.Contains(strings.Join(r.Warnings, ""), "decompressed body truncated") {
+		t.Fatalf("decompressed limit: %v %d %v", err, len(r.Body), r.Warnings)
+	}
+	r, err = f.Get(ctx, srv.URL+"/loop")
+	if err != nil || r.StatusCode != http.StatusFound || !strings.Contains(strings.Join(r.Warnings, ""), "stopped after 3 redirects") {
+		t.Fatalf("redirect limit: %v %v", err, r)
+	}
+}
+
+func TestRateLimitPerHost(t *testing.T) {
+	var mu sync.Mutex
+	var times []time.Time
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		times = append(times, time.Now())
+		mu.Unlock()
+	}))
+	defer srv.Close()
+	f := NewFetcher(HTTPOptions{Deny: noDeny, RequestsPerSecond: 10})
+	var wg sync.WaitGroup
+	for range 4 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if _, err := f.Get(context.Background(), srv.URL); err != nil {
+				t.Error(err)
+			}
+		}()
+	}
+	wg.Wait()
+	if len(times) != 4 {
+		t.Fatalf("%d requests", len(times))
+	}
+	if spread := times[3].Sub(times[0]); spread < 250*time.Millisecond {
+		t.Fatalf("4 requests at 10/s spread over %v, want >= 300ms", spread)
+	}
+}
+
+func TestHeadersCookiesAndUserAgent(t *testing.T) {
+	var gotUA, gotCookie string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/" {
+			http.SetCookie(w, &http.Cookie{Name: "first", Value: "1"})
+			http.Redirect(w, r, "/home", http.StatusFound)
+			return
+		}
+		gotUA, gotCookie = r.UserAgent(), r.Header.Get("Cookie")
+		w.Header().Set("X-Powered-By", "Next.js 14.2.5")
+		http.SetCookie(w, &http.Cookie{Name: "second", Value: "2"})
+	}))
+	defer srv.Close()
+	f := NewFetcher(HTTPOptions{Deny: noDeny, Version: "1.0", Headers: []string{"Cookie: consent=yes"}, RequestsPerSecond: 1000})
+	r, err := f.Get(context.Background(), srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if gotUA != UserAgent("1.0") || !strings.Contains(gotCookie, "consent=yes") {
+		t.Fatalf("UA %q cookie %q", gotUA, gotCookie)
+	}
+	ev := HTTPEvidence(r, evidence.FirstParty)
+	var got []string
+	for _, e := range ev {
+		if e.In != "http.header" {
+			got = append(got, e.In+":"+e.Name+"="+e.Value)
+		}
+	}
+	want := "http.cookie:first=1,http.cookie:second=2,page.url:=" + srv.URL + "/home"
+	if strings.Join(got, ",") != want {
+		t.Fatalf("got %v, want %s", got, want)
+	}
+	found := false
+	for _, e := range ev {
+		found = found || e.In == "http.header" && e.Name == "x-powered-by" && e.Value == "Next.js 14.2.5"
+	}
+	if !found {
+		t.Fatal("x-powered-by header evidence missing")
+	}
+}
+
+func TestInsecure(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
+	defer srv.Close()
+	if _, err := NewFetcher(HTTPOptions{Deny: noDeny}).Get(context.Background(), srv.URL); err == nil {
+		t.Fatal("self-signed certificate accepted without --insecure")
+	}
+	r, err := NewFetcher(HTTPOptions{Deny: noDeny, Insecure: true}).Get(context.Background(), srv.URL)
+	if err != nil || !strings.Contains(strings.Join(r.Warnings, ""), "not verified") {
+		t.Fatalf("--insecure: %v %v", err, r)
+	}
+}
