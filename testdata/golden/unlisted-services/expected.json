@@ -1,0 +1,68 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/unlisted-services/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T22:31:25Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:53868/",
+  "technologies": [
+    {
+      "categories": [
+        "web-servers",
+        "reverse-proxies"
+      ],
+      "confidence": 0.7,
+      "cpe": "cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e21",
+          "in": "http.header",
+          "name": "server",
+          "rule": "nginx#headers-0",
+          "value": "nginx"
+        }
+      ],
+      "id": "nginx",
+      "name": "Nginx",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e13",
+      "in": "html.script.src",
+      "value": "http://127.0.0.1:53868/web/embed.js"
+    },
+    {
+      "id": "e14",
+      "in": "html.script.src",
+      "value": "https://api.pirsch.io/pa.js"
+    },
+    {
+      "id": "e15",
+      "in": "html.script.src",
+      "value": "https://cdn.counter.dev/script.js"
+    },
+    {
+      "id": "e16",
+      "in": "html.script.src",
+      "value": "https://cusdis.com/js/cusdis.es.js"
+    },
+    {
+      "id": "e17",
+      "in": "html.script.src",
+      "value": "https://talk.hyvor.com/embed/embed.js"
+    }
+  ],
+  "warnings": [
+    "asset https://api.pirsch.io/pa.js: Get \"https://api.pirsch.io/pa.js\": network disabled for golden sites",
+    "asset https://cdn.counter.dev/script.js: Get \"https://cdn.counter.dev/script.js\": network disabled for golden sites",
+    "asset https://cusdis.com/js/cusdis.es.js: Get \"https://cusdis.com/js/cusdis.es.js\": network disabled for golden sites",
+    "asset https://talk.hyvor.com/embed/embed.js: Get \"https://talk.hyvor.com/embed/embed.js\": network disabled for golden sites"
+  ]
+}

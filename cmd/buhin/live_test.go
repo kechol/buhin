@@ -3,6 +3,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"encoding/json"
 	"fmt"
@@ -11,8 +12,12 @@ import (
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
+
+	"github.com/kechol/buhin/internal/config"
 )
 
 // The live evaluations send test pages to a real model and cost tokens,
@@ -87,4 +92,92 @@ func claudeLLM(t *testing.T) *httptest.Server {
 	}))
 	t.Cleanup(srv.Close)
 	return srv
+}
+
+// liveBundle uses real services that no rule covers; a real model cannot
+// know the fictional ones of evalBundle. liveExpected are lower-case parts
+// of their names.
+var (
+	liveBundle   = filepath.Join(goldenDir, "unlisted-services", "bundle")
+	liveExpected = []string{"cusdis", "hyvor", "remark42", "pirsch", "counter"}
+)
+
+// TestEvalUnlistedLive runs the v0.3 loop with a real model on liveBundle:
+// --ai must raise recall over the rules alone, and the proposals approved
+// in review must detect nothing in the other golden bundles. Run with
+// BUHIN_EVAL_LIVE=1.
+func TestEvalUnlistedLive(t *testing.T) {
+	if os.Getenv("BUHIN_EVAL_LIVE") != "1" {
+		t.Skip("set BUHIN_EVAL_LIVE=1 (and BUHIN_EVAL_CLAUDE=1 for claude -p) to query a model")
+	}
+	liveLLM(t)
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	matches := func(name string) string {
+		for _, want := range liveExpected {
+			if strings.Contains(strings.ToLower(name), want) {
+				return want
+			}
+		}
+		return ""
+	}
+	found := func(args ...string) []string {
+		code, out, stderr := runCLI(t, "", slices.Concat([]string{"scan", liveBundle, "--json"}, args)...)
+		if code != exitOK {
+			t.Fatalf("exit %d: %s", code, stderr)
+		}
+		var r struct {
+			Technologies []struct {
+				ID                   *string
+				Name, Source, Reason string
+			} `json:"technologies"`
+		}
+		json.Unmarshal([]byte(out), &r)
+		var got []string
+		for _, d := range r.Technologies {
+			t.Logf("%v: %s (%s) %q", args, d.Name, d.Source, d.Reason)
+			if m := matches(d.Name); m != "" && !slices.Contains(got, m) {
+				got = append(got, m)
+			}
+		}
+		if stderr != "" {
+			t.Logf("%v stderr: %s", args, stderr)
+		}
+		return got
+	}
+	rulesOnly := found()
+	withAI := found("--ai", "--no-cache")
+	if len(withAI) <= len(rulesOnly) {
+		t.Errorf("--ai did not raise recall: rules %v, --ai %v", rulesOnly, withAI)
+	}
+
+	code, out, stderr := runCLI(t, "", "rules", "propose", liveBundle, "--negative", goldenDir)
+	t.Logf("propose exit %d:\n%s%s", code, out, stderr)
+	rs, err := loadRules()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var review strings.Builder
+	rv := &reviewer{in: bufio.NewReader(strings.NewReader(strings.Repeat("a\n", 10))), out: &review, cats: rs.categories}
+	if err := rv.run(true); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("review:\n%s", review.String())
+	approved, _ := filepath.Glob(filepath.Join(config.UserRulesDir(), "*.yaml"))
+	afterReview := found()
+	t.Logf("recall on %s (of %d): rules %d, --ai %d, rules after propose and review %d (%d rules approved)",
+		liveBundle, len(liveExpected), len(rulesOnly), len(withAI), len(afterReview), len(approved))
+
+	sites, _ := os.ReadDir(goldenDir)
+	for _, s := range sites {
+		if s.Name() == "unlisted-services" {
+			continue
+		}
+		_, out, _ := runCLI(t, "", "scan", filepath.Join(goldenDir, s.Name(), "bundle"), "--json")
+		for _, p := range approved {
+			id := strings.TrimSuffix(filepath.Base(p), ".yaml")
+			if strings.Contains(out, `"id":"`+id+`"`) {
+				t.Errorf("approved rule %s detects a technology in %s", id, s.Name())
+			}
+		}
+	}
 }

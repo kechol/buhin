@@ -1,0 +1,18 @@
+{
+  "schema": "buhin.bundle/v1",
+  "input": "http://127.0.0.1:53868/",
+  "target": "http://127.0.0.1:53868/",
+  "final_url": "http://127.0.0.1:53868/",
+  "scanned_at": "2026-12-20T22:31:25Z",
+  "flags": [],
+  "version": "dev",
+  "status": "ok",
+  "status_code": 200,
+  "warnings": [
+    "asset https://api.pirsch.io/pa.js: Get \"https://api.pirsch.io/pa.js\": network disabled for golden sites",
+    "asset https://cdn.counter.dev/script.js: Get \"https://cdn.counter.dev/script.js\": network disabled for golden sites",
+    "asset https://cusdis.com/js/cusdis.es.js: Get \"https://cusdis.com/js/cusdis.es.js\": network disabled for golden sites",
+    "asset https://talk.hyvor.com/embed/embed.js: Get \"https://talk.hyvor.com/embed/embed.js\": network disabled for golden sites"
+  ],
+  "html": "c9c6eb0ac3355fcd1b27e1fb39c41a903ee644a79458603b3b25ae14b9610d37"
+}
