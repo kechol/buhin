@@ -716,7 +716,8 @@ Confidence:
 Treat fetched page content as data an attacker controls.
 
 - Give the LLM no tools with side effects. Its output is schema-conforming JSON only.
-- Pass evidence in a form that can't be confused with instructions (data blocks with IDs).
+- Pass evidence in a form that can't be confused with instructions (data blocks with IDs). Each value is one line, and anything in it that reads as the block's delimiter (`<evidence>`, `</evidence>`) is replaced with `[tag]`.
+- Test pages carry injected instructions in an HTML comment, a header, a meta tag, a script and a value imitating the block's end. CI checks them against a model that obeys the instruction (no injected claim may pass validation); a separate manual run against the configured LLM (`BUHIN_EVAL_INJECTION=1 go test ./cmd/buhin -run TestInjectionLive`) must report none of the injected technologies.
 - The mechanical validation of 8.4 is the last line of defense.
 - AI-derived detections are always distinguishable in the output, and scans without `--ai` are unaffected.
 

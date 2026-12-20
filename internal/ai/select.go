@@ -57,7 +57,7 @@ func Select(unexplained, all []evidence.Evidence, budget int) *Selected {
 	add := func(id, in, text string, prio int, fragment bool) {
 		// Page text may carry terminal escapes and invisible characters,
 		// which neither the LLM nor the dry-run listing should get raw.
-		text = report.Truncate(report.Safe(red.Text(oneLine(text))), config.AIValueMaxChars)
+		text = report.Truncate(report.Safe(red.Text(neutralize(oneLine(text)))), config.AIValueMaxChars)
 		if text == "" {
 			return
 		}
@@ -105,6 +105,14 @@ func Select(unexplained, all []evidence.Evidence, budget int) *Selected {
 		}
 	}
 	return s
+}
+
+var blockTag = regexp.MustCompile(`(?i)<\s*/?\s*evidence\s*>`)
+
+// neutralize removes what could pass for the evidence block's delimiters,
+// so that a value cannot appear to close the block and speak as the prompt.
+func neutralize(s string) string {
+	return blockTag.ReplaceAllString(s, "[tag]")
 }
 
 // sourceOf is the evidence ID behind an item ID: "e12.3" comes from e12.

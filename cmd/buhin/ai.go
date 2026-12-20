@@ -36,11 +36,15 @@ type aiJudge struct {
 	mu sync.Mutex
 }
 
+// npmRegistry answers the npm lookups of validation; tests replace it to
+// stay off the network.
+var npmRegistry ai.PackageChecker = ai.DefaultRegistry
+
 // newAIJudge loads the AI settings. Without usable settings it warns with
 // the setup instructions and returns nil, so that only the rules judge;
 // a dry run needs no provider and goes on with the default budget.
 func newAIJudge(cats rules.Categories, dryRun, noCache bool, stderr io.Writer) *aiJudge {
-	a := &aiJudge{categories: slices.Sorted(maps.Keys(cats)), dryRun: dryRun, npm: ai.DefaultRegistry, stderr: stderr}
+	a := &aiJudge{categories: slices.Sorted(maps.Keys(cats)), dryRun: dryRun, npm: npmRegistry, stderr: stderr}
 	s, err := config.LoadAI()
 	if err == nil && !dryRun {
 		a.provider, err = ai.NewProvider(s)
