@@ -83,8 +83,7 @@ func TestUserRuleThatDoesNotCompileIsReported(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !slices.ContainsFunc(rs.warnings, func(w string) bool { return strings.Contains(w, "acme") }) || true {
-		t.Logf("warnings: %v", rs.warnings)
+	if !slices.ContainsFunc(rs.warnings, func(w string) bool { return strings.Contains(w, "acme") }) {
 		t.Fatalf("no warning for the rule that does not compile: %v", rs.warnings)
 	}
 }
