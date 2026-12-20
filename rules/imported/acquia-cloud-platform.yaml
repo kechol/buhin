@@ -12,7 +12,7 @@ detect:
     - id: headers-0-else
       in: http.header
       name: x-ah-environment
-      regex: '(?-ms:\A(?:).*$)'
+      regex: '(?-ms:\A.*$)'
 relations:
   implies:
     - {id: amazon-web-services}
