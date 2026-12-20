@@ -50,23 +50,27 @@ var specialUse = []netip.Prefix{
 	netip.MustParsePrefix("192.0.0.0/24"),
 	netip.MustParsePrefix("198.18.0.0/15"),
 	netip.MustParsePrefix("240.0.0.0/4"),
-	netip.MustParsePrefix("100::/64"),
 	netip.MustParsePrefix("2001:db8::/32"),
 }
 
 // DenyPrivate reports whether an address is private, loopback, link-local,
-// multicast, unspecified or another non-public range (spec §4.2). IPv6
-// addresses that embed an IPv4 address (IPv4-mapped, IPv4-compatible,
-// NAT64, 6to4) are judged by the embedded address too.
+// multicast, unspecified or another non-public range (spec §4.2). IPv6 is
+// allowed only within global unicast (2000::/3), minus the IETF protocol
+// assignments (including Teredo) and 6to4, whose embedded IPv4 addresses
+// could point anywhere. The well-known NAT64 prefix is judged by its
+// embedded IPv4 address so that DNS64 networks can still scan IPv4 sites.
 func DenyPrivate(a netip.AddrPort) bool {
 	ip := a.Addr().Unmap()
-	if denied(ip) {
-		return true
+	if ip.Is6() {
+		if nat64.Contains(ip) {
+			b := ip.As16()
+			return denied(netip.AddrFrom4([4]byte{b[12], b[13], b[14], b[15]}))
+		}
+		if !globalUnicast.Contains(ip) || ietf.Contains(ip) || sixToFour.Contains(ip) {
+			return true
+		}
 	}
-	if v4, ok := embeddedIPv4(ip); ok {
-		return denied(v4)
-	}
-	return false
+	return denied(ip)
 }
 
 func denied(ip netip.Addr) bool {
@@ -83,24 +87,11 @@ func denied(ip netip.Addr) bool {
 }
 
 var (
-	nat64      = netip.MustParsePrefix("64:ff9b::/96")
-	sixToFour  = netip.MustParsePrefix("2002::/16")
-	compatible = netip.MustParsePrefix("::/96")
+	nat64         = netip.MustParsePrefix("64:ff9b::/96")
+	globalUnicast = netip.MustParsePrefix("2000::/3")
+	ietf          = netip.MustParsePrefix("2001::/23")
+	sixToFour     = netip.MustParsePrefix("2002::/16")
 )
-
-func embeddedIPv4(ip netip.Addr) (netip.Addr, bool) {
-	if !ip.Is6() {
-		return netip.Addr{}, false
-	}
-	b := ip.As16()
-	switch {
-	case nat64.Contains(ip), compatible.Contains(ip):
-		return netip.AddrFrom4([4]byte{b[12], b[13], b[14], b[15]}), true
-	case sixToFour.Contains(ip):
-		return netip.AddrFrom4([4]byte{b[2], b[3], b[4], b[5]}), true
-	}
-	return netip.Addr{}, false
-}
 
 // HTTPOptions configures a Fetcher. Zero limits use the initial values of
 // spec §4.2.
@@ -317,8 +308,9 @@ func (f *Fetcher) Get(ctx context.Context, rawURL string) (*Response, error) {
 		}
 	}
 	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
-		// -H values may be credentials meant for the target only.
-		if req.URL.Host != u.Host {
+		// -H values may be credentials meant for the target only, and never
+		// over a downgraded connection.
+		if req.URL.Host != u.Host || req.URL.Scheme != u.Scheme {
 			for _, name := range userHeaders {
 				req.Header.Del(name)
 			}

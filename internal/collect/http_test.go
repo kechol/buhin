@@ -52,7 +52,8 @@ func TestRedirectToRefusedDestination(t *testing.T) {
 	for addr, want := range map[string]bool{
 		"127.0.0.1:80": true, "[fe80::1]:80": true, "10.1.2.3:80": true, "100.64.0.1:80": true,
 		"198.18.0.1:80": true, "0.1.2.3:80": true, "[64:ff9b::a00:1]:80": true, "[2002:7f00:1::]:80": true,
-		"[::ffff:192.168.0.1]:80": true, "[ff02::1]:80": true,
+		"[::ffff:192.168.0.1]:80": true, "[ff02::1]:80": true, "[2001:0:4136:e378:8000:63bf:3fff:fdd2]:80": true,
+		"[64:ff9b:1::a00:1]:80": true, "[::7f00:1]:80": true, "[fd00::1]:80": true,
 		"93.184.216.34:443": false, "[2606:4700::1111]:443": false, "[64:ff9b::5db8:d822]:443": false,
 	} {
 		if got := DenyPrivate(netip.MustParseAddrPort(addr)); got != want {
