@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"log"
 	"net/url"
 	"strings"
 	"sync"
@@ -51,8 +52,12 @@ func (b *Browser) start() (*rod.Browser, error) {
 	bin, ok := BrowserPath()
 	if !ok {
 		fmt.Fprintln(b.notice, "no Chrome or Chromium found; downloading Chromium into the cache")
+		// The launcher logs its progress to standard output by default,
+		// which holds the results.
+		lb := launcher.NewBrowser()
+		lb.Logger = log.New(b.notice, "", 0)
 		var err error
-		if bin, err = launcher.NewBrowser().Get(); err != nil {
+		if bin, err = lb.Get(); err != nil {
 			b.err = fmt.Errorf("browser: %w", err)
 			return nil, b.err
 		}
