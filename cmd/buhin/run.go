@@ -41,14 +41,12 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	for _, w := range rs.warnings {
 		fmt.Fprintf(s.err, "warning: %s\n", w)
 	}
-	copts, rendered, closeBrowser := collectors(rs, collect.HTTPOptions{
+	sc := newScanner(rs, collect.HTTPOptions{
 		Version: version, Headers: o.headers, Insecure: o.insecure, AllowPrivate: o.allowPrivate,
 		Resolver: hostResolver,
 	}, s.err)
-	defer closeBrowser()
-	if o.render {
-		copts = rendered
-	}
+	defer sc.close()
+	co := o.collectOptions(s.err)
 	var aj *aiJudge
 	if o.ai {
 		aj = newAIJudge(rs.categories, o.dryRun, o.noCache, s.err)
@@ -65,7 +63,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 			defer close(done[i])
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			results[i] = o.scanOne(ctx, t, saveDirs[i], rs, copts, aj, s.err)
+			results[i] = o.scanOne(ctx, t, saveDirs[i], sc, co, aj, s.err)
 		}()
 	}
 	failed := false
@@ -93,38 +91,80 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	return nil
 }
 
-// collectors builds the collection options of a run, without and with a
-// browser for --render. The browser starts when first used; closeBrowser
-// stops it.
-func collectors(rs *loadedRules, hopts collect.HTTPOptions, stderr io.Writer) (plain, rendered collect.Options, closeBrowser func()) {
+// scanner runs the pipeline of one target (spec §3): it collects an
+// input into a bundle, and judgeBundle judges a bundle into a result.
+type scanner struct {
+	rules           *loadedRules
+	plain, rendered collect.Options
+	closeBrowser    func()
+}
+
+// newScanner prepares collection without and with a browser for
+// --render. The browser starts when first used; close stops it.
+func newScanner(rs *loadedRules, hopts collect.HTTPOptions, notices io.Writer) *scanner {
 	dnsClient, dnsErr := collect.SystemDNS()
 	fetcher := collect.NewFetcher(hopts)
-	plain = collect.Options{Fetcher: fetcher, DNS: dnsClient, DNSError: dnsErr}
-	browser := collect.NewBrowser(fetcher, stderr)
-	rendered = plain
+	plain := collect.Options{Fetcher: fetcher, DNS: dnsClient, DNSError: dnsErr}
+	browser := collect.NewBrowser(fetcher, notices)
+	rendered := plain
 	rendered.Browser, rendered.Globals, rendered.DOMQueries = browser, rs.engine.GlobalPaths(), rs.engine.DOMQueries()
-	return plain, rendered, browser.Close
+	return &scanner{rules: rs, plain: plain, rendered: rendered, closeBrowser: browser.Close}
+}
+
+func (s *scanner) close() { s.closeBrowser() }
+
+// collectOptions are the collection settings of one target.
+type collectOptions struct {
+	render, active bool
+	timeout        time.Duration
+	// headers are the -H values, redacted in the bundle.
+	headers []string
+	// probeLog lists the --active requests sent; nil lists nothing.
+	probeLog io.Writer
+}
+
+// flags lists the collection flags in result order. --ai is not one: it
+// applies to judging, and a result says whether AI judged it.
+func (o collectOptions) flags() []string {
+	var f []string
+	if o.render {
+		f = append(f, "render")
+	}
+	if o.active {
+		f = append(f, "active")
+	}
+	return f
+}
+
+// collectOptions are the collection settings of the run's flags.
+func (o *scanOptions) collectOptions(stderr io.Writer) collectOptions {
+	co := collectOptions{render: o.render, active: o.active, timeout: o.timeout, headers: o.headers}
+	if o.verbose {
+		co.probeLog = stderr
+	}
+	return co
 }
 
 // scanOne produces the result of one target: a bundle directory is judged
 // again, anything else is collected first.
-func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *loadedRules, copts collect.Options, aj *aiJudge, stderr io.Writer) *report.Result {
+func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, sc *scanner, co collectOptions, aj *aiJudge, stderr io.Writer) *report.Result {
 	start := time.Now()
+	rs := sc.rules
 	var b *evidence.Bundle
 	var extra []string
 	if evidence.IsBundle(input) {
 		var err error
 		if b, err = evidence.Read(input); err != nil {
-			return o.errorResult(input, err, rs)
+			return errorResult(input, err, o.headers, rs)
 		}
 		// Collection flags have nothing to collect from a bundle.
-		for _, f := range o.flags() {
+		for _, f := range co.flags() {
 			extra = append(extra, "--"+f+" is ignored when judging a bundle")
 		}
 	} else {
 		var err error
-		if b, err = o.collectTarget(ctx, input, start, rs, copts, stderr); err != nil {
-			return o.errorResult(input, err, rs)
+		if b, err = sc.collect(ctx, input, co); err != nil {
+			return errorResult(input, err, o.headers, rs)
 		}
 	}
 	shown := evidence.NewRedactor(o.headers).Text(input)
@@ -141,25 +181,30 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 	return r
 }
 
-// collectTarget collects a URL or host name into a bundle. It fails only
-// when input is not a valid target.
-func (o *scanOptions) collectTarget(ctx context.Context, input string, start time.Time, rs *loadedRules, copts collect.Options, stderr io.Writer) (*evidence.Bundle, error) {
+// collect collects a URL or host name into a bundle. It fails only when
+// input is not a valid target.
+func (s *scanner) collect(ctx context.Context, input string, o collectOptions) (*evidence.Bundle, error) {
+	start := time.Now()
 	target, err := collect.NormalizeTarget(input)
 	if err != nil {
 		return nil, err
+	}
+	copts := s.plain
+	if o.render {
+		copts = s.rendered
 	}
 	tctx, cancel := context.WithTimeout(ctx, o.timeout)
 	defer cancel()
 	c := collect.Collect(tctx, target, copts)
 	if o.active && c.Status == evidence.StatusOK {
-		o.probe(tctx, c, rs, copts.Fetcher, stderr)
+		s.probe(tctx, c, copts.Fetcher, o.probeLog)
 	}
-	return o.bundle(input, start, c), nil
+	return bundle(input, start, c, o), nil
 }
 
 // bundle records a collection as a redacted bundle. Live scans are judged
 // from it too, so that judging a saved bundle again gives the same result.
-func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collection) *evidence.Bundle {
+func bundle(input string, start time.Time, c *collect.Collection, o collectOptions) *evidence.Bundle {
 	red := evidence.NewRedactor(o.headers)
 	b := &evidence.Bundle{
 		Manifest: evidence.Manifest{
@@ -241,26 +286,13 @@ func domEvidence(fetched, rendered, pageURL string, rs *loadedRules) (ev []evide
 
 // errorResult is the result of a target that could not be scanned, with
 // the input and error redacted like a bundle.
-func (o *scanOptions) errorResult(input string, err error, rs *loadedRules) *report.Result {
-	red := evidence.NewRedactor(o.headers)
+func errorResult(input string, err error, headers []string, rs *loadedRules) *report.Result {
+	red := evidence.NewRedactor(headers)
 	input = red.Text(input)
 	return report.New(report.Meta{
 		Input: input, Target: input, Status: evidence.StatusError, Error: red.Text(err.Error()),
 		ScannedAt: time.Now().UTC().Truncate(time.Second), Rules: rs.version,
 	}, &detect.Judgment{}, nil, nil)
-}
-
-// flags lists the collection flags of the run in result order. --ai is
-// not one: it applies to judging, and a result says whether AI judged it.
-func (o *scanOptions) flags() []string {
-	var f []string
-	if o.render {
-		f = append(f, "render")
-	}
-	if o.active {
-		f = append(f, "active")
-	}
-	return f
 }
 
 // saveDirs gives each target its --save directory: dir itself for one

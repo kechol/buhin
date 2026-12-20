@@ -51,17 +51,12 @@ func runMCP(ctx context.Context, s *streams) error {
 // mcpScanner scans one target as `scan --json` would with the given HTTP
 // options and the default timeout.
 func mcpScanner(rs *loadedRules, hopts collect.HTTPOptions, stderr io.Writer) (scan mcp.ScanFunc, closeScan func()) {
-	plain, rendered, closeBrowser := collectors(rs, hopts, stderr)
+	sc := newScanner(rs, hopts, stderr)
 	// The input is always collected, never read as a bundle directory, so
 	// a client cannot make the server read local files.
 	scan = func(ctx context.Context, input string, render bool) ([]byte, error) {
 		start := time.Now()
-		o := &scanOptions{render: render, timeout: config.TargetTimeout}
-		copts := plain
-		if render {
-			copts = rendered
-		}
-		b, err := o.collectTarget(ctx, input, start, rs, copts, io.Discard)
+		b, err := sc.collect(ctx, input, collectOptions{render: render, timeout: config.TargetTimeout})
 		if err != nil {
 			return nil, err
 		}
@@ -74,5 +69,5 @@ func mcpScanner(rs *loadedRules, hopts collect.HTTPOptions, stderr io.Writer) (s
 		}
 		return bytes.TrimSuffix(out.Bytes(), []byte("\n")), nil
 	}
-	return scan, closeBrowser
+	return scan, sc.close
 }

@@ -60,16 +60,16 @@ func isTerminal(v any) bool {
 // their evidence to it. The rules matched so far, on the collected
 // evidence and the html.dom matches, choose the probe paths (spec §3.3,
 // §4.1).
-func (o *scanOptions) probe(ctx context.Context, c *collect.Collection, rs *loadedRules, f *collect.Fetcher, stderr io.Writer) {
+func (s *scanner) probe(ctx context.Context, c *collect.Collection, f *collect.Fetcher, log io.Writer) {
 	page := cmp.Or(c.FinalURL, c.Target)
-	dom, _ := domEvidence(c.HTML, c.RenderedHTML, page, rs)
+	dom, _ := domEvidence(c.HTML, c.RenderedHTML, page, s.rules)
 	ev := slices.Concat(c.Evidence, dom)
-	pev, sent, warnings := collect.Probe(ctx, f, page, c.Target, rs.engine.ProbePaths(ev))
+	pev, sent, warnings := collect.Probe(ctx, f, page, c.Target, s.rules.engine.ProbePaths(ev))
 	c.Evidence = append(c.Evidence, pev...)
 	c.Warnings = append(c.Warnings, warnings...)
-	if o.verbose {
-		for _, s := range sent {
-			fmt.Fprintf(stderr, "active: %s\n", s)
+	if log != nil {
+		for _, p := range sent {
+			fmt.Fprintf(log, "active: %s\n", p)
 		}
 	}
 }
