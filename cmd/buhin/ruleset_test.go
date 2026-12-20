@@ -5,6 +5,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -68,5 +69,22 @@ func TestStalePackWarning(t *testing.T) {
 	stale := strings.Contains(strings.Join(rs.warnings, "\n"), "was built on")
 	if stale != (time.Since(built) >= 30*24*time.Hour) {
 		t.Fatalf("stale warning %v for a pack built %s", stale, embedded.Built)
+	}
+}
+
+func TestUserRuleThatDoesNotCompileIsReported(t *testing.T) {
+	cfg := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", cfg)
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	dir := filepath.Join(cfg, "buhin", "rules")
+	os.MkdirAll(dir, 0o755)
+	os.WriteFile(filepath.Join(dir, "acme.yaml"), []byte("schema: buhin.rule/v1\nid: acme\nname: Acme\ncategories: [cms]\ndetect:\n  any:\n    - {id: html, in: html.raw, regex: 'acme('}\nprovenance: {origin: user, license: GPL-3.0-only}\n"), 0o644)
+	rs, err := loadPackRuleset()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.ContainsFunc(rs.warnings, func(w string) bool { return strings.Contains(w, "acme") }) || true {
+		t.Logf("warnings: %v", rs.warnings)
+		t.Fatalf("no warning for the rule that does not compile: %v", rs.warnings)
 	}
 }

@@ -87,5 +87,6 @@ func loadPackRuleset() (*ruleset, error) {
 		rs.version += "+user"
 	}
 	rs.engine = detect.NewEngine(list)
+	rs.warnings = append(rs.warnings, rs.engine.Warnings()...)
 	return rs, nil
 }
