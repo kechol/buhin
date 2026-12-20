@@ -169,7 +169,9 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 	}
 
 	out := &Rendered{}
+	// mu guards out; once closed, late events no longer touch it.
 	var mu sync.Mutex
+	closed := false
 	domain := evidence.RegistrableDomain(tu.Hostname())
 	// Event loops run until the page's context is cancelled on return.
 	ectx, stopEvents := context.WithCancel(ctx)
@@ -178,8 +180,10 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 	go events.EachEvent(func(e *proto.FetchRequestPaused) {
 		go b.decide(ctx, page, e, tu, func(w string) {
 			mu.Lock()
-			out.Warnings = append(out.Warnings, w)
-			mu.Unlock()
+			defer mu.Unlock()
+			if !closed {
+				out.Warnings = append(out.Warnings, w)
+			}
 		})
 	})()
 	if err := (proto.FetchEnable{Patterns: []*proto.FetchRequestPattern{{URLPattern: "*"}}}).Call(page); err != nil {
@@ -191,6 +195,9 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 		scope := evidence.ScopeOf(domain, r.URL)
 		mu.Lock()
 		defer mu.Unlock()
+		if closed {
+			return
+		}
 		out.Evidence = append(out.Evidence, evidence.Evidence{In: "net.request", Value: r.URL, URL: target, Scope: scope, Mode: evidence.Render})
 		for name, v := range r.Headers {
 			// The protocol joins repeated headers with line breaks.
@@ -220,37 +227,45 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 	if ctx.Err() != nil {
 		return nil, fmt.Errorf("browser: %w", ctx.Err())
 	}
+	// The event loops still append to out; what is read here is gathered
+	// in read and added under mu at the end.
+	read := &Rendered{}
 	if settle.Err() != nil {
-		out.Warnings = append(out.Warnings, fmt.Sprintf("page did not settle within %s; read as it was then", config.RenderSettleMax))
+		read.Warnings = append(read.Warnings, fmt.Sprintf("page did not settle within %s; read as it was then", config.RenderSettleMax))
 	}
-	if out.HTML, err = p.HTML(); err != nil {
+	html, err := p.HTML()
+	if err != nil {
 		return nil, fmt.Errorf("browser: %w", err)
 	}
 	if len(dom) > 0 {
-		frameDOM(p, target, domain, dom, config.RenderFrameDepth, out)
+		frameDOM(p, target, domain, dom, config.RenderFrameDepth, read)
 	}
 	values, err := readGlobals(p, globals)
 	if err != nil {
-		out.Warnings = append(out.Warnings, fmt.Sprintf("js.global: %v", err))
+		read.Warnings = append(read.Warnings, fmt.Sprintf("js.global: %v", err))
 	}
 	for _, path := range globals {
 		if v, ok := values[path]; ok {
-			out.Evidence = append(out.Evidence, evidence.Evidence{In: "js.global", Path: path, Value: v, URL: target, Scope: evidence.FirstParty, Mode: evidence.Render})
+			read.Evidence = append(read.Evidence, evidence.Evidence{In: "js.global", Path: path, Value: v, URL: target, Scope: evidence.FirstParty, Mode: evidence.Render})
 		}
 	}
 	cookies, err := inc.Context(ctx).GetCookies()
 	if err != nil {
 		return nil, fmt.Errorf("browser: %w", err)
 	}
-	mu.Lock()
-	defer mu.Unlock()
 	for _, c := range cookies {
 		host := strings.TrimPrefix(c.Domain, ".")
-		out.Evidence = append(out.Evidence, evidence.Evidence{
+		read.Evidence = append(read.Evidence, evidence.Evidence{
 			In: "http.cookie", Name: c.Name, Value: c.Value, URL: "https://" + host + c.Path,
 			Scope: evidence.ScopeOf(domain, "https://"+host+"/"), Mode: evidence.Render,
 		})
 	}
+	mu.Lock()
+	defer mu.Unlock()
+	closed = true
+	out.HTML = html
+	out.Evidence = append(out.Evidence, read.Evidence...)
+	out.Warnings = append(out.Warnings, read.Warnings...)
 	return out, nil
 }
 
