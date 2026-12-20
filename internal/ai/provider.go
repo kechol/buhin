@@ -113,7 +113,8 @@ func userText(req Request) string {
 	var b strings.Builder
 	b.WriteString("<evidence>\n")
 	for _, e := range req.Evidence {
-		fmt.Fprintf(&b, "%s | %s | %s\n", e.ID, e.In, oneLine(e.Text))
+		e.Text = oneLine(e.Text)
+		b.WriteString(itemLine(e))
 	}
 	b.WriteString("</evidence>\n\n")
 	b.WriteString(req.Task)

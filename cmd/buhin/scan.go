@@ -66,13 +66,8 @@ func newScanCmd(s *streams) *cobra.Command {
 }
 
 func (o *scanOptions) validate() error {
-	for _, f := range []struct {
-		name string
-		on   bool
-	}{{"--ai", o.ai}} {
-		if f.on {
-			return notImplemented(f.name)
-		}
+	if o.ai && !o.dryRun {
+		return notImplemented("--ai")
 	}
 	if o.dryRun && !o.ai {
 		return usageError("--dry-run is used with --ai")

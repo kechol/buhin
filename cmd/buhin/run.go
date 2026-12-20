@@ -52,6 +52,10 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 		defer b.Close()
 		copts.Browser, copts.Globals, copts.DOMQueries = b, rs.engine.GlobalPaths(), rs.engine.DOMQueries()
 	}
+	var aj *aiJudge
+	if o.ai {
+		aj = newAIJudge(o.dryRun, s.err)
+	}
 	saveDirs := o.saveDirs(targets)
 	results := make([]*report.Result, len(targets))
 	done := make([]chan struct{}, len(targets))
@@ -64,7 +68,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 			defer close(done[i])
 			sem <- struct{}{}
 			defer func() { <-sem }()
-			results[i] = o.scanOne(ctx, t, saveDirs[i], rs, copts, s.err)
+			results[i] = o.scanOne(ctx, t, saveDirs[i], rs, copts, aj, s.err)
 		}()
 	}
 	failed := false
@@ -94,7 +98,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 
 // scanOne produces the result of one target: a bundle directory is judged
 // again, anything else is collected first.
-func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *loadedRules, copts collect.Options, stderr io.Writer) *report.Result {
+func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *loadedRules, copts collect.Options, aj *aiJudge, stderr io.Writer) *report.Result {
 	start := time.Now()
 	var b *evidence.Bundle
 	var extra []string
@@ -131,7 +135,7 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 			fmt.Fprintf(stderr, "saved bundle of %s to %s\n", shown, saveDir)
 		}
 	}
-	r := judgeBundle(b, rs, extra)
+	r := judgeBundle(b, rs, extra, aj)
 	r.Input = shown
 	r.Elapsed = time.Since(start)
 	return r
@@ -156,7 +160,9 @@ func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collectio
 }
 
 // judgeBundle numbers the evidence of a bundle and judges it (spec §7).
-func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string) *report.Result {
+// judgeBundle judges a bundle with the rules and, when aj is not nil, the
+// AI step.
+func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string, aj *aiJudge) *report.Result {
 	m := b.Manifest
 	ev, dw := bundleEvidence(b, rs)
 	warnings := slices.Concat(m.Warnings, extra, dw)
@@ -167,6 +173,9 @@ func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string) *report.Re
 	}
 	j := rs.engine.Judge(ev, modes)
 	j.Unexplain(ev)
+	if aj != nil {
+		aj.apply(m.Input, j, ev)
+	}
 	return report.New(report.Meta{
 		Input: m.Input, Target: m.Target, Status: m.Status, Error: m.Error,
 		ScannedAt: m.ScannedAt, Flags: m.Flags, Rules: rs.version, StatusCode: m.StatusCode,
