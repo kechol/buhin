@@ -35,6 +35,11 @@ detect:
       name: x-powered-by
       regex: '^Next\.js(?: (\d[\d.]*))?'
       version: '$1'
+    - id: global
+      in: js.global
+      path: next.version
+      regex: '^(\d[\d.]*)$'
+      version: '$1'
 provenance:
   origin: own
   license: GPL-3.0
@@ -200,7 +205,7 @@ func TestScanRender(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/" {
 			w.Header().Set("Content-Type", "text/html")
-			fmt.Fprint(w, `<html><body><script>fetch('/api/v1/items')</script></body></html>`)
+			fmt.Fprint(w, `<html><body><script>fetch('/api/v1/items'); window.next = {version: '14.2.5'}</script></body></html>`)
 		}
 	}))
 	defer srv.Close()
@@ -211,6 +216,9 @@ func TestScanRender(t *testing.T) {
 	}
 	if !strings.Contains(out, `"flags":["render"]`) || !strings.Contains(out, srv.URL+"/api/v1/items") {
 		t.Fatalf("render evidence missing: %s", out)
+	}
+	if !strings.Contains(out, `"id":"next-js"`) || !strings.Contains(out, `"version":"14.2.5"`) {
+		t.Fatalf("js.global version not detected: %s", out)
 	}
 	m, _ := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if !strings.Contains(string(m), `"rendered_html"`) {

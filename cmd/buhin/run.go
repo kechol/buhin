@@ -45,7 +45,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	if o.render {
 		b := collect.NewBrowser(fetcher, s.err)
 		defer b.Close()
-		copts.Browser = b
+		copts.Browser, copts.Globals = b, rs.engine.GlobalPaths()
 	}
 	saveDirs := o.saveDirs(targets)
 	results := make([]*report.Result, len(targets))

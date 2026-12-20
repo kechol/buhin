@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"maps"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -66,7 +67,7 @@ document.getElementById('app').innerHTML = '<span class="rendered">hi</span>';
 	defer b.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	r, err := b.Render(ctx, site.URL+"/")
+	r, err := b.Render(ctx, site.URL+"/", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -109,7 +110,7 @@ func TestRenderTimeoutLeavesNoProcess(t *testing.T) {
 	b := NewBrowser(NewFetcher(HTTPOptions{Deny: noDeny}), io.Discard)
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
-	if _, err := b.Render(ctx, site.URL+"/"); err == nil {
+	if _, err := b.Render(ctx, site.URL+"/", nil); err == nil {
 		t.Fatal("render of a page that never settles finished")
 	}
 	pid := b.PID()
@@ -127,6 +128,37 @@ func TestRenderTimeoutLeavesNoProcess(t *testing.T) {
 			t.Fatalf("browser process %d still running after Close", pid)
 		}
 		time.Sleep(100 * time.Millisecond)
+	}
+}
+
+func TestRenderGlobals(t *testing.T) {
+	needBrowser(t)
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `<html><body><script>
+window.Acme = {version: '3.2.1', init: function () {}, config: {}};
+window.flagged = true;
+Object.defineProperty(window, 'trap', {get() { throw new Error('no'); }});
+</script></body></html>`)
+	}))
+	defer site.Close()
+	b := NewBrowser(NewFetcher(HTTPOptions{Deny: noDeny}), io.Discard)
+	defer b.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	paths := []string{"Acme.version", "Acme.init", "Acme.config", "flagged", "Missing.deep.path", "trap.x", "Acme.version.length"}
+	r, err := b.Render(ctx, site.URL+"/", paths)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, e := range r.Evidence {
+		if e.In == "js.global" {
+			got[e.Path] = e.Value
+		}
+	}
+	want := map[string]string{"Acme.version": "3.2.1", "Acme.init": "", "Acme.config": "", "flagged": "true", "Acme.version.length": "5"}
+	if !maps.Equal(got, want) {
+		t.Errorf("js.global = %v, want %v (warnings %v)", got, want, r.Warnings)
 	}
 }
 
@@ -186,7 +218,7 @@ new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
 	defer b.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	if _, err := b.Render(ctx, site.URL+"/"); err != nil {
+	if _, err := b.Render(ctx, site.URL+"/", nil); err != nil {
 		t.Fatal(err)
 	}
 	time.Sleep(500 * time.Millisecond)

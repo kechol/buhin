@@ -129,7 +129,7 @@ const (
 // their response headers, the rendered DOM and the cookies (spec §4.4).
 // Every request is checked like the HTTP fetcher's: denied destinations
 // fail, and -H values other than User-Agent go only to the target's origin.
-func (b *Browser) Render(ctx context.Context, target string) (*Rendered, error) {
+func (b *Browser) Render(ctx context.Context, target string, globals []string) (*Rendered, error) {
 	br, err := b.start()
 	if err != nil {
 		return nil, err
@@ -216,6 +216,15 @@ func (b *Browser) Render(ctx context.Context, target string) (*Rendered, error) 
 	if out.HTML, err = p.HTML(); err != nil {
 		return nil, fmt.Errorf("browser: %w", err)
 	}
+	values, err := readGlobals(p, globals)
+	if err != nil {
+		out.Warnings = append(out.Warnings, fmt.Sprintf("js.global: %v", err))
+	}
+	for _, path := range globals {
+		if v, ok := values[path]; ok {
+			out.Evidence = append(out.Evidence, evidence.Evidence{In: "js.global", Path: path, Value: v, URL: target, Scope: evidence.FirstParty, Mode: evidence.Render})
+		}
+	}
 	cookies, err := inc.Context(ctx).GetCookies()
 	if err != nil {
 		return nil, fmt.Errorf("browser: %w", err)
@@ -271,4 +280,40 @@ func (b *Browser) decide(ctx context.Context, page *rod.Page, e *proto.FetchRequ
 		entries = append(entries, &proto.FetchHeaderEntry{Name: name, Value: v})
 	}
 	proto.FetchContinueRequest{RequestID: e.RequestID, Headers: entries}.Call(page)
+}
+
+// globalsJS reads every path in one evaluation. A path that is missing, or
+// whose property access throws, is left out; strings, numbers and booleans
+// are stringified, anything else is recorded as present with an empty value
+// (spec §4.4).
+const globalsJS = `(paths) => {
+	const out = {};
+	for (const path of paths) {
+		let v = window, ok = true;
+		for (const k of path.split('.')) {
+			try {
+				if (v === null || v === undefined || !(k in Object(v))) { ok = false; break; }
+				v = v[k];
+			} catch (e) { ok = false; break; }
+		}
+		if (!ok || v === undefined) continue;
+		const t = typeof v;
+		out[path] = (t === 'string' || t === 'number' || t === 'boolean' || t === 'bigint') ? String(v) : '';
+	}
+	return out;
+}`
+
+func readGlobals(p *rod.Page, paths []string) (map[string]string, error) {
+	if len(paths) == 0 {
+		return nil, nil
+	}
+	res, err := p.Eval(globalsJS, paths)
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]string{}
+	for k, v := range res.Value.Map() {
+		out[k] = v.Str()
+	}
+	return out, nil
 }
