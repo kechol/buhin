@@ -142,3 +142,12 @@ func TestScopeOf(t *testing.T) {
 		t.Error("IP with port")
 	}
 }
+
+func TestRedactionLeavesShortHeaderValues(t *testing.T) {
+	r := NewRedactor([]string{"Accept-Language: en", "Cookie: lang=ja; session=abcd1234efgh", "Authorization: Bearer tok3n-v4lue"})
+	in := "wp-content lang=ja session=abcd1234efgh Bearer tok3n-v4lue https://admin:hunter2@staging.example.com/x"
+	want := "wp-content lang=ja session=[redacted] [redacted] https://[redacted]@staging.example.com/x"
+	if got := r.Text(in); got != want {
+		t.Errorf("Text:\n got %s\nwant %s", got, want)
+	}
+}

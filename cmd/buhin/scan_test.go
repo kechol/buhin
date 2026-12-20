@@ -175,3 +175,18 @@ func TestScanText(t *testing.T) {
 		t.Fatalf("exit %d:\n%s", code, out)
 	}
 }
+
+func TestScanRedactsURLCredentials(t *testing.T) {
+	useTestRules(t)
+	srv := testSite(t)
+	withCreds := strings.Replace(srv.URL, "http://", "http://admin:hunter2@", 1)
+	dir := filepath.Join(t.TempDir(), "bundle")
+	_, out, stderr := runCLI(t, "", withCreds, "--json", "--allow-private", "--save", dir)
+	saved, _ := os.ReadFile(filepath.Join(dir, "manifest.json"))
+	ev, _ := os.ReadFile(filepath.Join(dir, "evidence.jsonl"))
+	for name, s := range map[string]string{"output": out, "stderr": stderr, "manifest": string(saved), "evidence": string(ev)} {
+		if strings.Contains(s, "hunter2") {
+			t.Errorf("%s contains the URL password:\n%s", name, s)
+		}
+	}
+}

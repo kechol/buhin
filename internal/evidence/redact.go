@@ -16,6 +16,8 @@ var (
 	jwtPattern   = regexp.MustCompile(`eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*`)
 	emailPattern = regexp.MustCompile(`[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`)
 	tokenPattern = regexp.MustCompile(fmt.Sprintf(`[A-Za-z0-9_-]{%d,}`, config.TokenMinLength))
+	// userinfoPattern matches the user:password@ part of a URL.
+	userinfoPattern = regexp.MustCompile(`(?i)\b([a-z][a-z0-9+.-]*://)[^/?#@\s]+@`)
 )
 
 // Redactor removes the information of spec §5.3. It is applied when evidence
@@ -24,17 +26,37 @@ type Redactor struct {
 	secrets []string
 }
 
-// NewRedactor redacts, in addition to the fixed rules, every value passed
-// with -H.
+// NewRedactor redacts, in addition to the fixed rules, the values passed
+// with -H: each whole value, each cookie value of a Cookie header and the
+// credentials of an Authorization header, when at least
+// config.SecretMinLength long.
 func NewRedactor(headers []string) *Redactor {
 	r := &Redactor{}
-	for _, h := range headers {
-		if _, v, ok := strings.Cut(h, ":"); ok {
-			if v = strings.TrimSpace(v); v != "" {
-				r.secrets = append(r.secrets, v)
-			}
+	add := func(v string) {
+		if v = strings.TrimSpace(v); len(v) >= config.SecretMinLength && !slices.Contains(r.secrets, v) {
+			r.secrets = append(r.secrets, v)
 		}
 	}
+	for _, h := range headers {
+		name, v, ok := strings.Cut(h, ":")
+		if !ok {
+			continue
+		}
+		add(v)
+		switch strings.ToLower(strings.TrimSpace(name)) {
+		case "cookie":
+			for _, c := range strings.Split(v, ";") {
+				_, value, _ := strings.Cut(c, "=")
+				add(value)
+			}
+		case "authorization", "proxy-authorization":
+			_, cred, _ := strings.Cut(strings.TrimSpace(v), " ")
+			add(cred)
+		}
+	}
+	// Replace longer secrets first so that one containing another is
+	// redacted whole.
+	slices.SortFunc(r.secrets, func(a, b string) int { return len(b) - len(a) })
 	return r
 }
 
@@ -86,11 +108,13 @@ func setCookieShape(v string) string {
 	return out
 }
 
-// Text redacts -H values, JWTs, email addresses and token-like strings.
+// Text redacts -H values, URL credentials, JWTs, email addresses and
+// token-like strings.
 func (r *Redactor) Text(s string) string {
 	for _, secret := range r.secrets {
 		s = strings.ReplaceAll(s, secret, "[redacted]")
 	}
+	s = userinfoPattern.ReplaceAllString(s, "${1}[redacted]@")
 	s = jwtPattern.ReplaceAllString(s, "[redacted-jwt]")
 	s = emailPattern.ReplaceAllString(s, "[redacted-email]")
 	return tokenPattern.ReplaceAllStringFunc(s, func(m string) string {

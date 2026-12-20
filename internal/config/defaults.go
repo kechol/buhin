@@ -32,6 +32,9 @@ const (
 	// §5.3 a run of letters, digits, '_' or '-' at least this long that mixes
 	// letters and digits is redacted as a token.
 	TokenMinLength = 32
+	// §5.3 shorter -H values (such as "Accept-Language: en") are not
+	// secrets and would corrupt unrelated text if replaced.
+	SecretMinLength = 8
 
 	// §6.3 fallback regular expression engine.
 	FallbackMatchTimeout = 50 * time.Millisecond

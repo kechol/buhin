@@ -93,27 +93,28 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *ru
 	if evidence.IsBundle(input) {
 		var err error
 		if b, err = evidence.Read(input); err != nil {
-			return errorResult(input, err, rs)
+			return errorResult(evidence.NewRedactor(o.headers).Text(input), err, rs)
 		}
 	} else {
 		target, err := collect.NormalizeTarget(input)
 		if err != nil {
-			return errorResult(input, err, rs)
+			return errorResult(evidence.NewRedactor(o.headers).Text(input), err, rs)
 		}
 		tctx, cancel := context.WithTimeout(ctx, o.timeout)
 		c := collect.Collect(tctx, target, copts)
 		cancel()
 		b = o.bundle(input, start, c)
 	}
+	shown := evidence.NewRedactor(o.headers).Text(input)
 	if saveDir != "" {
 		if err := evidence.Write(saveDir, b); err != nil {
 			extra = append(extra, fmt.Sprintf("bundle not saved: %v", err))
 		} else {
-			fmt.Fprintf(stderr, "saved bundle of %s to %s\n", input, saveDir)
+			fmt.Fprintf(stderr, "saved bundle of %s to %s\n", shown, saveDir)
 		}
 	}
 	r := judgeBundle(b, rs, extra)
-	r.Input = input
+	r.Input = shown
 	r.Elapsed = time.Since(start)
 	return r
 }

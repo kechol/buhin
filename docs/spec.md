@@ -308,7 +308,8 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 
 The following are redacted when evidence is recorded, before matching. Bundles, judging a bundle again and LLM requests therefore all see the same redacted values.
 
-- Cookie values, the `Authorization` header and values passed with `-H`
+- Cookie values, the `Authorization` header, and values passed with `-H`: each whole value, each cookie value of a `Cookie` header and the credentials of an `Authorization` header, when at least 8 (initial value) characters long. Shorter values such as `Accept-Language: en` are left alone, since replacing them would corrupt unrelated text
+- Credentials in URLs (`user:password@`), in the input, target and every recorded URL
 - Token-like strings and email addresses. A token is a JWT, or a run of at least 32 (initial value) letters, digits, `_` or `-` that mixes letters and digits
 
 For cookies, only the name and the formal characteristics of the value (length, character classes) are kept, for example `[redacted len=32 chars=a0]`. Fetched bodies stored in `bodies/` are redacted the same way.
