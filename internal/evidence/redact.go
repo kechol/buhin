@@ -16,8 +16,9 @@ var (
 	jwtPattern   = regexp.MustCompile(`eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*`)
 	emailPattern = regexp.MustCompile(`[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`)
 	tokenPattern = regexp.MustCompile(fmt.Sprintf(`[A-Za-z0-9_-]{%d,}`, config.TokenMinLength))
-	// userinfoPattern matches the user:password@ part of a URL.
-	userinfoPattern = regexp.MustCompile(`(?i)\b([a-z][a-z0-9+.-]*://)[^/?#@\s]+@`)
+	// userinfoPattern matches the user:password@ part of a URL, up to the
+	// last '@' of the authority as url.Parse reads it.
+	userinfoPattern = regexp.MustCompile(`(?i)\b([a-z][a-z0-9+.-]*://)[^/?#\s]*@`)
 )
 
 // Redactor removes the information of spec §5.3. It is applied when evidence

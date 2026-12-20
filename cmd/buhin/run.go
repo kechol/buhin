@@ -93,12 +93,12 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *ru
 	if evidence.IsBundle(input) {
 		var err error
 		if b, err = evidence.Read(input); err != nil {
-			return errorResult(evidence.NewRedactor(o.headers).Text(input), err, rs)
+			return o.errorResult(input, err, rs)
 		}
 	} else {
 		target, err := collect.NormalizeTarget(input)
 		if err != nil {
-			return errorResult(evidence.NewRedactor(o.headers).Text(input), err, rs)
+			return o.errorResult(input, err, rs)
 		}
 		tctx, cancel := context.WithTimeout(ctx, o.timeout)
 		c := collect.Collect(tctx, target, copts)
@@ -163,9 +163,13 @@ func judgeBundle(b *evidence.Bundle, rs *ruleset, extra []string) *report.Result
 	}, j, ev, warnings)
 }
 
-func errorResult(input string, err error, rs *ruleset) *report.Result {
+// errorResult is the result of a target that could not be scanned, with
+// the input and error redacted like a bundle.
+func (o *scanOptions) errorResult(input string, err error, rs *ruleset) *report.Result {
+	red := evidence.NewRedactor(o.headers)
+	input = red.Text(input)
 	return report.New(report.Meta{
-		Input: input, Target: input, Status: evidence.StatusError, Error: err.Error(),
+		Input: input, Target: input, Status: evidence.StatusError, Error: red.Text(err.Error()),
 		ScannedAt: time.Now().UTC().Truncate(time.Second), Rules: rs.version,
 	}, &detect.Judgment{}, nil, nil)
 }
