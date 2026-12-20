@@ -17,9 +17,10 @@ import (
 
 // loadedRules is the compiled rules of a run and their version for results.
 type loadedRules struct {
-	engine   *detect.Engine
-	version  string
-	warnings []string
+	engine     *detect.Engine
+	categories rules.Categories
+	version    string
+	warnings   []string
 }
 
 // loadRules loads the rules a scan judges with. It is a variable so tests
@@ -62,7 +63,7 @@ func loadPackRules() (*loadedRules, error) {
 	if err != nil {
 		return nil, err
 	}
-	rs := &loadedRules{version: p.Version, warnings: warnings}
+	rs := &loadedRules{version: p.Version, categories: p.Categories, warnings: warnings}
 	if built, err := time.Parse(time.DateOnly, p.Built); err == nil && time.Since(built) >= config.PackStaleAfter {
 		rs.warnings = append(rs.warnings, fmt.Sprintf("rule pack %s was built on %s; run `buhin rules update`", p.Version, p.Built))
 	}

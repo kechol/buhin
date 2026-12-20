@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
+	"slices"
 	"strings"
 	"sync"
 
@@ -14,14 +16,16 @@ import (
 	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/evidence"
 	"github.com/kechol/buhin/internal/report"
+	"github.com/kechol/buhin/internal/rules"
 )
 
 // aiJudge is the AI step of judging (spec §8.2); scan uses one when --ai
 // is given.
 type aiJudge struct {
-	settings *config.AISettings
-	dryRun   bool
-	stderr   io.Writer
+	settings   *config.AISettings
+	categories []string
+	dryRun     bool
+	stderr     io.Writer
 	// mu keeps the dry-run output of parallel targets apart.
 	mu sync.Mutex
 }
@@ -29,7 +33,7 @@ type aiJudge struct {
 // newAIJudge loads the AI settings. Without usable settings it warns with
 // the setup instructions and returns nil, so that only the rules judge;
 // a dry run needs no provider and goes on with the default budget.
-func newAIJudge(dryRun bool, stderr io.Writer) *aiJudge {
+func newAIJudge(cats rules.Categories, dryRun bool, stderr io.Writer) *aiJudge {
 	s, err := config.LoadAI()
 	if err != nil {
 		if !errors.Is(err, config.ErrAINotConfigured) {
@@ -42,12 +46,16 @@ func newAIJudge(dryRun bool, stderr io.Writer) *aiJudge {
 		}
 		s = &config.AISettings{MaxInputTokens: config.AIMaxInputTokens}
 	}
-	return &aiJudge{settings: s, dryRun: dryRun, stderr: stderr}
+	return &aiJudge{settings: s, categories: slices.Sorted(maps.Keys(cats)), dryRun: dryRun, stderr: stderr}
 }
 
 // apply runs the AI step for one target on the judgment j of ev.
 func (a *aiJudge) apply(input string, j *detect.Judgment, ev []evidence.Evidence) {
-	sel := ai.Select(j.Unexplained, ev, a.settings.MaxInputTokens)
+	var known []string
+	for _, d := range j.Technologies {
+		known = append(known, d.Name)
+	}
+	sel := ai.Select(j.Unexplained, ev, a.settings.MaxInputTokens-ai.PromptTokens(known, a.categories))
 	if a.dryRun {
 		a.printDryRun(input, sel)
 	}

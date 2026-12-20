@@ -54,7 +54,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	}
 	var aj *aiJudge
 	if o.ai {
-		aj = newAIJudge(o.dryRun, s.err)
+		aj = newAIJudge(rs.categories, o.dryRun, s.err)
 	}
 	saveDirs := o.saveDirs(targets)
 	results := make([]*report.Result, len(targets))
