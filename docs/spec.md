@@ -282,7 +282,7 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 
 - `html.dom` doesn't keep every element as evidence. Every (`select`, `attr`) pair the loaded rules use is evaluated against the DOM, and each matched element becomes one evidence: its `attr` value when `attr` is given (elements without the attribute are skipped), otherwise its text with white space collapsed. At most 50 (initial value) elements are kept per pair. The bundle stores the HTML body, which is evaluated again when judging from the bundle.
 - A signal whose required mode produced no evidence is treated as "not evaluated", not as "not matched".
-- The favicon mmh3 is the signed 32-bit MurmurHash3 of the image encoded in base64 (a line break every 76 characters and at the end). buhin tries `/favicon.ico` first and otherwise follows the icon link in the HTML.
+- The favicon mmh3 is the signed 32-bit MurmurHash3 of the image encoded in base64 (a line break every 76 characters and at the end). buhin tries `/favicon.ico` first and otherwise follows up to three icon links in the HTML.
 
 ### 5.3 Redaction
 
@@ -854,7 +854,7 @@ live-chat
 | Leaking sensitive information | Redaction when saving bundles and when sending to the LLM. API keys never appear in logs |
 | Tampering with rule distribution | Verify checksums in `rules update` |
 
-- Values passed with `-H` are sent to the target's host only; they are removed when a redirect leads to another host or changes the scheme.
+- Values passed with `-H` are sent to the target's origin only: assets, source maps and icons on other origins are fetched without them, and they are removed when a redirect leads to another host or changes the scheme.
 - The refused ranges also include carrier-grade NAT, benchmarking, reserved and multicast ranges. IPv6 is allowed only in global unicast (`2000::/3`) outside `2001::/23` (which includes Teredo) and 6to4 (`2002::/16`); the well-known NAT64 prefix `64:ff9b::/96` is judged by its embedded IPv4 address.
 - With a proxy (`HTTPS_PROXY` / `HTTP_PROXY`), the proxy resolves names itself, so buhin's check of the resolved address cannot rule out a DNS answer that changes between the check and the proxy's lookup. The proxy is trusted infrastructure chosen by the user.
 - TLS certificate verification is on by default.

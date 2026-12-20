@@ -289,8 +289,26 @@ func (f *Fetcher) wait(ctx context.Context, host string) (release func(), err er
 	return func() { <-h.sem }, nil
 }
 
-// Get fetches rawURL, following up to MaxRedirects redirects.
+// Get fetches the target URL rawURL with the -H values, following up to
+// MaxRedirects redirects.
 func (f *Fetcher) Get(ctx context.Context, rawURL string) (*Response, error) {
+	return f.get(ctx, rawURL, true)
+}
+
+// GetFor fetches a URL the target page references. The -H values are sent
+// only when it has the target's scheme and host, since they may be
+// credentials meant for the target alone.
+func (f *Fetcher) GetFor(ctx context.Context, rawURL, targetURL string) (*Response, error) {
+	return f.get(ctx, rawURL, sameOrigin(rawURL, targetURL))
+}
+
+func sameOrigin(a, b string) bool {
+	ua, err1 := url.Parse(a)
+	ub, err2 := url.Parse(b)
+	return err1 == nil && err2 == nil && ua.Scheme == ub.Scheme && ua.Host == ub.Host
+}
+
+func (f *Fetcher) get(ctx context.Context, rawURL string, withHeaders bool) (*Response, error) {
 	u, err := url.Parse(rawURL)
 	if err != nil {
 		return nil, err
@@ -300,8 +318,12 @@ func (f *Fetcher) Get(ctx context.Context, rawURL string) (*Response, error) {
 	}
 	resp := &Response{}
 	client := *f.client
-	userHeaders := make([]string, 0, len(f.o.Headers))
-	for _, h := range f.o.Headers {
+	var headers []string
+	if withHeaders {
+		headers = f.o.Headers
+	}
+	userHeaders := make([]string, 0, len(headers))
+	for _, h := range headers {
 		name, _, _ := strings.Cut(h, ":")
 		if name = strings.TrimSpace(name); !strings.EqualFold(name, "User-Agent") {
 			userHeaders = append(userHeaders, name)
@@ -334,7 +356,7 @@ func (f *Fetcher) Get(ctx context.Context, rawURL string) (*Response, error) {
 	req.Header.Set("User-Agent", UserAgent(f.o.Version))
 	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
 	req.Header.Set("Accept-Encoding", "gzip, deflate")
-	for _, h := range f.o.Headers {
+	for _, h := range headers {
 		name, value, _ := strings.Cut(h, ":")
 		req.Header.Set(strings.TrimSpace(name), strings.TrimSpace(value))
 	}

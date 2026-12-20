@@ -65,7 +65,7 @@ func (f *Fetcher) Assets(ctx context.Context, p *Page, pageURL, domain string, l
 			return nil, false
 		}
 		files++
-		r, err := f.Get(ctx, u)
+		r, err := f.GetFor(ctx, u, pageURL)
 		if err != nil {
 			warnings = append(warnings, fmt.Sprintf("asset %s: %v", u, err))
 			return nil, false
@@ -118,7 +118,7 @@ func (f *Fetcher) Assets(ctx context.Context, p *Page, pageURL, domain string, l
 	}
 	out = append(out, f.favicon(ctx, p, pageURL, domain, &warnings)...)
 	if robots := originURL(pageURL, "/robots.txt"); robots != "" {
-		if r, err := f.Get(ctx, robots); err == nil && r.StatusCode == http.StatusOK {
+		if r, err := f.GetFor(ctx, robots, pageURL); err == nil && r.StatusCode == http.StatusOK {
 			add("asset.file", "", "/robots.txt", string(r.Body), robots)
 		}
 	}
@@ -171,16 +171,20 @@ func originURL(pageURL, path string) string {
 	return (&url.URL{Scheme: u.Scheme, Host: u.Host, Path: path}).String()
 }
 
-// favicon tries /favicon.ico, then the page's icon links, and records the
-// hashes of the first image found.
+// maxIconLinks bounds the icon links tried after /favicon.ico, so a page
+// listing many icons cannot multiply requests.
+const maxIconLinks = 3
+
+// favicon tries /favicon.ico, then the page's first icon links, and records
+// the hashes of the first image found.
 func (f *Fetcher) favicon(ctx context.Context, p *Page, pageURL, domain string, warnings *[]string) []evidence.Evidence {
 	candidates := []string{originURL(pageURL, "/favicon.ico")}
-	candidates = append(candidates, p.Icons...)
+	candidates = append(candidates, p.Icons[:min(len(p.Icons), maxIconLinks)]...)
 	for _, c := range candidates {
 		if c == "" {
 			continue
 		}
-		r, err := f.Get(ctx, c)
+		r, err := f.GetFor(ctx, c, pageURL)
 		if err != nil {
 			*warnings = append(*warnings, fmt.Sprintf("favicon %s: %v", c, err))
 			continue

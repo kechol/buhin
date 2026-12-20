@@ -98,3 +98,22 @@ func TestAssets(t *testing.T) {
 		t.Errorf("warnings %v", warnings)
 	}
 }
+
+func TestAssetsSendHeadersToTargetOnly(t *testing.T) {
+	var leaked, sent string
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		leaked += r.Header.Get("X-Api-Key")
+	}))
+	defer other.Close()
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		sent += r.Header.Get("X-Api-Key")
+	}))
+	defer target.Close()
+	f := NewFetcher(HTTPOptions{Deny: noDeny, Headers: []string{"X-Api-Key: s3cr3t"}, RequestsPerSecond: 1000})
+	icons := []string{other.URL + "/1.png", other.URL + "/2.png", other.URL + "/3.png", other.URL + "/4.png", other.URL + "/5.png"}
+	p := &Page{Scripts: []string{other.URL + "/x.js", target.URL + "/y.js"}, Icons: icons}
+	f.Assets(context.Background(), p, target.URL+"/", "127.0.0.1", AssetLimits{})
+	if leaked != "" || sent == "" {
+		t.Fatalf("leaked %q, sent to target %q", leaked, sent)
+	}
+}
