@@ -13,6 +13,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net"
 	"net/http"
 	"net/http/cookiejar"
@@ -160,6 +161,8 @@ type Fetcher struct {
 	client  *http.Client
 	proxy   func(*http.Request) (*url.URL, error)
 	hosts   sync.Map // host -> *hostLimit
+	// robotsTxt holds each origin's *robotsAnswer.
+	robotsTxt sync.Map
 }
 
 type hostLimit struct {
@@ -329,11 +332,7 @@ func (f *Fetcher) allowed(ctx context.Context, u *url.URL) error {
 	default:
 		return fmt.Errorf("%w: scheme %q", ErrRefused, u.Scheme)
 	}
-	port := u.Port()
-	if port == "" {
-		port = map[string]string{"http": "80", "ws": "80", "https": "443", "wss": "443"}[u.Scheme]
-	}
-	_, err := f.resolve(ctx, net.JoinHostPort(u.Hostname(), port))
+	_, err := f.resolve(ctx, hostPort(u))
 	return err
 }
 
@@ -351,7 +350,7 @@ func (f *Fetcher) userAgent() string {
 func hostPort(u *url.URL) string {
 	port := u.Port()
 	if port == "" {
-		port = map[string]string{"http": "80", "https": "443"}[u.Scheme]
+		port = map[string]string{"http": "80", "ws": "80", "https": "443", "wss": "443"}[u.Scheme]
 	}
 	return net.JoinHostPort(u.Hostname(), port)
 }
@@ -554,22 +553,11 @@ func (f *Fetcher) decode(encoding string, raw []byte) ([]byte, error) {
 // HTTPEvidence turns the response of the target page into http.header,
 // http.cookie and page.url evidence.
 func HTTPEvidence(resp *Response, scope evidence.Scope) []evidence.Evidence {
-	var out []evidence.Evidence
+	h := resp.Header.Clone()
+	h.Del("Set-Cookie")
+	out := headerEvidence("http.header", h, "", resp.URL, scope, evidence.Passive)
 	add := func(in, name, value string) {
 		out = append(out, evidence.Evidence{In: in, Name: name, Value: value, URL: resp.URL, Scope: scope, Mode: evidence.Passive})
-	}
-	names := make([]string, 0, len(resp.Header))
-	for name := range resp.Header {
-		names = append(names, name)
-	}
-	slices.Sort(names)
-	for _, name := range names {
-		if strings.EqualFold(name, "Set-Cookie") {
-			continue
-		}
-		for _, v := range resp.Header[name] {
-			add("http.header", strings.ToLower(name), v)
-		}
 	}
 	for _, c := range resp.SetCookies {
 		if parsed, err := http.ParseSetCookie(c); err == nil {
@@ -578,4 +566,41 @@ func HTTPEvidence(resp *Response, scope evidence.Scope) []evidence.Evidence {
 	}
 	add("page.url", "", resp.URL)
 	return out
+}
+
+// headerEvidence turns header fields into evidence of the selector in, one
+// record per value, with lowercase names in name order.
+func headerEvidence(in string, h http.Header, path, rawURL string, scope evidence.Scope, mode evidence.Mode) []evidence.Evidence {
+	names := slices.Sorted(maps.Keys(h))
+	var out []evidence.Evidence
+	for _, name := range names {
+		for _, v := range h[name] {
+			out = append(out, evidence.Evidence{In: in, Name: strings.ToLower(name), Path: path, Value: v, URL: rawURL, Scope: scope, Mode: mode})
+		}
+	}
+	return out
+}
+
+// robotsAnswer is what an origin answered for /robots.txt.
+type robotsAnswer struct {
+	once   sync.Once
+	body   string
+	status int
+	err    error
+}
+
+// robots fetches origin's /robots.txt once per run, for the assets step
+// and active probes alike.
+func (f *Fetcher) robots(ctx context.Context, origin, targetURL string) *robotsAnswer {
+	v, _ := f.robotsTxt.LoadOrStore(origin, &robotsAnswer{})
+	a := v.(*robotsAnswer)
+	a.once.Do(func() {
+		r, err := f.GetFor(ctx, origin+"/robots.txt", targetURL)
+		if err != nil {
+			a.err = err
+			return
+		}
+		a.body, a.status = string(r.Body), r.StatusCode
+	})
+	return a
 }

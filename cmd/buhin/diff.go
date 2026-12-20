@@ -34,20 +34,7 @@ func readResult(path string) (*report.Result, error) {
 // runDiff writes the difference of two result files; any failure exits
 // with 2 and a difference with 1 (spec §2.2).
 func runDiff(oldPath, newPath string, asJSON bool, s *streams) error {
-	old, err := readResult(oldPath)
-	if err != nil {
-		return &exitError{code: exitUsage, err: err}
-	}
-	cur, err := readResult(newPath)
-	if err != nil {
-		return &exitError{code: exitUsage, err: err}
-	}
-	d := report.Compare(old, cur)
-	if asJSON {
-		err = report.WriteDiffJSON(s.out, d)
-	} else {
-		err = report.WriteDiffText(s.out, d)
-	}
+	d, err := diffFiles(oldPath, newPath, asJSON, s)
 	if err != nil {
 		return &exitError{code: exitUsage, err: err}
 	}
@@ -55,4 +42,20 @@ func runDiff(oldPath, newPath string, asJSON bool, s *streams) error {
 		return &exitError{code: exitPartial}
 	}
 	return nil
+}
+
+func diffFiles(oldPath, newPath string, asJSON bool, s *streams) (*report.Diff, error) {
+	old, err := readResult(oldPath)
+	if err != nil {
+		return nil, err
+	}
+	cur, err := readResult(newPath)
+	if err != nil {
+		return nil, err
+	}
+	d := report.Compare(old, cur)
+	if asJSON {
+		return d, report.WriteDiffJSON(s.out, d)
+	}
+	return d, report.WriteDiffText(s.out, d)
 }

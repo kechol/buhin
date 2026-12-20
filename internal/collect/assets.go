@@ -120,9 +120,9 @@ func (f *Fetcher) Assets(ctx context.Context, p *Page, pageURL, targetURL, domai
 		warnings = append(warnings, fmt.Sprintf("%d assets not fetched: limit of %d files or %d bytes reached", skipped, lim.MaxFiles, lim.MaxBytes))
 	}
 	out = append(out, f.favicon(ctx, p, pageURL, targetURL, domain, &warnings)...)
-	if robots := originURL(pageURL, "/robots.txt"); robots != "" {
-		if r, err := f.GetFor(ctx, robots, targetURL); err == nil && r.StatusCode == http.StatusOK {
-			add("asset.file", "", "/robots.txt", string(r.Body), robots)
+	if origin := originURL(pageURL, ""); origin != "" {
+		if r := f.robots(ctx, origin, targetURL); r.err == nil && r.status == http.StatusOK {
+			add("asset.file", "", "/robots.txt", r.body, origin+"/robots.txt")
 		}
 	}
 	return out, warnings

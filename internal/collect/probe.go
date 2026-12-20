@@ -3,17 +3,13 @@
 package collect
 
 import (
-	"cmp"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
-	"net"
 	"net/http"
 	"net/url"
 	"slices"
-	"strconv"
-	"strings"
 
 	"github.com/kechol/buhin/internal/evidence"
 )
@@ -24,49 +20,44 @@ const RobotsAgent = "buhin"
 // Probe sends the active-mode requests of one target (spec §4.1): JARM when
 // pageURL is HTTPS, then a GET to each rule path and one to a nonexistent
 // path for the error page, on the origin of pageURL, skipping what
-// robots.txt disallows. robots is the
-// robots.txt the assets step fetched, or nil when it got none; it is then
-// requested again here, and a server error or no response disallows
-// everything (RFC 9309 §2.3.1). A response to a rule path becomes evidence
-// when its status is below 400; the error page always does. sent lists
-// each request and its outcome.
-func Probe(ctx context.Context, f *Fetcher, pageURL, targetURL string, robots *string, paths []string) (ev []evidence.Evidence, sent, warnings []string) {
+// robots.txt disallows. robots.txt is the one the assets step fetched; a
+// server error or no response disallows everything (RFC 9309 §2.3.1). A
+// response to a rule path becomes evidence when its status is below 400;
+// the error page always does. sent lists each request and its outcome.
+func Probe(ctx context.Context, f *Fetcher, pageURL, targetURL string, paths []string) (ev []evidence.Evidence, sent, warnings []string) {
 	u, err := url.Parse(pageURL)
-	if err != nil {
-		return nil, nil, []string{fmt.Sprintf("active: %v", err)}
+	origin := originURL(pageURL, "")
+	if err != nil || origin == "" {
+		return nil, nil, []string{fmt.Sprintf("active: cannot probe %s", pageURL)}
 	}
-	origin := (&url.URL{Scheme: u.Scheme, Host: u.Host}).String()
+	note := func(warning, line string) {
+		sent = append(sent, line)
+		if warning != "" {
+			warnings = append(warnings, "active: "+warning)
+		}
+	}
 	domain := evidence.RegistrableDomain(u.Hostname())
 	if u.Scheme == "https" {
-		port, _ := strconv.Atoi(cmp.Or(u.Port(), "443"))
-		hostPort := net.JoinHostPort(u.Hostname(), strconv.Itoa(port))
-		if h, err := JARM(ctx, f, u.Hostname(), port); err != nil {
-			sent = append(sent, fmt.Sprintf("JARM %s: %v", hostPort, err))
-			warnings = append(warnings, fmt.Sprintf("active: JARM of %s: %v", hostPort, err))
+		hp := hostPort(u)
+		if h, err := JARM(ctx, f, hp); err != nil {
+			note(fmt.Sprintf("JARM of %s: %v", hp, err), fmt.Sprintf("JARM %s: %v", hp, err))
 		} else {
-			sent = append(sent, fmt.Sprintf("JARM %s: %s", hostPort, h))
+			note("", fmt.Sprintf("JARM %s: %s", hp, h))
 			ev = append(ev, evidence.Evidence{In: "tls.jarm", Value: h, URL: origin, Scope: evidence.FirstParty, Mode: evidence.Active})
 		}
 	}
-	if robots == nil {
-		r, err := f.GetFor(ctx, origin+"/robots.txt", targetURL)
-		switch {
-		case err != nil || r.StatusCode >= http.StatusInternalServerError:
-			reason := "no response"
-			if err == nil {
-				reason = fmt.Sprintf("status %d", r.StatusCode)
-			}
-			sent = append(sent, fmt.Sprintf("GET %s/robots.txt: %s", origin, reason))
-			return ev, sent, append(warnings, fmt.Sprintf("active: robots.txt unreachable (%s); no probes sent", reason))
-		case r.StatusCode == http.StatusOK:
-			body := string(r.Body)
-			robots = &body
+	robots := f.robots(ctx, origin, targetURL)
+	if robots.err != nil || robots.status >= http.StatusInternalServerError {
+		reason := fmt.Sprintf("status %d", robots.status)
+		if robots.err != nil {
+			reason = robots.err.Error()
 		}
-		sent = append(sent, fmt.Sprintf("GET %s/robots.txt: %d", origin, r.StatusCode))
+		note(fmt.Sprintf("robots.txt unreachable (%s); no probes sent", reason), fmt.Sprintf("robots.txt %s/robots.txt: %s", origin, reason))
+		return ev, sent, warnings
 	}
 	var rules []robotsRule
-	if robots != nil {
-		rules = robotsRules(*robots, RobotsAgent)
+	if robots.status == http.StatusOK {
+		rules = robotsRules(robots.body, RobotsAgent)
 	}
 	var nonce [8]byte
 	rand.Read(nonce[:])
@@ -74,26 +65,21 @@ func Probe(ctx context.Context, f *Fetcher, pageURL, targetURL string, robots *s
 	for _, p := range slices.Concat(paths, []string{errorPath}) {
 		target := origin + p
 		if !robotsAllows(rules, p) {
-			sent = append(sent, fmt.Sprintf("skipped %s: disallowed by robots.txt", target))
+			note("", fmt.Sprintf("skipped %s: disallowed by robots.txt", target))
 			continue
 		}
 		r, err := f.GetFor(ctx, target, targetURL)
 		if err != nil {
-			sent = append(sent, fmt.Sprintf("GET %s: %v", target, err))
-			warnings = append(warnings, fmt.Sprintf("active: %s: %v", target, err))
+			note(fmt.Sprintf("%s: %v", target, err), fmt.Sprintf("GET %s: %v", target, err))
 			continue
 		}
-		sent = append(sent, fmt.Sprintf("GET %s: %d", target, r.StatusCode))
+		note("", fmt.Sprintf("GET %s: %d", target, r.StatusCode))
 		if p != errorPath && r.StatusCode >= http.StatusBadRequest {
 			continue
 		}
 		scope := evidence.ScopeOf(domain, r.URL)
 		ev = append(ev, evidence.Evidence{In: "probe.body", Path: p, Value: string(r.Body), URL: r.URL, Scope: scope, Mode: evidence.Active})
-		for name, values := range r.Header {
-			for _, v := range values {
-				ev = append(ev, evidence.Evidence{In: "probe.header", Name: strings.ToLower(name), Path: p, Value: v, URL: r.URL, Scope: scope, Mode: evidence.Active})
-			}
-		}
+		ev = append(ev, headerEvidence("probe.header", r.Header, p, r.URL, scope, evidence.Active)...)
 	}
 	return ev, sent, warnings
 }

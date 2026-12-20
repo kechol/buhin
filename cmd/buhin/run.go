@@ -103,12 +103,11 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 		if b, err = evidence.Read(input); err != nil {
 			return o.errorResult(input, err, rs)
 		}
-		for _, f := range []struct {
-			name string
-			on   bool
-		}{{"--render", o.render}, {"--active", o.active}} {
-			if f.on {
-				extra = append(extra, f.name+" is ignored when judging a bundle")
+		// Collection flags have nothing to collect from a bundle; --ai
+		// applies to judging.
+		for _, f := range o.flags() {
+			if f != "ai" {
+				extra = append(extra, "--"+f+" is ignored when judging a bundle")
 			}
 		}
 	} else {
@@ -119,7 +118,7 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 		tctx, cancel := context.WithTimeout(ctx, o.timeout)
 		c := collect.Collect(tctx, target, copts)
 		if o.active && c.Status == evidence.StatusOK {
-			o.probe(tctx, input, start, c, rs, copts.Fetcher, stderr)
+			o.probe(tctx, c, rs, copts.Fetcher, stderr)
 		}
 		cancel()
 		b = o.bundle(input, start, c)
@@ -176,23 +175,26 @@ func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string) *report.Re
 
 // bundleEvidence is the evidence of a bundle together with html.dom
 // evaluated against its stored HTML and rendered DOM (spec §5.2).
-func bundleEvidence(b *evidence.Bundle, rs *loadedRules) (ev []evidence.Evidence, warnings []string) {
-	m := b.Manifest
-	ev = slices.Clone(b.Evidence)
-	page := cmp.Or(m.FinalURL, m.Target)
-	for _, d := range []struct {
-		src  string
-		mode evidence.Mode
-	}{{b.HTML, evidence.Passive}, {b.RenderedHTML, evidence.Render}} {
-		if d.src == "" {
-			continue
+func bundleEvidence(b *evidence.Bundle, rs *loadedRules) ([]evidence.Evidence, []string) {
+	dom, warnings := domEvidence(b.HTML, b.RenderedHTML, cmp.Or(b.Manifest.FinalURL, b.Manifest.Target), rs)
+	return slices.Concat(b.Evidence, dom), warnings
+}
+
+// domEvidence evaluates html.dom against the fetched HTML (mode passive)
+// and the rendered DOM (mode render) of the page at pageURL.
+func domEvidence(fetched, rendered, pageURL string, rs *loadedRules) (ev []evidence.Evidence, warnings []string) {
+	add := func(src string, mode evidence.Mode) {
+		if src == "" {
+			return
 		}
-		if doc, err := html.Parse(strings.NewReader(d.src)); err == nil {
-			dom, w := collect.DOMEvidence(doc, rs.engine.DOMQueries(), page, evidence.FirstParty, d.mode)
+		if doc, err := html.Parse(strings.NewReader(src)); err == nil {
+			dom, w := collect.DOMEvidence(doc, rs.engine.DOMQueries(), pageURL, evidence.FirstParty, mode)
 			ev = append(ev, dom...)
 			warnings = append(warnings, w...)
 		}
 	}
+	add(fetched, evidence.Passive)
+	add(rendered, evidence.Render)
 	return ev, warnings
 }
 

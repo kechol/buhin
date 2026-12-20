@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -56,17 +57,14 @@ func isTerminal(v any) bool {
 }
 
 // probe sends the active-mode requests of a collected target and adds
-// their evidence to it. The rules matched so far choose the probe paths,
-// from the same evidence the target is judged on (spec §3.3, §4.1).
-func (o *scanOptions) probe(ctx context.Context, input string, start time.Time, c *collect.Collection, rs *loadedRules, f *collect.Fetcher, stderr io.Writer) {
-	ev, _ := bundleEvidence(o.bundle(input, start, c), rs)
-	var robots *string
-	for _, e := range c.Evidence {
-		if e.In == "asset.file" && e.Path == "/robots.txt" {
-			robots = &e.Value
-		}
-	}
-	pev, sent, warnings := collect.Probe(ctx, f, cmp.Or(c.FinalURL, c.Target), c.Target, robots, rs.engine.ProbePaths(ev))
+// their evidence to it. The rules matched so far, on the collected
+// evidence and the html.dom matches, choose the probe paths (spec §3.3,
+// §4.1).
+func (o *scanOptions) probe(ctx context.Context, c *collect.Collection, rs *loadedRules, f *collect.Fetcher, stderr io.Writer) {
+	page := cmp.Or(c.FinalURL, c.Target)
+	dom, _ := domEvidence(c.HTML, c.RenderedHTML, page, rs)
+	ev := slices.Concat(c.Evidence, dom)
+	pev, sent, warnings := collect.Probe(ctx, f, page, c.Target, rs.engine.ProbePaths(ev))
 	c.Evidence = append(c.Evidence, pev...)
 	c.Warnings = append(c.Warnings, warnings...)
 	if o.verbose {

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"net/http"
 	"net/url"
 	"strings"
 	"sync"
@@ -46,9 +47,17 @@ func BrowserPath() (string, bool) { return launcher.LookPath() }
 func (b *Browser) start() (*rod.Browser, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	if b.browser != nil || b.err != nil {
-		return b.browser, b.err
+	if b.browser == nil && b.err == nil {
+		if b.err = b.launch(); b.err != nil {
+			b.teardown()
+		}
 	}
+	return b.browser, b.err
+}
+
+// launch starts the checking proxy and the browser behind it, recording
+// each part as it starts so that teardown can stop what did.
+func (b *Browser) launch() error {
 	bin, ok := BrowserPath()
 	if !ok {
 		fmt.Fprintln(b.notice, "no Chrome or Chromium found; downloading Chromium into the cache")
@@ -58,46 +67,42 @@ func (b *Browser) start() (*rod.Browser, error) {
 		lb.Logger = log.New(b.notice, "", 0)
 		var err error
 		if bin, err = lb.Get(); err != nil {
-			b.err = fmt.Errorf("browser: %w", err)
-			return nil, b.err
+			return err
 		}
 	}
 	px, err := startBrowserProxy(b.f)
 	if err != nil {
-		b.err = fmt.Errorf("browser: %w", err)
-		return nil, b.err
+		return err
 	}
+	b.proxy = px
 	// All traffic, loopback included, goes through the checking proxy.
-	l := launcher.New().Bin(bin).Headless(true).NoSandbox(false).Leakless(true).
+	b.launcher = launcher.New().Bin(bin).Headless(true).NoSandbox(false).Leakless(true).
 		Proxy(px.URL()).Set("proxy-bypass-list", "<-loopback>").
 		// WebRTC may not send UDP past the proxy, and the browser resolves
 		// no names itself; only the proxy's own address is left to it.
 		Set("force-webrtc-ip-handling-policy", "disable_non_proxied_udp").
 		Set("host-resolver-rules", "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1")
-	u, err := l.Launch()
+	u, err := b.launcher.Launch()
 	if err != nil {
-		l.Kill()
-		l.Cleanup()
-		px.Close()
-		b.err = fmt.Errorf("browser: %w", err)
-		return nil, b.err
+		return err
 	}
 	br := rod.New().ControlURL(u)
 	if err := br.Connect(); err != nil {
-		l.Kill()
-		l.Cleanup()
-		px.Close()
-		b.err = fmt.Errorf("browser: %w", err)
-		return nil, b.err
+		return err
 	}
-	b.proxy, b.launcher, b.browser = px, l, br
-	return br, nil
+	b.browser = br
+	return nil
 }
 
 // Close stops the browser process and removes its profile directory.
 func (b *Browser) Close() {
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	b.teardown()
+}
+
+// teardown stops whatever launch started; b.mu is held.
+func (b *Browser) teardown() {
 	if b.browser != nil {
 		b.browser.Close()
 	}
@@ -140,6 +145,14 @@ const (
 // Every request is checked like the HTTP fetcher's: denied destinations
 // fail, and -H values other than User-Agent go only to the target's origin.
 func (b *Browser) Render(ctx context.Context, target string, globals []string, dom [][2]string) (*Rendered, error) {
+	r, err := b.render(ctx, target, globals, dom)
+	if err != nil {
+		return nil, fmt.Errorf("browser: %w", err)
+	}
+	return r, nil
+}
+
+func (b *Browser) render(ctx context.Context, target string, globals []string, dom [][2]string) (*Rendered, error) {
 	br, err := b.start()
 	if err != nil {
 		return nil, err
@@ -150,22 +163,22 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 	}
 	inc, err := br.Context(ctx).Incognito()
 	if err != nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 	defer inc.Close()
 	err = proto.BrowserSetDownloadBehavior{
 		Behavior: proto.BrowserSetDownloadBehaviorBehaviorDeny, BrowserContextID: inc.BrowserContextID,
 	}.Call(inc)
 	if err != nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 	page, err := inc.Page(proto.TargetCreateTarget{})
 	if err != nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 	defer page.Close()
 	if err := (proto.NetworkSetUserAgentOverride{UserAgent: b.f.userAgent()}).Call(page); err != nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 
 	out := &Rendered{}
@@ -187,7 +200,7 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 		})
 	})()
 	if err := (proto.FetchEnable{Patterns: []*proto.FetchRequestPattern{{URLPattern: "*"}}}).Call(page); err != nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 
 	go events.EachEvent(func(e *proto.NetworkResponseReceived) {
@@ -199,14 +212,12 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 			return
 		}
 		out.Evidence = append(out.Evidence, evidence.Evidence{In: "net.request", Value: r.URL, URL: target, Scope: scope, Mode: evidence.Render})
+		h := http.Header{}
 		for name, v := range r.Headers {
 			// The protocol joins repeated headers with line breaks.
-			for _, value := range strings.Split(v.String(), "\n") {
-				out.Evidence = append(out.Evidence, evidence.Evidence{
-					In: "http.header", Name: strings.ToLower(name), Value: value, URL: r.URL, Scope: scope, Mode: evidence.Render,
-				})
-			}
+			h[name] = strings.Split(v.String(), "\n")
 		}
+		out.Evidence = append(out.Evidence, headerEvidence("http.header", h, "", r.URL, scope, evidence.Render)...)
 	})()
 
 	p := page.Context(ctx)
@@ -215,17 +226,17 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 	waiting := page.Context(settle)
 	idle := waiting.WaitRequestIdle(renderIdle, nil, nil, nil)
 	if err := p.Navigate(target); err != nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 	if err := waiting.WaitLoad(); err != nil && settle.Err() == nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 	idle()
 	if err := waiting.WaitStable(renderStable); err != nil && settle.Err() == nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 	if ctx.Err() != nil {
-		return nil, fmt.Errorf("browser: %w", ctx.Err())
+		return nil, ctx.Err()
 	}
 	// The event loops still append to out; what is read here is gathered
 	// in read and added under mu at the end.
@@ -235,23 +246,21 @@ func (b *Browser) Render(ctx context.Context, target string, globals []string, d
 	}
 	html, err := p.HTML()
 	if err != nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 	if len(dom) > 0 {
 		frameDOM(p, target, domain, dom, config.RenderFrameDepth, read)
 	}
-	values, err := readGlobals(p, globals)
-	if err != nil {
-		read.Warnings = append(read.Warnings, fmt.Sprintf("js.global: %v", err))
-	}
-	for _, path := range globals {
-		if v, ok := values[path]; ok {
-			read.Evidence = append(read.Evidence, evidence.Evidence{In: "js.global", Path: path, Value: v, URL: target, Scope: evidence.FirstParty, Mode: evidence.Render})
+	if len(globals) > 0 {
+		gev, err := globalEvidence(p, target, globals)
+		if err != nil {
+			read.Warnings = append(read.Warnings, fmt.Sprintf("js.global: %v", err))
 		}
+		read.Evidence = append(read.Evidence, gev...)
 	}
 	cookies, err := inc.Context(ctx).GetCookies()
 	if err != nil {
-		return nil, fmt.Errorf("browser: %w", err)
+		return nil, err
 	}
 	for _, c := range cookies {
 		host := strings.TrimPrefix(c.Domain, ".")
@@ -331,17 +340,17 @@ const globalsJS = `(paths) => {
 	return out;
 }`
 
-func readGlobals(p *rod.Page, paths []string) (map[string]string, error) {
-	if len(paths) == 0 {
-		return nil, nil
-	}
+func globalEvidence(p *rod.Page, target string, paths []string) ([]evidence.Evidence, error) {
 	res, err := p.Eval(globalsJS, paths)
 	if err != nil {
 		return nil, err
 	}
-	out := map[string]string{}
-	for k, v := range res.Value.Map() {
-		out[k] = v.Str()
+	values := res.Value.Map()
+	var out []evidence.Evidence
+	for _, path := range paths {
+		if v, ok := values[path]; ok {
+			out = append(out, evidence.Evidence{In: "js.global", Path: path, Value: v.Str(), URL: target, Scope: evidence.FirstParty, Mode: evidence.Render})
+		}
 	}
 	return out, nil
 }

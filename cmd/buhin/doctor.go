@@ -3,8 +3,8 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
+	"io"
 	"os"
 	"strings"
 
@@ -47,17 +47,15 @@ func runDoctor(s *streams) error {
 	case len(files) == 0:
 		line("user rules", "none in %s", dir)
 	default:
-		var out, problems bytes.Buffer
-		c := &checker{noFix: true, out: &out, errOut: &problems}
+		var problems strings.Builder
+		c := &checker{noFix: true, out: io.Discard, errOut: &problems}
 		if err := c.run(files); err != nil && c.errs == 0 {
 			line("user rules", "error: %v", err)
 		} else {
-			line("user rules", "%s: %s", dir, strings.TrimPrefix(strings.TrimSpace(out.String()), "checked "))
+			line("user rules", "%s: %d files, %d errors, %d warnings", dir, len(files), c.errs, c.warns)
 		}
-		for _, p := range strings.Split(strings.TrimSpace(problems.String()), "\n") {
-			if p != "" {
-				line("", "%s", p)
-			}
+		for p := range strings.Lines(problems.String()) {
+			line("", "%s", strings.TrimSuffix(p, "\n"))
 		}
 	}
 

@@ -27,7 +27,7 @@ func TestDoctor(t *testing.T) {
 	}
 	for _, want := range []string{
 		"\nrule pack   ",
-		"\nuser rules  " + rulesDir + ": 1 files: 1 errors",
+		"\nuser rules  " + rulesDir + ": 1 files, 1 errors",
 		"broken.yaml: error:",
 		"\nAI          provider anthropic, model test-model, API key in BUHIN_TEST_KEY: set\n",
 	} {

@@ -10,6 +10,7 @@ import (
 	"net"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/hdm/jarm-go"
 
@@ -19,19 +20,26 @@ import (
 // jarmReadMax is how much of each answer the reference implementation reads.
 const jarmReadMax = 1484
 
-// JARM fingerprints the TLS server at host:port with the ten ClientHellos
+// JARM fingerprints the TLS server at hostPort with the ten ClientHellos
 // of the reference algorithm (spec §4.1). Each goes on its own connection,
 // made like an HTTPS request's (destination check, the user's proxy) and
-// within the per-host limits.
-func JARM(ctx context.Context, f *Fetcher, host string, port int) (string, error) {
-	hostPort := net.JoinHostPort(host, strconv.Itoa(port))
-	var raw []string
-	for _, p := range jarm.GetProbes(host, port) {
-		r, err := f.jarmProbe(ctx, host, hostPort, p)
-		if err != nil {
-			return "", err
-		}
-		raw = append(raw, r)
+// within the per-host limits, which also bound how many run at once.
+func JARM(ctx context.Context, f *Fetcher, hostPort string) (string, error) {
+	host, ps, err := net.SplitHostPort(hostPort)
+	if err != nil {
+		return "", err
+	}
+	port, _ := strconv.Atoi(ps)
+	probes := jarm.GetProbes(host, port)
+	raw := make([]string, len(probes))
+	errs := make([]error, len(probes))
+	var wg sync.WaitGroup
+	for i, p := range probes {
+		wg.Go(func() { raw[i], errs[i] = f.jarmProbe(ctx, host, hostPort, p) })
+	}
+	wg.Wait()
+	if err := errors.Join(errs...); err != nil {
+		return "", err
 	}
 	h := jarm.RawHashToFuzzyHash(strings.Join(raw, ","))
 	if strings.Trim(h, "0") == "" {
@@ -44,6 +52,7 @@ func JARM(ctx context.Context, f *Fetcher, host string, port int) (string, error
 // connection that fails or gets no ServerHello counts as "|||", as in the
 // reference, but a refused destination or an expired context is an error.
 func (f *Fetcher) jarmProbe(ctx context.Context, host, hostPort string, p jarm.JarmProbeOptions) (string, error) {
+	const none = "|||"
 	release, err := f.wait(ctx, host)
 	if err != nil {
 		return "", err
@@ -56,20 +65,18 @@ func (f *Fetcher) jarmProbe(ctx context.Context, host, hostPort string, p jarm.J
 		if errors.Is(err, ErrRefused) || ctx.Err() != nil {
 			return "", err
 		}
-		return "|||", nil
+		return none, nil
 	}
 	defer conn.Close()
 	deadline, _ := pctx.Deadline()
 	conn.SetDeadline(deadline)
 	if _, err := conn.Write(jarm.BuildProbe(p)); err != nil {
-		return "|||", nil
+		return none, nil
 	}
-	data := readRecord(conn)
-	r, err := jarm.ParseServerHello(data, p)
-	if err != nil {
-		return "|||", nil
+	if r, err := jarm.ParseServerHello(readRecord(conn), p); err == nil {
+		return r, nil
 	}
-	return r, nil
+	return none, nil
 }
 
 // readRecord reads the first TLS record of an answer, up to jarmReadMax

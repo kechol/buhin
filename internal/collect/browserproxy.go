@@ -140,13 +140,9 @@ func (p *browserProxy) tunnel(w http.ResponseWriter, r *http.Request) {
 	wg.Wait()
 }
 
-// tunnelVia asks an HTTP or HTTPS proxy for a tunnel to hostPort.
-func tunnelVia(ctx context.Context, proxy *url.URL, hostPort string) (net.Conn, error) {
-	addr := proxy.Host
-	if proxy.Port() == "" {
-		addr = net.JoinHostPort(proxy.Hostname(), map[string]string{"http": "80", "https": "443"}[proxy.Scheme])
-	}
-	c, err := dialer.DialContext(ctx, "tcp", addr)
+// tunnelVia asks an HTTP or HTTPS proxy for a tunnel to target.
+func tunnelVia(ctx context.Context, proxy *url.URL, target string) (net.Conn, error) {
+	c, err := dialer.DialContext(ctx, "tcp", hostPort(proxy))
 	if err != nil {
 		return nil, err
 	}
@@ -166,7 +162,7 @@ func tunnelVia(ctx context.Context, proxy *url.URL, hostPort string) (net.Conn, 
 	if d, ok := ctx.Deadline(); ok {
 		c.SetDeadline(d)
 	}
-	req := "CONNECT " + hostPort + " HTTP/1.1\r\nHost: " + hostPort + "\r\n"
+	req := "CONNECT " + target + " HTTP/1.1\r\nHost: " + target + "\r\n"
 	if u := proxy.User; u != nil {
 		pw, _ := u.Password()
 		req += "Proxy-Authorization: Basic " + base64.StdEncoding.EncodeToString([]byte(u.Username()+":"+pw)) + "\r\n"

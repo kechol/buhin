@@ -83,21 +83,27 @@ func Collect(ctx context.Context, target string, o Options) *Collection {
 	}
 
 	resp, err := o.Fetcher.Get(ctx, target)
+	var rendered *Rendered
+	var renderErr error
 	if err != nil {
 		c.Status, c.Error = evidence.StatusError, err.Error()
 	} else {
+		// Rendering needs only the target, so it runs while the page and
+		// its assets are collected; a blocked page is not rendered.
+		if o.Browser != nil && !Blocked(resp.StatusCode, resp.Body) {
+			wg.Go(func() { rendered, renderErr = o.Browser.Render(ctx, target, o.Globals, o.DOMQueries) })
+		}
 		c.collectPage(ctx, resp, o)
 	}
-	if o.Browser != nil && c.Status == evidence.StatusOK {
-		if r, err := o.Browser.Render(ctx, target, o.Globals, o.DOMQueries); err != nil {
-			c.Warnings = append(c.Warnings, fmt.Sprintf("render: %v", err))
-		} else {
-			c.RenderedHTML = r.HTML
-			c.Evidence = append(c.Evidence, r.Evidence...)
-			c.Warnings = append(c.Warnings, r.Warnings...)
-		}
-	}
 	wg.Wait()
+	switch {
+	case renderErr != nil:
+		c.Warnings = append(c.Warnings, fmt.Sprintf("render: %v", renderErr))
+	case rendered != nil:
+		c.RenderedHTML = rendered.HTML
+		c.Evidence = append(c.Evidence, rendered.Evidence...)
+		c.Warnings = append(c.Warnings, rendered.Warnings...)
+	}
 	c.Evidence = append(c.Evidence, dnsEv...)
 	c.Warnings = append(c.Warnings, dnsWarn...)
 	return c

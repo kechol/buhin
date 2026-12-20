@@ -15,7 +15,7 @@ type robotsRule struct {
 // robotsRules returns the rules robots.txt gives agent (RFC 9309): the
 // groups naming agent, case-insensitively, or else the groups for "*".
 func robotsRules(body, agent string) []robotsRule {
-	var own, any []robotsRule
+	var own, all []robotsRule
 	var agents []string
 	inRules := false
 	for line := range strings.Lines(body) {
@@ -44,7 +44,7 @@ func robotsRules(body, agent string) []robotsRule {
 				case strings.ToLower(agent):
 					own = append(own, r)
 				case "*":
-					any = append(any, r)
+					all = append(all, r)
 				}
 			}
 		}
@@ -52,7 +52,7 @@ func robotsRules(body, agent string) []robotsRule {
 	if own != nil {
 		return own
 	}
-	return any
+	return all
 }
 
 // robotsAllows reports whether rules allow path (with its query): the
