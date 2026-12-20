@@ -5,8 +5,10 @@ package collect
 import (
 	"bytes"
 	"compress/gzip"
+	"compress/zlib"
 	"context"
 	"errors"
+	"fmt"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -292,4 +294,49 @@ func (b redirectBack) RoundTrip(r *http.Request) (*http.Response, error) {
 		return &http.Response{StatusCode: http.StatusFound, Header: http.Header{"Location": {b.to}}, Body: http.NoBody, Request: r}, nil
 	}
 	return b.RoundTripper.RoundTrip(r)
+}
+
+type fixedResolver string
+
+func (r fixedResolver) LookupNetIP(context.Context, string, string) ([]netip.Addr, error) {
+	return []netip.Addr{netip.MustParseAddr(string(r))}, nil
+}
+
+func TestFetcherThroughPrivateProxy(t *testing.T) {
+	proxy := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, "via proxy "+r.URL.Host)
+	}))
+	defer proxy.Close()
+	pu, _ := url.Parse(proxy.URL)
+	viaProxy := func(*http.Request) (*url.URL, error) { return pu, nil }
+	// The proxy is on loopback; the destination resolves to a public address.
+	f := NewFetcher(HTTPOptions{Proxy: viaProxy, Resolver: fixedResolver("93.184.215.14"), RequestsPerSecond: 1000})
+	r, err := f.Get(context.Background(), "http://site.example/")
+	if err != nil || string(r.Body) != "via proxy site.example" {
+		t.Fatalf("through a loopback proxy: %v %v", err, r)
+	}
+	// A private destination is still refused before reaching the proxy.
+	f = NewFetcher(HTTPOptions{Proxy: viaProxy, Resolver: fixedResolver("10.0.0.1"), RequestsPerSecond: 1000})
+	if _, err := f.Get(context.Background(), "http://internal.example/"); !errors.Is(err, ErrRefused) {
+		t.Fatalf("private destination through a proxy: %v", err)
+	}
+}
+
+func TestDecodeZlibDeflate(t *testing.T) {
+	var buf bytes.Buffer
+	zw := zlib.NewWriter(&buf)
+	zw.Write([]byte("<html>zlib</html>"))
+	zw.Close()
+	f := NewFetcher(HTTPOptions{})
+	if got, err := f.decode("deflate", buf.Bytes()); err != nil || string(got) != "<html>zlib</html>" {
+		t.Fatalf("zlib deflate: %q %v", got, err)
+	}
+}
+
+func TestDocumentationRangesDenied(t *testing.T) {
+	for _, a := range []string{"192.0.2.1", "198.51.100.7", "203.0.113.7", "192.88.99.1", "2001:db8::7"} {
+		if !DenyPrivate(netip.AddrPortFrom(netip.MustParseAddr(a), 443)) {
+			t.Errorf("%s allowed", a)
+		}
+	}
 }

@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"compress/flate"
 	"compress/gzip"
+	"compress/zlib"
 	"context"
 	"crypto/tls"
 	"crypto/x509"
@@ -42,13 +43,17 @@ func UserAgent(version string) string {
 var ErrRefused = errors.New("destination refused")
 
 // specialUse are non-public ranges beyond what netip classifies: "this
-// network", carrier-grade NAT, IETF protocol assignments, benchmarking,
-// reserved, and IPv6 discard and documentation ranges.
+// network", carrier-grade NAT, IETF protocol assignments, documentation,
+// the 6to4 relay anycast, benchmarking, reserved, and IPv6 documentation.
 var specialUse = []netip.Prefix{
 	netip.MustParsePrefix("0.0.0.0/8"),
 	netip.MustParsePrefix("100.64.0.0/10"),
 	netip.MustParsePrefix("192.0.0.0/24"),
+	netip.MustParsePrefix("192.0.2.0/24"),
+	netip.MustParsePrefix("192.88.99.0/24"),
 	netip.MustParsePrefix("198.18.0.0/15"),
+	netip.MustParsePrefix("198.51.100.0/24"),
+	netip.MustParsePrefix("203.0.113.0/24"),
 	netip.MustParsePrefix("240.0.0.0/4"),
 	netip.MustParsePrefix("2001:db8::/32"),
 }
@@ -109,6 +114,9 @@ type HTTPOptions struct {
 	Deny func(netip.AddrPort) bool
 	// Resolver resolves host names; nil means net.DefaultResolver.
 	Resolver HostResolver
+	// Proxy chooses the proxy of a request; nil means the environment
+	// (HTTPS_PROXY, HTTP_PROXY, NO_PROXY).
+	Proxy func(*http.Request) (*url.URL, error)
 
 	MaxResponseBytes     int64
 	MaxDecompressedBytes int64
@@ -123,6 +131,9 @@ func (o *HTTPOptions) defaults() {
 	}
 	if o.Resolver == nil {
 		o.Resolver = net.DefaultResolver
+	}
+	if o.Proxy == nil {
+		o.Proxy = http.ProxyFromEnvironment
 	}
 	if o.MaxResponseBytes == 0 {
 		o.MaxResponseBytes = config.MaxResponseBytes
@@ -148,6 +159,7 @@ type Fetcher struct {
 	headers [][2]string // -H as name, value
 	client  *http.Client
 	proxy   func(*http.Request) (*url.URL, error)
+	proxies sync.Map // host:port of proxies in use -> true
 	hosts   sync.Map // host -> *hostLimit
 }
 
@@ -180,12 +192,24 @@ func NewFetcher(o HTTPOptions) *Fetcher {
 	}
 	dialer := &net.Dialer{Timeout: 10 * time.Second}
 	tr := &http.Transport{
-		Proxy:               http.ProxyFromEnvironment,
+		Proxy: func(req *http.Request) (*url.URL, error) {
+			p, err := o.Proxy(req)
+			if p != nil {
+				f.proxies.Store(hostPort(p), true)
+			}
+			return p, err
+		},
 		DisableCompression:  true,
 		MaxConnsPerHost:     o.MaxConnsPerHost,
 		IdleConnTimeout:     30 * time.Second,
 		TLSHandshakeTimeout: 10 * time.Second,
 		DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
+			// The proxy is infrastructure the user chose, usually on a
+			// private address; the destination behind it is checked in
+			// checkURL.
+			if _, ok := f.proxies.Load(addr); ok {
+				return dialer.DialContext(ctx, network, addr)
+			}
 			allowed, err := f.resolve(ctx, addr)
 			if err != nil {
 				return nil, err
@@ -206,7 +230,7 @@ func NewFetcher(o HTTPOptions) *Fetcher {
 	}
 	jar, _ := cookiejar.New(&cookiejar.Options{PublicSuffixList: publicsuffix.List})
 	f.proxy = tr.Proxy
-	f.client = &http.Client{Transport: tr, Jar: jar}
+	f.client = &http.Client{Transport: limited{f, tr}, Jar: jar}
 	return f
 }
 
@@ -269,12 +293,48 @@ func (f *Fetcher) checkURL(req *http.Request) error {
 	if p, err := f.proxy(req); err != nil || p == nil {
 		return err
 	}
+	_, err := f.resolve(req.Context(), hostPort(u))
+	return err
+}
+
+// hostPort is the host:port a URL connects to.
+func hostPort(u *url.URL) string {
 	port := u.Port()
 	if port == "" {
 		port = map[string]string{"http": "80", "https": "443"}[u.Scheme]
 	}
-	_, err := f.resolve(req.Context(), net.JoinHostPort(u.Hostname(), port))
-	return err
+	return net.JoinHostPort(u.Hostname(), port)
+}
+
+// limited applies the per-host limits (wait) to every request, redirect
+// hops included, holding the connection slot until the body is closed.
+type limited struct {
+	f    *Fetcher
+	next http.RoundTripper
+}
+
+func (l limited) RoundTrip(req *http.Request) (*http.Response, error) {
+	release, err := l.f.wait(req.Context(), req.URL.Host)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := l.next.RoundTrip(req)
+	if err != nil {
+		release()
+		return nil, err
+	}
+	resp.Body = &releaseOnClose{ReadCloser: resp.Body, release: sync.OnceFunc(release)}
+	return resp, nil
+}
+
+type releaseOnClose struct {
+	io.ReadCloser
+	release func()
+}
+
+func (r *releaseOnClose) Close() error {
+	defer r.release()
+	return r.ReadCloser.Close()
 }
 
 func sameOrigin(a, b *url.URL) bool { return a.Scheme == b.Scheme && a.Host == b.Host }
@@ -367,11 +427,6 @@ func (f *Fetcher) GetFor(ctx context.Context, rawURL, targetURL string) (*Respon
 	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
 	req.Header.Set("Accept-Encoding", "gzip, deflate")
 	f.setHeaders(req, target, nil)
-	release, err := f.wait(ctx, req.URL.Host)
-	if err != nil {
-		return nil, err
-	}
-	defer release()
 	r, err := client.Do(req)
 	if err != nil {
 		return nil, err
@@ -383,8 +438,11 @@ func (f *Fetcher) GetFor(ctx context.Context, rawURL, targetURL string) (*Respon
 	resp.TLS = r.TLS
 	resp.SetCookies = append(resp.SetCookies, r.Header.Values("Set-Cookie")...)
 	raw, err := io.ReadAll(io.LimitReader(r.Body, f.o.MaxResponseBytes+1))
-	if err != nil && len(raw) == 0 {
-		return nil, err
+	if err != nil {
+		if len(raw) == 0 {
+			return nil, err
+		}
+		resp.Warnings = append(resp.Warnings, fmt.Sprintf("response of %s cut short after %d bytes: %v", resp.URL, len(raw), err))
 	}
 	if int64(len(raw)) > f.o.MaxResponseBytes {
 		raw = raw[:f.o.MaxResponseBytes]
@@ -416,7 +474,12 @@ func (f *Fetcher) decode(encoding string, raw []byte) ([]byte, error) {
 		}
 		r = zr
 	case "deflate":
-		r = flate.NewReader(bytes.NewReader(raw))
+		// HTTP deflate is zlib (RFC 9110); some servers send raw DEFLATE.
+		if zr, err := zlib.NewReader(bytes.NewReader(raw)); err == nil {
+			r = zr
+		} else {
+			r = flate.NewReader(bytes.NewReader(raw))
+		}
 	default:
 		return raw, fmt.Errorf("unsupported content encoding %q", encoding)
 	}

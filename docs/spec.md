@@ -213,7 +213,7 @@ buhin/
 | Asset fetch limit | 20 files and 10MB in total across JS, CSS and source maps (the favicon and `/robots.txt` are not counted). Same-site files first, in page order |
 | Render wait | Until the network is idle or 8 seconds pass |
 
-- Private, loopback and link-local destinations are refused by default. Both the IP after name resolution and every redirect destination are checked, before the request (which also covers requests sent through a proxy) and again when connecting. `--allow-private` lifts this.
+- Private, loopback and link-local destinations are refused by default. Both the IP after name resolution and every redirect destination are checked when connecting; a request sent through a proxy has its destination checked before the request instead, and the connection to the proxy itself is not refused. `--allow-private` lifts this.
 - Responses are requested with `Accept-Encoding: gzip, deflate` and decompressed by buhin, so the response size limit applies to the bytes received and the decompressed size limit to the result. Cookies set along a redirect chain are sent on to the next hop and all become `http.cookie` evidence.
 - Active mode respects `Disallow` in `robots.txt`. It never bypasses authentication, attempts vulnerabilities or brute-forces paths.
 
@@ -223,7 +223,7 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 
 - Status 403 / 429 / 503 with a body that matches a bot-protection challenge page.
 - The response is only a CAPTCHA or a JavaScript challenge.
-- Markers that only appear on challenge pages (such as Cloudflare's `cf-chl-`, DataDome's `captcha-delivery.com`, Imperva's `_Incapsula_Resource`, PerimeterX's `px-captcha`, AWS WAF's `token.awswaf.com`, Akamai's `/_sec/cp_challenge/`) mean blocked at any status. Generic CAPTCHA widgets and challenge titles mean blocked only with 403 / 429 / 503, since ordinary pages also embed CAPTCHAs.
+- Markers that only appear on challenge pages (such as Cloudflare's `cf-chl-`, DataDome's `captcha-delivery.com`, Imperva's `Incapsula incident ID`, PerimeterX's `px-captcha`, AWS WAF's `token.awswaf.com`, Akamai's `/_sec/cp_challenge/`) mean blocked at any status. Generic CAPTCHA widgets and challenge titles mean blocked only with 403 / 429 / 503, since ordinary pages also embed CAPTCHAs; so does Imperva's `_Incapsula_Resource` script, which it also loads on ordinary pages.
 - A blocked page is judged from what it returned (headers, cookies, HTML, DNS, certificate), so the blocking product is detected by the usual rules; its assets are not fetched.
 
 ### 4.4 Headless browser

@@ -6,6 +6,7 @@ import (
 	"context"
 	"fmt"
 	"net/url"
+	"regexp"
 	"strings"
 	"sync"
 
@@ -33,10 +34,12 @@ type Collection struct {
 	Warnings   []string
 }
 
+var schemePrefix = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*://`)
+
 // NormalizeTarget adds https:// to a target without a scheme.
 func NormalizeTarget(input string) (string, error) {
 	t := strings.TrimSpace(input)
-	if !strings.Contains(t, "://") {
+	if !schemePrefix.MatchString(t) {
 		t = "https://" + t
 	}
 	u, err := url.Parse(t)

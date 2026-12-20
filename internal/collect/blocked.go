@@ -13,7 +13,7 @@ import (
 var challengeMarkers = []string{
 	"cf-chl-", "cf_chl_opt", "challenges.cloudflare.com/cdn-cgi/challenge-platform",
 	"captcha-delivery.com",
-	"_incapsula_resource", "incapsula incident id",
+	"incapsula incident id",
 	"px-captcha", "/_pxcaptcha",
 	"token.awswaf.com", "awswafcookiedomainlist",
 	"/_sec/cp_challenge/",
@@ -24,6 +24,8 @@ var challengeMarkers = []string{
 var captchaMarkers = []string{
 	"<title>just a moment...</title>", "<title>attention required!", "<title>access denied</title>",
 	"g-recaptcha", "h-captcha", "hcaptcha.com", "cf-turnstile", "geo.captcha-delivery.com",
+	// Imperva also loads this script on ordinary pages.
+	"_incapsula_resource",
 }
 
 // Blocked reports whether a response is a bot-protection block (spec §4.3).
