@@ -31,7 +31,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 	b.WriteString(header(r))
 	b.WriteString("\n")
 	if r.Status == StatusError {
-		fmt.Fprintf(&b, "\n  error: %s\n", r.Error)
+		fmt.Fprintf(&b, "\n  error: %s\n", safe(r.Error))
 	}
 
 	var shown []Technology
@@ -46,7 +46,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 		width = max(width, utf8.RuneCountInString(label(t)))
 	}
 	for _, g := range groupByCategory(shown) {
-		fmt.Fprintf(&b, "\n%s\n", g.category)
+		fmt.Fprintf(&b, "\n%s\n", safe(g.category))
 		for _, t := range g.techs {
 			band := detect.Band(t.Confidence)
 			mark := marks[band]
@@ -71,7 +71,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 	}
 	if o.Verbose {
 		for _, warn := range r.Warnings {
-			fmt.Fprintf(&b, "\nwarning: %s", warn)
+			fmt.Fprintf(&b, "\nwarning: %s", safe(warn))
 		}
 		if len(r.Warnings) > 0 {
 			b.WriteString("\n")
@@ -102,16 +102,16 @@ func header(r *Result) string {
 		parts = append(parts, fmt.Sprintf("%.1fs", r.Elapsed.Seconds()))
 	}
 	if len(parts) == 0 {
-		return target
+		return safe(target)
 	}
-	return fmt.Sprintf("%s  (%s)", target, strings.Join(parts, ", "))
+	return safe(fmt.Sprintf("%s  (%s)", target, strings.Join(parts, ", ")))
 }
 
 func label(t Technology) string {
 	if t.Version != nil {
-		return t.Name + " " + *t.Version
+		return safe(t.Name + " " + *t.Version)
 	}
-	return t.Name
+	return safe(t.Name)
 }
 
 type group struct {
@@ -151,7 +151,7 @@ func summary(t Technology) string {
 		for _, e := range t.Evidence {
 			ids = append(ids, e.ID)
 		}
-		return "[AI] " + strings.Join(ids, ", ")
+		return "[AI] " + safe(strings.Join(ids, ", "))
 	}
 	order := make([]int, len(t.Evidence))
 	for i := range order {
@@ -171,7 +171,7 @@ func summary(t Technology) string {
 			break
 		}
 	}
-	s := strings.Join(picked, " / ")
+	s := safe(strings.Join(picked, " / "))
 	if more := len(t.Evidence) - len(picked); more > 0 {
 		s += fmt.Sprintf(" and %d more", more)
 	}
@@ -201,6 +201,10 @@ func short(e Evidence) string {
 
 // describe is the full form of evidence used with -v.
 func describe(e Evidence) string {
+	return safe(describeRaw(e))
+}
+
+func describeRaw(e Evidence) string {
 	var b strings.Builder
 	if e.ID != "" {
 		b.WriteString(e.ID + " ")

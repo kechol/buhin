@@ -133,3 +133,18 @@ func TestText(t *testing.T) {
 		}
 	}
 }
+
+func TestTextEscapesControlCharacters(t *testing.T) {
+	r := sample(t, time.Now())
+	r.Technologies[0].Name = "Evil\x1b]0;pwned\x07\u202eName"
+	r.Warnings = []string{"bad\x1b[2Jwarning"}
+	var buf bytes.Buffer
+	_ = WriteText(&buf, r, TextOptions{Verbose: true})
+	out := buf.String()
+	if strings.ContainsAny(out, "\x1b\x07\u202e") {
+		t.Fatalf("control characters reached the output: %q", out)
+	}
+	if !strings.Contains(out, `Evil\x1b]0;pwned\x07\u202eName`) || !strings.Contains(out, `bad\x1b[2Jwarning`) {
+		t.Fatalf("escaped forms missing: %q", out)
+	}
+}
