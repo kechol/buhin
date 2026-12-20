@@ -49,10 +49,12 @@
 | depth flag | One of `--render`, `--active` and `--ai`, the flags that go beyond the default fetch | `flags` | scan level, deep mode | - |
 | detection | One technology reported for a target with its confidence and evidence | `technologies[]` | finding, hit, result | - |
 | evidence | One fact observed from a target, stored as a record with an ID that is unique within the target | `evidence.jsonl` | observation, artifact, finding | - |
+| identifier | An account or container ID such as a GA4 measurement ID that a rule extracts from evidence and reports beside detections | `identifiers`, `identifier` | tracking ID, account ID, tag ID | - |
 | initial value | A number in the spec that may be tuned after evaluation, defined as a constant in `internal/config/defaults.go` | - | default setting, magic number | - |
 | mode | How a piece of evidence was obtained: passive, assets, render or active | `mode` | phase, level | - |
 | pack | The distributable file that holds validated and compiled rules, as opposed to the YAML rule files | - | ruleset, signature database | - |
 | patch | A file with the same `id` as a distributed rule that disables, adds or overrides parts of it | `patch` | override file, diff | - |
+| probe | An active-mode request that buhin sends itself, to a path a rule names or to a nonexistent path for the error page | `probe.body`, `probe.header`, `collect.Probe` | check, scan request, active request | - |
 | provenance | Where a rule came from and under which license | `provenance` | origin info, source info | - |
 | rule | The detection definition of one technology, written as one YAML file | `buhin.rule/v1` | fingerprint, signature | - |
 | scope | Whether evidence or a detection belongs to the target's registrable domain (first-party) or not (third-party) | `scope` | party, ownership | - |
