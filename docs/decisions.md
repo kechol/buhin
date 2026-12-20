@@ -1,0 +1,30 @@
+# Decisions
+
+> **Rules** (read before editing)
+> - One decision per line: `- **D-NNN** (YYYY-MM-DD, Status) decision`. **Append only, at the end**
+> - The status is `Proposed`, `Accepted` or `Superseded by D-NNN`. Append as `Proposed` and change it to `Accepted` once approved
+> - Never rewrite or delete an existing line. Only the status may change
+> - To overturn a decision, append a new line and change the old line's status to `Superseded by D-NNN`
+> - Numbers are consecutive from D-001 with no gaps. Never renumber
+> - **Don't write reasons, rejected options or impact.** Put them in the commit message with a `Decision: D-NNN` trailer,
+>   and look up the history with `git log --grep='Decision: D-NNN'`
+> - Write: choices of language, framework, database and external services / the shape of public APIs and the data model / authentication and authorization /
+>   error handling and retry policy / directory layout principles / **options deliberately not adopted**
+> - Don't write: variable names / changes confined to one file that can be reverted at any time / patch version updates
+>
+> **Split signals** (if any applies, split into `docs/decisions/`; the procedure is in AGENTS.md):
+> more than 200 decisions / more than 1000 lines excluding the rules / more than 20 superseded decisions
+
+---
+
+- **D-001** (2026-12-21, Accepted) Implement buhin in Go and ship it as a single binary
+- **D-002** (2026-12-21, Accepted) License both the code and the rules under GPL-3.0 (the `-only` / `-or-later` qualifier is not decided yet)
+- **D-003** (2026-12-21, Accepted) Judge by deterministic rule matching; use generative AI only with `--ai`, and only for evidence the rules could not explain
+- **D-004** (2026-12-21, Accepted) By default, never go beyond an ordinary visit; JavaScript rendering, unreferenced paths and sending data to an LLM require `--render`, `--active` and `--ai`
+- **D-005** (2026-12-21, Accepted) JSON is the canonical output; provide no filtering or format-conversion options
+- **D-006** (2026-12-21, Accepted) Rule format `buhin.rule/v1`: one YAML file per technology
+- **D-007** (2026-12-21, Accepted) Don't depend on wappalyzergo; implement the matching engine in-house
+- **D-008** (2026-12-21, Accepted) Import only rule data from webappanalyzer, through a converter; never copy GPL code
+- **D-009** (2026-12-21, Accepted) Limit dependencies to licenses compatible with GPL-3.0
+- **D-010** (2026-12-21, Accepted) Place config, data and cache files according to the XDG Base Directory specification
+- **D-011** (2026-12-21, Accepted) Regular tests never access real sites; use `httptest` servers and local test pages
