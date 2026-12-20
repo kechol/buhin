@@ -124,7 +124,7 @@ Notes on `check`:
 
 - Paths may be files or directories (searched for `*.yaml`). Without paths it checks the user rules, skipping `proposed/`.
 - Formatting keeps comments. With `--no-fix`, it does not format and fails if formatting would change anything (for CI).
-- Rules are checked against the categories of the pack in use, and patches against its rules.
+- User rules are checked against the categories of the pack in use, and user patches against its rules. Files in the repository layout (`own/`, `patches/` or `imported/` beside `categories.yaml`) are checked against that directory instead: its categories, patches against `imported/` and `own/` before the distributed patches, and tests with every layer applied.
 - A test bundle path is resolved next to the rule file first, then from the working directory. Tests judge the bundle with the pack's rules plus the checked rules, so relations behave as in a scan.
 - It warns about signals that use `regex` where a string operator would do, and lists the regular expressions routed to the fallback engine.
 - It prints a summary line and exits with 1 when any error or test failure was found.

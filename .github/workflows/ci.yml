@@ -22,6 +22,8 @@ jobs:
         run: go vet ./...
       - name: SPDX identifiers
         run: scripts/check-spdx.sh
+      - name: Own rules and patches
+        run: go run ./cmd/buhin rules check --no-fix rules/own rules/patches
   test:
     runs-on: ubuntu-latest
     steps:

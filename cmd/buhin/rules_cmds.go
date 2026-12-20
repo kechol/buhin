@@ -176,39 +176,101 @@ func (c *checker) warn(file, format string, args ...any) {
 	fmt.Fprintf(c.errOut, "%s: warning: %s\n", file, fmt.Sprintf(format, args...))
 }
 
-func (c *checker) run(files []string) error {
-	p, _, _, err := loadPack()
-	if err != nil {
-		return err
+// repoRoot returns the rules directory of the repository layout
+// (categories.yaml beside imported/, own/ and patches/) that holds file, or
+// "" for a user rule.
+func repoRoot(file string) string {
+	dir := filepath.Dir(file)
+	switch filepath.Base(dir) {
+	case "imported", "own", "patches":
+		root := filepath.Dir(dir)
+		if _, err := os.Stat(filepath.Join(root, "categories.yaml")); err == nil {
+			return root
+		}
 	}
+	return ""
+}
+
+// context returns what checked rules are judged against: for files of the
+// repository layout, that directory's categories, its rules before the
+// distributed patches (which patches apply to) and after them (which tests
+// run with); for user rules, the pack in use.
+func (c *checker) context(files []string) (cats rules.Categories, base []*rules.Rule, full func([]*rules.Rule) []*rules.Rule, err error) {
+	root := ""
+	for _, f := range files {
+		if root = repoRoot(f); root != "" {
+			break
+		}
+	}
+	if root == "" {
+		p, _, _, err := loadPack()
+		if err != nil {
+			return nil, nil, nil, err
+		}
+		return p.Categories, p.Rules, func(checked []*rules.Rule) []*rules.Rule {
+			all, err := rules.Overlay(p.Rules, checked)
+			if err != nil {
+				fmt.Fprintf(c.errOut, "warning: %v\n", err)
+			}
+			return all
+		}, nil
+	}
+	if cats, err = rules.LoadCategories(filepath.Join(root, "categories.yaml")); err != nil {
+		return nil, nil, nil, err
+	}
+	var layers [3][]*rules.Rule
+	for i, sub := range []string{"imported", "own", "patches"} {
+		list, err := rules.LoadDir(filepath.Join(root, sub), cats)
+		if err != nil && !errors.Is(err, os.ErrNotExist) {
+			fmt.Fprintf(c.errOut, "warning: %v\n", err)
+		}
+		layers[i] = list
+	}
+	base, _ = rules.Overlay(layers[0], layers[1])
+	return cats, base, func([]*rules.Rule) []*rules.Rule {
+		all, err := rules.Overlay(layers[0], layers[1], layers[2])
+		if err != nil {
+			fmt.Fprintf(c.errOut, "warning: %v\n", err)
+		}
+		return all
+	}, nil
+}
+
+func (c *checker) run(files []string) error {
 	type loaded struct {
 		file string
 		rule *rules.Rule
 	}
 	var list []loaded
 	for _, f := range files {
-		r := c.checkFile(f, p.Categories)
-		if r != nil {
-			list = append(list, loaded{f, r})
+		if err := c.format(f); err == nil {
+			list = append(list, loaded{f, nil})
 		}
 	}
+	cats, base, full, err := c.context(files)
+	if err != nil {
+		return err
+	}
 	var checked []*rules.Rule
-	for _, l := range list {
+	for i := range list {
+		l := &list[i]
+		if l.rule = c.checkFile(l.file, cats); l.rule == nil {
+			continue
+		}
 		if l.rule.Patch != nil {
-			if _, err := rules.Overlay(p.Rules, []*rules.Rule{l.rule}); err != nil {
+			if _, err := rules.Overlay(base, []*rules.Rule{l.rule}); err != nil {
 				c.fail(l.file, "%v", err)
 				continue
 			}
 		}
 		checked = append(checked, l.rule)
 	}
-	all, err := rules.Overlay(p.Rules, checked)
-	if err != nil {
-		fmt.Fprintf(c.errOut, "warning: %v\n", err)
-	}
-	rs := &ruleset{engine: detect.NewEngine(all), version: p.Version}
+	rs := &ruleset{engine: detect.NewEngine(full(checked))}
 	tests, failed := 0, 0
 	for _, l := range list {
+		if l.rule == nil {
+			continue
+		}
 		for _, t := range l.rule.Tests {
 			tests++
 			if msg := runRuleTest(rs, l.file, l.rule.ID, t); msg != "" {
@@ -224,18 +286,18 @@ func (c *checker) run(files []string) error {
 	return nil
 }
 
-// checkFile formats a file and checks its schema and signals. It returns
-// the rule when it loaded.
-func (c *checker) checkFile(file string, cats rules.Categories) *rules.Rule {
+// format rewrites a file into canonical form, or with --no-fix reports
+// that it is not. It returns an error when the file cannot be parsed.
+func (c *checker) format(file string) error {
 	data, err := os.ReadFile(file)
 	if err != nil {
 		c.fail(file, "%v", err)
-		return nil
+		return err
 	}
 	canon, err := rules.FormatFile(file, data)
 	if err != nil {
 		c.fail(file, "%v", err)
-		return nil
+		return err
 	}
 	if !bytes.Equal(canon, data) {
 		if c.noFix {
@@ -246,6 +308,12 @@ func (c *checker) checkFile(file string, cats rules.Categories) *rules.Rule {
 			fmt.Fprintf(c.out, "formatted %s\n", file)
 		}
 	}
+	return nil
+}
+
+// checkFile checks a file's schema and signals. It returns the rule when
+// it loaded.
+func (c *checker) checkFile(file string, cats rules.Categories) *rules.Rule {
 	r, err := rules.LoadFile(file, cats)
 	if err != nil {
 		c.fail(file, "%v", err)

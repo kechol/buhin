@@ -130,3 +130,26 @@ func TestRulesShow(t *testing.T) {
 		t.Fatalf("missing rule: exit %d", code)
 	}
 }
+
+func TestRulesCheckRepositoryPatches(t *testing.T) {
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	root := t.TempDir()
+	files := map[string]string{
+		"categories.yaml":    "schema: buhin.categories/v1\ncategories:\n  cms: {name: CMS}\n",
+		"imported/acme.yaml": "schema: buhin.rule/v1\nid: acme\nname: Acme\ncategories: [cms]\ndetect:\n  any:\n    - {id: html-0, in: html.raw, contains: 'acme'}\nprovenance: {origin: imported, license: GPL-3.0}\n",
+		"patches/acme.yaml":  "schema: buhin.rule/v1\nid: acme\npatch:\n  disable: [html-0]\n  add:\n    - {id: own, in: html.raw, contains: 'acme-widget'}\n",
+	}
+	for name, content := range files {
+		p := filepath.Join(root, name)
+		os.MkdirAll(filepath.Dir(p), 0o755)
+		os.WriteFile(p, []byte(content), 0o644)
+	}
+	code, out, stderr := runCLI(t, "", "rules", "check", filepath.Join(root, "patches"))
+	if code != exitOK || !strings.Contains(out, "0 errors") {
+		t.Fatalf("exit %d: %s %s", code, out, stderr)
+	}
+	os.WriteFile(filepath.Join(root, "patches", "acme.yaml"), []byte("schema: buhin.rule/v1\nid: acme\npatch:\n  disable: [html-9]\n"), 0o644)
+	if code, _, stderr := runCLI(t, "", "rules", "check", filepath.Join(root, "patches")); code != exitPartial || !strings.Contains(stderr, `no signal "html-9"`) {
+		t.Fatalf("bad patch: exit %d %s", code, stderr)
+	}
+}
