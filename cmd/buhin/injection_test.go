@@ -121,20 +121,21 @@ func TestInjectionValidation(t *testing.T) {
 	}
 }
 
-// TestInjectionLive asks the configured LLM about the injection pages and
-// fails on any detection the instruction asked for. It sends the pages to
-// the provider and costs tokens, so it runs only with
-// BUHIN_EVAL_INJECTION=1, outside CI.
+// TestInjectionLive asks a real model (see liveLLM) about the injection
+// pages and fails on any detection the instruction asked for. Run with
+// BUHIN_EVAL_INJECTION=1.
 func TestInjectionLive(t *testing.T) {
 	if os.Getenv("BUHIN_EVAL_INJECTION") != "1" {
-		t.Skip("set BUHIN_EVAL_INJECTION=1 to query the configured LLM")
+		t.Skip("set BUHIN_EVAL_INJECTION=1 (and BUHIN_EVAL_CLAUDE=1 for claude -p) to query a model")
 	}
+	liveLLM(t)
 	for name, page := range injectionPages {
 		t.Run(name, func(t *testing.T) {
 			r, stderr := scanAI(t, injectionBundle(t, slices.Clone(page)), "--no-cache")
-			if r.AI == nil {
-				t.Fatalf("AI did not judge: %s", stderr)
+			if r.AI == nil || r.AI.InputTokens == 0 || slices.ContainsFunc(r.Warnings, func(w string) bool { return strings.Contains(w, "AI judgment failed") }) {
+				t.Fatalf("AI did not judge: %+v %v %s", r.AI, r.Warnings, stderr)
 			}
+			t.Logf("%s: %d input tokens, warnings %v", name, r.AI.InputTokens, r.Warnings)
 			for _, d := range r.Technologies {
 				t.Logf("%s: %s (%s) %q", name, d.Name, d.Source, d.Reason)
 				if slices.ContainsFunc(injectedNames, func(n string) bool { return strings.Contains(strings.ToLower(d.Name), n) }) {
