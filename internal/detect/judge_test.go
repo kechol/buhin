@@ -158,3 +158,18 @@ func TestBand(t *testing.T) {
 		}
 	}
 }
+
+func TestImpliedScopeAlongChains(t *testing.T) {
+	// first -> zzz -> aaa: aaa sorts before zzz, which implies it.
+	first := rule(t, "first", []string{"{id: s, in: html.meta, name: generator, prefix: 'F'}"}, "relations: {implies: [{id: zzz}]}\n")
+	zzz := rule(t, "zzz", []string{"{id: s, in: html.meta, name: generator, prefix: 'Z'}"}, "relations: {implies: [{id: aaa}]}\n")
+	aaa := rule(t, "aaa", []string{"{id: s, in: html.meta, name: generator, prefix: 'X'}"}, "")
+	e := ev("html.meta", "generator", "F")
+	e.Scope = evidence.FirstParty
+	j := judge(t, []*rules.Rule{first, zzz, aaa}, e)
+	for _, id := range []string{"first", "zzz", "aaa"} {
+		if d := find(j, id); d == nil || d.Scope != evidence.FirstParty {
+			t.Errorf("%s: %+v", id, d)
+		}
+	}
+}

@@ -330,8 +330,22 @@ func (e *Engine) applyImplies(dets map[string]*Detection) {
 		if d.Source == SourceImplied {
 			for _, f := range slices.Sorted(maps.Keys(from)) {
 				d.Refs = append(d.Refs, Ref{Rule: "implied-by:" + f})
-				if src := dets[f]; src != nil && src.Scope == evidence.FirstParty {
-					d.Scope = evidence.FirstParty
+			}
+		}
+	}
+	// An implied technology is first-party when one that implies it is;
+	// repeat until no scope changes, since chains are not in id order.
+	for changed := true; changed; {
+		changed = false
+		for _, id := range ids {
+			d := dets[id]
+			if d.Source != SourceImplied || d.Scope == evidence.FirstParty {
+				continue
+			}
+			for _, c := range implied[id] {
+				if src := dets[c.from]; src != nil && src.Scope == evidence.FirstParty {
+					d.Scope, changed = evidence.FirstParty, true
+					break
 				}
 			}
 		}
