@@ -53,16 +53,18 @@ func IsBundle(dir string) bool {
 }
 
 // Write stores the bundle in dir. Values longer than
-// config.InlineValueMaxBytes go to bodies/, named by their SHA-256.
+// config.InlineValueMaxBytes go to bodies/, named by their SHA-256. The
+// bundle must already be redacted (Finalize and Redactor.Bundle); files are
+// readable by the owner only because they hold fetched page content.
 func Write(dir string, b *Bundle) error {
 	bodies := filepath.Join(dir, "bodies")
-	if err := os.MkdirAll(bodies, 0o755); err != nil {
+	if err := os.MkdirAll(bodies, 0o700); err != nil {
 		return err
 	}
 	putBody := func(content string) (string, error) {
 		sum := sha256.Sum256([]byte(content))
 		name := hex.EncodeToString(sum[:])
-		return name, os.WriteFile(filepath.Join(bodies, name), []byte(content), 0o644)
+		return name, os.WriteFile(filepath.Join(bodies, name), []byte(content), 0o600)
 	}
 	m := b.Manifest
 	m.Schema = BundleSchema
@@ -94,14 +96,14 @@ func Write(dir string, b *Bundle) error {
 			return err
 		}
 	}
-	if err := os.WriteFile(filepath.Join(dir, "evidence.jsonl"), buf.Bytes(), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "evidence.jsonl"), buf.Bytes(), 0o600); err != nil {
 		return err
 	}
 	mj, err := json.MarshalIndent(m, "", "  ")
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(dir, "manifest.json"), append(mj, '\n'), 0o644)
+	return os.WriteFile(filepath.Join(dir, "manifest.json"), append(mj, '\n'), 0o600)
 }
 
 // Read loads a bundle written by Write.

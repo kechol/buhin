@@ -5,6 +5,7 @@ package evidence
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -37,18 +38,52 @@ func NewRedactor(headers []string) *Redactor {
 	return r
 }
 
+// secretHeaders are header names whose whole value is redacted.
+var secretHeaders = []string{"authorization", "proxy-authorization", "cookie"}
+
 // Evidence returns e with its value redacted.
 func (r *Redactor) Evidence(e Evidence) Evidence {
+	header := strings.HasSuffix(e.In, ".header")
 	switch {
 	case e.In == "http.cookie":
 		e.Value = CookieShape(e.Value)
-	case strings.HasSuffix(e.In, ".header") && strings.EqualFold(e.Name, "authorization"):
+	case header && slices.ContainsFunc(secretHeaders, func(h string) bool { return strings.EqualFold(e.Name, h) }):
 		e.Value = "[redacted]"
+	case header && strings.EqualFold(e.Name, "set-cookie"):
+		e.Value = setCookieShape(e.Value)
 	default:
 		e.Value = r.Text(e.Value)
 	}
+	e.Path = r.Text(e.Path)
 	e.URL = r.Text(e.URL)
 	return e
+}
+
+// Bundle redacts the parts of a bundle that are not evidence: the stored
+// HTML and the manifest's URLs, error and warnings.
+func (r *Redactor) Bundle(b *Bundle) {
+	b.HTML = r.Text(b.HTML)
+	b.RenderedHTML = r.Text(b.RenderedHTML)
+	m := &b.Manifest
+	m.Input, m.Target, m.FinalURL, m.Error = r.Text(m.Input), r.Text(m.Target), r.Text(m.FinalURL), r.Text(m.Error)
+	for i, w := range m.Warnings {
+		m.Warnings[i] = r.Text(w)
+	}
+}
+
+// setCookieShape keeps the cookie name and attributes of a Set-Cookie value
+// and replaces the cookie value with its shape.
+func setCookieShape(v string) string {
+	pair, attrs, _ := strings.Cut(v, ";")
+	name, value, ok := strings.Cut(pair, "=")
+	if !ok {
+		return CookieShape(v)
+	}
+	out := name + "=" + CookieShape(value)
+	if attrs != "" {
+		out += ";" + attrs
+	}
+	return out
 }
 
 // Text redacts -H values, JWTs, email addresses and token-like strings.

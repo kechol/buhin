@@ -61,6 +61,26 @@ func TestRedaction(t *testing.T) {
 	if got := CookieShape("Ab3_"); got != "[redacted len=4 chars=aA0_]" {
 		t.Errorf("CookieShape = %q", got)
 	}
+	headers := map[string]string{
+		"Proxy-Authorization": "[redacted]",
+		"cookie":              "[redacted]",
+		"set-cookie":          "sid=[redacted len=6 chars=a0]; Path=/; HttpOnly",
+	}
+	for name, want := range headers {
+		v := "Basic abc"
+		if name == "set-cookie" {
+			v = "sid=abc123; Path=/; HttpOnly"
+		}
+		if got := r.Evidence(Evidence{In: "http.header", Name: name, Value: v}).Value; got != want {
+			t.Errorf("%s: got %q, want %q", name, got, want)
+		}
+	}
+	b := &Bundle{Manifest: Manifest{FinalURL: "https://example.com/?u=admin@example.com", Warnings: []string{"key s3cr3t-value"}},
+		HTML: "<a href=mailto:admin@example.com>"}
+	r.Bundle(b)
+	if strings.Contains(b.Manifest.FinalURL+b.Manifest.Warnings[0]+b.HTML, "admin@example.com") || strings.Contains(b.Manifest.Warnings[0], "s3cr3t") {
+		t.Errorf("bundle not redacted: %+v %q", b.Manifest, b.HTML)
+	}
 }
 
 func TestBundleRoundTripWithoutSecrets(t *testing.T) {
