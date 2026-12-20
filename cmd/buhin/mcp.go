@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"time"
 
 	"github.com/kechol/buhin/internal/collect"
 	"github.com/kechol/buhin/internal/config"
@@ -56,23 +57,27 @@ func mcpScanner(rs *loadedRules, hopts collect.HTTPOptions, stderr io.Writer) (s
 	browser := collect.NewBrowser(fetcher, stderr)
 	rendered := plain
 	rendered.Browser, rendered.Globals, rendered.DOMQueries = browser, rs.engine.GlobalPaths(), rs.engine.DOMQueries()
+	// The input is always collected, never read as a bundle directory, so
+	// a client cannot make the server read local files.
 	scan = func(ctx context.Context, input string, render bool) ([]byte, error) {
-		target, err := collect.NormalizeTarget(input)
-		if err != nil {
-			return nil, err
-		}
+		start := time.Now()
 		o := &scanOptions{render: render, timeout: config.TargetTimeout}
 		copts := plain
 		if render {
 			copts = rendered
 		}
-		r := o.scanOne(ctx, target, "", rs, copts, nil, io.Discard)
-		r.Input = evidence.NewRedactor(nil).Text(input)
-		var b bytes.Buffer
-		if err := report.WriteJSON(&b, r); err != nil {
+		b, err := o.collectTarget(ctx, input, start, rs, copts, io.Discard)
+		if err != nil {
 			return nil, err
 		}
-		return bytes.TrimSuffix(b.Bytes(), []byte("\n")), nil
+		r := judgeBundle(ctx, b, rs, nil, nil)
+		r.Input = evidence.NewRedactor(nil).Text(input)
+		r.Elapsed = time.Since(start)
+		var out bytes.Buffer
+		if err := report.WriteJSON(&out, r); err != nil {
+			return nil, err
+		}
+		return bytes.TrimSuffix(out.Bytes(), []byte("\n")), nil
 	}
 	return scan, browser.Close
 }

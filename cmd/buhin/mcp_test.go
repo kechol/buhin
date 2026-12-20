@@ -6,10 +6,12 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/kechol/buhin/internal/collect"
+	"github.com/kechol/buhin/internal/evidence"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -47,6 +49,20 @@ func TestMCPScanMatchesJSON(t *testing.T) {
 	}
 	if _, err := scan(context.Background(), "http://exa mple.com/", false); err == nil {
 		t.Error("an invalid target was scanned")
+	}
+	// http://x/ is also the relative path http:/x/; a bundle there must
+	// not be read.
+	b, err := evidence.Read(chatBundle(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	wd := t.TempDir()
+	if err := evidence.Write(filepath.Join(wd, "http:", "x"), b); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(wd)
+	if out, err := scan(context.Background(), "http://x/", false); err == nil && strings.Contains(string(out), "shop.example") {
+		t.Errorf("a bundle directory was read: %s", out)
 	}
 }
 

@@ -115,17 +115,10 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 			}
 		}
 	} else {
-		target, err := collect.NormalizeTarget(input)
-		if err != nil {
+		var err error
+		if b, err = o.collectTarget(ctx, input, start, rs, copts, stderr); err != nil {
 			return o.errorResult(input, err, rs)
 		}
-		tctx, cancel := context.WithTimeout(ctx, o.timeout)
-		c := collect.Collect(tctx, target, copts)
-		if o.active && c.Status == evidence.StatusOK {
-			o.probe(tctx, c, rs, copts.Fetcher, stderr)
-		}
-		cancel()
-		b = o.bundle(input, start, c)
 	}
 	shown := evidence.NewRedactor(o.headers).Text(input)
 	if saveDir != "" {
@@ -139,6 +132,22 @@ func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *lo
 	r.Input = shown
 	r.Elapsed = time.Since(start)
 	return r
+}
+
+// collectTarget collects a URL or host name into a bundle. It fails only
+// when input is not a valid target.
+func (o *scanOptions) collectTarget(ctx context.Context, input string, start time.Time, rs *loadedRules, copts collect.Options, stderr io.Writer) (*evidence.Bundle, error) {
+	target, err := collect.NormalizeTarget(input)
+	if err != nil {
+		return nil, err
+	}
+	tctx, cancel := context.WithTimeout(ctx, o.timeout)
+	defer cancel()
+	c := collect.Collect(tctx, target, copts)
+	if o.active && c.Status == evidence.StatusOK {
+		o.probe(tctx, c, rs, copts.Fetcher, stderr)
+	}
+	return o.bundle(input, start, c), nil
 }
 
 // bundle records a collection as a redacted bundle. Live scans are judged
