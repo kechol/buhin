@@ -9,11 +9,11 @@ import (
 	"unicode/utf8"
 )
 
-// safe escapes control characters, invisible format characters and invalid
+// Safe escapes control characters, invisible format characters and invalid
 // UTF-8 in text that pages control, so that a scanned site cannot send
 // escape sequences (including 8-bit C1 controls) to the user's terminal or
 // reorder what it shows.
-func safe(s string) string {
+func Safe(s string) string {
 	if utf8.ValidString(s) && !strings.ContainsFunc(s, unsafeRune) {
 		return s
 	}

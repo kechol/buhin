@@ -13,6 +13,7 @@ import (
 
 	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/evidence"
+	"github.com/kechol/buhin/internal/report"
 	"golang.org/x/net/html"
 )
 
@@ -55,7 +56,9 @@ func Select(unexplained, all []evidence.Evidence, budget int) *Selected {
 	var cands []candidate
 	seen := map[[2]string]int{}
 	add := func(id, in, text string, prio int, fragment bool) {
-		text = truncate(red.Text(oneLine(text)), config.AIValueMaxChars)
+		// Page text may carry terminal escapes and invisible characters,
+		// which neither the LLM nor the dry-run listing should get raw.
+		text = truncate(report.Safe(red.Text(oneLine(text))), config.AIValueMaxChars)
 		if text == "" {
 			return
 		}

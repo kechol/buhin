@@ -98,16 +98,16 @@ func WriteDiffText(w io.Writer, d *Diff) error {
 		if v == nil {
 			return "(none)"
 		}
-		return safe(*v)
+		return Safe(*v)
 	}
 	for _, t := range d.Added {
-		fmt.Fprintf(&b, "+ %s %s\n", safe(t.Name), version(t.Version))
+		fmt.Fprintf(&b, "+ %s %s\n", Safe(t.Name), version(t.Version))
 	}
 	for _, t := range d.Removed {
-		fmt.Fprintf(&b, "- %s %s\n", safe(t.Name), version(t.Version))
+		fmt.Fprintf(&b, "- %s %s\n", Safe(t.Name), version(t.Version))
 	}
 	for _, c := range d.Changed {
-		fmt.Fprintf(&b, "~ %s %s -> %s\n", safe(c.Name), version(c.OldVersion), version(c.NewVersion))
+		fmt.Fprintf(&b, "~ %s %s -> %s\n", Safe(c.Name), version(c.OldVersion), version(c.NewVersion))
 	}
 	_, err := io.WriteString(w, b.String())
 	return err

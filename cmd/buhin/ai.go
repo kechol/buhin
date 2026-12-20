@@ -13,6 +13,7 @@ import (
 	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/evidence"
+	"github.com/kechol/buhin/internal/report"
 )
 
 // aiJudge is the AI step of judging (spec §8.2); scan uses one when --ai
@@ -54,7 +55,7 @@ func (a *aiJudge) apply(input string, j *detect.Judgment, ev []evidence.Evidence
 
 func (a *aiJudge) printDryRun(input string, sel *ai.Selected) {
 	var b strings.Builder
-	fmt.Fprintf(&b, "--ai --dry-run: %s: %d evidence items, about %d input tokens", input, len(sel.Items), sel.Tokens)
+	fmt.Fprintf(&b, "--ai --dry-run: %s: %d evidence items, about %d input tokens", report.Safe(input), len(sel.Items), sel.Tokens)
 	if sel.Dropped > 0 {
 		fmt.Fprintf(&b, ", %d left out by the budget of %d", sel.Dropped, a.settings.MaxInputTokens)
 	}

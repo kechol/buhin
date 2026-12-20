@@ -110,3 +110,11 @@ var a=function(){if(!x)throw new Error("ExampleGrid: container element not found
 		t.Errorf("fragments %v sources %v", s.Fragments, s.Sources)
 	}
 }
+
+func TestSelectEscapesControlCharacters(t *testing.T) {
+	unexplained := []evidence.Evidence{ev("e1", "http.header", "x-note", "a\x1b]0;pwned\x07b\u202ec\x9bd", evidence.FirstParty)}
+	text := Select(unexplained, unexplained, 1000).Items[0].Text
+	if strings.ContainsAny(text, "\x1b\x07\u202e\u009b") {
+		t.Errorf("control characters kept: %q", text)
+	}
+}

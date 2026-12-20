@@ -159,8 +159,8 @@ func TestSafeInvalidUTF8(t *testing.T) {
 		"plain café 日本": "plain café 日本",
 	}
 	for in, want := range cases {
-		if got := safe(in); got != want {
-			t.Errorf("safe(%q) = %q, want %q", in, got, want)
+		if got := Safe(in); got != want {
+			t.Errorf("Safe(%q) = %q, want %q", in, got, want)
 		}
 	}
 }

@@ -32,7 +32,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 	b.WriteString(header(r))
 	b.WriteString("\n")
 	if r.Status == evidence.StatusError {
-		fmt.Fprintf(&b, "\n  error: %s\n", safe(r.Error))
+		fmt.Fprintf(&b, "\n  error: %s\n", Safe(r.Error))
 	}
 
 	var shown []Technology
@@ -47,7 +47,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 		width = max(width, utf8.RuneCountInString(label(t)))
 	}
 	for _, g := range groupByCategory(shown) {
-		fmt.Fprintf(&b, "\n%s\n", safe(g.category))
+		fmt.Fprintf(&b, "\n%s\n", Safe(g.category))
 		for _, t := range g.techs {
 			band := detect.Band(t.Confidence)
 			mark := marks[band]
@@ -67,7 +67,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 	if len(r.Identifiers) > 0 {
 		b.WriteString("\nidentifiers\n")
 		for _, x := range r.Identifiers {
-			fmt.Fprintf(&b, "  %s %s\n", safe(x.Type), safe(x.Value))
+			fmt.Fprintf(&b, "  %s %s\n", Safe(x.Type), Safe(x.Value))
 		}
 	}
 	if o.Verbose && len(r.Unexplained) > 0 {
@@ -78,7 +78,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 	}
 	if o.Verbose {
 		for _, warn := range r.Warnings {
-			fmt.Fprintf(&b, "\nwarning: %s", safe(warn))
+			fmt.Fprintf(&b, "\nwarning: %s", Safe(warn))
 		}
 		if len(r.Warnings) > 0 {
 			b.WriteString("\n")
@@ -109,16 +109,16 @@ func header(r *Result) string {
 		parts = append(parts, fmt.Sprintf("%.1fs", r.Elapsed.Seconds()))
 	}
 	if len(parts) == 0 {
-		return safe(target)
+		return Safe(target)
 	}
-	return safe(fmt.Sprintf("%s  (%s)", target, strings.Join(parts, ", ")))
+	return Safe(fmt.Sprintf("%s  (%s)", target, strings.Join(parts, ", ")))
 }
 
 func label(t Technology) string {
 	if t.Version != nil {
-		return safe(t.Name + " " + *t.Version)
+		return Safe(t.Name + " " + *t.Version)
 	}
-	return safe(t.Name)
+	return Safe(t.Name)
 }
 
 type group struct {
@@ -158,7 +158,7 @@ func summary(t Technology) string {
 		for _, e := range t.Evidence {
 			ids = append(ids, e.ID)
 		}
-		return "[AI] " + safe(strings.Join(ids, ", "))
+		return "[AI] " + Safe(strings.Join(ids, ", "))
 	}
 	order := make([]int, len(t.Evidence))
 	for i := range order {
@@ -178,7 +178,7 @@ func summary(t Technology) string {
 			break
 		}
 	}
-	s := safe(strings.Join(picked, " / "))
+	s := Safe(strings.Join(picked, " / "))
 	if more := len(t.Evidence) - len(picked); more > 0 {
 		s += fmt.Sprintf(" and %d more", more)
 	}
@@ -208,7 +208,7 @@ func short(e Evidence) string {
 
 // describe is the full form of evidence used with -v.
 func describe(e Evidence) string {
-	return safe(describeRaw(e))
+	return Safe(describeRaw(e))
 }
 
 func describeRaw(e Evidence) string {
