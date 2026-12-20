@@ -1,0 +1,5 @@
+schema: buhin.categories/v1
+categories:
+  cms: {name: CMS, wappalyzer: 1}
+  javascript-framework: {name: JavaScript frameworks}
+  live-chat: {name: Live chat}

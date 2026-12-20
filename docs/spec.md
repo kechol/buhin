@@ -402,10 +402,18 @@ provenance:
 | `categories` | yes | Array of category slugs (defined in `rules/categories.yaml`) |
 | `detect.any` | yes | Array of signals or `all` groups (at least one) |
 | `detect.none` | no | Array of signals that cancel the detection |
-| `relations` | no | `implies` / `requires` / `requires_category` / `excludes`. The other technology is referred to by `id` |
+| `relations` | no | `implies` (objects with `id` and an optional `weight`) / `requires` / `excludes` (arrays of `id`) / `requires_category` (array of category slugs) |
 | `meta` | no | `website` `cpe` `oss` `saas` `pricing` `description`. Not used for detection |
 | `tests` | no | Bundles and expected results |
-| `provenance` | yes | `origin`, `license`, optionally `verified` and `source` (the imported repository and commit) |
+| `provenance` | yes | `origin`, `license`, optionally `verified` (`YYYY-MM-DD`) and `source` (`repository` and `commit` of the imported definition) |
+
+Categories are defined in `rules/categories.yaml`, which the import generates (6.7):
+
+```yaml
+schema: buhin.categories/v1
+categories:
+  cms: {name: CMS, wappalyzer: 1}
+```
 
 Signal fields:
 

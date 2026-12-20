@@ -1,0 +1,12 @@
+schema: buhin.rule/v1
+id: wordpress
+patch:
+  disable: [html-3]
+  add:
+    - id: rest-api-link
+      in: html.dom
+      select: 'link[rel="https://api.w.org/"]'
+      exists: true
+      weight: 0.9
+  set:
+    meta: { website: https://wordpress.org }

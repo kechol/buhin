@@ -1,0 +1,71 @@
+schema: buhin.rule/v1
+id: next-js
+name: Next.js
+categories: [javascript-framework]
+
+detect:
+  any:
+    - id: next-data
+      in: html.dom
+      select: 'script#__NEXT_DATA__'
+      exists: true
+      weight: 0.9
+
+    - id: static-path
+      in: html.script.src
+      contains: '/_next/static/'
+      weight: 0.7
+
+    - id: powered-by
+      in: http.header
+      name: x-powered-by
+      regex: '^Next\.js(?: (\d[\d.]*))?'
+      version: '$1'
+      weight: 0.8
+
+    - id: runtime-version
+      in: js.global
+      path: next.version
+      exists: true
+      version: '$value'
+      weight: 0.9
+
+    - id: image-and-media          # all group: matches when both match
+      weight: 0.6
+      all:
+        - in: html.dom
+          select: 'img[srcset*="/_next/image"]'
+          exists: true
+        - in: html.dom
+          select: 'link[href*="/_next/static/media/"]'
+          exists: true
+
+  none:                            # a match cancels the detection
+    - id: not-gatsby
+      in: html.meta
+      name: generator
+      prefix: 'Gatsby'
+
+relations:
+  implies:
+    - { id: react, weight: 1.0 }
+    - { id: node-js, weight: 0.6 }
+  requires: []
+  requires_category: []
+  excludes: []
+
+meta:
+  website: https://nextjs.org
+  cpe: 'cpe:2.3:a:vercel:next.js'
+  oss: true
+
+tests:
+  - bundle: testdata/next-14-app-router
+    expect: { detected: true, version: '14.2.5' }
+  - bundle: testdata/nuxt-3
+    expect: { detected: false }
+
+provenance:
+  origin: own                      # own / imported / user / ai-proposed
+  license: GPL-3.0
+  verified: '2026-12-01'
