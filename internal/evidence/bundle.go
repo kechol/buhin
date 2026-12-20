@@ -19,9 +19,6 @@ import (
 // BundleSchema identifies the bundle layout of spec §5.4.
 const BundleSchema = "buhin.bundle/v1"
 
-// Manifest describes how a bundle was collected (spec §5.4). Status, the
-// HTTP status code and the warnings are kept so that judging the bundle again
-// reproduces the original result.
 // Statuses of a scan (spec §9.1).
 const (
 	StatusOK      = "ok"
@@ -29,6 +26,9 @@ const (
 	StatusError   = "error"
 )
 
+// Manifest describes how a bundle was collected (spec §5.4). Status, the
+// HTTP status code and the warnings are kept so that judging the bundle again
+// reproduces the original result.
 type Manifest struct {
 	Schema       string    `json:"schema"`
 	Input        string    `json:"input"`
@@ -77,6 +77,9 @@ func Write(dir string, b *Bundle) error {
 	m.Schema = BundleSchema
 	if m.Warnings == nil {
 		m.Warnings = []string{}
+	}
+	if m.Flags == nil {
+		m.Flags = []string{}
 	}
 	var err error
 	if b.HTML != "" {
