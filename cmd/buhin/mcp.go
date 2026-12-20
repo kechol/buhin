@@ -44,24 +44,24 @@ func runMCP(ctx context.Context, s *streams) error {
 	for _, w := range rs.Warnings {
 		fmt.Fprintf(s.err, "warning: %s\n", w)
 	}
-	scan, closeScan := mcpScanner(rs, collect.HTTPOptions{Version: version, Resolver: hostResolver}, s.err)
+	scanFn, closeScan := mcpScanner(rs, collect.HTTPOptions{Version: version, Resolver: hostResolver}, s.err)
 	defer closeScan()
-	return mcp.Serve(ctx, version, scan, s.in, s.out)
+	return mcp.Serve(ctx, version, scanFn, s.in, s.out)
 }
 
 // mcpScanner scans one target as `scan --json` would with the given HTTP
 // options and the default timeout.
-func mcpScanner(rs *scan.Rules, hopts collect.HTTPOptions, stderr io.Writer) (scan mcp.ScanFunc, closeScan func()) {
-	sc := newScanner(rs, hopts, stderr)
+func mcpScanner(rs *scan.Rules, hopts collect.HTTPOptions, stderr io.Writer) (scanFn mcp.ScanFunc, closeScan func()) {
+	sc := scan.NewScanner(rs, hopts, stderr)
 	// The input is always collected, never read as a bundle directory, so
 	// a client cannot make the server read local files.
-	scan = func(ctx context.Context, input string, render bool) ([]byte, error) {
+	scanFn = func(ctx context.Context, input string, render bool) ([]byte, error) {
 		start := time.Now()
-		b, err := sc.collect(ctx, input, collectOptions{render: render, timeout: config.TargetTimeout})
+		b, err := sc.Collect(ctx, input, scan.Options{Render: render, Timeout: config.TargetTimeout, Version: version})
 		if err != nil {
 			return nil, err
 		}
-		r := judgeBundle(ctx, b, rs, nil, nil)
+		r := scan.Judge(ctx, b, rs, nil, nil)
 		r.Input = evidence.NewRedactor(nil).Text(input)
 		r.Elapsed = time.Since(start)
 		var out bytes.Buffer
@@ -70,5 +70,5 @@ func mcpScanner(rs *scan.Rules, hopts collect.HTTPOptions, stderr io.Writer) (sc
 		}
 		return bytes.TrimSuffix(out.Bytes(), []byte("\n")), nil
 	}
-	return scan, sc.close
+	return scanFn, sc.Close
 }

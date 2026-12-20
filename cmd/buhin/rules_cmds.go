@@ -346,7 +346,7 @@ func runRuleTest(rs *scan.Rules, file, id string, t rules.Test) string {
 	if err != nil {
 		return err.Error()
 	}
-	res := judgeBundle(context.Background(), b, rs, nil, nil)
+	res := scan.Judge(context.Background(), b, rs, nil, nil)
 	var version string
 	detected := false
 	for _, tech := range res.Technologies {

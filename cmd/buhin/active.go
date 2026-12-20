@@ -4,17 +4,13 @@ package main
 
 import (
 	"bufio"
-	"cmp"
-	"context"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"time"
 
-	"github.com/kechol/buhin/internal/collect"
 	"github.com/kechol/buhin/internal/config"
 )
 
@@ -54,22 +50,4 @@ func isTerminal(v any) bool {
 	}
 	st, err := f.Stat()
 	return err == nil && st.Mode()&os.ModeCharDevice != 0
-}
-
-// probe sends the active-mode requests of a collected target and adds
-// their evidence to it. The rules matched so far, on the collected
-// evidence and the html.dom matches, choose the probe paths (spec §3.3,
-// §4.1).
-func (s *scanner) probe(ctx context.Context, c *collect.Collection, f *collect.Fetcher, log io.Writer) {
-	page := cmp.Or(c.FinalURL, c.Target)
-	dom, _ := domEvidence(c.HTML, c.RenderedHTML, page, s.rules)
-	ev := slices.Concat(c.Evidence, dom)
-	pev, sent, warnings := collect.Probe(ctx, f, page, c.Target, s.rules.Engine.ProbePaths(ev))
-	c.Evidence = append(c.Evidence, pev...)
-	c.Warnings = append(c.Warnings, warnings...)
-	if log != nil {
-		for _, p := range sent {
-			fmt.Fprintf(log, "active: %s\n", p)
-		}
-	}
 }

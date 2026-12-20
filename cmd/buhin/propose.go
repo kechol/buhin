@@ -65,7 +65,7 @@ func runPropose(ctx context.Context, bundle string, negativeDirs []string, s *st
 	if _, err := os.Stat("testdata"); err == nil {
 		negativeDirs = append(negativeDirs, "testdata")
 	}
-	ev, j, _ := ruleJudgment(b, rs)
+	ev, j, _ := scan.RuleJudgment(b, rs)
 	claims, sel, warnings, err := aj.Identify(ctx, j, ev)
 	for _, w := range warnings {
 		fmt.Fprintf(s.err, "warning: %s\n", report.Safe(w))
@@ -141,7 +141,7 @@ func negativeBundles(dirs []string, exclude string, rs *scan.Rules) (map[string]
 			if err != nil {
 				return fmt.Errorf("negative bundle %s: %w", p, err)
 			}
-			ev, _ := bundleEvidence(b, rs)
+			ev, _ := scan.BundleEvidence(b, rs)
 			out[p] = evidence.Finalize(ev, nil)
 			return filepath.SkipDir
 		})
