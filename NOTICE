@@ -1,0 +1,21 @@
+buhin
+SPDX-License-Identifier: GPL-3.0-only
+
+buhin is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License, version 3, as published by the Free
+Software Foundation. See LICENSE for the full text.
+
+Imported rules
+--------------
+rules/imported/ is converted from the technology definitions of
+enthec/webappanalyzer (https://github.com/enthec/webappanalyzer), licensed
+under GPL-3.0. The rules were converted to the buhin.rule/v1 format by
+`buhin rules import --from wappalyzer`; they are not the original files.
+
+  Source commit: (recorded by the import workflow)
+
+Third-party dependencies
+------------------------
+The copyright notices of the Go modules compiled into buhin are listed below.
+
+  (recorded when dependencies are added)

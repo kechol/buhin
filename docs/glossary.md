@@ -42,10 +42,23 @@
 
 | Term | Definition | Code | Avoid | Former name |
 |---|---|---|---|---|
+| band | One of the confidence ranges confirmed, likely and possible that decide how a detection is shown in text | - | level, tier, grade | - |
 | bundle | A directory that stores all evidence of one target so that a scan can be judged again without the network | `manifest.json`, `evidence.jsonl`, `bodies/` | snapshot, archive, dump | - |
+| category | A slug that classifies technologies, defined in `rules/categories.yaml` | `categories` | type, kind, tag | - |
+| confidence | The number from 0 to 1 that combines the weights of the signals matched for one technology | `confidence` | score, probability, certainty | - |
+| depth flag | One of `--render`, `--active` and `--ai`, the flags that go beyond the default fetch | `flags` | scan level, deep mode | - |
+| detection | One technology reported for a target with its confidence and evidence | `technologies[]` | finding, hit, result | - |
 | evidence | One fact observed from a target, stored as a record with an ID that is unique within the target | `evidence.jsonl` | observation, artifact, finding | - |
+| initial value | A number in the spec that may be tuned after evaluation, defined as a constant in `internal/config/defaults.go` | - | default setting, magic number | - |
+| mode | How a piece of evidence was obtained: passive, assets, render or active | `mode` | phase, level | - |
 | pack | The distributable file that holds validated and compiled rules, as opposed to the YAML rule files | - | ruleset, signature database | - |
+| patch | A file with the same `id` as a distributed rule that disables, adds or overrides parts of it | `patch` | override file, diff | - |
+| provenance | Where a rule came from and under which license | `provenance` | origin info, source info | - |
 | rule | The detection definition of one technology, written as one YAML file | `buhin.rule/v1` | fingerprint, signature | - |
+| scope | Whether evidence or a detection belongs to the target's registrable domain (first-party) or not (third-party) | `scope` | party, ownership | - |
 | selector | The name of a kind of evidence such as `http.header`, shared by the `in` of rules and of evidence, as opposed to a CSS selector | `in` | evidence type, source | - |
 | signal | One matching condition inside a rule | `detect.any`, `detect.none` | matcher, pattern, check | - |
+| target | One URL, host name or bundle given to `scan` | `target`, `input` | site, host, subject | - |
+| technology | A product, library or service that rules can detect, identified by a slug | `id` | tech, product, app | - |
 | unexplained evidence | Evidence that matched no rule and that AI did not explain either | `unexplained` | unmatched evidence, orphan evidence, unknown evidence | - |
+| weight | The contribution from 0 to 1 of one signal or `all` group to confidence | `weight` | score, confidence | - |
