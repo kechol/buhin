@@ -551,7 +551,7 @@ During conversion:
 4. **Relation resolution** (7.3)
 5. **Version selection** (7.4)
 6. **AI judgment** (only with `--ai`; section 8)
-7. **Fixing the unexplained evidence**: evidence that matched no signal and that AI did not explain goes into `unexplained`, except evidence on the exclusion list (standard headers, built-in browser globals and so on).
+7. **Fixing the unexplained evidence**: evidence that no detection or suppression cites and that AI did not explain goes into `unexplained`, except evidence on the exclusion list: standard headers (such as `date`, `content-type`, security headers), standard meta names (such as `viewport`, `og:*`), and whole-body selectors (`html.raw`, `html.text`, `html.script.inline`, `html.dom`, `css.rule`, `asset.bundle`, `asset.file`, `page.url`, `probe.body`), whose informative parts are extracted for AI separately (8.1).
 
 ### 7.2 Confidence
 
@@ -576,8 +576,10 @@ Default weight per selector (initial values):
 | `html.script.src`, `net.request`, `asset.sourcemap`, `asset.bundle`, `css.var` | 0.7 |
 | `http.header` (value match), `js.global` (without version), `dns.txt`, `dns.ns`, `dns.mx`, `probe.*` | 0.7 |
 | `http.cookie`, `html.dom`, `page.url` | 0.6 |
-| `html.raw`, `html.text`, `html.script.inline`, `css.rule` | 0.4 |
+| `html.raw`, `html.text`, `html.script.inline`, `css.rule`, `asset.file` | 0.4 |
 | `tls.cert.issuer`, `tls.cert.san`, `tls.jarm`, `dns.a`, `dns.aaaa`, `dns.caa` | 0.3 |
+
+An `all` group without a `weight` uses the largest default weight of its signals. Confidences are rounded to four decimal places.
 
 Bands (used for the text output):
 
@@ -594,8 +596,10 @@ Detections below 0.3 never appear in text. JSON contains all of them.
 Apply in the order `requires` → `implies` → `excludes`.
 
 - **`requires`**: only rules whose parent technology was detected with confidence 0.6 or more are matched in the second pass.
-- **`implies`**: the implied technology's confidence is "the implying technology's confidence × the `weight` of the implication". Direct evidence for the implied technology is added to the probabilistic combination. Without direct evidence, `source` is `implied`. Cycles are cut with a visited set.
-- **`excludes`**: when both are detected and the side that declares the exclusion has a confidence equal to or higher than the other, the other is withdrawn and recorded in `suppressed`.
+- **`implies`**: the implied technology's confidence is "the implying technology's confidence × the `weight` of the implication" (`weight` defaults to 1.0). Along a chain the factors multiply, and several implications of the same technology are combined probabilistically, together with any direct evidence. Without direct evidence, `source` is `implied`. Cycles are cut at technologies already on the path.
+- **`excludes`**: when both are detected and the side that declares the exclusion has a confidence equal to or higher than the other, the other is withdrawn and recorded in `suppressed`. Technologies are processed from the highest confidence down, so a withdrawn technology excludes nothing.
+
+The reason recorded in `suppressed` is `none:<technology-id>#<signal-id>` or `excluded-by:<technology-id>`.
 
 ### 7.4 Version
 
