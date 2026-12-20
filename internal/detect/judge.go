@@ -4,6 +4,7 @@ package detect
 
 import (
 	"cmp"
+	"maps"
 	"math"
 	"slices"
 	"strings"
@@ -327,7 +328,7 @@ func (e *Engine) applyImplies(dets map[string]*Detection) {
 		}
 		d.Confidence = round(1 - p)
 		if d.Source == SourceImplied {
-			for _, f := range sortedKeys(from) {
+			for _, f := range slices.Sorted(maps.Keys(from)) {
 				d.Refs = append(d.Refs, Ref{Rule: "implied-by:" + f})
 				if src := dets[f]; src != nil && src.Scope == evidence.FirstParty {
 					d.Scope = evidence.FirstParty
@@ -364,15 +365,6 @@ func (j *Judgment) applyExcludes(e *Engine, dets map[string]*Detection) {
 			j.Suppressed = append(j.Suppressed, Suppressed{Detection: *other, Reason: "excluded-by:" + d.ID})
 		}
 	}
-}
-
-func sortedKeys(m map[string]bool) []string {
-	out := make([]string, 0, len(m))
-	for k := range m {
-		out = append(out, k)
-	}
-	slices.Sort(out)
-	return out
 }
 
 // Band is the text band of a confidence (spec §7.2), or "" below possible.

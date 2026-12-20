@@ -3,6 +3,7 @@
 package collect
 
 import (
+	"cmp"
 	"context"
 	"crypto/md5"
 	"encoding/hex"
@@ -142,7 +143,7 @@ func sourceMapURL(js, assetURL string) string {
 		return ""
 	}
 	last := ms[len(ms)-1]
-	ref := cmpOr(last[1], last[2])
+	ref := cmp.Or(last[1], last[2])
 	if strings.HasPrefix(ref, "data:") {
 		return ""
 	}
@@ -155,13 +156,6 @@ func sourceMapURL(js, assetURL string) string {
 		return ""
 	}
 	return u.String()
-}
-
-func cmpOr(a, b string) string {
-	if a != "" {
-		return a
-	}
-	return b
 }
 
 // originURL returns path on the origin of pageURL.

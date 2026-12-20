@@ -22,6 +22,13 @@ const BundleSchema = "buhin.bundle/v1"
 // Manifest describes how a bundle was collected (spec §5.4). Status, the
 // HTTP status code and the warnings are kept so that judging the bundle again
 // reproduces the original result.
+// Statuses of a scan (spec §9.1).
+const (
+	StatusOK      = "ok"
+	StatusBlocked = "blocked"
+	StatusError   = "error"
+)
+
 type Manifest struct {
 	Schema       string    `json:"schema"`
 	Input        string    `json:"input"`

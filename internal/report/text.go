@@ -5,6 +5,7 @@ package report
 import (
 	"cmp"
 	"fmt"
+	"github.com/kechol/buhin/internal/evidence"
 	"io"
 	"slices"
 	"strings"
@@ -30,7 +31,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 	var b strings.Builder
 	b.WriteString(header(r))
 	b.WriteString("\n")
-	if r.Status == StatusError {
+	if r.Status == evidence.StatusError {
 		fmt.Fprintf(&b, "\n  error: %s\n", safe(r.Error))
 	}
 
@@ -90,7 +91,7 @@ func header(r *Result) string {
 	target := r.Target
 	var parts []string
 	switch r.Status {
-	case StatusOK:
+	case evidence.StatusOK:
 		if r.StatusCode != 0 {
 			parts = append(parts, fmt.Sprint(r.StatusCode))
 		}

@@ -8,6 +8,7 @@ import (
 	"cmp"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -251,12 +252,6 @@ func (c *converter) meta(name string, t technology) *rules.Meta {
 	return m
 }
 
-// field describes how one Wappalyzer field maps to a selector.
-type field struct {
-	name string
-	in   string
-}
-
 // signals converts every detection field of t in the order of spec §6.7.
 // IDs are the field name and the pattern's position in it; a quarantined
 // pattern keeps its position so later IDs do not shift.
@@ -274,7 +269,7 @@ func (c *converter) signals(tech string, t technology, counters map[string]int) 
 		out = append(out, sigs...)
 	}
 	named := func(fieldName, in string, m map[string]json.RawMessage, key func(string) rules.Signal) {
-		for _, k := range sortedKeys(m) {
+		for _, k := range slices.Sorted(maps.Keys(m)) {
 			vals, err := stringsOf(m[k])
 			if err != nil {
 				counters[fieldName]++
@@ -311,7 +306,7 @@ func (c *converter) signals(tech string, t technology, counters map[string]int) 
 	out = append(out, c.dom(tech, t.DOM, counters)...)
 	named("js", "js.global", t.JS, func(k string) rules.Signal { return rules.Signal{Path: k} })
 	list("xhr", "net.request", t.XHR, rules.Signal{})
-	for _, typ := range sortedKeys(t.DNS) {
+	for _, typ := range slices.Sorted(maps.Keys(t.DNS)) {
 		in := "dns." + strings.ToLower(typ)
 		if !slices.Contains([]string{"dns.a", "dns.aaaa", "dns.cname", "dns.txt", "dns.mx", "dns.ns", "dns.caa"}, in) {
 			vals, _ := stringsOf(t.DNS[typ])
@@ -369,13 +364,13 @@ func (c *converter) dom(tech string, raw json.RawMessage, counters map[string]in
 		c.quarantine(tech, "dom", "", "unexpected value type")
 		return nil
 	}
-	for _, sel := range sortedKeys(m) {
+	for _, sel := range slices.Sorted(maps.Keys(m)) {
 		spec := m[sel]
 		if len(spec) == 0 {
 			add(rules.Signal{Select: sel}, "")
 			continue
 		}
-		for _, k := range sortedKeys(spec) {
+		for _, k := range slices.Sorted(maps.Keys(spec)) {
 			switch k {
 			case "exists", "text":
 				var p string
@@ -392,7 +387,7 @@ func (c *converter) dom(tech string, raw json.RawMessage, counters map[string]in
 					c.quarantine(tech, "dom", sel, "unexpected value type")
 					continue
 				}
-				for _, a := range sortedKeys(attrs) {
+				for _, a := range slices.Sorted(maps.Keys(attrs)) {
 					add(rules.Signal{Select: sel, Attr: a}, attrs[a])
 				}
 			default:
@@ -514,15 +509,6 @@ func stringsOf(raw json.RawMessage) ([]string, error) {
 	return many, nil
 }
 
-func sortedKeys[V any](m map[string]V) []string {
-	keys := make([]string, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
-	}
-	slices.Sort(keys)
-	return keys
-}
-
 // Write replaces the rules in outDir with the result and writes
 // _quarantine.json there and categories.yaml at catFile. Files are written
 // in sorted order with fixed content, so converting the same input twice
@@ -563,7 +549,7 @@ func Write(res *Result, outDir, catFile string) error {
 func FormatCategories(cats rules.Categories) []byte {
 	var b strings.Builder
 	b.WriteString("schema: " + rules.CategoriesSchema + "\ncategories:\n")
-	for _, slug := range sortedKeys(cats) {
+	for _, slug := range slices.Sorted(maps.Keys(cats)) {
 		cat := cats[slug]
 		fmt.Fprintf(&b, "  %s: {name: %s, wappalyzer: %d}\n", slug, yamlString(cat.Name), cat.Wappalyzer)
 	}

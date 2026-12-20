@@ -12,13 +12,6 @@ import (
 	"github.com/kechol/buhin/internal/evidence"
 )
 
-// Statuses of a collection (spec §9.1).
-const (
-	StatusOK      = "ok"
-	StatusBlocked = "blocked"
-	StatusError   = "error"
-)
-
 // Options configures the collection of one run.
 type Options struct {
 	Fetcher *Fetcher
@@ -64,7 +57,7 @@ func NormalizeTarget(input string) (string, error) {
 // HTML. A failed page fetch makes the status error, but the DNS evidence is
 // still returned.
 func Collect(ctx context.Context, target string, o Options) *Collection {
-	c := &Collection{Target: target, Status: StatusOK}
+	c := &Collection{Target: target, Status: evidence.StatusOK}
 	u, _ := url.Parse(target)
 	host := u.Hostname()
 	targetDomain := evidence.RegistrableDomain(host)
@@ -80,7 +73,7 @@ func Collect(ctx context.Context, target string, o Options) *Collection {
 
 	resp, err := o.Fetcher.Get(ctx, target)
 	if err != nil {
-		c.Status, c.Error = StatusError, err.Error()
+		c.Status, c.Error = evidence.StatusError, err.Error()
 	} else {
 		c.collectPage(ctx, resp, o)
 	}
@@ -95,7 +88,7 @@ func (c *Collection) collectPage(ctx context.Context, resp *Response, o Options)
 	c.StatusCode = resp.StatusCode
 	c.Warnings = append(c.Warnings, resp.Warnings...)
 	if Blocked(resp.StatusCode, resp.Body) {
-		c.Status = StatusBlocked
+		c.Status = evidence.StatusBlocked
 	}
 	// Scope follows the site that served the page, which may differ from
 	// the target after a redirect.
@@ -111,7 +104,7 @@ func (c *Collection) collectPage(ctx context.Context, resp *Response, o Options)
 	page := ParseHTML(resp.Body, resp.Header.Get("Content-Type"), resp.URL, domain)
 	c.HTML = page.Source
 	c.Evidence = append(c.Evidence, page.Evidence...)
-	if c.Status == StatusBlocked {
+	if c.Status == evidence.StatusBlocked {
 		return
 	}
 	assetEv, assetWarn := o.Fetcher.Assets(ctx, page, resp.URL, c.Target, domain, o.Assets)

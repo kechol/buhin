@@ -20,7 +20,7 @@ type Matcher struct {
 	op       string
 	fold     bool
 	text     string
-	set      map[string]string
+	set      map[string]bool
 	re       *regexp.Regexp
 	fallback *regexp2.Regexp
 	literal  string
@@ -37,9 +37,9 @@ func Compile(s *rules.Signal) (*Matcher, error) {
 	case "equals":
 		m.text = norm(*s.Equals)
 	case "one_of":
-		m.set = make(map[string]string, len(s.OneOf))
+		m.set = make(map[string]bool, len(s.OneOf))
 		for _, v := range s.OneOf {
-			m.set[norm(v)] = v
+			m.set[norm(v)] = true
 		}
 		if s.VersionMap != nil {
 			m.versions = make(map[string]string, len(s.VersionMap))
@@ -131,7 +131,7 @@ func (m *Matcher) Match(value, lower string) Result {
 			return m.result(value, nil)
 		}
 	case "one_of":
-		if _, ok := m.set[v]; ok {
+		if m.set[v] {
 			r := m.result(value, nil)
 			if ver, ok := m.versions[v]; ok {
 				r.Version = ver

@@ -15,13 +15,6 @@ import (
 // Schema is the value of the schema key of every result.
 const Schema = "buhin/v1"
 
-// Statuses of a scan (spec §9.1).
-const (
-	StatusOK      = "ok"
-	StatusBlocked = "blocked"
-	StatusError   = "error"
-)
-
 // Result is the JSON output of one target (spec §9.1).
 type Result struct {
 	Schema       string       `json:"schema"`
@@ -99,7 +92,6 @@ type Meta struct {
 	Flags      []string
 	Rules      string
 	StatusCode int
-	Elapsed    time.Duration
 }
 
 // New builds the result of one target from its judgment.
@@ -113,7 +105,7 @@ func New(m Meta, j *detect.Judgment, ev []evidence.Evidence, warnings []string) 
 		ScannedAt: m.ScannedAt.Format(time.RFC3339), Flags: nonNil(m.Flags), Rules: m.Rules,
 		Technologies: []Technology{}, Identifiers: []Identifier{}, Suppressed: []Technology{}, Unexplained: []Evidence{},
 		Warnings:   nonNil(slices.Concat(warnings, j.Warnings)),
-		StatusCode: m.StatusCode, Elapsed: m.Elapsed,
+		StatusCode: m.StatusCode,
 	}
 	slices.Sort(r.Warnings)
 	r.Warnings = slices.Compact(r.Warnings)

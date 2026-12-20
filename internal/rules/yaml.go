@@ -3,6 +3,7 @@
 package rules
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"io"
@@ -39,7 +40,7 @@ func errAt(file string, n *yaml.Node, format string, args ...any) *Error {
 // §6.1: YAML 1.2 core schema only, no anchors, aliases, tags, multiple
 // documents or duplicate keys.
 func parseStrictYAML(file string, data []byte) (*yaml.Node, error) {
-	dec := yaml.NewDecoder(strings.NewReader(string(data)))
+	dec := yaml.NewDecoder(bytes.NewReader(data))
 	var doc yaml.Node
 	if err := dec.Decode(&doc); err != nil {
 		if errors.Is(err, io.EOF) {

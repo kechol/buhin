@@ -58,8 +58,10 @@ func sample(t *testing.T, at time.Time) *Result {
 	e := detect.NewEngine(list)
 	j := e.Judge(ev, map[evidence.Mode]bool{evidence.Passive: true, evidence.Assets: true})
 	j.Unexplain(ev)
-	return New(Meta{Input: "example.com", Target: "https://www.example.com/", Status: StatusOK, ScannedAt: at,
-		Flags: []string{}, Rules: "2026.12.1", StatusCode: 200, Elapsed: 4200 * time.Millisecond}, j, ev, nil)
+	r := New(Meta{Input: "example.com", Target: "https://www.example.com/", Status: evidence.StatusOK, ScannedAt: at,
+		Flags: []string{}, Rules: "2026.12.1", StatusCode: 200}, j, ev, nil)
+	r.Elapsed = 4200 * time.Millisecond
+	return r
 }
 
 func TestJSONConformsToSchema(t *testing.T) {

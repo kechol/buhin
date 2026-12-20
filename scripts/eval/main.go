@@ -27,6 +27,8 @@ import (
 	"strings"
 
 	"github.com/kechol/buhin/internal/collect"
+	"github.com/kechol/buhin/internal/config"
+	"github.com/kechol/buhin/internal/evidence"
 )
 
 type truth struct {
@@ -52,7 +54,7 @@ type Band struct {
 	Min  float64 `json:"min"`
 }
 
-var bands = []Band{{"confirmed", 0.9}, {"likely", 0.6}, {"possible", 0.3}}
+var bands = []Band{{"confirmed", config.BandConfirmed}, {"likely", config.BandLikely}, {"possible", config.BandPossible}}
 
 // Score is the evaluation at one band.
 type Score struct {
@@ -152,20 +154,20 @@ func Evaluate(truths []truth, results []result) *Report {
 			rep.Warnings = append(rep.Warnings, "several results for "+k+"; the last one is used")
 		}
 		byTarget[k] = r
-		if r.Status != "ok" {
+		if r.Status != evidence.StatusOK {
 			rep.NotOK = append(rep.NotOK, k+" ("+r.Status+")")
+		}
+	}
+	for _, t := range truths {
+		if _, ok := byTarget[key(t.Target)]; !ok {
+			rep.Missing = append(rep.Missing, key(t.Target))
 		}
 	}
 	for _, b := range bands {
 		s := Score{Band: b, FalsePositives: []string{}, Missed: []string{}}
 		for _, t := range truths {
 			k := key(t.Target)
-			r, ok := byTarget[k]
-			if !ok {
-				if b == bands[0] {
-					rep.Missing = append(rep.Missing, k)
-				}
-			}
+			r := byTarget[k]
 			var detected []string
 			for _, tech := range r.Technologies {
 				if tech.Confidence >= b.Min && tech.ID != nil {

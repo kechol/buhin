@@ -30,10 +30,14 @@ func Format(r *Rule) ([]byte, error) {
 		return nil, err
 	}
 	style(doc.Content[0], "")
+	return encodeNode(doc.Content[0])
+}
+
+func encodeNode(n *yaml.Node) ([]byte, error) {
 	var buf bytes.Buffer
 	enc := yaml.NewEncoder(&buf)
 	enc.SetIndent(2)
-	if err := enc.Encode(doc.Content[0]); err != nil {
+	if err := enc.Encode(n); err != nil {
 		return nil, err
 	}
 	if err := enc.Close(); err != nil {
@@ -105,16 +109,7 @@ func FormatFile(file string, data []byte) ([]byte, error) {
 		return nil, err
 	}
 	applyComments(doc.Content[0], "", comments)
-	var buf bytes.Buffer
-	enc := yaml.NewEncoder(&buf)
-	enc.SetIndent(2)
-	if err := enc.Encode(doc.Content[0]); err != nil {
-		return nil, err
-	}
-	if err := enc.Close(); err != nil {
-		return nil, err
-	}
-	return buf.Bytes(), nil
+	return encodeNode(doc.Content[0])
 }
 
 func nodeComments(n *yaml.Node) [3]string {

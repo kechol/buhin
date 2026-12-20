@@ -3,6 +3,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"fmt"
 	"io"
@@ -11,7 +12,6 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/kechol/buhin/internal/collect"
@@ -29,9 +29,6 @@ var hostResolver collect.HostResolver
 // run scans every target with -c in parallel and writes the results in
 // input order as they become available.
 func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) error {
-	if ctx == nil {
-		ctx = context.Background()
-	}
 	rs, err := loadRuleset()
 	if err != nil {
 		return err
@@ -54,21 +51,20 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 		done[i] = make(chan struct{})
 	}
 	sem := make(chan struct{}, o.concurrency)
-	var wg sync.WaitGroup
 	for i, t := range targets {
-		wg.Go(func() {
+		go func() {
 			defer close(done[i])
 			sem <- struct{}{}
 			defer func() { <-sem }()
 			results[i] = o.scanOne(ctx, t, saveDirs[i], rs, copts, s.err)
-		})
+		}()
 	}
 	failed := false
 	color := o.colorOutput(s.out)
 	for i := range targets {
 		<-done[i]
 		r := results[i]
-		failed = failed || r.Status != report.StatusOK
+		failed = failed || r.Status != evidence.StatusOK
 		var err error
 		if o.json {
 			err = report.WriteJSON(s.out, r)
@@ -82,7 +78,6 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 			return err
 		}
 	}
-	wg.Wait()
 	if failed {
 		return &exitError{code: exitPartial}
 	}
@@ -148,7 +143,7 @@ func judgeBundle(b *evidence.Bundle, rs *ruleset, extra []string) *report.Result
 	warnings := slices.Concat(m.Warnings, extra)
 	if b.HTML != "" {
 		if doc, err := html.Parse(strings.NewReader(b.HTML)); err == nil {
-			page := cmpOr(m.FinalURL, m.Target)
+			page := cmp.Or(m.FinalURL, m.Target)
 			dom, w := collect.DOMEvidence(doc, rs.engine.DOMQueries(), page, evidence.FirstParty, evidence.Passive)
 			ev = append(slices.Clone(ev), dom...)
 			warnings = append(warnings, w...)
@@ -169,7 +164,7 @@ func judgeBundle(b *evidence.Bundle, rs *ruleset, extra []string) *report.Result
 
 func errorResult(input string, err error, rs *ruleset) *report.Result {
 	return report.New(report.Meta{
-		Input: input, Target: input, Status: report.StatusError, Error: err.Error(),
+		Input: input, Target: input, Status: evidence.StatusError, Error: err.Error(),
 		ScannedAt: time.Now().UTC().Truncate(time.Second), Rules: rs.version,
 	}, &detect.Judgment{}, nil, nil)
 }
@@ -230,11 +225,4 @@ func (o *scanOptions) colorOutput(w io.Writer) bool {
 	}
 	st, err := f.Stat()
 	return err == nil && st.Mode()&os.ModeCharDevice != 0
-}
-
-func cmpOr(a, b string) string {
-	if a != "" {
-		return a
-	}
-	return b
 }
