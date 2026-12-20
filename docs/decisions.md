@@ -30,3 +30,4 @@
 - **D-011** (2026-12-21, Accepted) Regular tests never access real sites; use `httptest` servers and local test pages
 - **D-012** (2026-12-21, Proposed) Use `github.com/kechol/buhin` as the Go module path
 - **D-013** (2026-12-21, Proposed) License buhin and its rules as `GPL-3.0-only`
+- **D-014** (2026-12-21, Proposed) Adopt spf13/cobra, dlclark/regexp2, golang.org/x/net, andybalholm/cascadia, go.yaml.in/yaml/v3, santhosh-tekuri/jsonschema/v6, miekg/dns, go-rod/rod, hdm/jarm-go, anthropics/anthropic-sdk-go and modelcontextprotocol/go-sdk; do not adopt projectdiscovery/cdncheck
