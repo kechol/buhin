@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: thimpress-gradebook
+name: ThimPress Gradebook
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/learnpress-gradebook/'']'
+      exists: true
+relations:
+  requires: [wordpress, thimpress-learnpress]
+meta:
+  website: https://thimpress.com/product/gradebook-add-on-for-learnpress
+  pricing: [onetime]
+  description: Gradebook is a WordPress plugin by ThimPress. Gradebook add-on for LearnPress makes it easier to track the students learning progress and result.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

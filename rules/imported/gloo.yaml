@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: gloo
+name: Gloo
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.gloo.us/'
+    - id: js-0
+      in: js.global
+      path: __GLOO_ONLINE
+      exists: true
+meta:
+  website: https://www.gloo.us
+  saas: true
+  description: Gloo is a platform designed to help churches develop a more connected ministry.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

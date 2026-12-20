@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: obsidian-publish
+name: Obsidian Publish
+categories: [documentation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: siteInfo.host
+      contains: '.obsidian.md'
+relations:
+  implies:
+    - {id: prism}
+    - {id: pixijs}
+meta:
+  website: https://obsidian.md/publish
+  saas: true
+  pricing: [low, recurring]
+  description: Obsidian Publish is an official, paid plugin for Obsidian that allows users to post selected notes to a directory on the publish.obsidian.md domain.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: sessionstack
+name: SessionStack
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.sessionstack.com/'
+    - id: js-0
+      in: js.global
+      path: SessionStack
+      exists: true
+meta:
+  website: https://www.sessionstack.com
+  saas: true
+  description: SessionStack is an AI-enhanced analytics platform for online retailers, helping convert visitors into customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

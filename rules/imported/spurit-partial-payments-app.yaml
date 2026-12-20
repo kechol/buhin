@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: spurit-partial-payments-app
+name: SpurIT Partial Payments App
+categories: [payment-processors, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn-spurit.com/shopify-apps/split-payments/'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://spur-i-t.com/shopify-apps/split-partial-payments/
+  saas: true
+  pricing: [low, recurring]
+  description: SpurIT Partial Payments App allow your customers to pay for the order in several ways or to share a payment with other people.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

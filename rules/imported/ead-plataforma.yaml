@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: ead-plataforma
+name: EAD Plataforma
+categories: [lms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.eadplataforma.com'
+    - id: js-0
+      in: js.global
+      path: getEadPlayer
+      exists: true
+    - id: js-1
+      in: js.global
+      path: taxa_ead_base_boleto
+      exists: true
+meta:
+  website: https://eadplataforma.com
+  saas: true
+  pricing: [payg]
+  description: EAD Plataforma is a distance learning platform designed to deliver online educational content and support remote instruction across various subjects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

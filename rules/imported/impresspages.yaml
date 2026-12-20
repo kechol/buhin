@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: impresspages
+name: ImpressPages
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'ImpressPages(?: CMS)?( [\d.]*)?'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://impresspages.org
+  cpe: 'cpe:2.3:a:impresspages:impresspages_cms:*:*:*:*:*:*:*:*'
+  oss: true
+  description: ImpressPages is an open-source content management system (CMS) that enables users to create and manage websites easily, featuring a user-friendly interface and customizable templates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

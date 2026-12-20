@@ -1,0 +1,60 @@
+schema: buhin.rule/v1
+id: sentry
+name: Sentry
+categories: [issue-trackers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: sentry-trace
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'browser\.sentry\-cdn\.com/([0-9.]+)/bundle(?:\.tracing)?(?:\.min)?\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.sentry-cdn.com/'
+    - id: html-0
+      in: html.raw
+      regex: '<script[^>]*>\s*Raven\.config\(''[^'']*'', \{\s+release: ''([0-9\.]+)'''
+      version: '$1'
+    - id: html-1
+      in: html.raw
+      regex: '<script[^>]*src="[^"]*browser\.sentry\-cdn\.com/([0-9.]+)/bundle(?:\.tracing)?(?:\.min)?\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Raven.config
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SENTRY_SDK_SOURCE
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Sentry
+      exists: true
+    - id: js-3
+      in: js.global
+      path: Sentry.SDK_VERSION
+      regex: '(.+)'
+      version: '$1'
+    - id: js-4
+      in: js.global
+      path: __SENTRY__
+      exists: true
+    - id: js-5
+      in: js.global
+      path: ravenOptions.whitelistUrls
+      exists: true
+meta:
+  website: https://sentry.io/
+  cpe: 'cpe:2.3:a:sentry:sentry:*:*:*:*:*:*:*:*'
+  description: Sentry is an open-source platform for workflow productivity, aggregating errors from across the stack in real time.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

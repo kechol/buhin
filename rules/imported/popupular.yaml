@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: popupular
+name: Popupular
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.popupular.io/'
+    - id: js-0
+      in: js.global
+      path: Popupular
+      exists: true
+meta:
+  website: https://popupular.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Popupular is a platform that allows easy embedding of Mailchimp forms, YouTube videos, Calendly calendars, etc. into fully controllable popups on your site, with no coding required.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

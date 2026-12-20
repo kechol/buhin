@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: sleeknote
+name: Sleeknote
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: SleekNote.SleekNotes
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sleeknoteMarketingConsent
+      exists: true
+    - id: js-2
+      in: js.global
+      path: sleeknoteScriptTag
+      exists: true
+    - id: js-3
+      in: js.global
+      path: sleeknoteSiteData
+      exists: true
+meta:
+  website: https://sleeknote.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Sleeknote is a cloud-based software that helps online businesses reach conversion goals through website popups.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

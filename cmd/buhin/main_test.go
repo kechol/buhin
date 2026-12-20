@@ -71,8 +71,9 @@ func TestUsageErrorsExitTwo(t *testing.T) {
 }
 
 func TestVersion(t *testing.T) {
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
 	code, out, _ := runCLI(t, "", "version")
-	if code != exitOK || out != "buhin dev\n" {
+	if code != exitOK || !strings.HasPrefix(out, "buhin dev\nrules ") || !strings.HasSuffix(out, "rules, embedded)\n") {
 		t.Fatalf("got %d %q", code, out)
 	}
 }

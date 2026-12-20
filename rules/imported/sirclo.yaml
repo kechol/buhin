@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: sirclo
+name: Sirclo
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Sirclo'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'template.sirclocdn.com/'
+    - id: url-0
+      in: page.url
+      regex: '^https?//.+\.sirclo\.me'
+meta:
+  website: https://sirclo.com/
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Sirclo offers online business solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

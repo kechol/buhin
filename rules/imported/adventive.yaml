@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: adventive
+name: Adventive
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ads.adventive.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'script[src*="ads.adventive.com/"]'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*="ads.adventive.com/"]'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'iframe[src*="ads.adventive.com/"]'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'ads.adventive.com'
+meta:
+  website: https://adventive.com
+  description: Adventive is an ad-serving and rich-media advertising platform; its ad tags are served from ads.adventive.com.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

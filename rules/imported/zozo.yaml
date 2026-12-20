@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: zozo
+name: Zozo
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Zozo Ecommerce'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'zozo-main.min.js'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''/zozo.vn/''][href*=''footerurl''][target=''_blank'']'
+      regex: '^Zozo'
+relations:
+  implies:
+    - {id: php}
+  excludes: [opencart]
+meta:
+  website: https://zozo.vn
+  description: Zozo is a multi-channel ecommerce services provider from Vietnam.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

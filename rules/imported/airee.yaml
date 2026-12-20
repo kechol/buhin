@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: airee
+name: Airee
+categories: [cdn, hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^Airee'
+meta:
+  website: https://xn--80aqc2a.xn--p1ai
+  saas: true
+  pricing: [recurring, mid]
+  description: Airee offers scalable web hosting solutions tailored for internet shops and websites, with enhanced performance, DDoS protection, high availability, and detailed speed and security analytics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

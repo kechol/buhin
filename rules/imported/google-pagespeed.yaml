@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: google-pagespeed
+name: Google PageSpeed
+categories: [caching, web-server-extensions, performance]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-mod-pagespeed
+      regex: '([\d.]+)'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-page-speed
+      regex: '(.+)'
+      version: '$1'
+meta:
+  website: https://developers.google.com/speed/pagespeed/mod
+  description: Google PageSpeed is a family of tools designed to help websites performance optimisations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

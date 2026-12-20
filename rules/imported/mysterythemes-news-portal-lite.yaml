@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: mysterythemes-news-portal-lite
+name: MysteryThemes News Portal Lite
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/news-portal-lite/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+  excludes: [mysterythemes-news-portal]
+meta:
+  website: https://mysterythemes.com/wp-themes/news-portal-lite
+  pricing: [freemium, onetime]
+  description: News Portal Lite is child theme of News Portal ultimate magazine WordPress theme by MysteryThemes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

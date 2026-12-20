@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: open-classifieds
+name: Open Classifieds
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'open-classifieds.com'
+    - id: meta-1
+      in: html.meta
+      name: copyright
+      regex: 'Open Classifieds ?([0-9.]+)?'
+      version: '$1'
+meta:
+  website: https://open-classifieds.com
+  cpe: 'cpe:2.3:a:open-classifieds:open_classifieds:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

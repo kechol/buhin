@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: ordering
+name: Ordering
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''apiv4.ordering.co'']'
+      exists: true
+meta:
+  website: https://www.ordering.co
+  saas: true
+  pricing: [onetime, low, recurring, poa]
+  description: Ordering is a multi-store online ordering and delivery platform providing marketing and loyalty tools, along with native apps for businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

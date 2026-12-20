@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: yo-coach
+name: Yo!Coach
+categories: [lms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: set-cookie
+      contains: '.yo-coach.com'
+meta:
+  website: https://www.yo-coach.com
+  saas: true
+  pricing: [poa]
+  description: Yo!Coach is a tutoring and consultation platform designed to connect learners with experts for one-on-one sessions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

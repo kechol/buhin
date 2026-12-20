@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: accesstrade
+name: AccessTrade
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'accesstrade.net/js/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'click.accesstra.de/js/nct/lp.js'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.accesstrade.net''],img[data-src*=''.accesstrade.net'']'
+      exists: true
+meta:
+  website: https://accesstrade.global/
+  description: AccessTrade is an affiliate marketing platform based on the CPA model developed by Interspace Co.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

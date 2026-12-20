@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: edugram
+name: Edugram
+categories: [marketing-automation, affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.edugram.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''edugram.com/'']'
+      exists: true
+meta:
+  website: https://edugram.com
+  saas: true
+  description: Edugram is an affiliate program and CPA network for monetizing educational traffic.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

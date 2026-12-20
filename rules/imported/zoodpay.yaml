@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: zoodpay
+name: ZoodPay
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'wp-content/plugins/zoodpay/(?:.+\?ver=([\d\.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''zoodpay'']'
+      exists: true
+meta:
+  website: https://www.zoodpay.com
+  saas: true
+  pricing: [payg]
+  description: ZoodPay is a financial technology company that provides payment and financing solutions, including buy-now-pay-later (BNPL) services and point-of-sale financing, to facilitate transactions for consumers and businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

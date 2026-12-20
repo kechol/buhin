@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: geggio
+name: Geggio
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.geggio.com'
+    - id: js-0
+      in: js.global
+      path: geggio.addElement
+      exists: true
+meta:
+  website: https://www.geggio.com
+  saas: true
+  description: Geggio is an all-in-one funnel tool for SMEs that integrates landing pages, emails, automations, and CRM.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

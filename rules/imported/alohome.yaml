@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: alohome
+name: Alohome
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'assets.alohome.io'
+meta:
+  website: https://en.alohome.io
+  saas: true
+  description: Alohome is a tech platform designed to enhance real estate sales conversions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

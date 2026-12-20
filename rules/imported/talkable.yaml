@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: talkable
+name: Talkable
+categories: [a-b-testing, loyalty-rewards, referral-marketing]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: talkable.config.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.talkable.com
+  saas: true
+  pricing: [poa]
+  description: Talkable is a cloud-based referral marketing system that assists medium to large businesses with campaign creation and channel performance tracking.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

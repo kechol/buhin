@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: e-shop-commerce
+name: e-Shop Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/template_inc/eshopstoresframework'
+meta:
+  website: https://www.e-shop.co.il
+  saas: true
+  pricing: [mid, recurring]
+  description: e-Shop is a all-in-one Software-as-a-Service (SaaS) that allows Israeli customers to set up an online store and sell their products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

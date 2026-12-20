@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: surge
+name: Surge
+categories: [static-site-generator]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'surge\.sh(?:\/[-\w]{0,40})?\.js'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.surge.sh'
+    - id: url-0
+      in: page.url
+      contains: 'surge.sh'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.surge.sh/'']'
+      exists: true
+meta:
+  website: https://surge.sh
+  oss: true
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Surge is a static web publishing platform designed for front-end developers to deploy projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

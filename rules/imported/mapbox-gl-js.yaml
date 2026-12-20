@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: mapbox-gl-js
+name: Mapbox GL JS
+categories: [maps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'mapbox-gl.js'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''mapbox-gl.css''], div.mapboxgl-map, div.mapboxgl-canvas-container, canvas.mapboxgl-canvas'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: mapboxgl.version
+      regex: '^(.+)$'
+      weight: 0
+      version: '$1'
+meta:
+  website: https://github.com/mapbox/mapbox-gl-js
+  oss: true
+  description: Mapbox GL JS is a JavaScript library that uses WebGL to render interactive maps from vector tiles and Mapbox styles.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

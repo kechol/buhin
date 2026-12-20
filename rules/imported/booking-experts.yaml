@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: booking-experts
+name: Booking Experts
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn-cms.bookingexperts.com'
+meta:
+  website: https://www.bookingexperts.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Booking Experts is an all-in-one reservation management system that integrates booking, availability, and pricing into a single platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: tempus
+name: Tempus
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: tempusVersion
+      exists: true
+meta:
+  website: https://github.com/darkroomengineering/tempus
+  oss: true
+  description: Tempus is a lightweight animation frame manager for JavaScript applications, designed to optimize timing and control of visual updates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

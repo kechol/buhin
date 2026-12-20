@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: pulsem
+name: PulseM
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/embed-pulsemweb-gsd.js'
+    - id: js-0
+      in: js.global
+      path: pulsem_button_installed
+      exists: true
+meta:
+  website: https://pulsem.me
+  saas: true
+  description: PulseM is an online platform for managing customer reviews and business reputation across digital channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

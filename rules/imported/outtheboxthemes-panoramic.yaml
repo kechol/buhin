@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: outtheboxthemes-panoramic
+name: OutTheBoxThemes Panoramic
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/panoramic/.+custom\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link#panoramic_customizer_theme_fonts-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.outtheboxthemes.com/wordpress-themes/panoramic
+  pricing: [freemium, onetime]
+  description: Panoramic is a fully responsive WordPress theme with a homepage slider by OutTheBoxThemes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

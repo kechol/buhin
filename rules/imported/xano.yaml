@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: xano
+name: Xano
+categories: [database-managers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: XanoBaseStorage
+      exists: true
+    - id: js-1
+      in: js.global
+      path: XanoClient
+      exists: true
+    - id: js-2
+      in: js.global
+      path: XanoCookieStorage
+      exists: true
+meta:
+  website: https://www.xano.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Xano is a no-code backend development platform that allows users to build and manage databases, APIs, and server-side logic without writing code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

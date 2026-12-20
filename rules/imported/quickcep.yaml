@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: quickcep
+name: QuickCEP
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.quickcep.com/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.quickcep.com'
+meta:
+  website: https://www.quickcep.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: QuickCEP is an AI-powered chatbot solution to improve business conversions, sales, and customer satisfaction through automated interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

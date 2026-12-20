@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: chefpreneur
+name: Chefpreneur
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''app.chefpreneur.com/'']'
+      exists: true
+meta:
+  website: https://chefpreneur.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Chefpreneur is a platform providing solutions for starting or enhancing personal chef businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

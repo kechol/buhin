@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: datascape
+name: Datascape
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn-sites.datascape.cloud'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: DatacomSphere
+      exists: true
+meta:
+  website: https://datacom.com/nz/en/products/datascape/digital-experience/my-datascape
+  saas: true
+  pricing: [poa]
+  description: Datascape is a cloud-based ERP solution that enables councils to manage services while supporting transparent and collaborative communication.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

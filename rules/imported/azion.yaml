@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: azion
+name: Azion
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^Azion '
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.azion.com/''][rel=''canonical'']'
+      exists: true
+    - id: dns-0
+      in: dns.cname
+      regex: 'azioncdn\.net\.?$'
+meta:
+  website: https://www.azion.com/
+  saas: true
+  pricing: [poa, payg]
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

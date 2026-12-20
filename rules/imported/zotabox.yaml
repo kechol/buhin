@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: zotabox
+name: Zotabox
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Zotabox
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Zotabox_Init
+      exists: true
+meta:
+  website: https://info.zotabox.com
+  pricing: [low, recurring]
+  description: Zotabox is marketing tool which includes popups, header bars, page/form builder, testimonial, live chat, etc.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

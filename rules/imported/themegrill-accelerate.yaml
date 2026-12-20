@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: themegrill-accelerate
+name: ThemeGrill Accelerate
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/accelerate(?:-pro)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link#accelerate_style-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themegrill.com/themes/accelerate
+  pricing: [freemium, low, recurring, onetime]
+  description: ThemeGrill Accelerate is free minimal WordPress theme.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

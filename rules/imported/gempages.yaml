@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: gempages
+name: GemPages
+categories: [shopify-apps, page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/files/gempagev\d+\.js'
+    - id: js-0
+      in: js.global
+      path: GEMSTORE
+      exists: true
+    - id: js-1
+      in: js.global
+      path: GEMVENDOR
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://gempages.net
+  saas: true
+  pricing: [low, recurring]
+  description: GemPages is a powerful Shopify landing page buidler that empowers SMEs, agency, and freelancers to build their brands and sell online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: novel
+name: Novel
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: __NOVEL_STOREFRONT_SCRIPT_HAS_RUN__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __novel_cache__
+      exists: true
+    - id: js-2
+      in: js.global
+      path: fetchNovelSession
+      exists: true
+    - id: js-3
+      in: js.global
+      path: fetchNovelStorefrontData
+      exists: true
+meta:
+  website: https://www.novel.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Novel is a platform that allows users to drop NFTs and set up token-gated products, content, and discounts within minutes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

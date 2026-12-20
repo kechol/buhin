@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: motion
+name: Motion
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'segmentcdn\.usemotion\.com/next-integrations/integrations/vendor/commons\.[a-z0-9]+\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''app.usemotion.com'']'
+      exists: true
+meta:
+  website: https://www.usemotion.com
+  pricing: [freemium, low, recurring]
+  description: Motion is an AI-powered tool that helps users manage their calendars, meetings, and projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: jumio
+name: Jumio
+categories: [security]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.netverify.com/'']'
+      exists: true
+meta:
+  website: https://www.jumio.com
+  saas: true
+  pricing: [payg, mid, recurring]
+  description: Jumio is an online mobile payments and identity verification company that provides card and ID scanning and validation products for mobile and web transactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: lightspeed-vt
+name: LightSpeed VT
+categories: [lms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.lightspeedvt.com'
+meta:
+  website: https://lightspeedvt.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: LightSpeed VT is a learning management system designed to deliver, track, and manage educational courses and training programs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

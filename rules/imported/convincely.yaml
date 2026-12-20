@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: convincely
+name: Convincely
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.convincely.com/'
+    - id: js-0
+      in: js.global
+      path: convincely3.analyticsService
+      exists: true
+meta:
+  website: https://www.convincely.com
+  saas: true
+  pricing: [freemium, high, recurring, poa]
+  description: Convincely is a platform designed to rapidly launch and optimize personalized sales funnels for businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

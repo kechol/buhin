@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: dotclear
+name: Dotclear
+categories: [blogs]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-dotclear-static-cache
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://dotclear.org
+  cpe: 'cpe:2.3:a:dotclear:dotclear:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Dotclear is an open-source blogging platform focused on ease of use and versatility, offering features like multi-blog support, customizable themes, and antispam tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: prism
+name: Prism
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'prism(?:\.min)?(?:-\w{0,64})?\.js(?:\?v(?:er)?=((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Prism
+      exists: true
+    - id: js-1
+      in: js.global
+      path: apex.libVersions.prismJs
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://prismjs.com
+  oss: true
+  description: Prism is an extensible syntax highlighter.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

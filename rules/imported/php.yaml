@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: php
+name: PHP
+categories: [programming-languages]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'php/?([\d.]+)?'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      regex: '^php/?([\d.]+)?'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: PHPSESSID
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      regex: '\.php(?:\?|$)'
+    - id: url-0
+      in: page.url
+      regex: '\.php(?:$|\?)'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''login_process.php''], form[action*=''assets/mail.php'']'
+      exists: true
+meta:
+  website: https://php.net
+  cpe: 'cpe:2.3:a:php:php:*:*:*:*:*:*:*:*'
+  description: PHP is a general-purpose scripting language used for web development.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

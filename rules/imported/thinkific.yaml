@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: thinkific
+name: Thinkific
+categories: [lms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _thinkific_session
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn(?:-themes)?\.thinkific\.com'
+    - id: js-0
+      in: js.global
+      path: Thinkific
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ThinkificAnalytics
+      exists: true
+meta:
+  website: https://www.thinkific.com
+  saas: true
+  pricing: [low, recurring]
+  description: Thinkific is a software platform that enables entrepreneurs to create, market, sell, and deliver their own online courses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

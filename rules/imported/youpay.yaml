@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: youpay
+name: YouPay
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.youpay.ai/'
+    - id: js-0
+      in: js.global
+      path: YouPay.buttonWindow
+      exists: true
+    - id: js-1
+      in: js.global
+      path: youpayReady
+      exists: true
+    - id: js-2
+      in: js.global
+      path: youpayStatus
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://youpay.co
+  saas: true
+  pricing: [payg]
+  description: YouPay is an alternative method of payment that allows you to give someone else the ability to pay for your shopping cart with no fees or interest.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

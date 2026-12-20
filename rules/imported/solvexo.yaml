@@ -1,0 +1,55 @@
+schema: buhin.rule/v1
+id: solvexo
+name: Solvexo
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'Solvexo'
+    - id: headers-1
+      in: http.header
+      name: x-solvexo-platform
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-solvexo-store
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Solvexo'
+    - id: meta-1
+      in: html.meta
+      name: solvexo-shop-id
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/_solvexo/storefront.js'
+    - id: url-0
+      in: page.url
+      regex: '^https?://[^/]+\.solvexo\.store(?:/|$)'
+    - id: js-0
+      in: js.global
+      path: Solvexo
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Solvexo.platform
+      equals: 'Solvexo'
+    - id: js-2
+      in: js.global
+      path: Solvexo.shop
+      exists: true
+meta:
+  website: https://www.solvexo.store
+  saas: true
+  pricing: [low, recurring]
+  description: Solvexo is an all-in-one commerce platform for online stores, point of sale, digital products and services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

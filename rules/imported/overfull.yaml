@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: overfull
+name: Overfull
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.overfull.fr'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''app.overfull.fr'']'
+      exists: true
+meta:
+  website: https://www.overfull.fr
+  saas: true
+  description: Overfull is a reservation management system designed for restaurants to handle bookings, manage tables, and streamline guest scheduling.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: dotser
+name: Dotser
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Dotser\sCommerce\s((?:\d+\.)+\d+)/'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.dotser.ie
+  saas: true
+  pricing: [poa]
+  description: Dotser is a web software development company specialising in ecommerce and cloud-based business solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

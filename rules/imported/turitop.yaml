@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: turitop
+name: TuriTop
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.turitop.com/'
+    - id: js-0
+      in: js.global
+      path: httpTuritop
+      contains: 'app.turitop.com'
+    - id: js-1
+      in: js.global
+      path: turitopBuild
+      exists: true
+meta:
+  website: https://www.turitop.com
+  saas: true
+  pricing: [mid, recurring]
+  description: TuriTop is a booking software for tours and activities that streamlines scheduling and reservation management through an automated interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

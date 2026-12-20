@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: resolvepay
+name: ResolvePay
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: as_resolveEnvironmentURL
+      exists: true
+meta:
+  website: https://resolvepay.com/b2b-payments
+  saas: true
+  description: Resolve Pay is a platform that provides 30 to 60 day net terms financing for B2B merchants and buyers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

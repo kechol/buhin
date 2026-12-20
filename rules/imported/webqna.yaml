@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: webqna
+name: WebQnA
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: webqna
+      exists: true
+meta:
+  website: https://webqna.ai
+  saas: true
+  pricing: [low, recurring]
+  description: WebQnA is a platform that offers generative AI chatbots for businesses to enhance customer interactions and support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

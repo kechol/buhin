@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: exit-bee
+name: Exit Bee
+categories: [advertising]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.exitbee.com'
+meta:
+  website: https://www.exitbee.com
+  saas: true
+  description: Exit Bee is a platform that uses pattern recognition and machine learning to detect when users disengage from website content and are more likely to interact with ad campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

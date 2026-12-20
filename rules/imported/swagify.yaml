@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: swagify
+name: Swagify
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.swagifyapp.com/'
+    - id: js-0
+      in: js.global
+      path: Swagify
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://swagifyapp.com
+  saas: true
+  pricing: [low, recurring]
+  description: Swagify allows you to upsell, cross-sell, and promote, by creating as many completely customizable offers as you want.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

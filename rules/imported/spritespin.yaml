@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: spritespin
+name: SpriteSpin
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: SpriteSpin
+      exists: true
+meta:
+  website: https://github.com/giniedp/spritespin
+  oss: true
+  description: SpriteSpin is a JavaScript plugin that enables users to create 360-degree image spin animations on their websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

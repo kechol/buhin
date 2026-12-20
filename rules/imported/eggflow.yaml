@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: eggflow
+name: Eggflow
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.eggflow.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.eggflow.com'
+meta:
+  website: https://eggflow.com
+  saas: true
+  description: Eggflow is a platform that offers marketing automation and customer engagement tools to help increase ecommerce revenue.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

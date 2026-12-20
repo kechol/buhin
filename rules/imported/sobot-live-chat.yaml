@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: sobot-live-chat
+name: Sobot Live Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.sobot.com/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.sobot.com/'
+meta:
+  website: https://www.sobot.io
+  saas: true
+  pricing: [low, recurring]
+  description: Sobot Live Chat is a platform for instant customer engagement, enabling real-time communication on a single interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

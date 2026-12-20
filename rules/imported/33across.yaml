@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: 33across
+name: 33Across
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.33across.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.tynt.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.33across.com''], link[href*=''.33across.com''], link[href*=''.tynt.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Tynt
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.33across.com'
+meta:
+  website: https://www.33across.com
+  saas: true
+  description: 33Across is a technology company focused on solving the challenge of consumer attention for automated advertising.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

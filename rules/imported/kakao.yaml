@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: kakao
+name: Kakao
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.kakao.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.kakao.com/''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Kakao.VERSION
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://developers.kakao.com/product
+  description: Kakao platform provides various services such as Kakao Talk, Kakao Talk Channel, Kakao Story as well as Kakao Pay, Kakao Commerce, Kakao Page provided by the subsidiaries. Users can use all Kakao platform services with a united account called Kakao Account.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

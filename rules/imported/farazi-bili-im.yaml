@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: farazi-bili-im
+name: Farazi Bilişim
+categories: [seo]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'farazibilisim.com.tr'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'farazibilisim.com.tr'
+meta:
+  website: https://farazibilisim.com.tr
+  saas: true
+  description: Farazi Bilişim is a platform that enhances online visibility through search engine optimization strategies aimed at improving website ranking and performance across major search platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

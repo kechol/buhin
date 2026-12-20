@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: ifc-markets
+name: IFC Markets
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.ifcmarkets.com/'
+    - id: js-0
+      in: js.global
+      path: ifc_chartcontainer_id
+      exists: true
+meta:
+  website: https://www.ifcmarkets.com
+  saas: true
+  description: IFC Markets is a provider of Forex and CFD trading.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

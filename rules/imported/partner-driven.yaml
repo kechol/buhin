@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: partner-driven
+name: Partner Driven
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.partnerdriven.com'
+meta:
+  website: https://partnerdriven.com
+  saas: true
+  description: Partner Driven is a real estate investment approach that involves partnerships between investors to pool resources and share risks, aimed at maximizing returns through collaborative efforts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

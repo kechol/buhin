@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: litespeed
+name: LiteSpeed
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'LiteSpeed'
+    - id: headers-1
+      in: http.header
+      name: x-turbo-charged-by
+      equals: 'LiteSpeed'
+meta:
+  website: https://litespeedtech.com
+  cpe: 'cpe:2.3:a:litespeedtech:litespeed_web_server:*:*:*:*:*:*:*:*'
+  description: LiteSpeed is a high-scalability web server.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

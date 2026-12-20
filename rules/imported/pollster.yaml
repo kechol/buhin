@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: pollster
+name: Pollster
+categories: [surveys]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.pollster.pl'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.pollster.pl'
+meta:
+  website: https://pollster.pl
+  saas: true
+  pricing: [poa]
+  description: Pollster is a feedback and research system based in Poland that collects and analyses survey data.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

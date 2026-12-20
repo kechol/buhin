@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: clio
+name: Clio
+categories: [crm]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: clio_grow_support_id
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.clio.com'
+meta:
+  website: https://www.clio.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Clio is a legal software platform for managing clients, cases, and billing within law practices.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

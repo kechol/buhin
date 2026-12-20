@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: growthbook
+name: GrowthBook
+categories: [a-b-testing]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.growthbook.io'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _growthbook.version
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: _siteSetting.growthBookApiHost
+      exists: true
+    - id: js-2
+      in: js.global
+      path: growthbook
+      exists: true
+meta:
+  website: https://www.growthbook.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: GrowthBook is a platform for product teams to run and track experiments, analyze results, and make data-driven decisions to optimize their products for growth.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

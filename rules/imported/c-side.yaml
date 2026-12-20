@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: c-side
+name: c/side
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cside.dev'
+meta:
+  website: https://cside.dev
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: c/side is a security solution that protects organizations from advanced client-side threats, including script injection, data skimming, and browser-based attacks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: pirobase-cms
+name: pirobase CMS
+categories: [cms]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<(?:script|link)[^>]/site/[a-z0-9/._-]+/resourceCached/[a-z0-9/._-]+'
+    - id: html-1
+      in: html.raw
+      regex: '<input[^>]+cbi:///cms/'
+    - id: dom-0
+      in: html.dom
+      select: 'script[src*=''/site/''][src*=''/resourceCached/''], link[href*=''/site/''][href*=''/resourceCached/'']'
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.pirobase-imperia.com/de/produkte/produktuebersicht/pirobase-cms
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: phpboost
+name: PHPBoost
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'PHPBoost'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.phpboost.com
+  oss: true
+  description: PHPBoost is an open-source CMS that runs on Linux, Windows Server and macOS using PHP and web servers like Apache, Nginx, or IIS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

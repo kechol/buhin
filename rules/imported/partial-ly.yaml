@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: partial-ly
+name: Partial.ly
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'partial.ly'
+    - id: js-0
+      in: js.global
+      path: PartiallyButton
+      exists: true
+meta:
+  website: https://partial.ly/
+  saas: true
+  description: Partial.ly payment plan software lets businesses offer customizable payment plans to their customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

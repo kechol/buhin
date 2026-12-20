@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: klaviyo-reviews
+name: Klaviyo Reviews
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'klaviyo.com/onsite/js/reviews'
+    - id: js-0
+      in: js.global
+      path: klaviyoReviewsProductDesignMode
+      exists: true
+relations:
+  implies:
+    - {id: klaviyo}
+meta:
+  website: https://www.klaviyo.com/product-reviews
+  saas: true
+  description: Klaviyo Reviews is a built-in product review offering for Shopify and WooCommerce by Klaviyo.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

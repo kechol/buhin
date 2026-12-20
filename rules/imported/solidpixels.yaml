@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: solidpixels
+name: SolidPixels
+categories: [cms, ecommerce, documentation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: web_author
+      regex: '^solidpixels'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^https?://cdn\.solidpixels\.net/'
+relations:
+  implies:
+    - {id: react}
+meta:
+  website: https://www.solidpixels.net
+  description: Solidpixels is platform to build websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

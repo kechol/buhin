@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: rss
+name: RSS
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[type*=''application'']'
+      attr: type
+      regex: 'application/(?:rss|atom)\+xml'
+    - id: dom-1
+      in: html.dom
+      select: 'rss'
+      attr: version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.rssboard.org/rss-specification
+  description: RSS is a family of web feed formats used to publish frequently updated works—such as blog entries, news headlines, audio, and video—in a standardized format.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

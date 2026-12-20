@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: facebook-login
+name: Facebook Login
+categories: [authentication]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: FB.getLoginStatus
+      exists: true
+meta:
+  website: https://developers.facebook.com/docs/facebook-login/
+  description: Facebook Login is a way for people to create accounts and log into your app across multiple platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

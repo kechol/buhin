@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: dreamweaver
+name: DreamWeaver
+categories: [editors]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Adobe dreamweaver'
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^>]*(?:InstanceBeginEditable|Dreamweaver([^>]+)target|DWLayoutDefaultTable)'
+      version: '$1'
+    - id: html-1
+      in: html.raw
+      regex: '<!-- #BeginTemplate\s"[\d_\w/]+\.dwt'
+    - id: js-0
+      in: js.global
+      path: MM_preloadImages
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MM_showHideLayers
+      exists: true
+    - id: js-2
+      in: js.global
+      path: MM_showMenu
+      exists: true
+meta:
+  website: https://www.adobe.com/products/dreamweaver.html
+  cpe: 'cpe:2.3:a:adobe:dreamweaver:*:*:*:*:*:*:*:*'
+  description: Dreamweaver is a development tool for creating, publishing, and managing websites and mobile content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

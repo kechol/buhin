@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: sitejabber
+name: SiteJabber
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'biz.sitejabber.com'
+meta:
+  website: https://www.sitejabber.com/
+  saas: true
+  description: Sitejabber is the leading destination for customer ratings and reviews of businesses. Consumers find ratings and read reviews to ensure they buy from the best companies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

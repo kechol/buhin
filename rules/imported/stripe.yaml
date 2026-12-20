@@ -1,0 +1,64 @@
+schema: buhin.rule/v1
+id: stripe
+name: Stripe
+categories: [payment-processors]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: __stripe_mid
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: __stripe_sid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.stripe.com'
+    - id: html-0
+      in: html.raw
+      regex: '<input[^>]+data-stripe'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''billing.stripe.com'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'a[href*=''checkout.stripe.com'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'input[data-stripe]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Stripe.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: __NEXT_DATA__.props.pageProps.appSettings.STRIPE_API_PUBLIC_KEY
+      exists: true
+    - id: js-2
+      in: js.global
+      path: checkout.enabledpayments.stripe
+      equals: 'true'
+    - id: js-3
+      in: js.global
+      path: stripePublicKey
+      exists: true
+    - id: dns-0
+      in: dns.txt
+      contains: 'stripe-verification='
+meta:
+  website: https://stripe.com
+  cpe: 'cpe:2.3:a:stripe:stripe:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [payg]
+  description: Stripe offers online payment processing for internet businesses as well as fraud prevention, invoicing and subscription management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

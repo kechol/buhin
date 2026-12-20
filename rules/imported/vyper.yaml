@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: vyper
+name: Vyper
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'vyper.io'
+meta:
+  website: https://vyper.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Vyper is a system for creating and managing giveaways or viral contests to increase engagement and reach.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

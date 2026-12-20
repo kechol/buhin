@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: simplybook-me
+name: SimplyBook.me
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.simplybook\.(?:asia|it|me)'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'widget.simplybook.it'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.simplybook.''][target=''_blank'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'iframe[src*=''.simplybook.it'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: SimplybookWidget
+      exists: true
+    - id: js-1
+      in: js.global
+      path: configSoinSimplyPush
+      exists: true
+meta:
+  website: https://simplybook.me
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: SimplyBook.me is an online appointment scheduling and booking software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

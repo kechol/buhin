@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: aksara-cms
+name: Aksara CMS
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div.aksara-footer'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: codeigniter}
+    - {id: bootstrap}
+    - {id: jquery}
+    - {id: openlayers}
+meta:
+  website: https://aksaracms.com
+  oss: true
+  description: Aksara CMS is a CodeIgniter based CRUD toolkit.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

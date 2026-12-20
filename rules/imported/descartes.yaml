@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: descartes
+name: Descartes
+categories: [fulfilment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.descartes.com/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'ies.descartes'
+meta:
+  website: https://www.descartes.com
+  saas: true
+  description: Descartes is a technology platform that offers solutions for logistics and supply chain management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: combodo-itop
+name: Combodo iTop
+categories: [issue-trackers, miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''combodo.com/itop''] > img'
+      attr: title
+      regex: 'iTop\sVersion\s([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.combodo.com/itop-193
+  oss: true
+  saas: true
+  pricing: [poa]
+  description: Combodo iTop is an open-source IT service management (ITSM) and IT operations management (ITOM) platform developed by Combodo, a software company based in France.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

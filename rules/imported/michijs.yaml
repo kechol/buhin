@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: michijs
+name: MichiJS
+categories: [development]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'michi-fragment > michi-fragment'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.michijs.com'
+meta:
+  website: https://dev.michijs.com
+  oss: true
+  pricing: [freemium]
+  description: MichiJS is a library enabling the creation of web components using TSX.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

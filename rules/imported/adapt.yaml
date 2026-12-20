@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: adapt
+name: ADAPT
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: image
+      contains: 'assets.adapt.ws/'
+meta:
+  website: https://adapt.ws
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: ADAPT is a subscription-based app that allows anyone to create video focused online store in minutes on their phone.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

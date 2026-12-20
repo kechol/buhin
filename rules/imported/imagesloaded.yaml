@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: imagesloaded
+name: imagesLoaded
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'imagesloaded(?:\.min)?\.js(?:\?v(?:er)?=((?:\d+\.)+\d+))?'
+      version: '$1'
+meta:
+  website: https://imagesloaded.desandro.com/
+  oss: true
+  description: jQuery plugin for seeing if the images are loaded.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

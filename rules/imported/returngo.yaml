@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: returngo
+name: ReturnGO
+categories: [returns]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.returngo.ai/'
+    - id: js-0
+      in: js.global
+      path: returnGoCanBeRun
+      exists: true
+    - id: js-1
+      in: js.global
+      path: returnGoIntegrationData
+      exists: true
+meta:
+  website: https://returngo.ai
+  saas: true
+  pricing: [low, recurring]
+  description: ReturnGO's AI-driven returns management platform significantly improves customer lifetime value and post-purchase experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

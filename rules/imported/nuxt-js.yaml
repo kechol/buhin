@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: nuxt-js
+name: Nuxt.js
+categories: [javascript-frameworks, web-frameworks, static-site-generator]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/_nuxt/'
+    - id: html-0
+      in: html.raw
+      regex: '<div [^>]*id="__nuxt"'
+    - id: html-1
+      in: html.raw
+      regex: '<script [^>]*>window\.__NUXT__'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id^=''__nuxt'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: $nuxt
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __NUXT__
+      exists: true
+    - id: js-2
+      in: js.global
+      path: useNuxtApp
+      exists: true
+relations:
+  implies:
+    - {id: vue-js}
+meta:
+  website: https://nuxt.com
+  cpe: 'cpe:2.3:a:nuxt:nuxt:*:*:*:*:*:*:*:*'
+  description: Nuxt is a Vue framework for developing modern web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

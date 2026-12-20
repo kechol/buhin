@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: mokka
+name: Mokka
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'revoiframe.js'
+meta:
+  website: https://mokka.ro
+  saas: true
+  description: Mokka is a Buy Now Pay Later solution that connects target customer acquisition and settlement costs through marketing and promotion.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: onetag
+name: OneTag
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'signal-beacon.s-onetag.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.s-onetag.com'']'
+      exists: true
+meta:
+  website: https://onetag.com
+  saas: true
+  pricing: [poa]
+  description: OneTag is an advertizing platform that automates the buying and selling of online ad space.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

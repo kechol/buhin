@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: tula
+name: Tula
+categories: [crm, appointment-scheduling]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _tulayoga_session
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Tula
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TulaSpinner
+      exists: true
+    - id: js-2
+      in: js.global
+      path: TulaUtil
+      exists: true
+meta:
+  website: https://tulasoftware.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Tula is a web-based yoga studio software facilitating management of payments, memberships, calendar sharing, registrations, credit tracking, attendance recording, and more for studio owners.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

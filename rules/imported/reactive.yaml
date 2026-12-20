@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: reactive
+name: Reactive
+categories: [cms, ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Reactive'
+    - id: url-0
+      in: page.url
+      regex: '^https?//.+\.reactiveonline\.io'
+relations:
+  implies:
+    - {id: ruby-on-rails}
+meta:
+  website: https://reactiveonline.io
+  saas: true
+  pricing: [low, recurring]
+  description: Reactive is a subscription-based software that allows you to set up an online store and website. It has a CMS and has been created to support retail, coffee bars, restaurants owners and accomodation properties such as hotels or villas. With Reactive one can sell products or accept reservations and online orders.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: sensor-tower
+name: Sensor Tower
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//sensortower.com/'
+meta:
+  website: https://sensortower.com
+  saas: true
+  description: Sensor Tower is a mobile app store marketing intelligence platform that provides data and insights on app performance, user acquisition, and market trends.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

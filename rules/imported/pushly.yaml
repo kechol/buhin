@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: pushly
+name: Pushly
+categories: [widgets]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: PushlySDK
+      exists: true
+meta:
+  website: https://www.pushly.com
+  saas: true
+  pricing: [poa]
+  description: Pushly is a web push notification platform that allows businesses to send real-time messages to their website visitors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

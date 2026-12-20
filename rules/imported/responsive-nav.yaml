@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: responsive-nav
+name: Responsive Nav
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'responsive-nav(?:\.min)?\.js(?:\?ver=((?:\d+\.)+\d+))?'
+      version: '$1'
+meta:
+  website: http://responsive-nav.com/
+  oss: true
+  description: Responsive navigation plugin without library dependencies and with fast touch screen support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

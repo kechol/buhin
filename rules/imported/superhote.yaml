@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: superhote
+name: SuperHote
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.superhote.com'
+meta:
+  website: https://www.superhote.com
+  saas: true
+  description: SuperHote is a hotel management software designed to streamline hotel bookings, reservations, and other management tasks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: zola
+name: Zola
+categories: [static-site-generator]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Zola(?:\s[\d\.]+)?$'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getzola.org'
+meta:
+  website: https://www.getzola.org/
+  oss: true
+  description: Zola is a static site engine that consolidates essential features in a single binary.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

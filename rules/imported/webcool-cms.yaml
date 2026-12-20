@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: webcool-cms
+name: Webcool CMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'Webcool CMS'
+meta:
+  website: https://webcool.vn
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Webcool CMS is a content management platform that automates workflows and enhances operational efficiency for organizations in the digital media and journalism industry.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

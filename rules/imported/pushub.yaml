@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pushub
+name: Pushub
+categories: [advertising, affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.pushub.net/'
+meta:
+  website: https://pushub.net
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Pushub is a self-serve demand side platform (DSP) designed for affiliates and agencies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

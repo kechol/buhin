@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: lozad-js
+name: Lozad.js
+categories: [javascript-libraries, performance]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '/lozad.min.js'
+    - id: js-0
+      in: js.global
+      path: lozad
+      exists: true
+meta:
+  website: https://apoorv.pro/lozad.js/
+  oss: true
+  description: Lozad.js is a lightweight lazy-loading library that's just 535 bytes minified & gzipped.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

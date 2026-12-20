@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: satori
+name: Satori
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'satori.segs.jp/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''satori.segs.jp/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: SatoriForm
+      exists: true
+meta:
+  website: https://satori.marketing
+  saas: true
+  pricing: [poa]
+  description: Satori provides marketing automation software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

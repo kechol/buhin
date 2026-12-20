@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: starlight
+name: Starlight
+categories: [documentation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Starlight v([\d.]+)$'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: StarlightThemeProvider.updatePickers
+      exists: true
+relations:
+  requires: [astro]
+meta:
+  website: https://starlight.astro.build
+  description: Starlight is a tool for creating documentation websites using Astro.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

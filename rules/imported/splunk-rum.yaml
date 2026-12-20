@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: splunk-rum
+name: Splunk RUM
+categories: [rum]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'browser\.plumbr\.io/pa(?:-early)?\.js'
+    - id: js-0
+      in: js.global
+      path: PLUMBR._core.selfURL
+      regex: 'browser\.plumbr\.io/pa(?:-early)?\.js'
+    - id: js-1
+      in: js.global
+      path: PLUMBR._core.version
+      regex: '^([\d\.]+).+$'
+      version: '$1'
+meta:
+  website: https://www.splunk.com/en_us/observability/real-user-monitoring.html
+  pricing: [payg]
+  description: Splunk RUM is a real-time, front-end user monitoring and troubleshooting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

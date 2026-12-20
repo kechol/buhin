@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: kites
+name: Kites
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: kiteInstance.analytics
+      exists: true
+    - id: js-1
+      in: js.global
+      path: kiteJS
+      exists: true
+meta:
+  website: https://www.kites.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Kites is a no-code, drag-and-drop builder for creating interactive mobile websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

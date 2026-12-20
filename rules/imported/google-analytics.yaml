@@ -1,0 +1,59 @@
+schema: buhin.rule/v1
+id: google-analytics
+name: Google Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: __utma
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: _ga
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: _ga_*
+      exists: true
+      version: 'GA4'
+    - id: cookies-3
+      in: http.cookie
+      name: _gat
+      exists: true
+      version: 'UA'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'google-analytics\.com/(?:ga|urchin|analytics)\.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'googletagmanager.com/gtag/js'
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'gtag\([^\)]+''(UA-)'
+      version: 'UA'
+    - id: scripts-1
+      in: html.script.inline
+      regex: 'gtag\([^\)]+''(G-)'
+      version: 'GA4'
+    - id: dom-0
+      in: html.dom
+      select: 'amp-analytics[type*=googleanalytics]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: GoogleAnalyticsObject
+      exists: true
+    - id: js-1
+      in: js.global
+      path: gaGlobal
+      exists: true
+meta:
+  website: https://google.com/analytics
+  description: Google Analytics is a free web analytics service that tracks and reports website traffic.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

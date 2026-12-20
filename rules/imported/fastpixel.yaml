@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: fastpixel
+name: FastPixel
+categories: [caching]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.fastpixel.io/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://fastpixel.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: FastPixel is an all-in-one WordPress caching plugin that speeds up your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

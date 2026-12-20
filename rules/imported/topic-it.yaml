@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: topic-it
+name: Topic'it
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'connect.topicit.net'
+    - id: js-0
+      in: js.global
+      path: topicit_action
+      exists: true
+meta:
+  website: https://topicit.net
+  saas: true
+  description: Topic'it is a tool that optimizes forums for mobile devices, enhancing usability and accessibility across smartphones and tablets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

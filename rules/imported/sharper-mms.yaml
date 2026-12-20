@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: sharper-mms
+name: Sharper MMS
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.sharpermms.com'
+meta:
+  website: https://sharpermms.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Sharper MMS is a provider of marina management services, focusing on operations and maintenance for marina facilities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

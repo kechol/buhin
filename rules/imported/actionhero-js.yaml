@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: actionhero-js
+name: actionhero.js
+categories: [web-frameworks, web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'actionhero API'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'actionheroClient.js'
+    - id: js-0
+      in: js.global
+      path: actionheroClient
+      exists: true
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://www.actionherojs.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

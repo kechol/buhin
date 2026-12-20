@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: moori
+name: Moori
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''data.moori.net/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: moorlAnimation
+      exists: true
+    - id: js-1
+      in: js.global
+      path: moorlFoundationModal
+      exists: true
+meta:
+  website: https://docs.moori.net
+  saas: true
+  pricing: [low, recurring]
+  description: Moori is a developer of Shopware 6 plugins, creating extensions that enhance functionality and customization within the ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

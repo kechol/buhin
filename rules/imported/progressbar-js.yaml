@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: progressbar-js
+name: ProgressBar.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdnjs\.cloudflare\.com\/ajax\/libs\/progressbar\.js\/([\d\.]+)\/progressbar(?:\.min)?\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '\/progressbar\.js@([\d\.]+)\/dist\/progressbar(?:\.min)?\.js'
+      version: '$1'
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: '\/progressbar\.js\/dist\/progressbar(?:\.min)?\.js'
+meta:
+  website: https://kimmobrunfeldt.github.io/progressbar.js/
+  oss: true
+  description: Responsive progress bars with animated SVG paths.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

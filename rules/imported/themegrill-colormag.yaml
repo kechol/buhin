@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: themegrill-colormag
+name: ThemeGrill ColorMag
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/colormag(?:-pro)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link#colormag_style-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themegrill.com/themes/colormag
+  pricing: [freemium, low, recurring, onetime]
+  description: ThemeGrill ColorMag is most popular magazine-newspaper style WordPress theme.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

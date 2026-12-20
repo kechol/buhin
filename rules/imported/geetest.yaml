@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: geetest
+name: GeeTest
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.geetest.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.geetest.com/'
+meta:
+  website: https://www.geetest.com
+  saas: true
+  pricing: [poa]
+  description: GeeTest is a CAPTCHA and bot management provider, protects websites, mobile apps, and APIs from automated bot-driven attacks, like ATO, credential stuffing, web scalping, etc.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

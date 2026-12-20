@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: apple-mapkit-js
+name: Apple MapKit JS
+categories: [maps]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.apple-mapkit.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '//cdn\.apple-mapkit\.com/mk/([\d\.\w]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: mapkit._tileProvider
+      exists: true
+meta:
+  website: https://developer.apple.com/maps/web/
+  pricing: [freemium, payg]
+  description: Apple MapKit JS lets you embed interactive maps directly into your websites across platforms and operating systems, including iOS and Android.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

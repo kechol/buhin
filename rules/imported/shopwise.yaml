@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: shopwise
+name: ShopWise
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'ShopWise'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'ShopWise'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.myshopwise.now'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __SHOPWISE__.name
+      contains: 'ShopWise'
+    - id: js-1
+      in: js.global
+      path: __SHOPWISE__.version
+      exists: true
+relations:
+  implies:
+    - {id: node-js}
+    - {id: nuxt-js}
+meta:
+  website: https://shopwise.now
+  saas: true
+  pricing: [low, recurring]
+  description: ShopWise is a multi-tenant e-commerce platform for building online stores and marketplaces, with a hosted admin, theme editor, dropshipping and a built-in checkout.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

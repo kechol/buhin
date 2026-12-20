@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: sky-pilot
+name: Sky Pilot
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'sky_pilot_'
+    - id: js-0
+      in: js.global
+      path: SkyPilot
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://web.skypilotapp.com
+  saas: true
+  pricing: [low, recurring]
+  description: Sky Pilot is a solution for selling digital products on Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

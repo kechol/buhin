@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: limepay
+name: Limepay
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/Limepay-v\d+/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '/limepay-installment-show.js'
+    - id: js-0
+      in: js.global
+      path: LimepayIdentity
+      exists: true
+    - id: js-1
+      in: js.global
+      path: wc_ga_pro.available_gateways.limepay
+      exists: true
+meta:
+  website: https://www.limepay.com.au
+  saas: true
+  description: Limepay is a buy now, pay later platform that's fully integrated with the merchant's payment platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

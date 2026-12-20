@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: autoptimize
+name: Autoptimize
+categories: [wordpress-plugins, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/autoptimize/.+\.js(?:\?ao_version=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/autoptimize/''], link[href*=''/wp-content/cache/autoptimize/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://autoptimize.com
+  pricing: [freemium, onetime]
+  description: Autoptimize is a WordPress plugin that optimises website performance by aggregating, minifying, and compressing HTML, CSS, and JavaScript files.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

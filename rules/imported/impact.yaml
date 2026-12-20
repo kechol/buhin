@@ -1,0 +1,49 @@
+schema: buhin.rule/v1
+id: impact
+name: Impact
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ir_gbd
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: ir_pi
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'd.impactradius-event.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'utt.impactcdn.com'
+    - id: js-0
+      in: js.global
+      path: ImpactRadiusEvent
+      exists: true
+    - id: js-1
+      in: js.global
+      path: impactDataLayer
+      exists: true
+    - id: js-2
+      in: js.global
+      path: irEvent
+      exists: true
+    - id: js-3
+      in: js.global
+      path: ire
+      exists: true
+    - id: js-4
+      in: js.global
+      path: ire_o
+      exists: true
+meta:
+  website: https://impact.com/
+  description: Impact helps businesses contract and pay partners.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: docusign
+name: DocuSign
+categories: [miscellaneous]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: 'docusign.net'
+    - id: dns-0
+      in: dns.txt
+      contains: 'docusign'
+meta:
+  website: https://www.docusign.com
+  saas: true
+  pricing: [low, recurring]
+  description: DocuSign allows organisations to manage electronic agreements.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

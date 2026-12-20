@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: ezlynx
+name: EZLynx
+categories: [crm]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'EZLynx'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.ezlynx.com/'
+meta:
+  website: https://www.ezlynx.com
+  saas: true
+  description: EZLynx is a cloud-based software offering real-time comparative insurance rating, integrating with over 330 carriers for automated quoting and policy management​.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

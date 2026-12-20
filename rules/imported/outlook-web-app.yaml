@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: outlook-web-app
+name: Outlook Web App
+categories: [webmail]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-owa-version
+      regex: '([\d\.]+)?'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]+/owa/auth/([\d\.]+)/themes/resources'
+      version: '$1'
+    - id: url-0
+      in: page.url
+      regex: '/owa/auth/log(?:on|off)\.aspx'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/owa/auth/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: IsOwaPremiumBrowser
+      exists: true
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://help.outlook.com
+  cpe: 'cpe:2.3:a:microsoft:outlook_web_access:*:*:*:*:*:*:*:*'
+  description: Outlook on the web is an information manager web app. It includes a web-based email client, a calendar tool, a contact manager, and a task manager.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

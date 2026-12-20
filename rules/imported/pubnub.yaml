@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: pubnub
+name: PubNub
+categories: [containers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: PubNub
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PubNubCenter
+      exists: true
+    - id: js-2
+      in: js.global
+      path: PubNubOccupancy
+      exists: true
+    - id: js-3
+      in: js.global
+      path: PubNubPayload
+      exists: true
+meta:
+  website: https://www.pubnub.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: PubNub is a platform that operates the Data Stream Network, enabling the connection, delivery, and control of data and logic to support real-time applications at a global scale.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

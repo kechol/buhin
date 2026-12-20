@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: carecart-sales-pop-up
+name: CareCart Sales Pop Up
+categories: [shopify-apps, widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sales-pop.carecart.io/'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://carecart.io/sales-pop-up-app
+  saas: true
+  pricing: [freemium]
+  description: CareCart Sales Pop Up is a stock countdown timer, recent sales notifications, live sales pop up widget.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

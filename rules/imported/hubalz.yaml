@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: hubalz
+name: Hubalz
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Hubalz.getClickDetails
+      exists: true
+    - id: js-1
+      in: js.global
+      path: hubalz_script.noInputTracking
+      exists: true
+meta:
+  website: https://www.hubalz.com
+  saas: true
+  pricing: [low, recurring]
+  description: Hubalz is an all-in-one analytics and marketing tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

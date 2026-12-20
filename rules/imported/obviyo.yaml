@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: obviyo
+name: Obviyo
+categories: [shopify-apps, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'deploy.hiconversion.com'
+    - id: js-0
+      in: js.global
+      path: __hic.version
+      regex: '([\d.]+)'
+      version: '$1'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.obviyo.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Obviyo is an ecommerce intelligence platform helping merchants personalise and optimise shopping experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: shadcn-svelte
+name: shadcn-svelte
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''shadcn-svelte'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: sessionStorage.sveltekit:scroll
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sessionStorage.sveltekit:snapshot
+      exists: true
+relations:
+  requires: [svelte]
+meta:
+  website: https://www.shadcn-svelte.com
+  oss: true
+  description: Shadcn-svelte is an adaptation of shadcn/ui for Svelte, offering accessible and customisable components.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

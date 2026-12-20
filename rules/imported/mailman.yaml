@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: mailman
+name: Mailman
+categories: [email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/mailman\d+/static/.+\.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/static/(?:hyperkitty|django-mailman3)/.+\.js'
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://list.org
+  cpe: 'cpe:2.3:a:gnu:mailman:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Mailman is free software for managing electronic mail discussion and e-newsletter lists. Mailman is integrated with the web, making it easy for users to manage their accounts and for list owners to administer their lists. Mailman supports built-in archiving, automatic bounce processing, content filtering, digest delivery, spam filters, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

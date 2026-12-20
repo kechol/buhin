@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: elina-pms
+name: Elina PMS
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.elinapms.com'
+    - id: js-0
+      in: js.global
+      path: elinaGlobalConst
+      exists: true
+meta:
+  website: https://www.elinapms.com
+  saas: true
+  description: Elina PMS is a software suite that includes a channel manager, booking engine, and property management system for handling reservations, availability, and operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

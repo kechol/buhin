@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: mod-fastcgi
+name: mod_fastcgi
+categories: [web-server-extensions]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'mod_fastcgi(?:/([\d.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: apache-http-server}
+meta:
+  website: https://www.fastcgi.com/mod_fastcgi/docs/mod_fastcgi.html
+  description: Mod_fcgid is a high performance alternative to mod_cgi or mod_cgid, which starts a sufficient number instances of the CGI program to handle concurrent requests, and these programs remain running to handle further incoming requests.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

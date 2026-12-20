@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: atlassian-jira-issue-collector
+name: Atlassian Jira Issue Collector
+categories: [issue-trackers, development]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'jira-issue-collector-plugin'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'atlassian.jira.collector.plugin'
+meta:
+  website: https://www.atlassian.com/software/jira/overview/
+  description: Atlassian Jira Issue Collector is a tool used to download a list of websites using with email addresses, phone numbers and LinkedIn profiles.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

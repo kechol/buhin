@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pagenudge
+name: PageNudge
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'embed.pagenudge.com/'
+meta:
+  website: https://pagenudge.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: PageNudge is a website personalization tool that displays contextual messages and prompts to visitors based on behavior or page content, helping tailor interactions and guide user actions across a site.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

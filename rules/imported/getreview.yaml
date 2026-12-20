@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: getreview
+name: GetReview
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.getreview.pl'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.getreview.pl'
+meta:
+  website: https://getreview.pl
+  saas: true
+  pricing: [low, recurring]
+  description: GetReview is a website reviews system designed to collect, manage, and display user feedback.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

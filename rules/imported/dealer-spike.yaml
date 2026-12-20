@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: dealer-spike
+name: Dealer Spike
+categories: [advertising, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.dealerspike.com'
+    - id: dom-0
+      in: html.dom
+      select: 'meta[name=''author''][content*=''Dealer Spike'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.dealerspike.com'
+meta:
+  website: https://www.dealerspike.com
+  saas: true
+  pricing: [poa]
+  description: Dealer Spike is a digital marketing and advertising company focused that helps dealers grow their business.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

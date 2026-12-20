@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: google-cloud-load-balancing
+name: Google Cloud Load Balancing
+categories: [load-balancers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'Google Frontend'
+meta:
+  website: https://cloud.google.com/load-balancing
+  pricing: [payg, poa]
+  description: Google Cloud Load Balancing is a scalable, fully managed global load balancing service using Google Frontend.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

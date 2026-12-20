@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: rubedo
+name: Rubedo
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: rubedoConfig
+      exists: true
+relations:
+  implies:
+    - {id: elasticsearch}
+    - {id: php}
+meta:
+  website: https://github.com/WebTales/rubedo
+  oss: true
+  description: Rubedo is an open-source PHP CMS powered by the Zend Framework, NoSQL MongoDB, Elasticsearch, and AngularJS, offering advanced features for content management and development.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

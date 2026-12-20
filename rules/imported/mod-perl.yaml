@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: mod-perl
+name: mod_perl
+categories: [web-server-extensions]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'mod_perl(?:/([\d\.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: perl}
+    - {id: apache-http-server}
+meta:
+  website: https://perl.apache.org
+  cpe: 'cpe:2.3:a:apache:mod_perl:*:*:*:*:*:*:*:*'
+  description: Mod_perl is an optional module for the Apache HTTP server. It embeds a Perl interpreter into the Apache server. In addition to allowing Apache modules to be written in the Perl programming language, it allows the Apache web server to be dynamically configured by Perl programs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: flyingpress
+name: FlyingPress
+categories: [wordpress-plugins, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/flying-press/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/flying-press/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://flying-press.com
+  pricing: [low, recurring]
+  description: FlyingPress is a WordPress plugin that helps to improve website performance by optimising various aspects of a WordPress site. The plugin offers a range of features, including caching, image optimisation, lazy loading, database optimisation, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

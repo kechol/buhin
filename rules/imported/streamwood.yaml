@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: streamwood
+name: Streamwood
+categories: [widgets, live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'clients.streamwood.ru/'
+    - id: js-0
+      in: js.global
+      path: __STREAMWOOD_MUTEX_QP3
+      exists: true
+meta:
+  website: https://streamwood.ru
+  saas: true
+  pricing: [low, recurring]
+  description: Streamwood is a call back and chat system designed to facilitate efficient communication.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

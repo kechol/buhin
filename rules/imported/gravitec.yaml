@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: gravitec
+name: Gravitec
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:cdn|id)\.gravitec\.(?:media|net)'
+    - id: js-0
+      in: js.global
+      path: Gravitec
+      exists: true
+    - id: js-1
+      in: js.global
+      path: gravitecWebpackJsonp
+      exists: true
+meta:
+  website: https://gravitec.net
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Gravitec is a push notification tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

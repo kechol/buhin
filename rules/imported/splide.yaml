@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: splide
+name: Splide
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Splide.STATES
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Splide.name
+      contains: 'i'
+meta:
+  website: https://splidejs.com
+  oss: true
+  description: Splide.js is a lightweight, responsive, and customizable slider and carousel library for JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

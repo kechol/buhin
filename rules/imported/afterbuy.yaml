@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: afterbuy
+name: AfterBuy
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.afterbuy.de/'
+    - id: js-0
+      in: js.global
+      path: AfterbuyString
+      exists: true
+meta:
+  website: https://www.afterbuy.de
+  saas: true
+  pricing: [freemium, low, recurring, payg]
+  description: AfterBuy is a software company that specialises in ecommerce software for small to enterprise level businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

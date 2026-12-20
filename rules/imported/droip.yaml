@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: droip
+name: Droip
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: droipViewports
+      exists: true
+    - id: js-1
+      in: js.global
+      path: showDroipPopup
+      exists: true
+    - id: js-2
+      in: js.global
+      path: wp_droip
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://droip.com/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Droip is a WordPress no-code website builder with a drag-and-drop visual interface for creating responsive websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

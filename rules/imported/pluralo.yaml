@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: pluralo
+name: Pluralo
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''widget.pluralo.com/'']'
+      exists: true
+meta:
+  website: https://pluralo.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: Pluralo is an online booking platform that enables users to schedule and manage reservations across various services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

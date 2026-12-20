@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: smartemailing
+name: SmartEmailing
+categories: [email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.smartemailing.cz'
+meta:
+  website: https://www.smartemailing.cz
+  saas: true
+  pricing: [low, recurring, poa]
+  description: SmartEmailing is a Czech-based marketing solution that provides email marketing tools for creating, managing, and analyzing email campaigns to support customer communication and engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: firepush
+name: Firepush
+categories: [marketing-automation, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.firepush\.\w+'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'fpcdn\.me/.+shopify'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.firepush.net'']'
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://getfirepush.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Firepush is an omnichannel marketing app that helps Shopify stores to drive sales with automated web push, email and SMS campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

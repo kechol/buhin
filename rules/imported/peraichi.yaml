@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: peraichi
+name: Peraichi
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Peraichi
+      exists: true
+meta:
+  website: https://peraichi.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Peraichi is a software company that develops website creation tools and user support systems necessary for businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

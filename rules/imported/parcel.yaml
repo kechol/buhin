@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: parcel
+name: parcel
+categories: [miscellaneous]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: parcelRequire
+      exists: true
+meta:
+  website: https://parceljs.org
+  cpe: 'cpe:2.3:a:parceljs:parcel:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Parcel is an open-source web application bundler known for its zero-config approach, simplifying the process of building and bundling web projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

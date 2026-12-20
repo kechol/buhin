@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: liferay
+name: Liferay
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: liferay-portal
+      regex: '[a-z\s]+([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Liferay
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.liferay.com/
+  cpe: 'cpe:2.3:a:liferay:liferay_portal:*:*:*:*:*:*:*:*'
+  oss: true
+  pricing: [poa]
+  description: Liferay is an open-source company that provides free documentation and paid professional service to users of its software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

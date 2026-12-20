@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: popper
+name: Popper
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/popper(?:\.min)?\.js(?:/([0-9.]+))?'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'popperjs(?:/|-)core(?:@|-)([\d\.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Popper.Defaults
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Popper.applyStyles
+      exists: true
+    - id: js-2
+      in: js.global
+      path: createPopper
+      exists: true
+meta:
+  website: https://popper.js.org
+  oss: true
+  description: Popper is a positioning engine, its purpose is to calculate the position of an element to make it possible to position it near a given reference element.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

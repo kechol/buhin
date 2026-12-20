@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: makaira
+name: Makaira
+categories: [ecommerce-frontends]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.makaira.io'
+    - id: headers-1
+      in: http.header
+      name: x-makaira-scenario
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.makaira.io'
+meta:
+  website: https://www.makaira.io
+  saas: true
+  pricing: [high, recurring]
+  description: Makaira is a commerce frontend designed for headless shop systems.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

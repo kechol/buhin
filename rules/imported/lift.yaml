@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: lift
+name: Lift
+categories: [web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-lift-version
+      regex: '(.+)'
+      version: '$1'
+meta:
+  website: https://liftweb.net
+  cpe: 'cpe:2.3:a:liftweb:lift:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Lift is a secure, scalable web framework written in Scala, designed for high performance and modularity, supporting AJAX and Comet for interactive applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

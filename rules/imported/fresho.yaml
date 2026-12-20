@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: fresho
+name: Fresho
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.fresho.com'
+meta:
+  website: https://www.fresho.com
+  saas: true
+  pricing: [low, recurring]
+  description: Fresho is an Order Management System that streamlines the processing, tracking, and fulfillment of customer orders across various sales channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

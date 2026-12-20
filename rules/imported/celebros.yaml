@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: celebros
+name: Celebros
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'ai2.celebros-analytics.com'
+meta:
+  website: https://www.celebros.com
+  saas: true
+  description: Celebros is a provider of conversion technology solutions for online shops, designed to improve user engagement and increase conversion rates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

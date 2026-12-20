@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: sublimevideo
+name: SublimeVideo
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.sublimevideo\.net/js/[a-z\d]+\.js'
+    - id: js-0
+      in: js.global
+      path: sublimevideo
+      exists: true
+meta:
+  website: https://sublimevideo.net
+  description: SublimeVideo is a framework for HTML5 Video Player.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

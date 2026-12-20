@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: xtremepush
+name: Xtremepush
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: xtremepush
+      exists: true
+meta:
+  website: https://xtremepush.com
+  description: Xtremepush is a customer engagement, personalisation and data platform. It's purpose-built for multichannel and mobile marketing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

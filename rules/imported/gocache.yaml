@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: gocache
+name: GoCache
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'gocache'
+    - id: headers-1
+      in: http.header
+      name: x-gocache-cachestatus
+      exists: true
+meta:
+  website: https://www.gocache.com.br/
+  description: GoCache is an in-memory key:value store/cache similar to memcached that is suitable for applications running on a single machine.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

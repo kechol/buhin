@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: bookteq
+name: Bookteq
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'widget.bookteq.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.bookteq.com'']'
+      exists: true
+meta:
+  website: https://www.bookteq.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Bookteq is a sports facility booking software that enables schools, clubs, and councils to manage reservations online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

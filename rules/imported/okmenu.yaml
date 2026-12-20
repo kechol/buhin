@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: okmenu
+name: OkMenu
+categories: [widgets]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div#__okmenu__'
+      exists: true
+meta:
+  website: https://oktabletmenu.com
+  saas: true
+  pricing: [freemium, low, recurring, onetime]
+  description: OkMenu is a provider of an all-in-one restaurant QR menu.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: automatewoo
+name: AutomateWoo
+categories: [marketing-automation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link#automatewoo-birthdays-css'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: automatewoo_presubmit_params
+      exists: true
+relations:
+  requires: [woocommerce]
+meta:
+  website: https://automatewoo.com
+  saas: true
+  pricing: [mid, recurring]
+  description: AutomateWoo is a marketing automation plugin for WooCommerce that enables online stores to create automated workflows for emails, follow-ups, and customer engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

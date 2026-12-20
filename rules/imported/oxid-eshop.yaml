@@ -1,0 +1,46 @@
+schema: buhin.rule/v1
+id: oxid-eshop
+name: OXID eShop
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: sid_key
+      contains: 'oxid'
+    - id: js-0
+      in: js.global
+      path: oxCookieNote
+      exists: true
+    - id: js-1
+      in: js.global
+      path: oxInputValidator
+      exists: true
+    - id: js-2
+      in: js.global
+      path: oxLoginBox
+      exists: true
+    - id: js-3
+      in: js.global
+      path: oxMiniBasket
+      exists: true
+    - id: js-4
+      in: js.global
+      path: oxModalPopup
+      exists: true
+    - id: js-5
+      in: js.global
+      path: oxTopMenu
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.oxid-esales.com
+  description: OXID eShop is a free, open source ecommerce solution built using object oriented programming and PHP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

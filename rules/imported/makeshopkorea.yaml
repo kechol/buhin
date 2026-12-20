@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: makeshopkorea
+name: MakeShopKorea
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Makeshop
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MakeshopLogUniqueId
+      exists: true
+meta:
+  website: https://www.makeshop.co.kr
+  description: MakeShopKorea is a Korean hosting brand that focuses on building ecommerce stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

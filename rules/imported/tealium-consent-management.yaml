@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: tealium-consent-management
+name: Tealium Consent Management
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#__tealiumGDPRecScript,div#__tealiumGDPRecModal'
+      exists: true
+meta:
+  website: https://docs.tealium.com/platforms/getting-started/consent-management
+  description: Tealium Consent Management adds consent and data privacy support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

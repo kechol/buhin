@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: soplanning
+name: SOPlanning
+categories: [issue-trackers]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: email
+      equals: 'support@soplanning.org'
+meta:
+  website: https://www.soplanning.org/en/
+  pricing: [low, recurring, poa]
+  description: SOPlanning is an online project management software that enhances team visibility and facilitates task coordination through a centralized platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

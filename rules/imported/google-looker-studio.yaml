@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: google-looker-studio
+name: Google Looker Studio
+categories: [analytics]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      regex: '(?:lookerstudio|datastudio)\.google\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''lookerstudio.google.com''], iframe[src*=''datastudio.google.com'']'
+      exists: true
+meta:
+  website: https://cloud.google.com/looker-studio
+  description: Google Looker Studio (formerly Google Data Studio) is a free tool for creating and embedding interactive dashboards and reports.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

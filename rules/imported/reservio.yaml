@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: reservio
+name: Reservio
+categories: [reservations-delivery, appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.reservio.com'
+    - id: dom-0
+      in: html.dom
+      select: '.reservio-booking-button'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'a[href*=''.reservio.com''][target=''_blank'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'a[href*=''bookings.reservio.com'']'
+      exists: true
+meta:
+  website: https://www.reservio.com
+  saas: true
+  pricing: [freemium, recurring, low]
+  description: Reservio is a cloud-based appointment scheduling and online booking solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

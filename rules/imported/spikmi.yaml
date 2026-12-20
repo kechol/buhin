@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: spikmi
+name: Spikmi
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//spikmi.com/'
+meta:
+  website: https://spikmi.com
+  saas: true
+  description: Spikmi is a messenger communication button for websites that enables convenient customer support access from anywhere in the world.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

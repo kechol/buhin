@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: finalsite
+name: Finalsite
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div[id*=''fsPoweredByFinalsite'']'
+      exists: true
+meta:
+  website: https://www.finalsite.com/school-websites
+  saas: true
+  description: Finalsite is a web design and software for schools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

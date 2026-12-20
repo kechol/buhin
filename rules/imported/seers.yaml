@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: seers
+name: Seers
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?://|\.)seersco\.com/'
+    - id: js-0
+      in: js.global
+      path: cb_banner_cpra_file_name
+      contains: '.seersco.com/'
+    - id: js-1
+      in: js.global
+      path: cb_host
+      contains: '.seersco.com'
+meta:
+  website: https://www.seersco.com
+  pricing: [freemium, recurring, payg]
+  description: Seers is a privacy and consent management platform that helps businesses comply with data protection regulations like GDPR, CCPA, and LGPD by providing tools for cookie consent, data anonymization, and GDPR training​.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: umi-cms
+name: UMI.CMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-generated-by
+      contains: 'UMI.CMS'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.umi-cms.ru
+  saas: true
+  pricing: [onetime, high]
+  description: UMI.CMS is a content management system (CMS) that provides tools for creating and managing websites, including features for design customization, content management, and site optimization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

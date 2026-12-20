@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: highlight-js
+name: Highlight.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/(?:([\d.])+/)?highlight(?:\.min)?\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: hljs.highlightBlock
+      exists: true
+    - id: js-1
+      in: js.global
+      path: hljs.listLanguages
+      exists: true
+meta:
+  website: https://highlightjs.org/
+  description: Highlight.js is a JavaScript library for syntax highlighting, supporting 192 languages and 496 themes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

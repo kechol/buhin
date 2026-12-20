@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: sameday
+name: Sameday
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.sameday.ai'
+meta:
+  website: https://www.gosameday.com
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Sameday is an AI-powered platform that provides automated phone answering and communication services for home service businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

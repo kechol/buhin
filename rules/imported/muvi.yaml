@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: muvi
+name: Muvi
+categories: [media-servers]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'www.muvi.com'
+    - id: meta-1
+      in: html.meta
+      name: publisher
+      contains: 'www.muvi.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.muvi.com/'
+meta:
+  website: https://www.muvi.com
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Muvi is a SaaS-based provider of over-the-top (OTT) platform solutions for video streaming, offering end-to-end infrastructure for content delivery and monetization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

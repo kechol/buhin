@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: whatfix
+name: Whatfix
+categories: [user-onboarding]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.whatfix.com/'
+    - id: js-0
+      in: js.global
+      path: _wfx_add_logger
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _wfx_settings
+      exists: true
+    - id: js-2
+      in: js.global
+      path: wfx_is_playing__
+      exists: true
+meta:
+  website: https://whatfix.com
+  saas: true
+  pricing: [poa]
+  description: Whatfix is a SaaS based platform which provides in-app guidance and performance support for web applications and software products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: p5-js
+name: p5.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/(?:addons\/)?)?p5(?:\.sound)?(?:\.dom)?(?:\.min)?\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: p5.Camera
+      exists: true
+    - id: js-1
+      in: js.global
+      path: p5.ColorConversion
+      exists: true
+meta:
+  website: https://p5js.org
+  oss: true
+  description: p5.js is a JavaScript library for creative coding, with a focus on making coding accessible and inclusive for artists, designers, educators, beginners, and anyone else.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

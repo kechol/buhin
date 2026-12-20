@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: velocify
+name: Velocify
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.velocify.com'
+meta:
+  website: https://mortgagetech.ice.com/products/velocify
+  saas: true
+  description: Velocify is a conversion optimization sales tool designed to improve sales processes and increase lead conversion rates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: ultracart
+name: UltraCart
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cgi-bin/UCJavaScript?'
+    - id: html-0
+      in: html.raw
+      regex: '<form [^>]*action="[^"]*\/cgi-bin\/UCEditor\?(?:[^"]*&)?merchantId=[^"]'
+    - id: url-0
+      in: page.url
+      contains: '/cgi-bin/UCEditor?'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''/cgi-bin/UCEditor?merchantId'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ucCatalog
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ultracart
+      exists: true
+meta:
+  website: https://ultracart.com
+  saas: true
+  pricing: [low, recurring]
+  description: UltraCart is an ecommerce platform offering shopping cart and payment processing solutions for online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

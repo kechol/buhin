@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: a3-lazy-load
+name: a3 Lazy Load
+categories: [wordpress-plugins, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/a3-lazy-load/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: a3_lazyload_extend_params
+      exists: true
+    - id: js-1
+      in: js.global
+      path: a3_lazyload_params
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://a3rev.com/shop/a3-lazy-load/
+  pricing: [freemium, low, recurring]
+  description: a3 Lazy Load is a mobile oriented, very simple to use plugin that will speed up sites page load speed.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

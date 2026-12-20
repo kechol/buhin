@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: vendaecia
+name: Vendaecia
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.vendaecia.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'base[href*=''.vendaeciaexpress.com.br'']'
+      exists: true
+meta:
+  website: https://www.vendaecia.com.br
+  saas: true
+  description: Vendaecia is a platform designed for setting up online stores or selling products through various marketplaces, providing tools to manage the entire sales process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

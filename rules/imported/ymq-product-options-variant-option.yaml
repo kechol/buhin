@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: ymq-product-options-variant-option
+name: YMQ Product Options Variant Option
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ymq_option.v
+      regex: '\?v=([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/ymq-options
+  saas: true
+  pricing: [low, recurring]
+  description: YMQ Product Options Variant Option help add an unlimited number of product options to your items so you're not restricted by Shopify's limit of 3 options and 100 variants.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

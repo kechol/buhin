@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: elementor-header-footer-builder
+name: Elementor Header & Footer Builder
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/header-footer-elementor/'']'
+      exists: true
+relations:
+  implies:
+    - {id: elementor}
+  requires: [wordpress, elementor]
+meta:
+  website: https://github.com/brainstormforce/header-footer-elementor
+  pricing: [freemium]
+  description: Elementor Header & Footer Builder is a simple yet powerful WordPress plugin that allows you to create a layout with Elementor and set it as.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

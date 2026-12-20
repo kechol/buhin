@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: keap
+name: Keap
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.infusionsoft.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''property.infusionsoft.com''], link[href*=''.infusionsoft.com'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'property.infusionsoft.com'
+meta:
+  website: https://keap.com
+  saas: true
+  pricing: [low, recurring]
+  description: Keap offers an email marketing and sales platform for small businesses, including products to manage customers, customer relationship management, marketing, and ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

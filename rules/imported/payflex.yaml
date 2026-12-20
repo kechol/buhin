@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: payflex
+name: Payflex
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'partpayassets.blob.core.windows.net'
+    - id: dom-0
+      in: html.dom
+      select: '[aria-labelledby=''pi-payflex'']'
+      exists: true
+meta:
+  website: https://payflex.co.za/
+  saas: true
+  description: Payflex offers an online payment gateway solution to South African merchants that allows shoppers to pay over 6 weeks, interest-free.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: slider-captcha
+name: Slider Captcha
+categories: [security]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: sliderCaptcha
+      exists: true
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://github.com/ArgoZhang/SliderCaptcha
+  oss: true
+  description: Slider Captcha is a free service that helps protect websites from spam and abuse.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

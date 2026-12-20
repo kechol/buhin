@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: touch2success
+name: Touch2Success
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: content
+      equals: 'Touch2Success'
+meta:
+  website: https://www.touch2success.com
+  description: Touch2Success is a fully featured restaurant POS software designed to serve startups, enterprises.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: wikit-live-chat
+name: Wikit Live Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'webchat.wikit.ai'
+meta:
+  website: https://www.wikit.ai/solution/livechat
+  saas: true
+  pricing: [poa]
+  description: Wikit Live Chat is a platform that enables the creation of intelligent chatbots, leveraging the capabilities of generative AI to enhance user interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: the-com
+name: The.com
+categories: [web-frameworks, page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'the-dotcom-public-cdn.s3.amazonaws.com/'
+relations:
+  implies:
+    - {id: react}
+    - {id: amazon-s3}
+meta:
+  website: https://www.the.com
+  saas: true
+  pricing: [payg, mid, recurring]
+  description: The.com is a low-code website building platform with community-created components that you can share and own.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

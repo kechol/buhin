@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: kwipped
+name: Kwipped
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.kwipped.com'
+    - id: js-0
+      in: js.global
+      path: init_kwipped_approve_snippet
+      exists: true
+    - id: js-1
+      in: js.global
+      path: kwipped_approve
+      exists: true
+meta:
+  website: https://kwipped.com
+  saas: true
+  description: Kwipped is an online marketplace connecting businesses and individuals with providers of equipment rental and leasing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

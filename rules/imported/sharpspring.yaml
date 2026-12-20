@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: sharpspring
+name: SharpSpring
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.marketingautomation\.services.+(?:ver=)([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: sharpspring_tracking_installed
+      exists: true
+meta:
+  website: https://sharpspring.com
+  saas: true
+  pricing: [high, recurring]
+  description: SharpSpring is a cloud-based marketing tool that offers customer relationship management, marketing automation, mobile and social marketing, sales team automation, customer service and more, all within one solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

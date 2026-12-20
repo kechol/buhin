@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: medium
+name: Medium
+categories: [blogs]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'Medium'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'medium.com'
+    - id: url-0
+      in: page.url
+      regex: '^https?://(?:www\.)?medium\.com'
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://medium.com
+  description: Medium is an online publishing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

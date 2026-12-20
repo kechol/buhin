@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: dandomain
+name: DanDomain
+categories: [ecommerce, hosting]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'SmartWeb'
+relations:
+  requires: [angularjs]
+meta:
+  website: https://dandomain.dk
+  saas: true
+  pricing: [low, recurring]
+  description: Dandomain is a Danish company specializing in website creation, hosting, and domain registration services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

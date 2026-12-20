@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: newspack-by-automattic
+name: Newspack by Automattic
+categories: [hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: host-header
+      contains: 'Newspack'
+relations:
+  implies:
+    - {id: newspack}
+meta:
+  website: https://newspack.pub/
+  pricing: [mid, recurring]
+  description: Automattic's Newspack service is an all-in-one platform designed for small and medium-sized news organizations that simplifies publishing and drives audience and revenue right out of the box.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

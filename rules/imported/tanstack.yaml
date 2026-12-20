@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: tanstack
+name: TanStack
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/static/.*npm\.tanstack.*\.js'
+    - id: scripts-0
+      in: html.script.inline
+      regex: '(?:https?:)?\/\/(?:www\.)?tanstack\.com(?:\/[^"''>]*)?'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''@tanstack'']'
+      exists: true
+meta:
+  website: https://tanstack.com
+  oss: true
+  description: TanStack is a set of headless JavaScript libraries for building web application features such as data fetching, tables, routing, virtualization, and state management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: soci
+name: SOCi
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.meetsoci.com'
+meta:
+  website: https://www.soci.ai
+  saas: true
+  description: SOCi is an all-in-one platform that unifies workflows, data, and AI to enable automation across business processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

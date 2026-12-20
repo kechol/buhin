@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: customily
+name: Customily
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:cdn|app)\.customily\.com/'
+    - id: js-0
+      in: js.global
+      path: customily.sticky
+      exists: true
+meta:
+  website: https://www.customily.com
+  saas: true
+  pricing: [low, recurring]
+  description: Customily is an online product personalisation software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: schema-app
+name: Schema App
+categories: [seo]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.schemaapp.com/'
+    - id: js-0
+      in: js.global
+      path: schema_highlighter
+      exists: true
+meta:
+  website: https://www.schemaapp.com
+  saas: true
+  pricing: [poa]
+  description: Schema App is a tool that converts website content into schema markup, the language of search.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

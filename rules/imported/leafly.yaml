@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: leafly
+name: Leafly
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.leafly.com'
+meta:
+  website: https://www.leafly.com
+  saas: true
+  description: Leafly is a platform that provides information on cannabis strains, products, and dispensaries, allowing users to research, locate, and order cannabis from licensed providers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: chatlio
+name: Chatlio
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'w.chatlio.com/'
+    - id: js-0
+      in: js.global
+      path: ChatlioReact
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ChatlioReactDOM
+      exists: true
+meta:
+  website: https://chatlio.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Chatlio is a live chat solution that integrates with Slack, enabling real-time communication and customer support directly within the Slack platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

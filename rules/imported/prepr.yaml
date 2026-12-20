@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: prepr
+name: Prepr
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: __prepr_uid
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: prepr:id
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.prepr.io/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.files.prepr.io'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.prepr.io/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: prepr
+      exists: true
+relations:
+  requires_category: [javascript-frameworks]
+meta:
+  website: https://prepr.io
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Prepr is a headless CMS with data-driven capabilities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

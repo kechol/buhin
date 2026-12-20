@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: adomik
+name: Adomik
+categories: [advertising]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Adomik
+      exists: true
+meta:
+  website: https://www.adomik.com
+  saas: true
+  description: Adomik is a tool that assists digital publishers in enhancing their programmatic and real-time bidding (RTB) yield management, functioning as a programmatic ad network.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

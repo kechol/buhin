@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: vk-pixel
+name: VK Pixel
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'vk.com/js/api/openapi.js'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''vk.com/rtrg?p=VK-RTRG-'']'
+      exists: true
+meta:
+  website: https://vk.com/
+  description: VK is a Russian online social media and social networking service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

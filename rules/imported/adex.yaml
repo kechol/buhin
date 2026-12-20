@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: adex
+name: Adex
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'dmp.theadex.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.theadex.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _adexc
+      exists: true
+    - id: js-1
+      in: js.global
+      path: adex.v
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://theadex.com
+  saas: true
+  pricing: [poa]
+  description: Adex is a data management platform (DMP) system utilized for organizing and analyzing large volumes of data to optimize targeted advertising campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: pixlee-turnto
+name: Pixlee TurnTo
+categories: [content-curation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.pixlee.com'
+    - id: js-0
+      in: js.global
+      path: Pixlee
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Pixlee_Analytics
+      exists: true
+    - id: js-2
+      in: js.global
+      path: TurnTo
+      exists: true
+    - id: js-3
+      in: js.global
+      path: turnToConfig
+      exists: true
+meta:
+  website: https://pixlee.com
+  saas: true
+  pricing: [poa]
+  description: Pixlee TurnTo is a social UGC, ratings and reviews, and influencer marketing platform for community-driven brands.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

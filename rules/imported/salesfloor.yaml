@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: salesfloor
+name: Salesfloor
+categories: [widgets, ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.salesfloor.net/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.salesfloor.net''], div[data-siterefer=''salesfloor'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: NMConfig.SALESFLOOR_ENV
+      exists: true
+    - id: js-1
+      in: js.global
+      path: salesFloorHost
+      exists: true
+meta:
+  website: https://salesfloor.net
+  saas: true
+  pricing: [recurring]
+  description: Salesfloor is a mobile clienteling and virtual selling platform designed for store associates to connect with customers-beyond the store and a mpos platform for frictionless in-store experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

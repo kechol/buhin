@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: durable
+name: Durable
+categories: [page-builders]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.durable.co'
+meta:
+  website: https://durable.co
+  saas: true
+  pricing: [low, recurring]
+  description: Durable is an AI-powered tool that automatically builds websites, streamlining the creation process with minimal user input.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: q1media
+name: Q1Media
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//q1mediahydraplatform.com/'
+meta:
+  website: https://www.q1media.com
+  saas: true
+  description: Q1Media is a platform that facilitates the creation, demand, and supply of digital advertising.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

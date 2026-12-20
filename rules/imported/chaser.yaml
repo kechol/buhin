@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: chaser
+name: Chaser
+categories: [remote-access]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '//chaser.ru'''
+meta:
+  website: https://chaser.ru
+  saas: true
+  pricing: [low, recurring]
+  description: Chaser is a telephone callback system designed to connect users by initiating return calls through a central server.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

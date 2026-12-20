@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: memberspace
+name: MemberSpace
+categories: [miscellaneous, payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'memberspace\.com(?:\/widget)?(?:\/\w{0,25})?(?:\/scripts)?(?:\/widgets)?(?:\/main)?\.js'
+    - id: js-0
+      in: js.global
+      path: MemberSpace
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MemberSpaceParams
+      exists: true
+meta:
+  website: https://www.memberspace.com
+  saas: true
+  pricing: [payg, recurring]
+  description: MemberSpace is a cloud-based membership solution, which allows users to provide role-based access to content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

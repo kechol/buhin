@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: payfast
+name: PayFast
+categories: [payment-processors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '[aria-labelledby=''pi-payfast_instant_eft'']'
+      exists: true
+meta:
+  website: https://www.payfast.co.za/
+  description: PayFast is a payments processing service for South Africans & South African websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

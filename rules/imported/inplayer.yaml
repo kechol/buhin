@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: inplayer
+name: Inplayer
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.inplayer.com'
+meta:
+  website: https://inplayer.com
+  saas: true
+  description: Inplayer is a platform that enables video streaming at scale, supports audience expansion across devices, and provides tools for content monetization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

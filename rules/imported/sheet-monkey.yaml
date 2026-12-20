@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: sheet-monkey
+name: Sheet Monkey
+categories: [form-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''api.sheetmonkey.io/'']'
+      exists: true
+meta:
+  website: https://sheetmonkey.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Sheet Monkey is a form builder that stores data in Google Sheets, eliminating the need for a backend.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: arvancloud
+name: ArvanCloud
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'ArvanCloud'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.arvanstorage.com/''], img[src*=''.arvanstorage.ir/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ArvanCloud
+      exists: true
+meta:
+  website: https://www.arvancloud.ir
+  description: ArvanCloud is a cloud services provider, offering a wide range of incorporated cloud services including CDN, DDoS mitigation, Cloud Managed DNS, Cloud Security, VoD/AoD Streaming, Live Streaming, Cloud Compute, Cloud Object Storage, and PaaS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

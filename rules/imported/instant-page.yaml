@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: instant-page
+name: Instant.Page
+categories: [javascript-libraries, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'instant.page'
+meta:
+  website: https://instant.page/
+  oss: true
+  description: Instant.Page is a JavaScript library which uses just-in-time preloading technique to make websites faster.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: arbor-js
+name: Arbor.js
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: arbor
+      exists: true
+relations:
+  requires: [jquery]
+meta:
+  website: https://arborjs.org
+  saas: true
+  description: Arbor.js is a graph visualization library that uses web workers for performance and relies on jQuery for DOM manipulation and interaction.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

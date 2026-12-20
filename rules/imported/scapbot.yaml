@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: scapbot
+name: ScapBot
+categories: [development]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-host*=''analytics.scapbot.com'']'
+      exists: true
+meta:
+  website: https://scapbot.com
+  saas: true
+  description: ScapBot is a tool designed to automate tasks and workflows, helping streamline repetitive processes across various work environments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

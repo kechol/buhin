@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: tint
+name: TINT
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tintup.com'
+    - id: js-0
+      in: js.global
+      path: tintAnalyticsClient
+      exists: true
+meta:
+  website: https://www.tintup.com
+  saas: true
+  description: TINT is a community marketing platform that enables brands to engage audiences, gather user-generated content, and build authentic connections through social and digital channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

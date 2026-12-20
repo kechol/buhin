@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: jimdo
+name: Jimdo
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-jimdo-instance
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-jimdo-wid
+      exists: true
+    - id: url-0
+      in: page.url
+      regex: '\.jimdo(?:site)?\.com/'
+    - id: js-0
+      in: js.global
+      path: jimdoDolphinData
+      exists: true
+meta:
+  website: https://www.jimdo.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Jimdo is a website-builder and all-in-one hosting solution, designed to enable users to build their own websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

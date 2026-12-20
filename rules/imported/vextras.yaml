@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: vextras
+name: Vextras
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.vextras.com/'
+    - id: js-0
+      in: js.global
+      path: vextras
+      exists: true
+meta:
+  website: https://www.vextras.com
+  saas: true
+  pricing: [poa]
+  description: Vextras is a platform that aids online retailers in increasing sales, providing customer support, and automating various tasks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: geoapify
+name: Geoapify
+categories: [maps]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.geoapify.com'
+meta:
+  website: https://www.geoapify.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Geoapify is a platform that provides APIs and location services for building location-aware applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

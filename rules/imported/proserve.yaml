@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: proserve
+name: Proserve
+categories: [hosting]
+detect:
+  any:
+    - id: dns-0
+      in: dns.ns
+      contains: 'dn-s.nl'
+    - id: dns-1
+      in: dns.ns
+      contains: 'appserved.nl'
+    - id: dns-2
+      in: dns.ns
+      regex: 'firstfind\.n(?:l|et)'
+meta:
+  website: https://proserve.nl
+  description: Proserve is a Dutch managed-hosting group; hosted sites use its nameserver brands dn-s.nl, appserved.nl and firstfind.nl.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

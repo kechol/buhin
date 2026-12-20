@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: mobify
+name: Mobify
+categories: [ecommerce, mobile-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Mobify'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//cdn.mobify.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '//a.mobify.com/'
+    - id: js-0
+      in: js.global
+      path: Mobify
+      exists: true
+meta:
+  website: https://www.mobify.com
+  description: Mobify is a web storefront platform for headless commerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

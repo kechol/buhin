@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: bluestone-pim
+name: Bluestone PIM
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''media.bluestonepim.com/''], img[data-srcset*=''media.bluestonepim.com/'']'
+      exists: true
+meta:
+  website: https://www.bluestonepim.com
+  saas: true
+  pricing: [poa]
+  description: Bluestone PIM is primarily a product information management (PIM) solution, which is focused on managing and distributing product data across multiple channels. However, it also includes some features that are typically associated with digital asset management (DAM), such as the ability to manage and store product images, videos, and other digital assets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

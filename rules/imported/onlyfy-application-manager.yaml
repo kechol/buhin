@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: onlyfy-application-manager
+name: onlyfy Application Manager
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'prescreen\.io/.*iframeWidget\.js'
+meta:
+  website: https://recruiting.xing.com/en/products/application-manager
+  saas: true
+  pricing: [mid, recurring]
+  description: onlyfy Application Manager is applicant tracking and recruitment software formerly known as Prescreen, designed to manage hiring processes and candidate applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

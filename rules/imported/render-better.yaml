@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: render-better
+name: Render Better
+categories: [performance, shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: renderbetter
+      exists: true
+    - id: dns-0
+      in: dns.cname
+      contains: '.renderbetter.app'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.renderbetter.com
+  description: Render Better is automated site speed and core web vital optimisation platform for Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

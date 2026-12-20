@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: shogun-landing-page-builder
+name: Shogun Landing Page Builder
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.getshogun\.com/.+\.myshopify\.com'
+relations:
+  implies:
+    - {id: shogun-page-builder}
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/shogun
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Shogun Landing Page Builder is a drag and drop Shopify page builder for creating high-converting store pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: webcake
+name: Webcake
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: WebcakeAddresses
+      exists: true
+    - id: js-1
+      in: js.global
+      path: WebcakeScript
+      exists: true
+meta:
+  website: https://webcake.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Webcake is a platform for designing visually appealing landing pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

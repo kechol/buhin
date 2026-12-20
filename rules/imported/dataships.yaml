@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: dataships
+name: Dataships
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.dataships.io/'
+meta:
+  website: https://dataships.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Dataships is a platform that ensures compliance with global data privacy regulations, helping businesses manage and protect customer data according to international standards.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

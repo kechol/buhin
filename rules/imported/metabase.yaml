@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: metabase
+name: Metabase
+categories: [analytics]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: metabase.DEVICE
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'script#_metabaseBootstrap'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: MetabaseBootstrap
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MetabaseBootstrap.version.tag
+      regex: '^v([\d.]+)$'
+      version: '$1'
+meta:
+  website: https://www.metabase.com
+  cpe: 'cpe:2.3:a:metabase:metabase:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Metabase is an open-source business intelligence tool for querying databases and building dashboards.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

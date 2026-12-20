@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: vigil
+name: Vigil
+categories: [issue-trackers]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'p > a[href*=''github.com/valeriansaliou/vigil'']'
+      equals: 'Vigil'
+relations:
+  implies:
+    - {id: docker}
+meta:
+  website: https://github.com/valeriansaliou/vigil
+  oss: true
+  description: Vigil is a microservices status page. Monitors a distributed infrastructure and sends alerts (Slack, SMS, etc.).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

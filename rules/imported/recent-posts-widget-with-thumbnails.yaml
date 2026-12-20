@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: recent-posts-widget-with-thumbnails
+name: Recent Posts Widget With Thumbnails
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/recent-posts-widget-with-thumbnails/'']'
+      attr: href
+      regex: '/wp-content/plugins/recent-posts-widget-with-thumbnails/.+\.css(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/recent-posts-widget-with-thumbnails/
+  pricing: [freemium]
+  description: Recent Posts Widget With Thumbnails is based on the well-known WordPress default widget 'Recent Posts' and extended to display more informations about the posts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

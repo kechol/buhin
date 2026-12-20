@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: aidem-technologies
+name: AIDEM Technologies
+categories: [advertising]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '//zero.aidemsrv.com/dist/prebid.js'
+    - id: scripts-1
+      in: html.script.inline
+      contains: 'stream.aidemsrv.com/lib/stream.js'
+meta:
+  website: https://www.aidem.com/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

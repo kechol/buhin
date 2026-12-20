@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: adobe-dynamic-media-classic
+name: Adobe Dynamic Media Classic
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.scene7.com'
+    - id: dom-0
+      in: html.dom
+      select: 'source[srcset*=''.scene7.com/''], link[href*=''.scene7.com'']'
+      exists: true
+meta:
+  website: https://business.adobe.com/uk/products/experience-manager/scene7-login.html
+  saas: true
+  description: Adobe Dynamic Media Classic is a platform that enables customers to manage, enhance, publish, and deliver dynamic rich media content and personal experiences to consumers across all channels and devices, including web, print material, email campaigns, desktops, social, and mobile.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

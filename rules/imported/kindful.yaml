@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: kindful
+name: Kindful
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.kindful.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Bloomerang.version
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: KindfulPaymentsConnect
+      exists: true
+    - id: js-2
+      in: js.global
+      path: bloomerangLoadStarted
+      exists: true
+    - id: js-3
+      in: js.global
+      path: kindful_gtag
+      exists: true
+meta:
+  website: https://kindful.com
+  saas: true
+  pricing: [recurring, mid]
+  description: Kindful is a cloud-based donor management and fundraising software and database designed for nonprofit organisations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

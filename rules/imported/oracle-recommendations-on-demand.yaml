@@ -1,0 +1,17 @@
+schema: buhin.rule/v1
+id: oracle-recommendations-on-demand
+name: Oracle Recommendations On Demand
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'atgsvcs.+atgsvcs\.js'
+meta:
+  website: https://www.oracle.com/us/products/applications/commerce/recommendations-on-demand/index.html
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

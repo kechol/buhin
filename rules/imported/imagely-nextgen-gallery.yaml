@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: imagely-nextgen-gallery
+name: Imagely NextGEN Gallery
+categories: [wordpress-plugins, photo-galleries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/nextgen-gallery(?:-pro|-plus)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/nextgen-gallery/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.imagely.com/wordpress-gallery-plugin
+  pricing: [freemium, low, recurring, onetime]
+  description: NextGEN Gallery is a WordPress gallery plugin maintained by Imagely.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

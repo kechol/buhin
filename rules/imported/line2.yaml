@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: line2
+name: Line2
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//Line2Text.Me/s/'
+    - id: js-0
+      in: js.global
+      path: Line2_W_OBJ
+      exists: true
+meta:
+  website: https://www.line2.com
+  saas: true
+  pricing: [low, recurring]
+  description: Line2 is an affiliate network that enables travel-related publishers and partners to monetize web traffic through targeted travel offers and commissions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

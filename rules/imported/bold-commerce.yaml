@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: bold-commerce
+name: Bold Commerce
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.boldapps.net/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.boldcommerce.com'
+meta:
+  website: https://boldcommerce.com
+  saas: true
+  pricing: [recurring, payg, low, poa]
+  description: Bold Commerce is a software company that specialises in ecommerce websites and app development.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

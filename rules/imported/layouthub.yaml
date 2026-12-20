@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: layouthub
+name: LayoutHub
+categories: [shopify-apps, page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.layouthub.com/shopify/layouthub.js'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://layouthub.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: LayoutHub is an easy page builder that helps merchants quickly set up an online store with any kind of page type by using our library of pre-designed layouts and blocks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

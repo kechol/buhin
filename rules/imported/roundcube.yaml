@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: roundcube
+name: RoundCube
+categories: [webmail]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      contains: '<title>RoundCube'
+    - id: js-0
+      in: js.global
+      path: rcmail
+      exists: true
+    - id: js-1
+      in: js.global
+      path: roundcube
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://roundcube.net
+  cpe: 'cpe:2.3:a:roundcube:webmail:*:*:*:*:*:*:*:*'
+  oss: true
+  description: RoundCube is free and open-source web-based IMAP email client.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

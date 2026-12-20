@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: bigmarker
+name: BigMarker
+categories: [livestreaming]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.bigmarker.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'input[value*=''.bigmarker.com/'']'
+      exists: true
+meta:
+  website: https://www.bigmarker.com
+  saas: true
+  pricing: [poa]
+  description: BigMarker is a platform for hosting webinars, virtual, and hybrid events, providing tools for presentations, audience engagement, and event management in one solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

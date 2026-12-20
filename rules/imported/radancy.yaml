@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: radancy
+name: Radancy
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.brazenconnect.com/js'
+    - id: js-0
+      in: js.global
+      path: brazenTechnologies
+      exists: true
+meta:
+  website: https://www.radancy.com
+  saas: true
+  pricing: [poa]
+  description: Radancy is an online platform facilitating virtual hiring events and career fairs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

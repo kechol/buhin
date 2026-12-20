@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: contlo
+name: Contlo
+categories: [reviews, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.contlo.com/'
+    - id: js-0
+      in: js.global
+      path: CONTLO_ENV
+      exists: true
+meta:
+  website: https://www.contlo.com
+  saas: true
+  pricing: [freemium, high, recurring]
+  description: Contlo is an AI powered marketing software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: yoast-duplicate-post
+name: Yoast Duplicate Post
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/duplicate-post/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/duplicate-post
+  description: Yoast Duplicate Post is a WordPress plugin which allows users to clone posts of any type, or copy them to new drafts for further editing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

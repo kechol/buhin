@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: grappos
+name: Grappos
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'locator.grappos.com'
+    - id: js-0
+      in: js.global
+      path: grapposConfig.autoSearch
+      exists: true
+    - id: js-1
+      in: js.global
+      path: grapposLoadLocator
+      exists: true
+meta:
+  website: https://www.grappos.com/
+  saas: true
+  pricing: [mid, recurring]
+  description: Grappos is a feature-rich product locator that helps users find products through structured search and location-based discovery.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

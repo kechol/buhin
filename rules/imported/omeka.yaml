@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: omeka
+name: Omeka
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[rel*=''stylesheet''][href*=''css/myomeka.css''], link[rel*=''stylesheet''][href*=''/omeka/plugins/''], footer > p > a[href*=''//omeka.org'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Omeka
+      exists: true
+meta:
+  website: https://omeka.org
+  cpe: 'cpe:2.3:a:omeka:omeka:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Omeka is a free Content Management System (CMS) used by archives, historical societies, libraries, museums, and individual researchers for publishing digital collections.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

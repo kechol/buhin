@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: web-shop-manager
+name: Web Shop Manager
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: WSM.Tracking
+      exists: true
+    - id: js-1
+      in: js.global
+      path: WSM_CHART_COLORS_OPAQUE
+      exists: true
+    - id: js-2
+      in: js.global
+      path: wsmHideHelpBox
+      exists: true
+    - id: js-3
+      in: js.global
+      path: wsm_catalogTabby
+      exists: true
+meta:
+  website: https://webshopmanager.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Web Shop Manager is an ecommerce and search platform for the automotive industry and markets with complex product catalogs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

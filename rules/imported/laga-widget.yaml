@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: laga-widget
+name: Laga Widget
+categories: [widgets]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: laga-widget
+      exists: true
+    - id: js-1
+      in: js.global
+      path: lagaWidgetOptions
+      exists: true
+meta:
+  website: https://laga.se
+  saas: true
+  description: Laga Widget is a tool for car dismantlers to search and manage parts within their inventory.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

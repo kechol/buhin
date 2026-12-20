@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: gorendezvous
+name: GOrendezvous
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.gorendezvous.com'
+meta:
+  website: https://gorendezvous.com
+  saas: true
+  description: GOrendezvous is an online scheduling and appointment booking software for managing availability, bookings, and calendar coordination across services and users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

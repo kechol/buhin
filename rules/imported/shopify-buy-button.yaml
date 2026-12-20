@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: shopify-buy-button
+name: Shopify Buy Button
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sdks.shopifycdn.com/buy-button/'
+    - id: js-0
+      in: js.global
+      path: ShopifyBuy
+      exists: true
+meta:
+  website: https://apps.shopify.com/buy-button
+  pricing: [freemium]
+  description: Shopify Buy Button is an app from Shopify which allows merchant to embed buy functionality for any product or collection into another website or blog.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

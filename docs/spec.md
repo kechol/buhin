@@ -493,20 +493,18 @@ Order of application: `rules/imported/` or `rules/own/` → `rules/patches/` →
 
 ### 6.6 Pack
 
-`buhin rules build` combines the following into one file.
+`buhin rules build <rules-dir> --out <file>` reads `categories.yaml`, `imported/`, `own/` and `patches/` of the rules directory, layers them (6.5) and combines the following into one file. Any rule that fails to load, any patch that cannot be applied and any regular expression in `own/` that needs the fallback engine stops the build.
 
-- Rules that are validated, patched and normalized
-- An index per selector
-- A dictionary of words for `contains`
-- The required literals of each regular expression (for pre-filtering) and its routing to RE2 or the fallback engine
+- Rules that are validated, patched and normalized (without `meta` and `tests`)
+- The category definitions
 - `meta` (in a separate section)
-- The pack version (date-based, e.g. `2026.12.1`), counts per license, and a checksum
+- The pack version (date-based `YYYY.M.D` of the build day in UTC, e.g. `2026.12.21`; `--version` overrides it), the build date, the imported sources (repository and commit), counts per license, and a checksum (SHA-256 of the JSON with an empty checksum field)
 
-In v0.1 the physical format is gzip-compressed JSON, embedded in the binary with `go:embed`. If start-up time becomes a problem, the format changes (packs are regenerated from YAML, so rules are unaffected).
+The physical format is gzip-compressed JSON (`buhin.pack/v1`), embedded in the binary with `go:embed` from `rules/pack.json.gz`. Loading skips schema validation, which the build already did. The per-selector index, the dictionary for `contains`, the required literals of regular expressions and their routing are derived when the engine is built rather than stored: for the 7,658 imported rules, decoding the pack takes about 0.12 s and building the engine about 0.05 to 0.1 s. If start-up time becomes a problem, the format changes (packs are regenerated from YAML, so rules are unaffected).
 
-Load priority: the pack in `~/.local/share/buhin/` (when newer than the embedded one) → the embedded pack. User rules `~/.config/buhin/rules/*.yaml` are layered on top. `~/.config/buhin/rules/proposed/` is not loaded.
+Load priority: `~/.local/share/buhin/pack.json.gz` (when its version is newer than the embedded one; a pack that fails to decode or whose checksum does not match is ignored with a warning) → the embedded pack. User rules `~/.config/buhin/rules/*.yaml` are layered on top. `~/.config/buhin/rules/proposed/` is not loaded.
 
-When the pack is 30 days old or more, a warning goes to standard error. Scans never update automatically.
+When the pack is 30 days old or more, a warning goes to standard error. `buhin version` shows the pack's version, build date, rule count and whether it is the embedded or the downloaded pack. The `rules` field of a result is the pack version, with `+user` appended when user rules were loaded. Scans never update automatically.
 
 ### 6.7 Importing from the Wappalyzer format
 

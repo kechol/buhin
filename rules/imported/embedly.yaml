@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: embedly
+name: Embedly
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.embedly.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'div.w-embed > iframe.embedly-embed'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: embedly
+      exists: true
+meta:
+  website: https://embed.ly
+  saas: true
+  pricing: [low, recurring]
+  description: Embedly is a service that allows developers to convert URLs into rich previews and embeddable content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

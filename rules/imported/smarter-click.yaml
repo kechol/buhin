@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: smarter-click
+name: Smarter Click
+categories: [retargeting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.?smct\.(?:io|co)/'
+    - id: js-0
+      in: js.global
+      path: $smcInstall
+      exists: true
+    - id: js-1
+      in: js.global
+      path: $smcT5
+      exists: true
+    - id: js-2
+      in: js.global
+      path: $smctData
+      exists: true
+meta:
+  website: https://smarterclick.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Smarter Click is a marketing technology company.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

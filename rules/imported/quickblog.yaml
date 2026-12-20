@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: quickblog
+name: Quickblog
+categories: [blogs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.quickblog.co/'
+meta:
+  website: https://www.quickblog.co
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Quickblog is a platform that aids bloggers and agencies in producing embedded, SEO-ready blog content seamlessly compatible with any existing website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

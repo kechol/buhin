@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: shopify-geolocation-app
+name: Shopify Geolocation App
+categories: [shopify-apps, geolocation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'geolocation-recommendations.shopifycloud.com/'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/geolocation
+  description: Shopify Geolocation App makes language and country recommendations to your customers based on their geographic location and browser or device language.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

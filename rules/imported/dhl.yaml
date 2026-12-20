@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: dhl
+name: DHL
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: text-0
+      in: html.text
+      regex: '\bUK Mail\b'
+    - id: text-1
+      in: html.text
+      regex: '\bDHL\b'
+    - id: dom-0
+      in: html.dom
+      select: 'img[alt*=''dhl'' i]'
+      attr: alt
+      regex: '\bDHL\b'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.dhl.com
+  description: DHL is an international courier, package delivery and express mail service, which is a division of the German logistics firm Deutsche Post.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

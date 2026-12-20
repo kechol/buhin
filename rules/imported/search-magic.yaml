@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: search-magic
+name: Search Magic
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.searchmagic.com'
+    - id: js-0
+      in: js.global
+      path: yswSearchMagicCssUrl
+      exists: true
+meta:
+  website: https://yourstorewizards.com/app-store/search-magic
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Search Magic is an ecommerce website search solution designed to improve product discovery and enhance user experience through advanced search capabilities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

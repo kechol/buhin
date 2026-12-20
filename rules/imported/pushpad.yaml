@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: pushpad
+name: Pushpad
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: pushpad
+      exists: true
+meta:
+  website: https://pushpad.xyz
+  saas: true
+  pricing: [mid, recurring]
+  description: Pushpad is a reliable service for sending notifications from websites and web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

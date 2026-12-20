@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: onetrust
+name: OneTrust
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: OptanonConsent
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.cookielaw.org'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'optanon.blob.core.windows.net'
+    - id: scriptSrc-2
+      in: html.script.src
+      contains: 'otSDKStub.js'
+    - id: scriptSrc-3
+      in: html.script.src
+      contains: 'cdn.cookielaw.org'
+    - id: scriptSrc-4
+      in: html.script.src
+      contains: 'optanon.blob.core.windows.net'
+    - id: dns-0
+      in: dns.txt
+      contains: 'onetrust-domain-verification='
+meta:
+  website: https://www.onetrust.com
+  description: OneTrust is a cloud-based data privacy management compliance platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

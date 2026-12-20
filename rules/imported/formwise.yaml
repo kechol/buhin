@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: formwise
+name: FormWise
+categories: [development]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.formwise.ai'
+meta:
+  website: https://www.formwise.ai
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: FormWise is a platform that enables the creation of white-label AI tools using ChatGPT prompts for customizable applications across industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

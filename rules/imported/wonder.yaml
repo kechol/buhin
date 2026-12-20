@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: wonder
+name: Wonder
+categories: [analytics, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.wonder-ma.com/'
+    - id: js-0
+      in: js.global
+      path: vmwondertracking
+      exists: true
+meta:
+  website: https://www.wonder-ma.com
+  saas: true
+  description: Wonder is an analytics and marketing tool that uses offline and online data to implement optimal marketing strategies aimed at achieving website goals, such as conversions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: readymag
+name: Readymag
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Readymag'
+meta:
+  website: https://readymag.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Readymag is a browser-based design tool that helps create websites, portfolios and all kinds of online publications without coding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

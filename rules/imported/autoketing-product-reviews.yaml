@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: autoketing-product-reviews
+name: Autoketing Product Reviews
+categories: [shopify-apps, reviews]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: autoketingproduct_reivew
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/product-reviews-autoketing
+  pricing: [freemium, low, recurring]
+  description: Autoketing Product Reviews is an application that allows shop owners to manage the product review section on their website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

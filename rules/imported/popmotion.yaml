@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: popmotion
+name: Popmotion
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'popmotion\.global\.min\.js(?:\?ver=\d+\.\d+)?'
+    - id: js-0
+      in: js.global
+      path: popmotion
+      exists: true
+meta:
+  website: https://popmotion.io
+  oss: true
+  description: Popmotion is a collection of low-level JavaScript animation functions and utils for advanced animators.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

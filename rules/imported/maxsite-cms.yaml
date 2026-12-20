@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: maxsite-cms
+name: MaxSite CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'MaxSite CMS'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://max-3000.com
+  oss: true
+  description: MaxSite CMS is a PHP-based content management system from Ukraine.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: vondera
+name: Vondera
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: ecommerce
+      equals: 'Vondera'
+    - id: meta-1
+      in: html.meta
+      name: vondera-ecommerce
+      equals: 'Vondera'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'qaf.vondera.io'
+    - id: scripts-1
+      in: html.script.inline
+      contains: '.vondera.shop'
+meta:
+  website: https://www.vondera.app
+  saas: true
+  pricing: [low, recurring]
+  description: Vondera is an eCommerce platform in Egypt that enables online store management with local shipping, secure payments, and integration with social media platforms and marketplaces.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

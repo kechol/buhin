@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: salesmatch
+name: SalesMatch
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.salesmatch.ai/'
+    - id: js-0
+      in: js.global
+      path: salesmatchSettings
+      exists: true
+meta:
+  website: https://salesmatch.ai
+  saas: true
+  pricing: [low, recurring, poa]
+  description: SalesMatch is a business automation platform that streamlines operations through integrated applications, optimizing process management and growth.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

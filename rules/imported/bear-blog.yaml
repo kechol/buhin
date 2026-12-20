@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: bear-blog
+name: Bear Blog
+categories: [blogs]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.bearblog.dev'
+meta:
+  website: https://bearblog.dev
+  oss: true
+  description: BearBlog is a privacy-first blogging platform that uses no trackers, JavaScript, or stylesheets, delivering plain text publishing focused solely on content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: karoo-chat
+name: Karoo Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _kwp.host
+      contains: 'widget.karoo.com.br'
+meta:
+  website: https://karoo.com.br
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Karoo Chat is a platform that combines human and automated customer service, offering online live chat for customer support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

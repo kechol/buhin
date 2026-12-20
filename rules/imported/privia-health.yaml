@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: privia-health
+name: Privia Health
+categories: [cms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.myprivia.com'
+meta:
+  website: https://www.priviahealth.com
+  saas: true
+  description: Privia Health is a quality healthcare experience tool designed to enhance patient care and streamline healthcare operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: yonder
+name: Yonder
+categories: [live-chat, reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.yonderhq.com/'
+    - id: js-0
+      in: js.global
+      path: YONDER_APP_LOADED
+      exists: true
+    - id: js-1
+      in: js.global
+      path: toggleYonderChat
+      exists: true
+meta:
+  website: https://www.yonderhq.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Yonder is a booking automation solution that helps tourism businesses increase bookings, collect feedback, garner positive reviews, convert website visitors, automate FAQs with an AI chatbot, and communicate with customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

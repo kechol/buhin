@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: pagecloud
+name: Pagecloud
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app-assets.pagecloud.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'head[pagecloud-version]'
+      attr: pagecloud-version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://www.pagecloud.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Pagecloud is a drag-and-drop website builder that enables you to design and deploy websites without writing code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: seoant
+name: SEOAnt
+categories: [seo]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BlackUrlArray_SEOAnt
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SEOAnt_toConsumableArray
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.seoant.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: SEOAnt is a SEO customization service that provides professional improvement suggestions, aimed at enhancing Google rankings and increasing conversions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

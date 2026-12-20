@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: nodeping
+name: NodePing
+categories: [issue-trackers]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'footer#poweredbynodeping'
+      exists: true
+meta:
+  website: https://nodeping.com
+  oss: true
+  saas: true
+  pricing: [low, recurring]
+  description: NodePing is a tool in the Website Monitoring category of a tech stack. NodePing is an open source tool with GitHub stars and GitHub forks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

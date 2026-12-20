@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: tourcms
+name: TourCMS
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'mp.tourcms.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'mp.tourcms.com'
+meta:
+  website: https://www.tourcms.com
+  saas: true
+  pricing: [mid, recurring]
+  description: TourCMS is a platform designed for tour and activity operators, offering solutions for managing online and offline bookings and distribution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: image-placeholders
+name: Image Placeholders
+categories: [wordpress-plugins, performance]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^dominant-color-images ([\d.]+)?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/dominant-color-images/
+  description: Performance plugin from the WordPress Performance Team, which determines and stores the dominant color for newly uploaded images in the media library, then uses that as a placeholder background during front end image loads.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

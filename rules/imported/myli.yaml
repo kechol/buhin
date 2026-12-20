@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: myli
+name: Myli
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn-app.myli.io/'
+    - id: js-0
+      in: js.global
+      path: myli_push.geolocate
+      exists: true
+meta:
+  website: https://www.myli.io
+  saas: true
+  description: Myli is a platform enhancing customer experience, streamlining reputation management, and facilitating consumer acquisition.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

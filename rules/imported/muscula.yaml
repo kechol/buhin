@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: muscula
+name: Muscula
+categories: [issue-trackers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Muscula.settings
+      exists: true
+meta:
+  website: https://www.muscula.com/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Muscula is an error logging solution that collects and analyzes errors for websites or applications, providing actionable insights.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

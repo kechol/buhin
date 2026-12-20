@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: bold-bundles
+name: Bold Bundles
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'bundles.boldapps.net/'
+    - id: js-0
+      in: js.global
+      path: BOLD.bundles
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+    - {id: bold-commerce}
+meta:
+  website: https://boldcommerce.com/bundles
+  saas: true
+  pricing: [low, recurring]
+  description: Bold Bundles Shopify app is designed to present recommended product widgets to cross-sell your products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

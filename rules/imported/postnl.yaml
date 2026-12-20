@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: postnl
+name: PostNL
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: text-0
+      in: html.text
+      regex: '\bPostNL\b'
+    - id: dom-0
+      in: html.dom
+      select: 'img[alt*=''postnl'' i], img[src*=''postnl'' i]'
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://postnl.post
+  description: PostNL (formerly TNT) is a mail, parcel and ecommerce corporation with operations in the Netherlands, Germany, Italy, Belgium, and the United Kingdom.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

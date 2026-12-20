@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: next-js
+name: Next.js
+categories: [javascript-frameworks, web-frameworks, web-servers, static-site-generator]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '^Next\.js ?([0-9.]+)?'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: NEXT_LOCALE
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.next.react'
+    - id: js-0
+      in: js.global
+      path: __NEXT_DATA__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: next.version
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: react}
+    - {id: webpack}
+meta:
+  website: https://nextjs.org
+  cpe: 'cpe:2.3:a:vercel:next.js:*:*:*:*:*:*:*:*'
+  description: Next.js is a React framework for developing single page Javascript applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

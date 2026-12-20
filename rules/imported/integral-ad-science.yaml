@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: integral-ad-science
+name: Integral Ad Science
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.adsafeprotected.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.adsafeprotected.com'']'
+      exists: true
+meta:
+  website: https://integralads.com
+  saas: true
+  pricing: [poa]
+  description: Integral Ad Science is an American publicly owned technology company that analyses the value of digital advertising placements.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

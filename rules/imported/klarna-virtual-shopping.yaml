@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: klarna-virtual-shopping
+name: Klarna Virtual Shopping
+categories: [livestreaming]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.usehero.com'
+    - id: js-0
+      in: js.global
+      path: HeroWebPluginSettings
+      exists: true
+relations:
+  implies:
+    - {id: cart-functionality}
+meta:
+  website: https://www.klarna.com/us/business/marketing-solutions/
+  pricing: [poa]
+  description: Klarna Virtual Shopping is a service that allows online shoppers to interact with in-store retail experts via live chats and video calls, providing real-time advice and product demonstrations to enhance the online shopping experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: pci-proxy
+name: PCI Proxy
+categories: [payment-processors]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      regex: '\.datatrans\.(?:com|biz)'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.datatrans.com'
+meta:
+  website: https://www.pci-proxy.com
+  saas: true
+  pricing: [mid, recurring]
+  description: PCI Proxy is a tokenization platform that enables organisations worldwide to embrace a modern approach to payment flexibility and data security.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

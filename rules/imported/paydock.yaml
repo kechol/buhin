@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: paydock
+name: Paydock
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.paydock.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''app-sandbox.paydock.com'']'
+      exists: true
+meta:
+  website: https://paydock.com
+  saas: true
+  description: Paydock is a tool for managing payments and transactions across multiple platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

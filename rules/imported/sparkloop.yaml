@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: sparkloop
+name: SparkLoop
+categories: [referral-marketing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.sparkloop.app/'
+    - id: js-0
+      in: js.global
+      path: SLConfig.script_url
+      contains: '.sparkloop.app'
+meta:
+  website: https://sparkloop.app
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: SparkLoop is a newsletter growth platform that offers referral and partner tools to help newsletter operators expand their audience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

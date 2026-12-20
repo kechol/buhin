@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: monitus
+name: Monitus
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.monitus.net/'
+    - id: js-0
+      in: js.global
+      path: monitus
+      exists: true
+relations:
+  requires: [yahoo-ecommerce]
+meta:
+  website: https://www.monitus.net
+  saas: true
+  pricing: [mid, recurring]
+  description: Monitus is a provider of web analytics tools for online retailers, specialising in developing solutions for the Yahoo Stores platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

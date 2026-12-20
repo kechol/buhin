@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: funcaptcha
+name: FunCaptcha
+categories: [security]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: 'api.funcaptcha.com'
+meta:
+  website: https://www.arkoselabs.com/arkose-matchkey/
+  description: FunCaptcha is a type of CAPTCHA, which is a security measure used to protect websites and online services from spam, bots, and other forms of automated abuse.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

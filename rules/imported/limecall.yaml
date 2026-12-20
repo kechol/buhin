@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: limecall
+name: Limecall
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.limecall.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-api-url*=''app.limecall.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: limeCallClient
+      exists: true
+meta:
+  website: https://limecall.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Limecall is a software platform that facilitates instant callback requests and manages call scheduling to enhance customer engagement and lead generation processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

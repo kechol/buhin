@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: processwire
+name: ProcessWire
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'ProcessWire CMS'
+    - id: js-0
+      in: js.global
+      path: ProcessWire
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://processwire.com/
+  cpe: 'cpe:2.3:a:processwire:processwire:*:*:*:*:*:*:*:*'
+  oss: true
+  description: ProcessWire is an open source content management system (CMS) and framework (CMF).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

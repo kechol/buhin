@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: halo
+name: Halo
+categories: [cms, blogs]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Halo ([\d.]+)?'
+      version: '$1'
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://halo.run
+  oss: true
+  description: Halo is a powerful, user-friendly open-source website building tool that supports dynamic themes, real-time editing, and multilingual setups.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

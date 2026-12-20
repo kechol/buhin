@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: copilot-live
+name: Copilot.Live
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'script.copilot.live'
+meta:
+  website: https://www.copilot.live
+  saas: true
+  pricing: [onetime, freemium, low, recurring, poa]
+  description: Copilot.Live is an AI agent with human-level capabilities, enabling the creation of AI agents for customer support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

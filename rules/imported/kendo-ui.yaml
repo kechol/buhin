@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: kendo-ui
+name: Kendo UI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/kendo/.*-([\d]{4})%20([\d\.]{6})'
+      version: '$1.$2'
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]*\s+href=[^>]*styles/kendo\.common(?:\.min)?\.css[^>]*/>'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=kendo]'
+      attr: href
+      regex: '/([\d\.]+).*/kendo\.common\.min\.css'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: kendo
+      exists: true
+    - id: js-1
+      in: js.global
+      path: kendo.version
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://www.telerik.com/kendo-ui
+  oss: true
+  description: Kendo UI is a HTML5 user interface framework for building interactive and high-performance websites and applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

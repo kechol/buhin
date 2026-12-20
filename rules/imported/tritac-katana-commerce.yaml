@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: tritac-katana-commerce
+name: Tritac Katana Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: powered-by
+      regex: '^Katana\sCommerce$'
+meta:
+  website: https://www.tritac.com/nl/producten/katana-commerce/
+  saas: true
+  pricing: [mid, recurring]
+  description: Katana Commerce is Tritac's B2B and B2C ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: hubspot-chat
+name: HubSpot Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.usemessages.com'
+    - id: js-0
+      in: js.global
+      path: HubSpotConversations
+      exists: true
+meta:
+  website: https://www.hubspot.com/products/crm/live-chat
+  saas: true
+  pricing: [freemium]
+  description: HubSpot Chat is a tool where you can view, manage, and reply to incoming messages from multiple channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

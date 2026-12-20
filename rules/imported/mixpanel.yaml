@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: mixpanel
+name: Mixpanel
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.mxpnl\.com/libs/mixpanel\-([0-9.]+)\.min\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'api.mixpanel.com/track'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'VITE_MIXPANEL_KEY'
+    - id: dom-0
+      in: html.dom
+      select: 'meta[http-equiv=''Content-Security-Policy''][content*=''api.mixpanel.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: mixpanel
+      exists: true
+    - id: dns-0
+      in: dns.txt
+      contains: 'mixpanel-domain-verify'
+meta:
+  website: https://mixpanel.com
+  description: Mixpanel provides a business analytics service. It tracks user interactions with web and mobile applications and provides tools for targeted communication with them. Its toolset contains in-app A/B tests and user survey forms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

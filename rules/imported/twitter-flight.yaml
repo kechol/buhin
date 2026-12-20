@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: twitter-flight
+name: Twitter Flight
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: flight
+      exists: true
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://flightjs.github.io/
+  oss: true
+  description: Twitter Flight is a lightweight, component-based JavaScript framework for building web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

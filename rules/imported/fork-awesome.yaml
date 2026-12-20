@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: fork-awesome
+name: Fork Awesome
+categories: [font-scripts]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''fork-awesome.min.css'']'
+      attr: href
+      regex: '.+fork-awesome\.min\.css(?:\?ver=([\d.]+))?'
+      version: '$1'
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''npm/fork-awesome'']'
+      attr: href
+      regex: '/npm/fork-awesome@([\d.]+)/css/fork-awesome\.min\.css'
+      version: '$1'
+meta:
+  website: https://forkaweso.me
+  oss: true
+  description: Fork Awesome is now a community effort based on Font Awesome by Dave Gandy.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

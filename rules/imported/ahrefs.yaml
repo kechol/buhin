@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: ahrefs
+name: Ahrefs
+categories: [seo, analytics]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: ahrefs-site-verification
+      exists: true
+meta:
+  website: https://ahrefs.com
+  pricing: [low, mid]
+  description: Ahrefs is an online toolset utilised for search engine optimisation (SEO) and competitor analysis, which permits users to analyse their website's performance, track keyword rankings, identify backlink opportunities, and research competitors' websites, among other features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

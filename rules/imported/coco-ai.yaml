@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: coco-ai
+name: CoCo AI
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'dashboard.my-coco.ai/'
+meta:
+  website: https://my-coco.ai
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: CoCo AI is a WhatsApp marketing assistant that uses artificial intelligence to automate campaigns, manage customer interactions, and improve engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

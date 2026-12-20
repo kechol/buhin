@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: hypernode
+name: Hypernode
+categories: [hosting]
+detect:
+  any:
+    - id: dns-0
+      in: dns.cname
+      contains: '.hypernode.io'
+    - id: dns-1
+      in: dns.ns
+      contains: '.hypernode.com'
+meta:
+  website: https://www.hypernode.com
+  description: Hypernode is a managed ecommerce hosting platform by Byte (Netherlands); hosted domains use ns*.hypernode.com nameservers or point at *.hypernode.io via CNAME.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

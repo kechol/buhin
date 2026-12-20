@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: phabricator
+name: Phabricator
+categories: [issue-trackers, development]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: phsid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/phabricator/[a-f0-9]{8}/rsrc/js/phui/[a-z-]+\.js$'
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]+(?:class|id)="phabricator-'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://phacility.com
+  description: Phabricator is a suite of web-based software development collaboration tools, including the Differential code review tool, the Diffusion repository browser, the Herald change monitoring tool, the Maniphest bug tracker and the Phriction wiki. Phabricator integrates with Git, Mercurial, and Subversion.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: ezcater
+name: eZCater
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.ezcater.com'
+meta:
+  website: https://www.ezcater.com
+  saas: true
+  description: ezCater is a platform that enables businesses to order and manage office catering services from local and national restaurants.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

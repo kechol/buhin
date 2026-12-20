@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: sitepoint
+name: SitePoint
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/sitepoint-base/js/vendors(?:\.min)?\.js\?ver=([\d.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'script#sitepoint-base-vendors-js'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.sitepoint.com/wordpress
+  saas: true
+  pricing: [low, recurring]
+  description: Sitepoint is a platform for creating beautiful and responsive custom WordPress themes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

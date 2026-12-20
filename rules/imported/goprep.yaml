@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: goprep
+name: GoPrep
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: goprep_session
+      exists: true
+meta:
+  website: https://goprep.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: GoPrep is a meal prep software tailored for the Meal Preparation & Delivery industry.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

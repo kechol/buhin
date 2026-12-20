@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: virtusize
+name: Virtusize
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.virtusize.jp/'
+meta:
+  website: https://www.virtusize.com
+  saas: true
+  pricing: [recurring]
+  description: Virtusize is a personalisation service that provides size and product recommendations specific to a user's size and trend preferences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

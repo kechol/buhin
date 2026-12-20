@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: citrix
+name: Citrix
+categories: [remote-access]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/ctxs.core.min.js'
+    - id: js-0
+      in: js.global
+      path: AddHeaderAndBarForCitrix
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CTXS.AccessGateway
+      exists: true
+    - id: js-2
+      in: js.global
+      path: CTXS.WebApiClient
+      exists: true
+meta:
+  website: https://www.citrix.com
+  saas: true
+  pricing: [poa]
+  description: Citrix is a people-centric solutions provider offering software that enables employees to work and collaborate remotely, irrespective of their device or network.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

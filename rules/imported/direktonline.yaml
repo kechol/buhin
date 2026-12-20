@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: direktonline
+name: Direktonline
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'DirektOnline Bliss Webbstudio'
+meta:
+  website: https://direktonline.se
+  saas: true
+  description: Direktonline is a Swedish enterprise ecommerce designer specializing in creating scalable digital storefronts and tailored online shopping solutions for large businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

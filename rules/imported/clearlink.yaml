@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: clearlink
+name: Clearlink
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'mapi.clearlink.com'
+    - id: js-0
+      in: js.global
+      path: mapiBaseUrl
+      contains: 'mapi.clearlink.com'
+    - id: js-1
+      in: js.global
+      path: mapiLeadEndpoint
+      contains: 'mapi.clearlink.com'
+meta:
+  website: https://www.clearlink.com
+  saas: true
+  description: Clearlink connects brands with customers who are likely to convert and provides information on partnerships and career opportunities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

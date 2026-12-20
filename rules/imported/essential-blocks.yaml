@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: essential-blocks
+name: Essential Blocks
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<div[^>]+class=["'']wp-block-essential-blocks-*'
+    - id: dom-0
+      in: html.dom
+      select: 'link#essential-blocks-frontend-style-css'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''/wp-content/uploads/eb-style/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://essential-blocks.com
+  description: Essential Blocks is a Gutenberg Blocks page builder plugin that adds extra functionality to the WordPress Block Editor.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

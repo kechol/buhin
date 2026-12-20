@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: dexter
+name: Dexter
+categories: [a-b-testing]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: dexterLiquidVariables
+      exists: true
+    - id: js-1
+      in: js.global
+      path: dexterProduct
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.thedexterapp.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: Dexter is a tool that analyzes product pricing through A/B testing to identify potential revenue opportunities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

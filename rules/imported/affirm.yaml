@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: affirm
+name: Affirm
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.affirm\.com/js/v([\d\.]+)/affirm\.js'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.affirm.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _affirm_config
+      exists: true
+    - id: js-1
+      in: js.global
+      path: affirm.Rollbar
+      exists: true
+meta:
+  website: https://www.affirm.com
+  saas: true
+  description: Affirm is a loan company that allows users to buy goods or services offered by online merchants and pay off those purchases in fixed monthly payments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

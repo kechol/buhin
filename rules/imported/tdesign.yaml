@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: tdesign
+name: TDesign
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'tdesign.gtimg.com/'
+    - id: dom-0
+      in: html.dom
+      select: '.t-button__text, .t-layout'
+      exists: true
+meta:
+  website: https://tdesign.tencent.com
+  description: TDesign launched by Tencent contains rich and reusable design component resources, such as color system, text system, motion design, etc.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

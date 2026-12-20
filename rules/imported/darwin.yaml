@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: darwin
+name: Darwin
+categories: [operating-systems]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'Darwin'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      contains: 'Darwin'
+meta:
+  website: https://opensource.apple.com
+  description: Darwin is the open-source operating system from Apple that forms the basis for macOS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

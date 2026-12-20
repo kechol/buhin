@@ -1,0 +1,77 @@
+schema: buhin.rule/v1
+id: cart-functionality
+name: Cart Functionality
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'googlecommerce.com/trustedstores/api/js'
+    - id: url-0
+      in: page.url
+      regex: '/(?:cart|order|basket|trolley|bag|shoppingbag|checkout)'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''/cart'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'a[href*=''/order'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'a[href*=''/basket'']'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'a[href*=''/trolley'']'
+      exists: true
+    - id: dom-4
+      in: html.dom
+      select: 'a[href*=''/bag/'']'
+      exists: true
+    - id: dom-5
+      in: html.dom
+      select: 'a[href*=''/shoppingbag'']'
+      exists: true
+    - id: dom-6
+      in: html.dom
+      select: 'a[href*=''/checkout'']'
+      exists: true
+    - id: dom-7
+      in: html.dom
+      select: 'a[href*=''/winkelwagen'']'
+      exists: true
+    - id: dom-8
+      in: html.dom
+      select: '[aria-controls=''cart'']'
+      exists: true
+    - id: dom-9
+      in: html.dom
+      select: '[class*=''shopping-bag'']'
+      exists: true
+    - id: dom-10
+      in: html.dom
+      select: '[class*=''shopping-cart'']'
+      exists: true
+    - id: dom-11
+      in: html.dom
+      select: '[class*=''checkout'']'
+      exists: true
+    - id: dom-12
+      in: html.dom
+      select: '[class*=''winkelwagen'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: google_tag_params.ecomm_pagetype
+      exists: true
+meta:
+  website: https://en.wikipedia.org/wiki/Shopping_cart_software
+  description: Websites that have a shopping cart or checkout page, either using a known ecommerce platform or a custom solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

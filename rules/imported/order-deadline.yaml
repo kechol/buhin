@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: order-deadline
+name: Order Deadline
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: orderDeadlineAppByEESL
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/order-deadline
+  saas: true
+  pricing: [low, recurring]
+  description: Order Deadline is an estimated delivery, countdown timer, shipping date Shopify app.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

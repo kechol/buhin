@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: naive-ui
+name: Naive UI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'style[cssr-id^=''n-'']'
+      attr: cssr-id
+      regex: '^n-[a-z-]+$'
+      weight: 0.99
+relations:
+  implies:
+    - {id: vue-js}
+meta:
+  website: https://www.naiveui.com
+  oss: true
+  description: Naive UI is a Vue.js UI library written in TypeScript, offering more than 80 treeshakable components.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

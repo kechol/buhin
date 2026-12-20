@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: xverify
+name: Xverify
+categories: [email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.xverify.com'
+    - id: js-0
+      in: js.global
+      path: user_xverify_my_domain
+      exists: true
+meta:
+  website: https://www.xverify.com
+  saas: true
+  pricing: [payg]
+  description: Xverify is an intelligent email verification system that helps marketers eliminate hard bounces, reduce spam complaints, and minimize fraud to improve inbox deliverability.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

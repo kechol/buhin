@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: koobi
+name: Koobi
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Koobi'
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^K>-]+Koobi ([a-z\d.]+)'
+      version: '$1'
+meta:
+  website: https://dream4.de/cms
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

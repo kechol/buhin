@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: wiz
+name: Wiz
+categories: [security]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'wiz-domain-verification='
+meta:
+  website: https://www.wiz.io
+  saas: true
+  description: Wiz is a cloud-native application protection platform (CNAPP).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: kulea-marketing
+name: Kulea Marketing
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.prod.kulea.marketing/'
+meta:
+  website: https://kulea.ma
+  saas: true
+  description: Kulea Marketing is a provider of inbound marketing and marketing automation software designed to streamline campaign management and customer engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

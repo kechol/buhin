@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: exponea
+name: Exponea
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:\.exponea\.com)?/js/exponea\.min\.js'
+    - id: js-0
+      in: js.global
+      path: exponea.version
+      regex: '^v([\d.]+)$'
+      version: '$1'
+meta:
+  website: https://go.exponea.com
+  saas: true
+  pricing: [poa]
+  description: Exponea is a cloud-based marketing analysis platform suitable for large and midsize organisations in a variety of industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

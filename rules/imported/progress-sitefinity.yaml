@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: progress-sitefinity
+name: Progress Sitefinity
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Sitefinity\s([\S]{3,9})'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: sfDataIntell
+      exists: true
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://www.sitefinity.com
+  cpe: 'cpe:2.3:a:progress:sitefinity:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [poa]
+  description: Progress Sitefinity is a content management system (CMS) that you use to create, store, manage, and present content on your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: unbox
+name: Unbox
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[imagesrcset*=''unbox-customer-images-production''], img[srcset*=''unbox-customer-images-production'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __NEXT_DATA__.props.pageProps.shop.storeTemplateUrl
+      contains: 'unbox-store-production'
+relations:
+  requires: [next-js]
+meta:
+  website: https://unbox.com.br
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: Unbox is an ecommerce platform for D2C brands.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

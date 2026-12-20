@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: hostinger-ai-builder
+name: Hostinger AI Builder
+categories: [page-builders]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '^(?:Hostinger AI Builder|Hostinger Horizons|HostingerWebsiteBuilder)$'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Hostinger (?:AI Builder|Horizons|Website Builder)$'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'userapp.zyrosite.com/'
+meta:
+  website: https://www.hostinger.com/ai-builder
+  saas: true
+  pricing: [low, recurring]
+  description: Hostinger AI Builder (formerly Hostinger Website Builder and Hostinger Horizons) is a website and web app builder with a drag-and-drop editor and an AI agent mode that generates sites from text prompts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

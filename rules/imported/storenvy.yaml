@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: storenvy
+name: Storenvy
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Storenvy'
+    - id: js-0
+      in: js.global
+      path: Storenvy
+      exists: true
+    - id: js-1
+      in: js.global
+      path: StorenvyCartComm.addToCart
+      exists: true
+meta:
+  website: https://www.storenvy.com
+  saas: true
+  description: Storenvy is a social commerce platform that hosts independent sellers and enables the listing, discovery, and purchase of small-brand products within a community-driven marketplace.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

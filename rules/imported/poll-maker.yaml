@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: poll-maker
+name: Poll Maker
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'scripts.poll-maker.com/'
+meta:
+  website: https://www.poll-maker.com
+  saas: true
+  description: Poll Maker is a system designed to create and manage online polls, allowing users to gather opinions, feedback, or votes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

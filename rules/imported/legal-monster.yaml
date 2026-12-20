@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: legal-monster
+name: Legal Monster
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.legalmonster.com/'
+    - id: js-0
+      in: js.global
+      path: legal.__VERSION__
+      regex: '([\d.]+)'
+      version: '$1'
+meta:
+  website: https://www.legalmonster.com
+  saas: true
+  pricing: [low, recurring]
+  description: Legal Monster is a consent and privacy management solution, which helps businesses maintain compliance with ePrivacy, marketing requirements and General Data Protection Regulation (GDPR).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

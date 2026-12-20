@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: flutter
+name: Flutter
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: id
+      equals: 'flutterweb-theme'
+    - id: js-0
+      in: js.global
+      path: _flutter.loader
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _flutter_web_set_location_strategy
+      exists: true
+    - id: js-2
+      in: js.global
+      path: flutterCanvasKit
+      exists: true
+relations:
+  implies:
+    - {id: dart}
+meta:
+  website: https://flutter.dev
+  cpe: 'cpe:2.3:a:flutter:flutter:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Flutter is an open source framework by Google for building beautiful, natively compiled, multi-platform applications from a single codebase.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

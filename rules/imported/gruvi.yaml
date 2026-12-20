@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: gruvi
+name: Gruvi
+categories: [marketing-automation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.gruvi.tv/movies/'']'
+      exists: true
+meta:
+  website: https://www.gruvi.tv
+  saas: true
+  pricing: [poa]
+  description: Gruvi is a movie marketing network that provides promotional tools and services to the film industry, facilitating audience engagement and increasing visibility for films through targeted campaigns and digital strategies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

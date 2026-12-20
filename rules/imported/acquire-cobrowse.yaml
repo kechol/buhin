@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: acquire-cobrowse
+name: Acquire Cobrowse
+categories: [miscellaneous, livestreaming]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.acquire.io/cobrowse/'
+    - id: js-0
+      in: js.global
+      path: acquireCobrowseRTC
+      exists: true
+    - id: js-1
+      in: js.global
+      path: acquireCobrowseSettings
+      exists: true
+    - id: js-2
+      in: js.global
+      path: acquireConfigNodeServer
+      exists: true
+meta:
+  website: https://acquire.io/co-browsing
+  saas: true
+  pricing: [poa]
+  description: Acquire Cobrowse is a safe and secure method of interacting with a customer's browser without downloading any additional software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

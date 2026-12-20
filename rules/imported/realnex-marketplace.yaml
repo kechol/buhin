@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: realnex-marketplace
+name: RealNex MarketPlace
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: NEX_MAP_ID
+      exists: true
+meta:
+  website: https://realnex.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: RealNex Marketplace is a platform for buying, selling, leasing, and transacting in commercial real estate, offering advanced search tools, alerts for new listings, and automated matching based on user-defined criteria.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: sitecore-engagement-cloud
+name: Sitecore Engagement Cloud
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/sitecore-engage-v\.([\d\.]+)\.min\.js'
+      version: '$1'
+relations:
+  implies:
+    - {id: sitecore}
+meta:
+  website: https://www.sitecore.com/products/engagement-cloud
+  saas: true
+  pricing: [poa, recurring, high]
+  description: Sitecore Engagement Cloud is a cloud-based customer experience management platform offering content management, personalisation, marketing automation, analytics, and omni-channel delivery for enhancing digital marketing efforts and improving customer experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

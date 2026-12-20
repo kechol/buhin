@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: botble-cms
+name: Botble CMS
+categories: [cms, ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: cms-version
+      regex: '^(.+)$'
+      weight: 0
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: botble_session
+      exists: true
+relations:
+  implies:
+    - {id: laravel}
+meta:
+  website: https://botble.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

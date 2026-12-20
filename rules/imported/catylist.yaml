@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: catylist
+name: Catylist
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.catylist.com/'
+meta:
+  website: https://cre.moodysanalytics.com/products/catylist
+  saas: true
+  description: Catylist is an all-in-one platform for commercial real estate brokers, offering CRE data, reporting and marketing tools, and property listings.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

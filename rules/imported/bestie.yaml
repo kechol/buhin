@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: bestie
+name: Bestie
+categories: [surveys]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.bestie.ai'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.bestie.ai
+  saas: true
+  pricing: [low, recurring]
+  description: Bestie is a platform that provides AI-powered post-purchase surveys for Shopify brands, automating the survey creation process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

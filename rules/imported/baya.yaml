@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: baya
+name: Baya
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.baya.co/'
+meta:
+  website: https://baya.co
+  saas: true
+  description: Baya is a platform that enables the creation of professional websites for small businesses, offering tools to design, build, and manage an online presence.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

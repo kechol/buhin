@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: google-hosted-libraries
+name: Google Hosted Libraries
+categories: [cdn]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ajax.googleapis.com/ajax/libs/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''ajax.googleapis.com/ajax/libs'']'
+      exists: true
+meta:
+  website: https://developers.google.com/speed/libraries
+  description: Google Hosted Libraries is a stable, reliable, high-speed, globally available content distribution network for the most popular, open-source JavaScript libraries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

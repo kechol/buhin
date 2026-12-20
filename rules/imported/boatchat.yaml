@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: boatchat
+name: BoatChat
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.boatchat.com'
+meta:
+  website: https://www.boatchat.com
+  saas: true
+  pricing: [poa]
+  description: BoatChat is a customer service tool that provides live chat support for inquiries and assistance related to boat dealerships.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

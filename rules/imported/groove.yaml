@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: groove
+name: Groove
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.groovehq.com/'
+    - id: js-0
+      in: js.global
+      path: Groove
+      exists: true
+    - id: js-1
+      in: js.global
+      path: GrooveWidget
+      exists: true
+meta:
+  website: https://www.groovehq.com
+  saas: true
+  pricing: [low, recurring]
+  description: Groove is a help desk software offering a shared inbox, knowledge base, and chat features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

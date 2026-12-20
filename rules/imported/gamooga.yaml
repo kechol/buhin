@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: gamooga
+name: Gamooga
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: triggerGamoogaInFooter
+      exists: true
+    - id: js-1
+      in: js.global
+      path: triggerGamoogaInFooterChat
+      exists: true
+meta:
+  website: https://www.gsecondscreen.com
+  saas: true
+  description: Gamooga is a marketing automation solution which helps businesses deliver personalized actions at their customers through various channels such as email, web, mobile, social and display.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

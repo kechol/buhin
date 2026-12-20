@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: liveedit
+name: LiveEdit
+categories: [page-builders, content-curation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'www.getLiveEdit.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/js/([\d\.]+)/liveedit\.base\.min\.js'
+      version: '$1'
+meta:
+  website: https://liveeditplatform.com
+  description: LiveEdit is a platform that provides web design, copywriting, and other features for businesses in the health, fitness, wellness, and beauty sectors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

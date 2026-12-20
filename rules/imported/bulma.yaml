@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: bulma
+name: Bulma
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''bulma'']'
+      attr: href
+      regex: '(?:([\d\.]+)/css/)?bulma(?:-docs)?\.min\.css'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Bulma.VERSION
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://bulma.io
+  oss: true
+  description: Bulma is a free class-based framework for CSS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

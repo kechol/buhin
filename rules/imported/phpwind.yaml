@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: phpwind
+name: phpwind
+categories: [cms, message-boards]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^phpwind(?: v([0-9-]+))?'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '(?:Powered|Code) by <a href="[^"]+phpwind\.net'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.phpwind.net
+  cpe: 'cpe:2.3:a:phpwind:phpwind:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

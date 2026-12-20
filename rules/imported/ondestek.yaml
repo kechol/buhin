@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ondestek
+name: Ondestek
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'panel.ondestek.com/'
+    - id: js-0
+      in: js.global
+      path: $ondestek
+      exists: true
+meta:
+  website: https://ondestek.com
+  saas: true
+  pricing: [low, recurring]
+  description: Ondestek is a live chat software that enables real-time customer communication through websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

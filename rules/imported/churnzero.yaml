@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: churnzero
+name: ChurnZero
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ChurnZero
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ChurnZero.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://churnzero.net
+  saas: true
+  pricing: [poa]
+  description: ChurnZero is a real-time customer success platform that helps subscription businesses fight customer churn.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: prooven
+name: Prooven
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.prooven.io'
+meta:
+  website: https://prooven.io
+  saas: true
+  pricing: [freemium, low, recurring, onetime]
+  description: Prooven is a platform designed to build credibility and increase conversion through trust-driven solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

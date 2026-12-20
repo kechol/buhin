@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: turbopack
+name: Turbopack
+categories: [development]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: TURBOPACK.push
+      exists: true
+relations:
+  requires: [next-js]
+meta:
+  website: https://nextjs.org/docs/app/api-reference/turbopack
+  oss: true
+  description: Turbopack is an incremental bundler for JavaScript and TypeScript, written in Rust and integrated into the Next.js framework for optimized build performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

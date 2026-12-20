@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: gambio
+name: Gambio
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'gm_javascript.js.php'
+    - id: html-0
+      in: html.raw
+      regex: '(?:<link[^>]* href="templates/gambio/|<a[^>]content\.php\?coID=\d|<!-- gambio eof -->|<!--[\s=]+Shopsoftware by Gambio GmbH \(c\))'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''templates/gambio/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: gambio
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://gambio.de
+  description: Gambio is an all-in-one shopping cart solution for small to medium sized businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

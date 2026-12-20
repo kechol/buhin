@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: babel
+name: Babel
+categories: [miscellaneous]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _babelPolyfill
+      exists: true
+meta:
+  website: https://babeljs.io
+  description: Babel is a free and open-source transcompiler for writing next generation JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

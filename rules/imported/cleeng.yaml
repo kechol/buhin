@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: cleeng
+name: Cleeng
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.cleeng.com'
+    - id: js-0
+      in: js.global
+      path: CleengApi
+      exists: true
+    - id: js-1
+      in: js.global
+      path: cleengStatus
+      exists: true
+meta:
+  website: https://cleeng.com
+  saas: true
+  pricing: [poa]
+  description: Cleeng is a platform that enables the sale and protection of premium video content through access control and secure streaming features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

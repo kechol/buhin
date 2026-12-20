@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: pagseguro
+name: PagSeguro
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.pagseguro.uol.com.br/'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''pagseguro.uol.com.br''][target=''pagseguro'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: PagSeguroDirectPayment
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _PagSeguroDirectPayment
+      exists: true
+meta:
+  website: https://pagseguro.uol.com.br
+  saas: true
+  pricing: [payg]
+  description: PagSeguro is an online or mobile payment-based ecommerce service for commercial operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: adobe-client-data-layer
+name: Adobe Client Data Layer
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: adobeDataLayer.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://github.com/adobe/adobe-client-data-layer
+  description: Adobe Client Data Layer is a framework of JavaScript objects on your site that contains all variable values used in your implementation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

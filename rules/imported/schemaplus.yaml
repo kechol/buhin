@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: schemaplus
+name: SchemaPlus
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//schemaplusfiles.s3.amazonaws.com/'
+    - id: js-0
+      in: js.global
+      path: SchemaPlus_Reviews
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SchemaPlus_handleCallback
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://schemaplus.io
+  saas: true
+  pricing: [low, recurring]
+  description: SchemaPlus is a Shopify app for Shopify ecommerce shops to add schema to them and thereby make them easier to find for search engines.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

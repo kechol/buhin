@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: uhchat
+name: uhChat
+categories: [live-chat]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: uhchatrelock
+      exists: true
+    - id: js-0
+      in: js.global
+      path: getuhchatCookie
+      exists: true
+    - id: js-1
+      in: js.global
+      path: uhchatClick
+      exists: true
+meta:
+  website: https://uhchat.net
+  saas: true
+  pricing: [poa]
+  description: uhChat is a tool that enables the creation of an embedded chat box on websites for real-time communication.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

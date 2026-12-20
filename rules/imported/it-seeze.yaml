@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: it-seeze
+name: It'seeze
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'footer > div[id*=''itseezeFooter'']'
+      exists: true
+meta:
+  website: https://itseeze.com/
+  saas: true
+  pricing: [low, recurring]
+  description: It’seeze is a website design platform with a custom CMS for seamless site updates and management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

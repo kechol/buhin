@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: kvcore
+name: KVCore
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'sociallogin.kvcore.com'
+meta:
+  website: https://kvcore.com
+  saas: true
+  description: KVCore is an all-in-one real estate technology platform for agents, teams, and brokers, offering CRM, lead generation, marketing automation, and transaction tools in a single system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

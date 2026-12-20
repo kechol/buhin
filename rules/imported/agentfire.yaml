@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: agentfire
+name: AgentFire
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: AgentFire.Api
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AgentFire_Oauth2
+      exists: true
+    - id: js-2
+      in: js.global
+      path: AgentFire_Settings
+      exists: true
+meta:
+  website: https://agentfire.com
+  saas: true
+  pricing: [poa]
+  description: AgentFire is a platform designed for the real estate industry, offering tools and features that help agents capitalize on digital opportunities for marketing, lead generation, and client engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: levar
+name: Levar
+categories: [augmented-reality]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: levARActivationHelper
+      exists: true
+    - id: js-1
+      in: js.global
+      path: levar.session_info
+      exists: true
+    - id: js-2
+      in: js.global
+      path: levar_onload_variant_id
+      exists: true
+meta:
+  website: https://levar.io
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Levar specialises in 3D visualisation technology for ecommerce stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

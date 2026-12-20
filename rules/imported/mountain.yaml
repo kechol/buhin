@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: mountain
+name: Mountain
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'dx.mountain.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'px.mountain.com'
+meta:
+  website: https://mountain.com/
+  description: MNTN Performance TV is a CTV advertising platform with targeting, measurement, and optimization for amplifying marketers' performance goals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

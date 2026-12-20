@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: uploadcare
+name: Uploadcare
+categories: [cdn]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.ucarecdn.com/''], link[href*=''ucarecdn.com''], img[data-src*=''.ucarecdn.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: uploadcare.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://uploadcare.com
+  pricing: [freemium, payg]
+  description: Uploadcare is a complete file handling platform for online business. Receive files from you users via File Uploader or File Upload API, implement image optimization and transformations with Image CDN API, and get HIPAA-compliant storage.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

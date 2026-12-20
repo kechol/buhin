@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: calendarwiz
+name: CalendarWiz
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.calendarwiz.com/'
+meta:
+  website: https://www.calendarwiz.com/
+  saas: true
+  pricing: [low, recurring]
+  description: CalendarWiz is an online scheduling calendar.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

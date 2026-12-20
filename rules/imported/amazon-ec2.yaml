@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: amazon-ec2
+name: Amazon EC2
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: '(Amazon)'
+relations:
+  implies:
+    - {id: amazon-web-services}
+meta:
+  website: https://aws.amazon.com/ec2/
+  saas: true
+  description: Amazon Elastic Compute Cloud is a part of Amazon.com's cloud-computing platform, Amazon Web Services, that allows users to rent virtual computers on which to run their own computer applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

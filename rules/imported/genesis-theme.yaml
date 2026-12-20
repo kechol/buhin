@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: genesis-theme
+name: Genesis theme
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/themes/genesis/lib/js/'
+    - id: js-0
+      in: js.global
+      path: genesisBlocksShare
+      exists: true
+    - id: js-1
+      in: js.global
+      path: genesis_responsive_menu
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.studiopress.com/themes/genesis
+  description: Genesis theme is a WordPress theme that has been developed using the Genesis Framework from Studiopress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

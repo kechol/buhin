@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: usersnap
+name: Usersnap
+categories: [issue-trackers, feature-management]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.usersnap.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.usersnap.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: onUsersnapCXLoad
+      exists: true
+meta:
+  website: https://usersnap.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Usersnap is a user feedback platform for product teams to collect issues, ideas, and surveys, aiding in user testing and product decisions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

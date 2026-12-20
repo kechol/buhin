@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: accessally
+name: AccessAlly
+categories: [lms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: accessally_order_form_data_is_during_restore
+      exists: true
+    - id: js-1
+      in: js.global
+      path: accessally_script_object
+      exists: true
+meta:
+  website: https://accessally.com
+  saas: true
+  pricing: [mid, recurring]
+  description: AccessAlly is a customizable platform designed for scalable growth, offering tools for membership management, online courses, and automation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: starboard-suite
+name: Starboard Suite
+categories: [ticket-booking]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''www.starboardsuite.com''] > div#poweredby, form[action*=''.starboardsuite.com'']'
+      exists: true
+meta:
+  website: https://www.starboardsuite.com
+  saas: true
+  pricing: [mid, poa, payg]
+  description: Starboard Suite is a boat-based booking system that facilitates reservations, scheduling, and customer management for maritime services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

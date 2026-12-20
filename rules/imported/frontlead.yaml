@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: frontlead
+name: Frontlead
+categories: [form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.frontlead.io'
+meta:
+  website: https://frontlead.io
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Frontlead is a platform that enables the creation of forms, funnels, and surveys to streamline workflows and collect actionable insights.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

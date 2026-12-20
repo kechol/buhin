@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: innervate
+name: Innervate
+categories: [advertising]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.revjet.com'']'
+      exists: true
+meta:
+  website: https://www.innervate.com
+  saas: true
+  pricing: [poa]
+  description: Innervate is a company that provides a plug-and-play solution for dynamic customer experience orchestration across various formats and channels, leveraging existing systems, data, and teams to enhance and streamline customer interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

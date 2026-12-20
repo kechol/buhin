@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: boats-group
+name: Boats Group
+categories: [page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.boatsgroup.com/''][target=''_blank'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.boatsgroup.com/websites
+  saas: true
+  pricing: [poa]
+  description: Boats Group is a website platform for boat dealers and brokers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

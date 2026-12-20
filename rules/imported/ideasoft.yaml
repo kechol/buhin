@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ideasoft
+name: Ideasoft
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.myideasoft\.com/([\d.]+)'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.ideasoft.dev/'
+meta:
+  website: https://www.ideasoft.com.tr
+  saas: true
+  pricing: [mid, recurring]
+  description: Ideasoft is a Turkish software company providing web-based software solutions, software design, ecommerce solutions, and other services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

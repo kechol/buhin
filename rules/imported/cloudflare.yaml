@@ -1,0 +1,50 @@
+schema: buhin.rule/v1
+id: cloudflare
+name: Cloudflare
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'cloudflare'
+    - id: headers-1
+      in: http.header
+      name: cf-cache-status
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: cf-ray
+      exists: true
+    - id: cookies-0
+      in: http.cookie
+      name: __cfduid
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: image
+      contains: '//cdn.cloudflare'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''//cdn.cloudflare'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: CloudFlare
+      exists: true
+    - id: dns-0
+      in: dns.ns
+      contains: '.cloudflare.com'
+    - id: dns-2
+      in: dns.txt
+      contains: 'cloudflare_dashboard_sso='
+meta:
+  website: https://www.cloudflare.com
+  cpe: 'cpe:2.3:a:cloudflare:cloudflare:*:*:*:*:*:*:*:*'
+  description: Cloudflare is a web-infrastructure and website-security company, providing content-delivery-network services, DDoS mitigation, Internet security, and distributed domain-name-server services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

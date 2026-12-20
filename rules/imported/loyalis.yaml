@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: loyalis
+name: Loyalis
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: loyalisOptions.key
+      exists: true
+meta:
+  website: https://www.loyalis.nl
+  saas: true
+  description: Loyalis is a loyalty program for ecommerce that enables businesses to reward customers based on purchases and engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

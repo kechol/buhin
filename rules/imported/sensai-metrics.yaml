@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: sensai-metrics
+name: Sensai Metrics
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.sensaimetrics.io/'
+    - id: js-0
+      in: js.global
+      path: sensai.extensions
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sensaiTracker.extensions
+      exists: true
+meta:
+  website: https://sensaimetrics.io
+  saas: true
+  pricing: [low, recurring]
+  description: Sensai Metrics is a SAAS platform that analyzes ecommerce stores using various data science models to provide customers with actionable insights, predictions, and recommendations aimed at scaling their revenue.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

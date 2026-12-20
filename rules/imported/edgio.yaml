@@ -1,0 +1,49 @@
+schema: buhin.rule/v1
+id: edgio
+name: Edgio
+categories: [cdn, paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-0-status
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-0-t
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-0-version
+      regex: '^\d+ ([\d.]+) '
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: layer0_bucket
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: layer0_destination
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: layer0_eid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/__layer0__/cache-manifest.js'
+    - id: js-0
+      in: js.global
+      path: Layer0.Metrics
+      exists: true
+meta:
+  website: https://www.akamai.com/solutions/content-delivery-network
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Edgio was a developer-focused edge platform offering delivery and compute features via Layer0, now discontinued and partially absorbed by Akamai.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: sare
+name: Sare
+categories: [marketing-automation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'input[id*=''SAREforms_email'']'
+      exists: true
+meta:
+  website: https://sare.pl
+  saas: true
+  pricing: [mid, recurring, payg]
+  description: Sare is a marketing automation platform that uses targeted email campaigns to strengthen customer relationships and enhance brand loyalty.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

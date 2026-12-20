@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: orbit-slider
+name: Orbit Slider
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'orbit(?:\.min)?([\d.]{2,}[\d])?\.js'
+      version: '$1'
+meta:
+  website: https://zurb.com/playground/orbit-jquery-image-slider
+  oss: true
+  description: Orbit is a jQuery slider.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

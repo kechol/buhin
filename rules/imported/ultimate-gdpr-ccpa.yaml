@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: ultimate-gdpr-ccpa
+name: Ultimate GDPR & CCPA
+categories: [cookie-compliance, wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ct_ultimate_gdpr_cookie
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.createit.com/gdpr
+  pricing: [low]
+  description: Ultimate GDPR & CCPA is a compliance toolkit for WordPress by createIT
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

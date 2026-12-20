@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: h2o
+name: H2O
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^h2o(?:/)?([\d\.]+)?'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: h2o_casper
+      exists: true
+relations:
+  implies:
+    - {id: c}
+    - {id: http-2}
+meta:
+  website: https://github.com/h2o/h2o
+  oss: true
+  description: H2O is a fast and secure HTTP/2 server written in C by Kazuho Oku.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

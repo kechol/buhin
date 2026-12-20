@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: carro
+name: Carro
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getcarro.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/carro\.min\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://getcarro.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Carro connects participating Shopify stores together to enable cross-store selling or the ability for like-minded partners to directly sell each other products without the need for inventory, managing returns, or minimum order quantities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

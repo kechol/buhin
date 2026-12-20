@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: hubspot-cms-hub
+name: HubSpot CMS Hub
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-hs-hub-id
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      contains: 'HubSpot'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'HubSpot'
+relations:
+  implies:
+    - {id: hubspot}
+meta:
+  website: https://www.hubspot.com/products/cms
+  saas: true
+  pricing: [mid, recurring]
+  description: CMS Hub is a content management platform by HubSpot for marketers to manage, optimize, and track content performance on websites, blogs, and landing pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

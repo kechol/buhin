@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: moneris-payment-gateway
+name: Moneris Payment Gateway
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/woocommerce-gateway-moneris/'
+    - id: js-0
+      in: js.global
+      path: wc_moneris_hosted_tokenization_params
+      exists: true
+relations:
+  implies:
+    - {id: moneris}
+    - {id: woocommerce}
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/wc-moneris-payment-gateway
+  description: Moneris is Canada’s leading processor of Debit and credit card payments. This WooCommerce extension automatically adds moneris payment gateway to your woocommerce website and allows you to keep the customer on your site for the checkout process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

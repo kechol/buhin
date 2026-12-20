@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: next-basket
+name: Next Basket
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^NextBasket.com$'
+meta:
+  website: https://nextbasket.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Next Basket is an AI-based software platform designed to create online stores and warehouses for products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

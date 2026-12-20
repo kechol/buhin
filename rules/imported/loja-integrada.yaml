@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: loja-integrada
+name: Loja Integrada
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'vtex-integrated-store'
+    - id: js-0
+      in: js.global
+      path: LOJA_ID
+      exists: true
+meta:
+  website: https://lojaintegrada.com.br
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Loja Integrada is an all-in-one platform for building and managing online stores, tailored for the Brazilian market.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

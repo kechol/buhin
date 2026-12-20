@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: flipping-pro-crm
+name: Flipping Pro CRM
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.flippingpro.com'
+meta:
+  website: https://flippingpro.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Flipping Pro is an all-in-one real estate marketing CRM offering essential tools to help real estate business owners grow their operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: sardine
+name: Sardine
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.sardine.ai'
+meta:
+  website: https://www.sardine.ai
+  saas: true
+  description: Sardine is a system designed to stop fraud and increase revenue by enhancing transaction monitoring and risk management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

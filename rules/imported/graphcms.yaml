@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: graphcms
+name: GraphCMS
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '.graphcms-image-wrapper'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''media.graphcms.com'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.graphcms.com'
+relations:
+  implies:
+    - {id: graphql}
+meta:
+  website: https://graphcms.com
+  pricing: [mid, recurring, freemium]
+  description: GraphCMS is a GraphQL headless CMS for content federation and omnichannel headless content management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

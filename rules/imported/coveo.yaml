@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: coveo
+name: Coveo
+categories: [search-engines, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'static\.(?:cloud\.coveo|goqubit)\.com'
+    - id: js-0
+      in: js.global
+      path: Coveo
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __qubit
+      exists: true
+    - id: js-2
+      in: js.global
+      path: onQubitReady
+      exists: true
+meta:
+  website: https://www.coveo.com
+  saas: true
+  description: Coveo is an enterprise search and relevance platform that uses AI to enhance search capabilities and deliver personalized content across digital touchpoints.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

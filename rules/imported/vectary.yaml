@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: vectary
+name: Vectary
+categories: [augmented-reality]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''app.vectary.com/'']'
+      exists: true
+meta:
+  website: https://www.vectary.com
+  pricing: [low, freemium, recurring]
+  description: Vectary is fully-featured 3D modeling tool with photorealistic real-time rendering, augmented reality, interactions and animations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

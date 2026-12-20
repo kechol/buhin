@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: koala-framework
+name: Koala Framework
+categories: [cms, web-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Koala Web Framework CMS'
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^>]+This website is powered by Koala Web Framework CMS'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://koala-framework.org
+  cpe: 'cpe:2.3:a:koala-framework:koala_framework:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Koala Framework is an open-source PHP web application framework designed for scalable and modular development, emphasizing MVC architecture and component-based design.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

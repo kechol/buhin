@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: web-stories-for-wordpress
+name: Web Stories for WordPress
+categories: [editors, wordpress-plugins]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: amp-story-generator-name
+      equals: 'Web Stories for WordPress'
+    - id: meta-1
+      in: html.meta
+      name: amp-story-generator-version
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: web-stories}
+  requires: [wordpress]
+meta:
+  website: https://wp.stories.google
+  oss: true
+  description: Web Stories for WordPress is a visual editor for creating Web Stories.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: findberry
+name: Findberry
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.findberry.com/'
+    - id: js-0
+      in: js.global
+      path: jQuery_Findberry
+      exists: true
+relations:
+  requires: [jquery]
+meta:
+  website: https://www.findberry.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Findberry is an internal site search service designed for web developers and site owners looking to integrate a professional, ad-free search engine into their websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

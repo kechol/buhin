@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: wowee
+name: Wowee
+categories: [widgets]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#wowee-script'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: woweeScriptUrl
+      exists: true
+meta:
+  website: https://wowee.cz
+  saas: true
+  pricing: [poa]
+  description: Wowee is a wishlist creation tool designed to help users organise and manage their desired items.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: payl8r
+name: Payl8r
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'payl8r.com'
+meta:
+  website: https://payl8r.com/
+  saas: true
+  description: PayL8r.com offers repayment plans and online finance which allow you to purchase products online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

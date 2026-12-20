@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: dynamic-yield
+name: Dynamic Yield
+categories: [a-b-testing, personalisation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _dy_geo
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: _dy_ses_load_seq
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn(?:-eu)?\.dynamicyield\.\w+/'
+    - id: js-0
+      in: js.global
+      path: DY.AdDetection
+      exists: true
+    - id: js-1
+      in: js.global
+      path: DYExps.sectionConfig
+      exists: true
+    - id: js-2
+      in: js.global
+      path: _dy_memStore
+      exists: true
+meta:
+  website: https://www.dynamicyield.com
+  saas: true
+  pricing: [poa]
+  description: Dynamic Yield is a provider of automated conversion optimisation tools for marketers and retailers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

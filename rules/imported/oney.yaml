@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: oney
+name: Oney
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/modules/oney(?:/)?/views/js/front\.js'
+    - id: js-0
+      in: js.global
+      path: OneyMarketplace
+      exists: true
+    - id: js-1
+      in: js.global
+      path: isOneyActive
+      exists: true
+    - id: js-2
+      in: js.global
+      path: openOneyLayer
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.oney.com
+  pricing: [payg]
+  description: Oney is an app that gives consumers back the power over their spending and makes split payments universal.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: utterances
+name: utterances
+categories: [comment-systems]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''utteranc.es'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.utteranc.es'
+meta:
+  website: https://utteranc.es/
+  oss: true
+  description: Utterances is a lightweight comments widget built on GitHub issues.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

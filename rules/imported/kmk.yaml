@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: kmk
+name: KMK
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.kmk.net.tr/''][target=''_blank''], div#kmkCopyright'
+      exists: true
+    - id: dns-0
+      in: dns.ns
+      regex: 'ns\d\.kmkhosting\.net'
+meta:
+  website: https://www.kmk.net.tr
+  saas: true
+  pricing: [recurring, poa]
+  description: KMK is a company that offers ecommerce software technology in C2C, B2B, B2C areas.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

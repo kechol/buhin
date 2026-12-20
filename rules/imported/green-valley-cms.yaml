@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: green-valley-cms
+name: Green Valley CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: dc.identifier
+      contains: '/content.jsp?objectid='
+    - id: html-0
+      in: html.raw
+      regex: '<img[^>]+/dsresource\?objectid='
+relations:
+  implies:
+    - {id: apache-tomcat}
+meta:
+  website: https://www.greenvalley.nl/Public/Producten/Content_Management/CMS
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

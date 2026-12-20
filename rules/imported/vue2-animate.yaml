@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: vue2-animate
+name: Vue2-animate
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/vue2-animate.min.css'']'
+      exists: true
+relations:
+  implies:
+    - {id: vue-js}
+    - {id: sass}
+    - {id: animate-css}
+meta:
+  website: https://github.com/asika32764/vue2-animate
+  oss: true
+  description: Vue2-animate is a Vue.js port of Animate.css.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

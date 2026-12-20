@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: subrion
+name: Subrion
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-cms
+      contains: 'Subrion CMS'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Subrion '
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://subrion.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

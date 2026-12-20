@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: beeshop
+name: Beeshop
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/beeshop/js/BeeShop.Ajax.js'
+    - id: js-0
+      in: js.global
+      path: BsCart.cartData
+      exists: true
+meta:
+  website: https://beeshop.pro
+  saas: true
+  description: Beeshop is a SaaS platform that enables the creation of B2C and B2B ecommerce sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: antavo
+name: Antavo
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.antavo.com'
+    - id: js-0
+      in: js.global
+      path: Antavo.AJAX
+      exists: true
+meta:
+  website: https://antavo.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Antavo is a software platform that provides AI-driven loyalty and promotion management solutions to help businesses design, automate, and analyze customer reward programs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: fasttony
+name: FastTony
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.fasttony\.(?:es|com)/'
+meta:
+  website: https://fasttony.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: FastTony is an application that facilitates promotion and sales through Facebook and Instagram.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

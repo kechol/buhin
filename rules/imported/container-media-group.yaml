@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: container-media-group
+name: Container Media Group
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.containermedia.net/'
+meta:
+  website: https://containermedia.net
+  saas: true
+  pricing: [poa]
+  description: Container Media Group offers technical solutions for agencies and brands to plan, execute, optimise, and report on advertising campaigns. They specialise in creating engaging custom creatives and utilise advanced tracking pixels to monitor user advertising activity across media channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

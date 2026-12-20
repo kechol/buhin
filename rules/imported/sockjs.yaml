@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: sockjs
+name: SockJS
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'sockjs(?:-((?:\d+\.)+\d+))?(?:\.min)?\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/)?sockjs(?:\.min)?\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: SockJS.CLOSED
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SockJS.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://github.com/sockjs/sockjs-client
+  oss: true
+  description: SockJS is a browser-based JavaScript library that offers a WebSocket-like communication interface for applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

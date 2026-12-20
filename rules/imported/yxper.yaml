@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: yxper
+name: Yxper
+categories: [analytics]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'analytics.yxper.com'
+meta:
+  website: https://yxper.com
+  saas: true
+  description: Yxper is a platform that delivers real-time business analytics and insights to help organizations monitor performance, optimize operations, and enhance customer experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

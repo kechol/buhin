@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: yui
+name: YUI
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:/yui/|yui\.yahooapis\.com)'
+    - id: js-0
+      in: js.global
+      path: YAHOO.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: YUI.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://clarle.github.io/yui3
+  cpe: 'cpe:2.3:a:yahoo:yui:*:*:*:*:*:*:*:*'
+  oss: true
+  description: YUI is a JavaScript and CSS library with more than 30 unique components including low-level DOM utilities and high-level user-interface widgets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

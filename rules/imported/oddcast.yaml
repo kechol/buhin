@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: oddcast
+name: Oddcast
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.oddcast.com/'
+    - id: js-0
+      in: js.global
+      path: ODDCAST_HTTP_SERVER
+      exists: true
+    - id: js-1
+      in: js.global
+      path: OddcastDomain
+      exists: true
+meta:
+  website: https://oddcast.com
+  saas: true
+  description: Oddcast is a platform that develops customized video and avatar-based marketing products tailored for small and medium-sized businesses and consumers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

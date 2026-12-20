@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: mdbootstrap
+name: MDBootstrap
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:/mdbootstrap/([\d\.]+)/)?js/mdb\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: mdb.ScrollSpy
+      exists: true
+relations:
+  implies:
+    - {id: bootstrap}
+meta:
+  website: https://mdbootstrap.com
+  oss: true
+  description: MDBootstrap (Material Design for Bootstrap) is a complete UI package that can be integrated with other frameworks such as Angular, React, Vue, etc. It is used to design a fully responsive and mobile-friendly layout using various components, plugins, animation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

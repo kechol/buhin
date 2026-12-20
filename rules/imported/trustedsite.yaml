@@ -1,0 +1,43 @@
+schema: buhin.rule/v1
+id: trustedsite
+name: TrustedSite
+categories: [security]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: trustedsite_tm_float_seen
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: trustedsite_visit
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.ywxi.net/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'cdn.trustedsite.com/'
+    - id: js-0
+      in: js.global
+      path: TrustedSite
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TrustedSiteInline
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.ywxi.net'
+    - id: xhr-1
+      in: net.request
+      regex: '[/.]trustedsite\.com'
+meta:
+  website: https://www.trustedsite.com
+  description: TrustedSite (formerly McAfee SECURE) is a website security certification and trustmark service that displays trust seals on certified sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: gloriafood
+name: GloriaFood
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: glfBindButtons
+      exists: true
+    - id: js-1
+      in: js.global
+      path: glfWidget
+      exists: true
+meta:
+  website: https://www.gloriafood.com
+  pricing: [freemium]
+  description: GloriaFood is an online ordering and food delivery platform that helps restaurant owners manage orders and streamline point-of-sale operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

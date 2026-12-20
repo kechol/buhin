@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: eventon
+name: EventOn
+categories: [appointment-scheduling, wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link#eventon_dynamic_styles-css, link[href*=''/css/eventon_styles\.css'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.myeventon.com
+  description: EventON is event calendar for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: clipara
+name: Clipara
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getclipara.com'
+    - id: js-0
+      in: js.global
+      path: __clipara
+      exists: true
+    - id: js-1
+      in: js.global
+      path: cliparaCurrentUrl
+      exists: true
+meta:
+  website: https://www.getclipara.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Clipara is a platform that helps businesses connect with customers using video by adding video content to websites, emails, and SMS without coding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

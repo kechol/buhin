@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: whmcs
+name: WHMCS
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: WHMCS
+      exists: true
+meta:
+  website: https://www.whmcs.com
+  oss: true
+  pricing: [low, recurring]
+  description: WHMCS is an automation platform that simplifies and automates all aspects of operating an online web hosting and domain registrar business.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

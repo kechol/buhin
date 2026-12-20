@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: vimeo
+name: Vimeo
+categories: [video-players]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''vimeo.com''],embed[src*=''vimeo.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Vimeo.Player
+      exists: true
+    - id: js-1
+      in: js.global
+      path: VimeoPlayer
+      exists: true
+meta:
+  website: https://vimeo.com
+  saas: true
+  description: Vimeo is a video hosting, sharing and services platform. Vimeo operation an ad-free basis by providing subscription plans.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

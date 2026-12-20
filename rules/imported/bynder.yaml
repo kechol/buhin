@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: bynder
+name: Bynder
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: bynder
+      regex: '^[\dA-Z]+-[\dA-Z]+-[\dA-Z]+-[\dA-Z]+$'
+    - id: js-0
+      in: js.global
+      path: Bynder.cloudfront
+      regex: '\.cloudfront\.net/frontend/([\d\.]+)/'
+      version: '$1'
+meta:
+  website: https://www.bynder.com
+  saas: true
+  pricing: [payg, mid, recurring]
+  description: Bynder is a cloud-based marketing platform where brands create, find, and use all their digital content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

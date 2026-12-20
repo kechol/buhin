@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: provenexpert
+name: ProvenExpert
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'provenexpert\.\w+/widget'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''provenexpert'']'
+      attr: src
+      regex: 'images\.provenexpert\.\w+'
+meta:
+  website: https://www.provenexpert.com
+  description: ProvenExpert is a review based marketing platform that allows users to create customer surveys, provides aggregate reviews and ratings.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

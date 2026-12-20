@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: proofdy
+name: Proofdy
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.proofdy.ru'
+meta:
+  website: https://proofdy.ru
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Proofdy is a tool that displays social proof popups on websites to build visitor trust, enhance credibility, and support conversion efforts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

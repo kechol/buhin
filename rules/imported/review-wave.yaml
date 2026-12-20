@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: review-wave
+name: Review Wave
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.reviewwave.com/'
+    - id: js-0
+      in: js.global
+      path: RWEmbedJS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _rwReviewEmbed
+      exists: true
+meta:
+  website: https://www.reviewwave.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Review Wave is reputation management software that helps business owners obtain reviews on trusted websites to boost growth.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

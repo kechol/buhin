@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: plone
+name: Plone
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Plone'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^/\+\+resource\+\+'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href^=''/++resource++'']'
+      exists: true
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://plone.org/
+  cpe: 'cpe:2.3:a:plone:plone:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Plone is a free and open source content management system (CMS) built on top of the Zope application server.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

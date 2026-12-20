@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: dakno
+name: Dakno
+categories: [marketing-automation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''www.dakno.com/''], div[class*=''dakno''] a[href*=''www.dakno.com'']'
+      exists: true
+meta:
+  website: https://www.dakno.com
+  saas: true
+  description: Dakno is an all-in-one lead generation and conversion system designed for the real estate industry.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

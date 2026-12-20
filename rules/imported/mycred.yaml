@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: mycred
+name: MyCred
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/mycred/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/mycred/'']'
+      exists: true
+meta:
+  website: https://mycred.me
+  saas: true
+  pricing: [mid, recurring]
+  description: MyCred is a points management system for WordPress that allows sites to define, track, and adjust user points based on custom rules and interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

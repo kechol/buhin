@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: qiankun
+name: qiankun
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '__POWERED_BY_QIANKUN__'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id^=''__qiankun_'']'
+      attr: data-version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://qiankun.umijs.org
+  oss: true
+  description: qiankun is a JS library who helps developers to build a micro frontends system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

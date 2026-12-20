@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: db-ip
+name: db-ip
+categories: [geolocation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.db-ip.com'
+    - id: js-0
+      in: js.global
+      path: ENV.dbip
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'api.db-ip.com'
+meta:
+  website: https://db-ip.com/
+  saas: true
+  pricing: [mid, recurring]
+  description: dbip is a geolocation API and database.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

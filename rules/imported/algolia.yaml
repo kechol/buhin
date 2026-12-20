@@ -1,0 +1,70 @@
+schema: buhin.rule/v1
+id: algolia
+name: Algolia
+categories: [search-engines]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.algolia'
+    - id: cookies-0
+      in: http.cookie
+      name: _ALGOLIA
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: didomiVendorsConsent
+      regex: '\balgolia\b'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'algoliasearch'
+    - id: js-0
+      in: js.global
+      path: ALGOLIA_INSIGHTS_SRC
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AlgoliaSearch
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __GLOBAL__.algolia
+      exists: true
+    - id: js-3
+      in: js.global
+      path: __NEXT_DATA__.props.pageProps.appSettings.ALGOLIA_APP_ID
+      exists: true
+    - id: js-4
+      in: js.global
+      path: __algolia
+      exists: true
+    - id: js-5
+      in: js.global
+      path: __algolia.algoliasearch.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-6
+      in: js.global
+      path: _didomi_vendors_consent
+      regex: '\balgolia\b'
+    - id: js-7
+      in: js.global
+      path: algoliasearch.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-8
+      in: js.global
+      path: didomiState.didomiVendorsConsent
+      regex: '\balgolia\b'
+meta:
+  website: https://www.algolia.com
+  saas: true
+  pricing: [freemium, payg]
+  description: Algolia offers a hosted web search product delivering real-time results.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

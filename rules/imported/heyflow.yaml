@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: heyflow
+name: Heyflow
+categories: [page-builders, form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.heyflow.app/'
+    - id: js-0
+      in: js.global
+      path: webpackChunk_heyflow_widget
+      exists: true
+meta:
+  website: https://heyflow.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Heyflow is an all-in-one platform that enables users to create interactive lead funnels, multi-step forms, and customized landing pages that drive conversions and engage website visitors, all without the need for coding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

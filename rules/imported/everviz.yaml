@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: everviz
+name: Everviz
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.everviz.com/'
+    - id: js-0
+      in: js.global
+      path: everviz.beforePrint
+      exists: true
+meta:
+  website: https://www.everviz.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Everviz is an online tool for creating interactive charts and maps, enabling data visualization with customizable features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

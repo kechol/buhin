@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: simpl
+name: Simpl
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: simplSettings
+      exists: true
+meta:
+  website: https://getsimpl.com
+  saas: true
+  description: Simpl is a fintech company that offers a cardless payment network with multiple solutions for merchants and consumers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: project-wonderful
+name: Project Wonderful
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^https?://(?:www\.)?projectwonderful\.com/(?:pwa\.js|gen\.php)'
+    - id: html-0
+      in: html.raw
+      regex: '<div[^>]+id="pw_adbox_'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id*=''pw_adbox_'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: pw_adloader
+      exists: true
+meta:
+  website: https://projectwonderful.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

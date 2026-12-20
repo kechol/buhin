@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: stores-jp
+name: stores.jp
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: STORES_JP
+      exists: true
+relations:
+  implies:
+    - {id: visa}
+    - {id: mastercard}
+meta:
+  website: https://stores.jp/ec/
+  saas: true
+  pricing: [freemium, payg]
+  description: stores.jp is an ecommerce platform which allows users to create their own ecommerce website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

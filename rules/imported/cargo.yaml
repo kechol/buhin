@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: cargo
+name: Cargo
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: cargo_title
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?<!elo\.io)/cargo\.'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''build.cargo.site/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Cargo.Config
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CargoEditor
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __cargo_js_ver__
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://cargo.site
+  description: Cargo is a professional site building platform for designers and artists.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

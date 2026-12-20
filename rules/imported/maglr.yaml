@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: maglr
+name: Maglr
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'system\.maglr\.com/[^?]+\?v=([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: maglr_pirsch
+      exists: true
+meta:
+  website: https://www.maglr.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Maglr is a no-code design platform for creating interactive visual stories.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

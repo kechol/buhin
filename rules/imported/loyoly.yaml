@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: loyoly
+name: Loyoly
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.loyoly.io/'
+meta:
+  website: https://www.loyoly.io
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Loyoly is a loyalty and referral platform integrating user-generated content and reviews, enabling customer engagement with brands.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

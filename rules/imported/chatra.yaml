@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: chatra
+name: Chatra
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'call.chatra.io/chatra.js'
+    - id: js-0
+      in: js.global
+      path: ChatraID
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ChatraSetup
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'chat.chatra.io'
+meta:
+  website: https://chatra.com
+  saas: true
+  pricing: [freemium, payg, recurring]
+  description: Chatra is a cloud-based live chat platform aimed at small businesses and ecommerce retailers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

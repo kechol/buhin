@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: sassy-social-share
+name: Sassy Social Share
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'sassy-social-share(?:-public)?\.js(?:\?v(?:er)?=((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/sassy-social-share/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/sassy-social-share
+  oss: true
+  description: Sassy Social Share allows your website visitors to share your content over Facebook, Twitter, Google, Linkedin, Whatsapp, Tumblr, Pinterest, Reddit, Gab, Gettr and over 110 more social sharing and bookmarking services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

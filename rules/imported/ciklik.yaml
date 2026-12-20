@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: ciklik
+name: Ciklik
+categories: [ecommerce, payment-processors]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ciklik_session
+      exists: true
+    - id: js-0
+      in: js.global
+      path: t_ciklik
+      exists: true
+meta:
+  website: https://www.ciklik.co
+  saas: true
+  pricing: [mid, recurring]
+  description: Ciklik is an ecommerce platform that empowers individuals to establish online stores and market their subscription-based products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

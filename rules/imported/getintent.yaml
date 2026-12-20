@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: getintent
+name: Getintent
+categories: [advertising]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: '.adhigh.net'
+meta:
+  website: https://getintent.com
+  saas: true
+  pricing: [payg]
+  description: Getintent is an adtech company that offers AI-powered programmatic suite for agencies, publishers, broadcasters and content owners.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

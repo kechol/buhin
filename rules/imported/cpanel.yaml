@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: cpanel
+name: cPanel
+categories: [hosting-panels]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'cpsrvd/([\d.]+)'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: cprelogin
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: cpsession
+      exists: true
+    - id: html-0
+      in: html.raw
+      contains: '<!-- cPanel'
+meta:
+  website: https://www.cpanel.net
+  cpe: 'cpe:2.3:a:cpanel:cpanel:*:*:*:*:*:*:*:*'
+  description: cPanel is a web hosting control panel. The software provides a graphical interface and automation tools designed to simplify the process of hosting a website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

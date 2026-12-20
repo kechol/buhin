@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: dragon
+name: Dragon
+categories: [programming-languages]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: 'Dragon Native ([\d.]+)'
+      version: '$1'
+    - id: url-0
+      in: page.url
+      regex: '^.*(?:\.dgn)$'
+relations:
+  implies:
+    - {id: apache-http-server}
+meta:
+  website: https://dragon-lang.org
+  description: Dragon is a general-purpose programming language.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

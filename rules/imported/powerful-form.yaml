@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: powerful-form
+name: Powerful Form
+categories: [form-builders]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.powerfulform.com'
+relations:
+  requires: [shopify]
+meta:
+  website: https://powerfulform.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Powerful Form is a tool that enables custom form creation for Shopify stores, allowing collection and management of customer information directly within the storefront.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

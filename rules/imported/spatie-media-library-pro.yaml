@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: spatie-media-library-pro
+name: Spatie Media Library Pro
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'media-library-pro-core'
+relations:
+  implies:
+    - {id: laravel}
+meta:
+  website: https://medialibrary.pro
+  pricing: [onetime, low]
+  description: Spatie Media Library Pro is a set of customizable UI components for Spatie Media Library.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

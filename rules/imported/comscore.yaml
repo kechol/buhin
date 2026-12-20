@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: comscore
+name: comScore
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.scorecardresearch\.com/beacon\.js|COMSCORE\.beacon'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.scorecardresearch.com/beacon''], iframe#comscore, iframe[src*=''COMSCORE.beacon'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: COMSCORE
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _COMSCORE
+      exists: true
+meta:
+  website: https://comscore.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: comScore is an American media measurement and analytics company providing marketing data and analytics to enterprises; media and advertising agencies; and publishers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

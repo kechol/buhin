@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: navidium-shipping-protection
+name: Navidium Shipping Protection
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^.*/navidium-extension-checker\.js$'
+    - id: js-0
+      in: js.global
+      path: nvdShop
+      contains: '.myshopify.com'
+meta:
+  website: https://navidiumapp.com
+  saas: true
+  pricing: [low, recurring]
+  description: Navidium is a shipping insurance company that covers packages that are lost, stolen, or damaged in transit. Navidium Shipping Protection is an optional shipping protection service where, in the event of an incident (the order is damaged, lost, or stolen during transit), we will immediately re-ship any damaged, lost, or stolen products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

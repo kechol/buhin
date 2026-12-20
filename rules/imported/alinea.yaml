@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: alinea
+name: Alinea
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^ALinea ([\d.]+)'
+      version: '$1'
+meta:
+  website: https://alinea.sh
+  oss: true
+  pricing: [freemium]
+  description: Alinea is a Git-based content management system designed specifically for integration with Next.js projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

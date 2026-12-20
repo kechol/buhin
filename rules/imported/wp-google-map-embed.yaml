@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: wp-google-map-embed
+name: WP Google Map Embed
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link#wp-gmap-embed-front-css-css'
+      exists: true
+relations:
+  implies:
+    - {id: google-maps}
+  requires: [wordpress]
+meta:
+  website: https://wpgooglemap.com
+  pricing: [freemium, onetime]
+  description: WP Google Map Embed is a lightweight WordPress plugin for embedding Google Maps with custom markers via shortcodes in posts, pages, and sidebars.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

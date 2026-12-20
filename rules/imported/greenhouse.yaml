@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: greenhouse
+name: Greenhouse
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.greenhouse.io/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn\.greenhouse\.io/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: populateGreenhouseJobs
+      exists: true
+meta:
+  website: https://www.greenhouse.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Greenhouse is an applicant tracking and hiring tool. Greenhouse features automated workflow, recruitment analytics, CRM, and onboarding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

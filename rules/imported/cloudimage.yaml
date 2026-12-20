@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: cloudimage
+name: Cloudimage
+categories: [cdn, digital-asset-management]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.cloudimg.io/''], link[href*=''.cloudimg.io/''], amp-img[src*=''.cloudimg.io/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ciResponsive.config.domain
+      contains: 'cloudimg.io'
+meta:
+  website: https://www.cloudimage.io
+  saas: true
+  pricing: [payg, recurring, poa]
+  description: Cloudimage automates the transformation and optimisation of images on the fly and accelerates their distribution via the Content Delivery Network (CDN).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

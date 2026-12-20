@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: nimbu
+name: Nimbu
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.nimbu.io'
+    - id: js-0
+      in: js.global
+      path: nimbuConsentManager
+      exists: true
+meta:
+  website: https://www.nimbu.io
+  saas: true
+  description: Nimbu is a platform that integrates content management, e-commerce, and a scalable cloud database into a single system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

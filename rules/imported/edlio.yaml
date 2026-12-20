@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: edlio
+name: Edlio
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Edlio CMS'
+    - id: js-0
+      in: js.global
+      path: edlio.isEdgeToEdge
+      exists: true
+    - id: js-1
+      in: js.global
+      path: edlioCorpDataLayer
+      exists: true
+meta:
+  website: https://www.edlio.com
+  saas: true
+  description: Edlio is a platform that provides integrated K–12 teaching and communication solutions to support classroom management, student engagement, and school–home interaction.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

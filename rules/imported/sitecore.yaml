@@ -1,0 +1,64 @@
+schema: buhin.rule/v1
+id: sitecore
+name: Sitecore
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.sitecore.com'
+    - id: cookies-0
+      in: http.cookie
+      name: SC_ANALYTICS_GLOBAL_COOKIE
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: SC_OS_SessionId
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: sc_expview
+      exists: true
+    - id: cookies-3
+      in: http.cookie
+      name: sxa_site
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'edge.sitecorecloud.io'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/_sitecore/'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src^=''/-/media/'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'img[src*=''/~/media/.+\.ashx'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: SitecoreUtilities
+      exists: true
+    - id: probe-0
+      in: probe.body
+      path: /layouts/System/VisitorIdentification.aspx
+      contains: 'sc_Contact'
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://www.sitecore.com/
+  cpe: 'cpe:2.3:a:sitecore:*:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [poa, recurring, high]
+  description: Sitecore provides web content management, and multichannel marketing automation software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

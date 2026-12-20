@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: arwes
+name: Arwes
+categories: [web-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'style[data-meta^=''ArwesSounds(t)'']'
+      exists: true
+meta:
+  website: https://arwes.dev
+  oss: true
+  saas: true
+  pricing: [freemium]
+  description: Arwes is a futuristic sci-fi UI web framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

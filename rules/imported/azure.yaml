@@ -1,0 +1,58 @@
+schema: buhin.rule/v1
+id: azure
+name: Azure
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: azure-regionname
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: azure-sitename
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: azure-slotname
+      exists: true
+    - id: headers-3
+      in: http.header
+      name: azure-version
+      exists: true
+    - id: headers-4
+      in: http.header
+      name: server
+      regex: '^Windows-Azure'
+    - id: headers-5
+      in: http.header
+      name: x-ms-client-request-id
+      exists: true
+    - id: headers-6
+      in: http.header
+      name: x-ms-correlation-request-id
+      exists: true
+    - id: headers-7
+      in: http.header
+      name: x-ms-gateway-requestid
+      exists: true
+    - id: cookies-0
+      in: http.cookie
+      name: ARRAffinity
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: TiPMix
+      exists: true
+    - id: dns-0
+      in: dns.ns
+      contains: '.azure-dns.'
+meta:
+  website: https://azure.microsoft.com
+  description: Azure is a cloud computing service for building, testing, deploying, and managing applications and services through Microsoft-managed data centers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: logatech
+name: LogaTech
+categories: [cms, page-builders]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'LogaTech'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'LogaTech'
+meta:
+  website: https://logatech.net
+  description: LogaTech is a web development company offering a platform used to build and manage multi-tenant CMS, CRM and e-commerce websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

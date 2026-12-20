@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: shoplift
+name: Shoplift
+categories: [a-b-testing]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.shoplift.ai'
+    - id: js-0
+      in: js.global
+      path: shoplift.getVisitorData
+      exists: true
+    - id: js-1
+      in: js.global
+      path: shopliftInstance
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.shoplift.ai
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Shoplift is a data-driven A/B testing platform for Shopify stores that optimizes conversion rates without requiring coding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: mastercard
+name: Mastercard
+categories: [payment-processors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '[aria-labelledby=''pi-mastercard''], [aria-labelledby=''pi-master'']'
+      exists: true
+meta:
+  website: https://www.mastercard.com
+  description: MasterCard facilitates electronic funds transfers throughout the world, most commonly through branded credit cards, debit cards and prepaid cards.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

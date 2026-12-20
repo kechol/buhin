@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: aseqbase
+name: Aseqbase
+categories: [web-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: framwork
+      equals: 'aseqbase'
+    - id: meta-1
+      in: html.meta
+      name: product
+      contains: 'www.aseqbase.ir'
+meta:
+  website: https://aseqbase.mimfa.net
+  description: Aseqbase is a sequence-based web development framework designed to create robust websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: rabbitloader
+name: RabbitLoader
+categories: [caching]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cfw.rabbitloader.xyz'']'
+      exists: true
+meta:
+  website: https://rabbitloader.com
+  saas: true
+  pricing: [low, freemium]
+  description: RabbitLoader is a plugin designed to enhance PageSpeed Insights Score by addressing Core Web Vitals issues including FID, LCP, & CLS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

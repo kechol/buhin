@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: gorilla-dash
+name: Gorilla Dash
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//gorilladash.com/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.gorilladash.com'
+meta:
+  website: https://gorilladash.com
+  saas: true
+  pricing: [low, recurring]
+  description: Gorilla Dash is a tool for franchises and businesses with multiple locations, providing management and operational support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

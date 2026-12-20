@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: glyphicons
+name: Glyphicons
+categories: [font-scripts]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '(?:<link[^>]* href=[^>]+glyphicons(?:\.min)?\.css|<img[^>]* src=[^>]+glyphicons)'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''glyphicons.css''], link[href*=''glyphicons.min.css'']'
+      exists: true
+meta:
+  website: https://glyphicons.com
+  description: Glyphicons are icon fonts which you can use in your web projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

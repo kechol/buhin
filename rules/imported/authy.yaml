@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: authy
+name: Authy
+categories: [authentication]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.authy.com'
+meta:
+  website: https://www.authy.com
+  saas: true
+  pricing: [freemium]
+  description: Authy is a security tool that enables two-factor authentication (2FA) for websites to help protect user accounts from unauthorized access.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

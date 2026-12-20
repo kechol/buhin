@@ -1,0 +1,48 @@
+schema: buhin.rule/v1
+id: adcash
+name: Adcash
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^[^\/]*//(?:[^\/]+\.)?adcash\.com/(?:script|ad)/'
+    - id: url-0
+      in: page.url
+      regex: '^https?://(?:[^\/]+\.)?adcash\.com/script/pop_'
+    - id: js-0
+      in: js.global
+      path: SuLoaded
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SuUrl
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ac_bgclick_URL
+      exists: true
+    - id: js-3
+      in: js.global
+      path: ct_nOpp
+      exists: true
+    - id: js-4
+      in: js.global
+      path: ct_nSuUrl
+      exists: true
+    - id: js-5
+      in: js.global
+      path: ct_siteunder
+      exists: true
+    - id: js-6
+      in: js.global
+      path: ct_tag
+      exists: true
+meta:
+  website: https://adcash.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

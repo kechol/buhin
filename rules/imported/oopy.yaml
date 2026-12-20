@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: oopy
+name: Oopy
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: __OOPY__
+      exists: true
+relations:
+  implies:
+    - {id: notion}
+    - {id: next-js}
+meta:
+  website: https://oopy.us/
+  oss: false
+  saas: true
+  pricing: [low, recurring]
+  description: Oopy provides you with a simple and easy way to turn your Notion page into a performant website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

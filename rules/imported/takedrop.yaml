@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: takedrop
+name: TakeDrop
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''main.takedropstorage.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: webpackJsonptakedrop-react
+      exists: true
+meta:
+  website: https://takedrop.pl
+  saas: true
+  pricing: [low, recurring]
+  description: TakeDrop is an ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

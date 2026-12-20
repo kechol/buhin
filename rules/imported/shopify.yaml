@@ -1,0 +1,104 @@
+schema: buhin.rule/v1
+id: shopify
+name: Shopify
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-shopid
+      exists: true
+      weight: 0.5
+    - id: headers-1
+      in: http.header
+      name: x-shopify-stage
+      exists: true
+    - id: cookies-0
+      in: http.cookie
+      name: _shopify_essential_
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: _shopify_s
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: _shopify_sa_p
+      exists: true
+    - id: cookies-3
+      in: http.cookie
+      name: _shopify_sa_t
+      exists: true
+    - id: cookies-4
+      in: http.cookie
+      name: _shopify_y
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: shopify-checkout-api-token
+      exists: true
+    - id: meta-1
+      in: html.meta
+      name: shopify-digital-wallet
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sdks.shopifycdn.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'cdn.shopify.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'shopifyTag'
+    - id: url-0
+      in: page.url
+      regex: '^https?//.+\.myshopify\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''shopify.com'']'
+      attr: href
+      regex: '(?:cdn\.|\.my)shopify\.com'
+      weight: 0.5
+    - id: js-0
+      in: js.global
+      path: SHOPIFY_API_BASE_URL
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Shopify
+      exists: true
+      weight: 0.25
+    - id: js-2
+      in: js.global
+      path: ShopifyAPI
+      exists: true
+    - id: js-3
+      in: js.global
+      path: ShopifyAnalytics
+      exists: true
+    - id: js-4
+      in: js.global
+      path: ShopifyCustomer
+      exists: true
+    - id: js-5
+      in: js.global
+      path: goaffproShopifyStVariableFix
+      exists: true
+    - id: js-6
+      in: js.global
+      path: shopifyAccessUrl
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.myshopify.com'
+meta:
+  website: https://shopify.com
+  saas: true
+  pricing: [low, recurring]
+  description: Shopify is a subscription-based software that allows anyone to set up an online store and sell their products. Shopify store owners can also sell in physical locations using Shopify POS, a point-of-sale app and accompanying hardware.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: thrive-comments
+name: Thrive Comments
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/thrive-comments/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/thrive-comments/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://thrivethemes.com/comments/
+  saas: true
+  pricing: [low, recurring]
+  description: Thrive Comments plugin replaces the standard WordPress comments from your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

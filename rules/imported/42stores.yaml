@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: 42stores
+name: 42stores
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: powered-by
+      equals: '42stores'
+meta:
+  website: https://www.42stores.com
+  saas: true
+  pricing: [poa, recurring]
+  description: 42stores is a French SaaS ecommerce solution that was established in 2008. It offers a range of features such as monitoring, customer support, and regular updates. The platform is known for its flexibility and modularity, making it possible to integrate with various ERP systems.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

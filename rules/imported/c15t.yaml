@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: c15t
+name: c15t
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: c15tStore.getInitialState
+      exists: true
+meta:
+  website: https://c15t.com
+  oss: true
+  description: c15t is an open source framework for managing cookies, consent, and privacy compliance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

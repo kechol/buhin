@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: easydigitaldownloads
+name: EasyDigitalDownloads
+categories: [ecommerce, wordpress-plugins]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Easy Digital Downloads v(.*)$'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://easydigitaldownloads.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Easy Digital Downloads is a WordPress ecommerce plugin that focuses purely on digital products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

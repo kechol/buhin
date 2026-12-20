@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: evernote
+name: Evernote
+categories: [dms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.evernote.com'
+    - id: js-0
+      in: js.global
+      path: Evernote.Ajax
+      exists: true
+meta:
+  website: https://evernote.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Evernote is a digital workspace that organizes notes, tasks, and schedules in one place for project management and information retention.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

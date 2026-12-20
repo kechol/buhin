@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ringcaptcha
+name: RingCaptcha
+categories: [authentication]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.ringcaptcha.com'
+    - id: js-0
+      in: js.global
+      path: RingCaptcha.Widget
+      exists: true
+meta:
+  website: https://ringcaptcha.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: RingCaptcha is a full stack service that lets you onboard and verify users with SMS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

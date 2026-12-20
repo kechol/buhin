@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: phonexa
+name: Phonexa
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.phonexa.com/'
+meta:
+  website: https://phonexa.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Phonexa is a platform that helps optimise web lead, call lead, and email marketing campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

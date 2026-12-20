@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: upsy
+name: Upsy
+categories: [personalisation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _upsyAbTest
+      exists: true
+    - id: js-1
+      in: js.global
+      path: parseUpsyQuery
+      exists: true
+    - id: js-2
+      in: js.global
+      path: upsy_sdk.getCookie
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://upsyshopping.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Upsy is a platform that provides personalized product recommendations for ecommerce stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

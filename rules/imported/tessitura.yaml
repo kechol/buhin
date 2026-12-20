@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: tessitura
+name: Tessitura
+categories: [crm]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^>]+Tessitura Version: (\d*\.\d*\.\d*)?'
+      version: '$1'
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+    - {id: iis}
+    - {id: windows-server}
+meta:
+  website: https://www.tessituranetwork.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

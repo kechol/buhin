@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: viral-loops
+name: Viral Loops
+categories: [referral-marketing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.viral-loops.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''wp-content/plugins/viral-loops-wp-integration/assets/'']'
+      exists: true
+meta:
+  website: https://viral-loops.com
+  saas: true
+  pricing: [low, recurring]
+  description: Viral Loops is a viral and referral marketing platform to launch ranking competitions, sweepstakes, pre-launch and referral programs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

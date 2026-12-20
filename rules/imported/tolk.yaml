@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: tolk
+name: Tolk
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'script.tolk.ai'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'script.tolk.ai'
+meta:
+  website: https://www.tolk.ai
+  saas: true
+  description: Tolk is a platform that provides AI-powered live chat and chatbot solutions designed to enhance customer relations and support interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

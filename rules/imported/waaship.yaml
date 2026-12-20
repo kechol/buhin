@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: waaship
+name: Waaship
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'platform-app.waaship.com'
+meta:
+  website: https://waaship.com
+  saas: true
+  pricing: [low, recurring]
+  description: Waaship is an all-in-one fulfillment software designed to manage orders, inventory, picking, packing, and shipping.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

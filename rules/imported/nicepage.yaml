@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: nicepage
+name: Nicepage
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Nicepage\s([\d\.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''nicepage.css'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _npAccordionInit
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _npDialogsInit
+      exists: true
+meta:
+  website: https://nicepage.com
+  saas: true
+  pricing: [freemium, onetime]
+  description: Nicepage is a free website building tool that requires no coding skills and integrates seamlessly with all leading CMS systems.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

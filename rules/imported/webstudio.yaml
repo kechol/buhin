@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: webstudio
+name: Webstudio
+categories: [page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'html[data-ws-last-published], div[data-ws-no-initial-animation]'
+      exists: true
+meta:
+  website: https://webstudio.is
+  saas: true
+  pricing: [mid, recurring]
+  description: Webstudio is a platform that enables users to build custom frontends without manually writing code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

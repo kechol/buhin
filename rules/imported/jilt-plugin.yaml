@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: jilt-plugin
+name: Jilt plugin
+categories: [wordpress-plugins, cart-abandonment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.jilt\.com/.+/jilt\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/jilt-for-woocommerce
+  description: Jilt plugin helps ecommerce store owners track and recover abandoned orders. Works seamlessly with Shopify and WooCommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

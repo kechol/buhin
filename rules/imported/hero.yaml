@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: hero
+name: Hero
+categories: [livestreaming]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.usehero.com'
+    - id: js-0
+      in: js.global
+      path: HeroWebPluginSettings
+      exists: true
+relations:
+  implies:
+    - {id: cart-functionality}
+meta:
+  website: https://www.usehero.com/
+  description: Hero is a virtual shopping platform for ecommerce and retail stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

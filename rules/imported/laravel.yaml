@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: laravel
+name: Laravel
+categories: [web-frameworks]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: laravel_session
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Laravel
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://laravel.com
+  cpe: 'cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Laravel is a free, open-source PHP web framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

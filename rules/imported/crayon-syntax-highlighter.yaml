@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: crayon-syntax-highlighter
+name: Crayon Syntax Highlighter
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'crayon-syntax-highlighter(?:\/js)?(?:\/min)?(?:\/crayon)?(?:\.te)?(?:\.min)?\.js(?:\?v(?:er)?=_((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link#crayon-css, link#crayon'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: CrayonSyntaxSettings
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CrayonSyntaxStrings
+      exists: true
+    - id: js-2
+      in: js.global
+      path: CrayonTagEditorSettings
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/crayon-syntax-highlighter/
+  oss: true
+  description: Syntax Highlighter supporting multiple languages, themes, fonts, highlighting from a URL, local file or post text.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

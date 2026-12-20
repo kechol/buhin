@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: secomapp
+name: Secomapp
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.secomapp.com/'
+    - id: js-0
+      in: js.global
+      path: SECOMAPP
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://www.secomapp.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Secomapp is a trusted Shopify Expert providing services through Shopify Apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

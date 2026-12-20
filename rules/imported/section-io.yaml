@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: section-io
+name: Section.io
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: section-io-id
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: section-io-origin-status
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: section-io-origin-time-seconds
+      exists: true
+meta:
+  website: https://www.section.io
+  description: Section.io is a Content Delivery Network (CDN).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

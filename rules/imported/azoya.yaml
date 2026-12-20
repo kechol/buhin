@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: azoya
+name: Azoya
+categories: [ecommerce, cross-border-ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-azoya-webisteid
+      exists: true
+    - id: js-0
+      in: js.global
+      path: IMAGE_CDN_HOST
+      contains: '.azoyacdn.com'
+relations:
+  excludes: [magento]
+meta:
+  website: https://www.azoyagroup.com
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Azoya helps international brands and retailers sell directly to Chinese consumers through cross-border ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

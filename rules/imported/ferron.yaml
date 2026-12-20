@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ferron
+name: Ferron
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'Ferron'
+    - id: headers-1
+      in: http.header
+      name: x-ferron-cache
+      exists: true
+meta:
+  website: https://ferron.sh
+  saas: true
+  description: Ferron is a web server offering automatic TLS certificate management, configuration, and security for online operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

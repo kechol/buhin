@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: woostify
+name: Woostify
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/themes/woostify/'
+    - id: js-0
+      in: js.global
+      path: woostifyConditionScrolling
+      exists: true
+    - id: js-1
+      in: js.global
+      path: woostify_woocommerce_general
+      exists: true
+relations:
+  implies:
+    - {id: woocommerce}
+  requires: [wordpress]
+meta:
+  website: https://woostify.com
+  pricing: [freemium, low, recurring]
+  description: Woostify is fast, lightweight, responsive and flexible WooCommerce theme built with SEO, speed, and usability in mind.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

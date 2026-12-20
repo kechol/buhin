@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: adobe-portfolio
+name: Adobe Portfolio
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: twitter:site
+      contains: '@AdobePortfolio'
+meta:
+  website: https://portfolio.adobe.com
+  saas: true
+  pricing: [low, recurring]
+  description: Adobe Portfolio is an Adobe platform that allows you to create a web page where you can show your projects, creations, and the services you offer.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

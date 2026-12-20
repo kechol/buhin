@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: plentymarkets
+name: plentymarkets
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-plenty-shop
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'plentymarkets'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'plenty\.shop\.(?:min\.)?js'
+meta:
+  website: https://www.plentymarkets.com/
+  description: plentymarkets is a cloud-based all-in-one ecommerce ERP solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: jadu
+name: Jadu
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: node
+      contains: 'jadu-web-1'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''www.jadu.net'']'
+      exists: true
+meta:
+  website: https://www.jadu.net/
+  pricing: [mid, recurring]
+  description: The Jadu Digital Platform provides the foundation of accessible, responsive and award-winning Websites, Forms, CRM and Portal solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

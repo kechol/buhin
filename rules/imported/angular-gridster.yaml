@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: angular-gridster
+name: Angular Gridster
+categories: [javascript-graphics, javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'angular-gridster(?:\.min)?\.js'
+meta:
+  website: https://tiberiuzuld.github.io/angular-gridster2/
+  oss: true
+  description: Gridster is a JavaScript library, with a simple drag-and-drop interface, for creating intuitive, dynamic and customizable layouts in web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

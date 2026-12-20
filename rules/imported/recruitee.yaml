@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: recruitee
+name: Recruitee
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.recruitee.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: RtApp.mapBoxToken
+      exists: true
+meta:
+  website: https://recruitee.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Recruitee is an integrated cloud-based recruitment management and applicant tracking system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

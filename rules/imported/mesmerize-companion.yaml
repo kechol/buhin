@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: mesmerize-companion
+name: Mesmerize Companion
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'mesmerize-companion\/theme-data\/mesmerize\/assets\/js\/companion(?:\.bundle)?(?:\.min)?\.js(?:\?v(?:er)?=((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/mesmerize-companion/''], link#companion-bundle-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/mesmerize-companion
+  oss: true
+  description: The Mesmerize Companion is a WordPress plugin that enhances the Mesmerize theme by adding drag-and-drop page builder functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

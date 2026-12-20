@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: deskpro-chat
+name: DeskPro Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: DESKPRO_WIDGET_OPTIONS.chat
+      exists: true
+meta:
+  website: https://www.deskpro.com/product/chat
+  saas: true
+  pricing: [low, recurring]
+  description: DeskPro is multi channel helpdesk software for managing customer and citizen requests via email, forms, chat, social and voice.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

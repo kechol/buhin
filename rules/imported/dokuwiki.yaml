@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: dokuwiki
+name: DokuWiki
+categories: [wikis]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: DokuWiki
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^DokuWiki( Release [\d-]+)?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: DOKU_TPL
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: doku_edit_text_content
+      exists: true
+      weight: 0.5
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.dokuwiki.org
+  cpe: 'cpe:2.3:a:dokuwiki:dokuwiki:*:*:*:*:*:*:*:*'
+  oss: true
+  description: DokuWiki is a free open-source wiki software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

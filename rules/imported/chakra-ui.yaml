@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: chakra-ui
+name: Chakra UI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.chakra-ui.'
+    - id: dom-0
+      in: html.dom
+      select: 'html[style*=''chakra-ui-color-mode''], body.chakra-ui-dark, body.chakra-ui-light, div.chakra-portal, div.chakra-container'
+      exists: true
+relations:
+  implies:
+    - {id: react}
+meta:
+  website: https://chakra-ui.com
+  oss: true
+  description: Chakra UI is a simple, modular and accessible component library that gives you the building blocks you need to build your React applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

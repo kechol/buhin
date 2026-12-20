@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: subscribfy
+name: Subscribfy
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app1.subscribfy.com'
+    - id: js-0
+      in: js.global
+      path: SUBSCRIBFYFASTMODE
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SUBSCRIBFY_CLR
+      exists: true
+meta:
+  website: https://subscribfy.ai
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Subscribfy is a platform that enables users to organize, track, and manage their subscriptions in one place.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: x-ai
+name: X.ai
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:cdn)?x\.ai/.*/xdotai-embed\.js'
+    - id: js-0
+      in: js.global
+      path: xdotaiAction
+      exists: true
+    - id: js-1
+      in: js.global
+      path: xdotaiButton
+      exists: true
+meta:
+  website: https://x.ai
+  saas: true
+  pricing: [low, recurring]
+  description: X.ai is a scheduling tool that organizes meeting times and improves lead conversion by adding embedded booking buttons to websites or within live chat applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

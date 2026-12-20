@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: pinterest
+name: Pinterest
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//assets.pinterest.com/js/pinit.js'
+meta:
+  website: https://pinterest.com
+  description: Pinterest is an image sharing and social media service designed to enable saving and discovery of information.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

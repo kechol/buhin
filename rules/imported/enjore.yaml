@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: enjore
+name: Enjore
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.enjore.com/'']'
+      exists: true
+relations:
+  requires: [php, addtoany]
+meta:
+  website: https://www.enjore.com
+  saas: true
+  pricing: [low, recurring]
+  description: Enjore is an online sports administration system designed to manage schedules, results, statistics, and news for all leagues and tournaments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

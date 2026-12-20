@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: squiz-matrix
+name: Squiz Matrix
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Squiz Matrix'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Squiz Matrix'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/__data/assets/(js_file_folder|git_bridge|js_file)/'
+    - id: html-0
+      in: html.raw
+      regex: '<!--\s+Running (?:MySource|Squiz) Matrix'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/__data/assets/css_file/'']'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.squiz.net/matrix
+  cpe: 'cpe:2.3:a:squiz:matrix:*:*:*:*:*:*:*:*'
+  pricing: [mid, recurring]
+  description: A flexible, low-code enterprise content management system designed to manage multiple sites with many editors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

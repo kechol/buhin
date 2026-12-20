@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: ugc-creative
+name: UGC Creative
+categories: [reviews, content-curation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: UgcCreativeReview
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ugcReview.prototype._display_item_count
+      exists: true
+meta:
+  website: https://ugc-creative.com/
+  saas: true
+  pricing: [poa]
+  description: UGC Creative is a tool that utilises reviews, Instagram, and TikTok user-generated content on websites to enhance conversion rates and customer lifetime value.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

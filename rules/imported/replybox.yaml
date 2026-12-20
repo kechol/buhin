@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: replybox
+name: ReplyBox
+categories: [comment-systems]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.getreplybox.com'
+    - id: js-0
+      in: js.global
+      path: replybox.site
+      exists: true
+meta:
+  website: https://getreplybox.com
+  saas: true
+  pricing: [low, recurring]
+  description: ReplyBox is a privacy-focused comment system designed to collect, store, and display user feedback while minimizing data exposure and supporting secure interaction.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

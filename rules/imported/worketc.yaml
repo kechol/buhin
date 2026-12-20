@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: worketc
+name: WORKetc
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.worketc.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.worketc.com/'']'
+      exists: true
+meta:
+  website: https://www.worketc.com
+  saas: true
+  pricing: [mid, recurring]
+  description: WORKetc is an all-in-one cloud computing platform offering web-based CRM, project management, and collaboration tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

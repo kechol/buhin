@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: spring-for-creators
+name: Spring for creators
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _teespring_session_5
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.creator-spring.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''teespring.com/''][rel=''canonical'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: webpackJsonpteespring-custom-storefront
+      exists: true
+meta:
+  website: https://www.spri.ng
+  saas: true
+  pricing: [freemium]
+  description: Spring for creators (formerly Teespring) is a creator-centric social ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

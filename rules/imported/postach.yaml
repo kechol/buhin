@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: postach
+name: Postach
+categories: [blogs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.postach.io/'
+meta:
+  website: https://postach.io
+  saas: true
+  description: Postach is a blogging platform integrated with Evernote, allowing users to create and manage blog posts directly from their Evernote account.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

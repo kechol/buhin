@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: oracle-application-express
+name: Oracle Application Express
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: apex.libVersions
+      exists: true
+    - id: js-1
+      in: js.global
+      path: apex_img_dir
+      exists: true
+meta:
+  website: https://apex.oracle.com
+  saas: true
+  pricing: [freemium]
+  description: Oracle Application Express (APEX) is an enterprise low-code development platform from Oracle Corporation. APEX is a fully supported no-cost feature of Oracle Database.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

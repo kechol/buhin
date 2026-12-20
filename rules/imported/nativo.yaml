@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: nativo
+name: Nativo
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.ntv.io/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.postrelease.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.postrelease.com/''], img[src*=''.postrelease.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ntvConfig
+      exists: true
+meta:
+  website: https://www.nativo.com
+  saas: true
+  pricing: [poa]
+  description: Nativo is an advertising technology provider.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

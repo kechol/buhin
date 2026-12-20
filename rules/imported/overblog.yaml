@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: overblog
+name: Overblog
+categories: [blogs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.over-blog-kiwi.com/'
+meta:
+  website: https://www.over-blog.com
+  saas: true
+  description: Overblog is a French blog platform that enables users to create and share content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: weekdone
+name: Weekdone
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'weekdone.com'
+meta:
+  website: https://weekdone.com
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: Weekdone is a tool for managers and leaders who want to get more insights into their teams and organizations and improve team collaboration and focus.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: mojo
+name: Mojo
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: mojoApp
+      exists: true
+    - id: js-1
+      in: js.global
+      path: mojoTrackUrl
+      exists: true
+meta:
+  website: https://mojo-app.com/ecommerce
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Mojo is a platform for direct-to-consumer ecommerce websites, designed for the next generation of online shop owners to boost sales through their social content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: elasticsuite
+name: ElasticSuite
+categories: [search-engines]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: STUID
+      exists: true
+      weight: 0.5
+    - id: cookies-1
+      in: http.cookie
+      name: STVID
+      exists: true
+      weight: 0.5
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/Smile_ElasticsuiteTracker/'
+    - id: scripts-0
+      in: html.script.inline
+      regex: '(?:\.elasticsuite\.io\/|\/elasticsuite-tracker\/)'
+    - id: js-0
+      in: js.global
+      path: smileTracker
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: elasticsearch}
+  requires: [orocommerce, magento]
+meta:
+  website: https://elasticsuite.io
+  oss: true
+  pricing: [poa]
+  description: ElasticSuite is a merchandising suite for Magento and OroCommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

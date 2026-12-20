@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: quanta
+name: Quanta
+categories: [rum, analytics]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _qta_rum
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.quanta\.io/(?:.+/quanta-rum-v([\d\.]+)\.min\.js)?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: QUANTA.app_id
+      exists: true
+    - id: js-1
+      in: js.global
+      path: QuantaTagRUMSpeedIndex
+      exists: true
+meta:
+  website: https://www.quanta.io
+  saas: true
+  pricing: [poa]
+  description: 'Quanta is web performance management solution. Quanta offers the only analytics solution specifically designed to enable business and technical members of ecommerce teams to collaborate effectively with the end in mind: use web performance to directly impact online revenue at all times.'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

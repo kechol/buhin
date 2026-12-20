@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: scandipwa
+name: ScandiPWA
+categories: [ecommerce-frontends]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href^=''/static/frontend/scandipwa/'']'
+      exists: true
+relations:
+  implies:
+    - {id: magento}
+    - {id: react}
+    - {id: pwa}
+meta:
+  website: https://scandipwa.com
+  cpe: 'cpe:2.3:a:scandipwa:magento-scripts:*:*:*:*:*:node.js:*:*'
+  oss: true
+  description: ScandiPWA is the next generation Magento 2 PWA theme developed in React.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: mastodon
+name: Mastodon
+categories: [message-boards]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'Mastodon'
+    - id: cookies-0
+      in: http.cookie
+      name: _mastodon_session
+      exists: true
+meta:
+  website: https://joinmastodon.org
+  cpe: 'cpe:2.3:a:joinmastodon:mastodon:*:*:*:*:*:*:*:*'
+  description: Mastodon is a free and open-source self-hosted social networking service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: salesforce-desk
+name: Salesforce Desk
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^/s/sfsites/auraFW/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/s/sfsites/'']'
+      exists: true
+meta:
+  website: https://www.salesforce.com/solutions/small-business-solutions/help-desk-software/
+  saas: true
+  pricing: [payg, recurring]
+  description: Salesforce Desk(Desk.com) is software as a service (SaaS) tool on the help desk.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

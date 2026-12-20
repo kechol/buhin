@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: stammer-ai
+name: Stammer.ai
+categories: [development]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.stammer.ai'
+meta:
+  website: https://stammer.ai
+  saas: true
+  pricing: [mid, recurring]
+  description: Stammer.ai is a platform that enables the creation of custom AI agents tailored for various business needs across different industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

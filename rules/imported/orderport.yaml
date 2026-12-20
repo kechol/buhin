@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: orderport
+name: OrderPort
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'span#updViewCart a[href*=''orderport.net'']'
+      exists: true
+relations:
+  requires: [cart-functionality, microsoft-asp-net]
+meta:
+  website: https://orderport.net
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: OrderPort is an eсommerce platform tailored for wineries, offering online sales, wine clubs, and point-of-sale integration.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

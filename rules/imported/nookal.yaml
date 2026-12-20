@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: nookal
+name: Nookal
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-origin
+      contains: 'bookings.nookal.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'nookal.bookings.js'
+    - id: js-0
+      in: js.global
+      path: nookal
+      exists: true
+meta:
+  website: https://www.nookal.com
+  saas: true
+  pricing: [low, recurring]
+  description: Nookal is a practice management software that organizes and manages medical appointments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

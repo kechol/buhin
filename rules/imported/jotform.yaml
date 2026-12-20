@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: jotform
+name: Jotform
+categories: [form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.jotform.com/'
+    - id: js-0
+      in: js.global
+      path: JOTFORM_ENV
+      exists: true
+    - id: js-1
+      in: js.global
+      path: JotForm.FBCollectInformation
+      exists: true
+    - id: js-2
+      in: js.global
+      path: JotFormActions
+      exists: true
+meta:
+  website: https://www.jotform.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Jotform is an online form builder that enables the creation of robust forms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

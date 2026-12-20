@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: amazon-cognito
+name: Amazon Cognito
+categories: [authentication]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      regex: 'cognito-idp\..+\.amazonaws\.com'
+relations:
+  implies:
+    - {id: amazon-web-services}
+meta:
+  website: https://aws.amazon.com/cognito/
+  pricing: [payg]
+  description: Amazon Cognito lets you add user sign-up, sign-in, and access control to your web and mobile apps. Amazon Cognito supports sign-in with social identity providers, such as Apple, Facebook, Google, and Amazon, and enterprise identity providers via SAML 2.0 and OpenID Connect.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

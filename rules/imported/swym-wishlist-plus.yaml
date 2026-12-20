@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: swym-wishlist-plus
+name: Swym Wishlist Plus
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: swappName
+      contains: 'Wishlist'
+    - id: js-1
+      in: js.global
+      path: swymCart.attributes
+      exists: true
+      weight: 0.5
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://swym.it/apps/wishlist/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Swym Wishlist Plus enables your customers to bookmark their favorite products and pick up where they left off when they return.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

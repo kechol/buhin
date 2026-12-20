@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: thera-link
+name: thera-LINK
+categories: [video-players]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.thera-link.com'
+    - id: dom-0
+      in: html.dom
+      select: 'div[data-items-type-array*=''app.thera-link.com'']'
+      exists: true
+meta:
+  website: https://www.thera-link.com
+  saas: true
+  pricing: [low, recurring]
+  description: Thera Link is a telehealth video platform designed to facilitate secure virtual sessions between mental health professionals and clients.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

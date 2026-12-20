@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: rocketspark
+name: Rocketspark
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.rocketspark.com'
+meta:
+  website: https://www.rocketspark.com
+  saas: true
+  pricing: [low, recurring]
+  description: Rocketspark is a website builder that enables users to design and manage professional-looking websites without coding, offering customizable templates and integrated ecommerce features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

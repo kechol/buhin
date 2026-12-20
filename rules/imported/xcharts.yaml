@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: xcharts
+name: xCharts
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'xcharts.js'
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]* href="[^"]*xcharts(?:\.min)?\.css'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''xcharts.css''], link[href*=''xcharts.min.css'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: xChart
+      exists: true
+relations:
+  implies:
+    - {id: d3}
+meta:
+  website: https://tenxer.github.io/xcharts/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

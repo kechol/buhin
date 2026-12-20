@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: funnel-science
+name: Funnel Science
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.funnelscience.com'
+meta:
+  website: https://www.funnelscience.com
+  saas: true
+  description: Funnel Science is a sales and marketing software that leverages data to provide a competitive advantage.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

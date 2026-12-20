@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: soffront-crm
+name: Soffront CRM
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''api.soffront.com/'']'
+      exists: true
+meta:
+  website: https://soffront.com/white-label-crm
+  saas: true
+  description: Soffront is a white-label CRM software platform for managing customer data, sales workflows, and marketing activities within a customizable interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

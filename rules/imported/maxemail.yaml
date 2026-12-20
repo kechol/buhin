@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: maxemail
+name: Maxemail
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Mxm.Basket
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Mxm.FormHandler
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Mxm.Tracker
+      exists: true
+meta:
+  website: https://maxemail.xtremepush.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

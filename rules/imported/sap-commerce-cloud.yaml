@@ -1,0 +1,82 @@
+schema: buhin.rule/v1
+id: sap-commerce-cloud
+name: SAP Commerce Cloud
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-sap-pad
+      exists: true
+    - id: cookies-0
+      in: http.cookie
+      name: _hybris
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]+/(?:sys_master|hybr|_ui/(?:.*responsive/)?(?:desktop|common(?:/images|/img|/css|ico)?))/'
+    - id: html-1
+      in: html.raw
+      regex: '<script[^>].*hybris.*.js'
+    - id: dom-0
+      in: html.dom
+      select: 'script[src*=''hybris.js'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'div[class*=''yCmsContentSlot'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'footer[cxskiplink*=''cx-footer''] > [cx-page-layout]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ACC.config.commonResourcePath
+      contains: '/_ui/responsive/common'
+      weight: 0.25
+    - id: js-1
+      in: js.global
+      path: ACC.config.rootPath
+      contains: '/_ui/responsive'
+      weight: 0.25
+    - id: js-2
+      in: js.global
+      path: ACC.config.themeResourcePath
+      contains: '/_ui/responsive/theme-'
+      weight: 0.5
+    - id: js-3
+      in: js.global
+      path: getProductAttrFromHybris
+      exists: true
+    - id: js-4
+      in: js.global
+      path: getProductAvailabilityHybris
+      exists: true
+    - id: js-5
+      in: js.global
+      path: hybrisId
+      exists: true
+    - id: js-6
+      in: js.global
+      path: passLgDataToHybris
+      exists: true
+    - id: js-7
+      in: js.global
+      path: smartedit
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.sap.com/products/commerce-cloud.html
+  cpe: 'cpe:2.3:a:sap:commerce_cloud:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [poa]
+  description: SAP Commerce Cloud is a cloud-native omnichannel commerce solution for B2B, B2C, and B2B2C companies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

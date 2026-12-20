@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: web3forms
+name: Web3Forms
+categories: [form-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''api.web3forms.com/'']'
+      exists: true
+meta:
+  website: https://web3forms.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Web3Forms is a contact form to email service utilising the Web3 API.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

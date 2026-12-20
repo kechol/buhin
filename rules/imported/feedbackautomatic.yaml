@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: feedbackautomatic
+name: FeedbackAutomatic
+categories: [surveys]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''app.feedbackautomatic.com/'']'
+      exists: true
+meta:
+  website: https://feedbackautomatic.com
+  saas: true
+  pricing: [low, recurring]
+  description: FeedbackAutomatic is a platform that enables businesses to collect customer feedback through surveys, generating more online reviews to enhance their online reputation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

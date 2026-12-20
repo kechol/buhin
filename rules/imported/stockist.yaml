@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: stockist
+name: Stockist
+categories: [maps]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'stockist.co'
+    - id: js-0
+      in: js.global
+      path: Stockist.loaded
+      exists: true
+meta:
+  website: https://stockist.co
+  saas: true
+  pricing: [low, recurring]
+  description: Stockist is a tool that adds a searchable store locator to a website, enabling visitors to find nearby retail locations through map-based search and filtering.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

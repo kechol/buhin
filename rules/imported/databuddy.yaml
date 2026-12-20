@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: databuddy
+name: Databuddy
+categories: [analytics]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: creator
+      equals: 'Databuddy'
+    - id: meta-1
+      in: html.meta
+      name: publisher
+      equals: 'Databuddy'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.databuddy.cc'
+meta:
+  website: https://www.databuddy.cc
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Databuddy is an analytics platform designed for developers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

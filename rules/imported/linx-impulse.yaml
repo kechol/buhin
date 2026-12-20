@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: linx-impulse
+name: Linx Impulse
+categories: [retargeting, personalisation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.linximpulse.net'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: linx.banner
+      exists: true
+    - id: js-1
+      in: js.global
+      path: linxImpulse.config
+      exists: true
+    - id: js-2
+      in: js.global
+      path: linxImpulseInitialized
+      exists: true
+meta:
+  website: https://www.linx.com.br/linx-impulse
+  saas: true
+  pricing: [poa]
+  description: Linx Impulse is a personalisation, media and retargeting solutions built by Linx.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

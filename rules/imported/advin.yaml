@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: advin
+name: Advin
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'ADVIN [www.advin.cz]'
+    - id: meta-1
+      in: html.meta
+      name: http-equiv.reply-to
+      contains: 'info(at)advin.cz'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.advin.cz/'
+meta:
+  website: https://www.advin.cz
+  saas: true
+  pricing: [low, recurring]
+  description: Advin is a provider of ecommerce solutions and tailored web information systems for clients.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

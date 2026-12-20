@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: mybb
+name: MyBB
+categories: [message-boards]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: mybb[lastactive]
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: mybb[lastvisit]
+      exists: true
+    - id: js-0
+      in: js.global
+      path: MyBB
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MyBBEditor
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://mybb.com
+  cpe: 'cpe:2.3:a:mybb:mybb:*:*:*:*:*:*:*:*'
+  oss: true
+  description: MyBB is a free and open-source forum software written in PHP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

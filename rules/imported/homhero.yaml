@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: homhero
+name: HomHero
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#homhero-scripts-js'
+      exists: true
+meta:
+  website: https://homhero.com.au
+  saas: true
+  pricing: [poa]
+  description: Homhero is a platform that offers a range of tools and services to help vacation rental owners manage their properties and bookings.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

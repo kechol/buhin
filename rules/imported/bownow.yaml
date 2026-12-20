@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: bownow
+name: BowNow
+categories: [marketing-automation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: bownow_act
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: bownow_aid
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: bownow_cid
+      exists: true
+    - id: cookies-3
+      in: http.cookie
+      name: bownow_mbid
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _bownow_ts
+      exists: true
+meta:
+  website: https://bow-now.jp
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: BowNow is a marketing automation tool with business card management, sales support, analysis, and email magazine functions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

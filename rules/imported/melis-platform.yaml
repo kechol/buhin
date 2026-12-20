@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: melis-platform
+name: Melis Platform
+categories: [cms, ecommerce, blogs, marketing-automation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Melis Platform\.'
+    - id: meta-1
+      in: html.meta
+      name: powered-by
+      regex: '^Melis CMS\.'
+    - id: html-0
+      in: html.raw
+      contains: '<!-- Rendered with Melis CMS V2'
+    - id: html-1
+      in: html.raw
+      contains: '<!-- Rendered with Melis Platform'
+    - id: js-0
+      in: js.global
+      path: MelisGdprBanner
+      exists: true
+    - id: js-1
+      in: js.global
+      path: melisGdprBanner_init
+      exists: true
+relations:
+  implies:
+    - {id: apache-http-server}
+    - {id: php}
+    - {id: symfony}
+    - {id: laravel}
+    - {id: zend}
+meta:
+  website: https://www.melistechnology.com/
+  cpe: 'cpe:2.3:a:melisplatform:melisplatform:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: dreamapply
+name: DreamApply
+categories: [recruitment-staffing, miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.cdn.dreamapply.com/'
+relations:
+  implies:
+    - {id: linkedin-sign-in}
+    - {id: facebook-login}
+    - {id: google-sign-in}
+meta:
+  website: https://dreamapply.com
+  saas: true
+  pricing: [poa]
+  description: DreamApply is a specialised student application management system designed with and for education institutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

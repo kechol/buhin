@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: chatway
+name: Chatway
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.chatway.app/'
+    - id: js-0
+      in: js.global
+      path: $chatway
+      exists: true
+meta:
+  website: https://chatway.app
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Chatway is a live chat tool for websites, designed to facilitate customer engagement through real-time conversations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

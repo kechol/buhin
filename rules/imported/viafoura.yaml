@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: viafoura
+name: Viafoura
+categories: [segmentation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: dfm_viafoura_options
+      exists: true
+    - id: js-1
+      in: js.global
+      path: viafoura.bootstrap
+      exists: true
+    - id: js-2
+      in: js.global
+      path: viafoura.core
+      exists: true
+meta:
+  website: https://viafoura.com
+  pricing: [poa]
+  description: Viafoura is an audience engagement and social monetisation platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

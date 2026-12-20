@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: wized
+name: Wized
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Wized.data
+      exists: true
+    - id: js-1
+      in: js.global
+      path: wized_config
+      exists: true
+    - id: js-2
+      in: js.global
+      path: wized_config_dev
+      exists: true
+relations:
+  requires: [webflow]
+meta:
+  website: https://www.wized.io
+  saas: true
+  description: Wized is a web application builder that enables the creation of apps without requiring any coding knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

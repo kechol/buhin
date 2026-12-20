@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: offset
+name: Offset
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'www.offsetpartners.com'
+meta:
+  website: https://offsetpartners.com/wine-ecommerce-platform/
+  saas: true
+  pricing: [poa]
+  description: Offset is a platform designed to provide specialized solutions for wine ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

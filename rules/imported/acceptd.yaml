@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: acceptd
+name: Acceptd
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'Acceptd Application'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.getacceptd.com'
+meta:
+  website: https://getacceptd.com
+  saas: true
+  description: Acceptd is a premier application and audition management platform designed to streamline the submission, review, and selection process for organizations and educational institutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: naukri
+name: Naukri
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'www.naukri.com'
+    - id: js-0
+      in: js.global
+      path: naukriWidget
+      exists: true
+meta:
+  website: https://www.naukri.com
+  saas: true
+  description: Naukri is a job board that connects employers and job seekers by listing employment opportunities across industries and locations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

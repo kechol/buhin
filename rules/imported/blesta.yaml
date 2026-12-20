@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: blesta
+name: Blesta
+categories: [feature-management]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: blesta_sid
+      exists: true
+meta:
+  website: https://www.blesta.com
+  saas: true
+  pricing: [onetime, low, recurring]
+  description: Blesta is a billing platform tailored for web hosting providers, featuring client management, automated billing, and support systems.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

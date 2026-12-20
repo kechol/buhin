@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: spectra
+name: Spectra
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/ultimate-addons-for-gutenberg/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/ultimate-addons-for-gutenberg/'']'
+      exists: true
+relations:
+  implies:
+    - {id: gutenberg}
+  requires: [wordpress]
+meta:
+  website: https://wpspectra.com
+  pricing: [freemium, low, recurring]
+  description: Spectra is a WordPress plugin that provides a collection of new and enhanced blocks for the Gutenberg editor.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

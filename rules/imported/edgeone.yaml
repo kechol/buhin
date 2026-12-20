@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: edgeone
+name: EdgeOne
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'TencentEdgeOne'
+meta:
+  website: https://edgeone.ai
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: EdgeOne is an edge-service platform that delivers global content distribution, network acceleration, and integrated security protections for distributed applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

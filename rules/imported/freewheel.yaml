@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: freewheel
+name: FreeWheel
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'fwmrm.net'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*="fwmrm.net"]'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'iframe[src*="fwmrm.net"]'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'fwmrm.net'
+meta:
+  website: https://www.freewheel.com
+  description: FreeWheel (Comcast) is a video ad-serving and ad-management platform whose ad/user-sync calls are made to FreeWheel ad servers such as fwmrm.net.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

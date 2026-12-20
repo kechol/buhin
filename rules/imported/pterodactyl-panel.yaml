@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: pterodactyl-panel
+name: Pterodactyl Panel
+categories: [hosting-panels]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: pterodactyl_session
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: react}
+    - {id: laravel}
+meta:
+  website: https://pterodactyl.io
+  oss: true
+  description: Pterodactyl Panel is a free, open-source game server management panel built with PHP, React, and Go.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

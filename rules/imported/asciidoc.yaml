@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: asciidoc
+name: AsciiDoc
+categories: [cms, editors, programming-languages]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^AsciiDoc ([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: asciidoc
+      exists: true
+meta:
+  website: https://www.methods.co.nz/asciidoc
+  description: AsciiDoc is a text document format for writing documentation, slideshows, web pages, man pages and blogs. AsciiDoc files can be translated to many formats including HTML, PDF, EPUB, man page.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

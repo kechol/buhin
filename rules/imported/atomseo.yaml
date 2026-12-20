@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: atomseo
+name: Atomseo
+categories: [seo, performance]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.atomseo.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.atomseo.com'']'
+      exists: true
+meta:
+  website: https://atomseo.com
+  saas: true
+  description: Atomseo is a tool designed to improve website performance by reducing user bounce rates and enhancing search engine visibility.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

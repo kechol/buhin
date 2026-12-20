@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: w3-css
+name: W3.CSS
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/w3.css'']'
+      exists: true
+meta:
+  website: https://www.w3schools.com/w3css/
+  oss: true
+  description: W3.CSS is a CSS framework developed by the World Wide Web Consortium (W3C), the main international standards organisation for the World Wide Web.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

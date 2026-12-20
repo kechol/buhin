@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: desty
+name: Desty
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: DestyBp
+      exists: true
+meta:
+  website: https://www.desty.app
+  saas: true
+  pricing: [low, recurring]
+  description: Desty is a platform offering product and order management services, enabling handling of inventory, orders, and related processes for businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

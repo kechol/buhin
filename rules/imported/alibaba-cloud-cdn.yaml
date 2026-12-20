@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: alibaba-cloud-cdn
+name: Alibaba Cloud CDN
+categories: [cdn]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.alicdn.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.alicdn.com/'']'
+      exists: true
+meta:
+  website: https://www.alibabacloud.com/product/content-delivery-network
+  description: Alibaba Cloud CDN is a global network of servers designed to deliver high-performance, low-latency content to users around the world. It is a cloud-based service provided by Alibaba Cloud, a subsidiary of the Alibaba Group, that enables businesses to accelerate the delivery of their web content, including images, videos, and static files, to end-users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

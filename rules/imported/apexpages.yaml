@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: apexpages
+name: ApexPages
+categories: [page-builders]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Salesforce.com ApexPages'
+relations:
+  implies:
+    - {id: salesforce}
+meta:
+  website: https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_intro.htm
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

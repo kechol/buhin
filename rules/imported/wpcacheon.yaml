@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: wpcacheon
+name: WPCacheOn
+categories: [caching, wordpress-plugins]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '^Optimized by WPCacheOn'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wpcacheon.io
+  description: WPCacheOn is a caching and performance optimisation plugin, which improves the loading speed of WordPress websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: spicy-rocket
+name: Spicy Rocket
+categories: [development]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: spicyrocket_session
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.spicyrocket.com/'
+meta:
+  website: https://spicyrocket.xyz
+  saas: true
+  description: Spicy Rocket is a web design and digital development platform providing innovative solutions to enhance online business performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

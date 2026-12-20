@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: qform
+name: QForm
+categories: [form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.qform(?:24\.com|\.io)/'
+meta:
+  website: https://qform.io
+  saas: true
+  description: QForm is a tool for designing and managing customizable forms for data collection and processing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: accessibe
+name: AccessiBe
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'acsbapp?\.com/.*/acsb\.js'
+    - id: js-0
+      in: js.global
+      path: acsb
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: acsbJS
+      exists: true
+      weight: 0.5
+meta:
+  website: https://accessibe.com
+  saas: true
+  pricing: [mid, recurring]
+  description: AccessiBe is an accessibility overlay which claims to provide ADA and WCAG compliance. The system scans and analyzes a website, and applies adjustments which they claim make your website ADA and WCAG 2.1 compliant.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

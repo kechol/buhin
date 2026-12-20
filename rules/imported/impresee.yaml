@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: impresee
+name: Impresee
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.impresee.com'
+    - id: js-0
+      in: js.global
+      path: impreseeBarColor
+      exists: true
+    - id: js-1
+      in: js.global
+      path: impreseeBarFontColor
+      exists: true
+meta:
+  website: https://impresee.com
+  saas: true
+  pricing: [low, recurring]
+  description: Impresee is a tool that enhances ecommerce by providing an actionable search bar to improve product discovery and user navigation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: extend
+name: Extend
+categories: [fulfilment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'sdk\.helloextend\.com/extend-sdk-client/v([\d.]+)/extend-sdk-client\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Extend
+      exists: true
+meta:
+  website: https://www.extend.com
+  saas: true
+  description: Extend is a service that offers brands product and shipping protection, creating a new revenue source while enhancing customer loyalty and trust.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

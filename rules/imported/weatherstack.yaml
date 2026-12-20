@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: weatherstack
+name: Weatherstack
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.apixu.com'']'
+      exists: true
+meta:
+  website: https://weatherstack.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Weatherstack is a weather API providing JSON and XML data for global locations in a lightweight format.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

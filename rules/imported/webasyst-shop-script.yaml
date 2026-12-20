@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: webasyst-shop-script
+name: Webasyst Shop-Script
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: shopOrdercallConfigStaticUrl
+      contains: '/wa-apps/'
+    - id: js-1
+      in: js.global
+      path: shop_cityselect.lib
+      contains: '/wa-apps/'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.shop-script.com
+  saas: true
+  pricing: [low, recurring]
+  description: Webasyst Shop-Script is a feature-rich PHP ecommerce framework and shopping cart solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

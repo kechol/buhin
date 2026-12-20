@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: global-e
+name: Global-e
+categories: [cross-border-ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: GlobalE_CT_Data
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: GlobalE_Data
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: GlobalE_SupportThirdPartCookies
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.global-e.com'
+    - id: js-0
+      in: js.global
+      path: GLOBALE_ENGINE_CONFIG
+      exists: true
+    - id: js-1
+      in: js.global
+      path: GlobalE
+      exists: true
+meta:
+  website: https://www.global-e.com
+  saas: true
+  pricing: [poa]
+  description: Global-e is a provider of cross-border ecommerce solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

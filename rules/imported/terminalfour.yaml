@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: terminalfour
+name: Terminalfour
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'TERMINALFOUR'
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]+terminalfour\.net/'
+    - id: html-1
+      in: html.raw
+      regex: '<[^>]+t4Edit-page'
+    - id: html-2
+      in: html.raw
+      regex: '<[^>]+/terminalfour/page/(?:section|content|directEdit)'
+meta:
+  website: https://www.terminalfour.com
+  description: Terminalfour is a digital engagement and web content management platform for higher education.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

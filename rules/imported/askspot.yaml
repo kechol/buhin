@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: askspot
+name: AskSpot
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.askspot.ai'
+    - id: js-0
+      in: js.global
+      path: askspot.Chatbot
+      exists: true
+meta:
+  website: https://askspot.ai
+  saas: true
+  pricing: [low, recurring]
+  description: AskSpot is an AI chatbot platform tailored for marketing, digital, and web development agencies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

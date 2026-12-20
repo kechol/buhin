@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: poski
+name: Poski
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'Poski.com'
+    - id: js-0
+      in: js.global
+      path: poskiLangPath
+      exists: true
+    - id: js-1
+      in: js.global
+      path: poskiLocale
+      exists: true
+meta:
+  website: https://www.poski.com
+  saas: true
+  description: Poski is an ecommerce platform that enables businesses to sell products and manage transactions through a digital storefront.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: web-vitals
+name: web-vitals
+categories: [javascript-libraries, rum]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'web-vitals@([\d.]+)/dist/web-vitals.*\.js'
+      version: '$1'
+    - id: scripts-0
+      in: html.script.inline
+      regex: '(8999999999999[\s\S]+1e12[\s\S]+(largest-contentful-paint|first-input|layout-shift)|(largest-contentful-paint|first-input|layout-shift)[\s\S]+8999999999999[\s\S]+1e12)'
+    - id: js-0
+      in: js.global
+      path: webVitals
+      exists: true
+meta:
+  website: https://github.com/GoogleChrome/web-vitals
+  oss: true
+  description: The web-vitals JavaScript is a tiny, modular library for measuring all the web vitals metrics on real users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: atlassian-confluence
+name: Atlassian Confluence
+categories: [wikis]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-confluence-request-time
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: confluence-request-time
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'li.print-only'
+      regex: 'Atlassian Confluence ([\d.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.atlassian.com/software/confluence/overview/team-collaboration-software
+  cpe: 'cpe:2.3:a:atlassian:confluence:*:*:*:*:*:*:*:*'
+  description: Atlassian Confluence is a web-based collaboration wiki tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: incident-io
+name: Incident.io
+categories: [issue-trackers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-webkit-csp
+      contains: 'incident-io-team.vercel.app'
+meta:
+  website: https://incident.io
+  saas: true
+  pricing: [low, recurring]
+  description: Incident.io is a Slack-integrated incident management tool used to announce, manage, and resolve all incidents in a single channel.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

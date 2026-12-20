@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: excel-impact
+name: Excel Impact
+categories: [advertising]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''api.excelimpact.com''][rel=''preconnect'']'
+      exists: true
+meta:
+  website: https://excelimpact.com
+  saas: true
+  pricing: [poa]
+  description: Excel Impact is a provider of lead generation systems and advertiser solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

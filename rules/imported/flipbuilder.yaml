@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: flipbuilder
+name: FlipBuilder
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Flip PDF Professional ([\d\.]+) at https?://www\.flipbuilder\.com'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.flipbuilder.com/'
+meta:
+  website: https://www.flipbuilder.com
+  cpe: 'cpe:2.3:a:flipbuilder:flip_pdf:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [freemium, onetime]
+  description: FlipBuilder is a tool that enables the batch conversion of standard PDF files into interactive booklets, featuring page flip animations and sound effects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

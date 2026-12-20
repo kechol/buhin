@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: kerningjs
+name: KerningJS
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'jquery.FLAutoKerning.js'
+    - id: js-0
+      in: js.global
+      path: FLAutoKerning
+      exists: true
+meta:
+  website: https://webupon.com/blog/what-is-kerning
+  saas: true
+  pricing: [low, recurring]
+  description: Kerning.js is a JavaScript library that applies real CSS rules to style, transform, and scale web typography.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

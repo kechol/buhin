@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: generateblocks
+name: GenerateBlocks
+categories: [wordpress-plugins, page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link#generateblocks-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://generateblocks.com
+  pricing: [freemium, low, recurring]
+  description: GenerateBlocks is a WordPress plugin that has the trappings of a page builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: wordpress-multisite
+name: WordPress Multisite
+categories: [hosting]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'figure[style*=''wp-content/uploads'']'
+      attr: style
+      regex: 'wp-content/uploads/sites/\d+'
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''wp-content/uploads''], img[srcset*=''wp-content/uploads''], source[srcset*=''wp-content/uploads'']'
+      attr: src
+      regex: 'wp-content/uploads/sites/\d+'
+    - id: dom-2
+      in: html.dom
+      select: 'img[src*=''wp-content/uploads''], img[srcset*=''wp-content/uploads''], source[srcset*=''wp-content/uploads'']'
+      attr: srcset
+      regex: 'wp-content/uploads/sites/\d+'
+    - id: dom-3
+      in: html.dom
+      select: 'style'
+      regex: 'wp-content/uploads/sites/\d+'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/documentation/article/create-a-network/
+  oss: true
+  description: 'A multisite network is a collection of sites that all share the same WordPress installation core files. '
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: pay-it-later
+name: Pay It Later
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/payitlater-gateway-for-woocommerce/(?:.+\?ver=([\d\.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.payitlater.com.au''][target=''_blank''], img[src*=''PayItLater''][alt=''PayItLater'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: payitlater
+      exists: true
+meta:
+  website: https://www.payitlater.com.au
+  saas: true
+  pricing: [payg]
+  description: Pay It Later collect payments in weekly instalments from you when you make a purchase online, so you can buy now and pay it later.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

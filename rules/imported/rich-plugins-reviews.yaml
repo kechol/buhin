@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: rich-plugins-reviews
+name: Rich Plugins Reviews
+categories: [wordpress-plugins, reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/widget-google-reviews/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/widget-google-reviews/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://richplugins.com/business-reviews-bundle-wordpress-plugin
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Rich Plugins Reviews is a WordPress plugin that integrates verified reviews from trusted sources such as Google and Facebook.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

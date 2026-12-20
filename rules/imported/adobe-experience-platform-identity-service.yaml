@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: adobe-experience-platform-identity-service
+name: Adobe Experience Platform Identity Service
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: s_c_il.0._c
+      contains: 'Visitor'
+    - id: js-1
+      in: js.global
+      path: s_c_il.1._c
+      contains: 'Visitor'
+    - id: js-2
+      in: js.global
+      path: s_c_il.2._c
+      contains: 'Visitor'
+    - id: js-3
+      in: js.global
+      path: s_c_il.3._c
+      contains: 'Visitor'
+    - id: js-4
+      in: js.global
+      path: s_c_il.4._c
+      contains: 'Visitor'
+    - id: js-5
+      in: js.global
+      path: s_c_il.5._c
+      contains: 'Visitor'
+meta:
+  website: https://docs.adobe.com/content/help/en/id-service/using/home.html
+  description: Adobe Experience Platform Identity Service creates identity graphs that hold customer profiles and the known identifiers that belong to individual consumers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

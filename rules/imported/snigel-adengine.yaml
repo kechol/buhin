@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: snigel-adengine
+name: snigel AdEngine
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:staging-)?cdn\.snigelweb\.com/adengine/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'adengine.snigelweb.com'
+meta:
+  website: https://www.snigel.com/adengine/
+  saas: true
+  pricing: [poa]
+  description: snigel AdEngine is a header bidding solution product from snigel.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

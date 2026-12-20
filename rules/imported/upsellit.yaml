@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: upsellit
+name: UpSellit
+categories: [cart-abandonment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.upsellit.com/'
+    - id: js-0
+      in: js.global
+      path: usi_analytics
+      exists: true
+      weight: 0.25
+    - id: js-1
+      in: js.global
+      path: usi_app
+      exists: true
+      weight: 0.25
+    - id: js-2
+      in: js.global
+      path: usi_commons
+      exists: true
+      weight: 0.25
+    - id: js-3
+      in: js.global
+      path: usi_cookies
+      exists: true
+      weight: 0.25
+meta:
+  website: https://us.upsellit.com
+  saas: true
+  pricing: [poa, mid]
+  description: UpSellit is a performance based lead and cart abandonment recovery solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

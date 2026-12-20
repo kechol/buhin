@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: golden-volunteer
+name: Golden Volunteer
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.goldenvolunteer.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.goldenvolunteer.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.goldenvolunteer.com/'']'
+      exists: true
+meta:
+  website: https://www.goldenvolunteer.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Golden Volunteer is a volunteer management platform that uses automation and fundraising AI to streamline tasks, ensure compliance, and support volunteer-to-donor conversion.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

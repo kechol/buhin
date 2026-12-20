@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: snatchbot
+name: SnatchBot
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'account.snatchbot.me'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'account.snatchbot.me'
+meta:
+  website: https://snatchbot.me
+  saas: true
+  pricing: [mid, recurring]
+  description: SnatchBot is a cloud-based AI chatbot platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

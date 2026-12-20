@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: mailgun
+name: Mailgun
+categories: [email]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'mailgun.org'
+meta:
+  website: https://www.mailgun.com/
+  description: Mailgun is a transactional email API service for developers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

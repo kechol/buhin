@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: chabokan
+name: Chabokan
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: ch-powered-by
+      regex: 'Chabokan\s\(chabokan\.net\)'
+meta:
+  website: https://chabokan.net
+  pricing: [low, payg]
+  description: Chabokan is a cloud services provider, offering a wide range of incorporated cloud services including Cloud Object Storage, DBaaS, BaaS, and PaaS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

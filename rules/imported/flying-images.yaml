@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: flying-images
+name: Flying Images
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: flyingImages
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/nazy-load/
+  description: Flying Images is a performance optimisation plugin for WordPress websites designed to reduce page load times and improve the user experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

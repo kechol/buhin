@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: vergecloud
+name: VergeCloud
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'vergecloud'
+meta:
+  website: https://www.vergecloud.com/
+  saas: true
+  pricing: [mid, recurring]
+  description: VergeCloud is a cloud services provider offering CDN and DNS services, security solutions, and a reliable TCP proxy to support online presence.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

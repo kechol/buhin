@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: resonate
+name: Resonate
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.resonate.com'
+    - id: js-0
+      in: js.global
+      path: resonateAnalytics
+      exists: true
+meta:
+  website: https://www.resonate.com
+  saas: true
+  description: Resonate is a consumer intelligence platform that collects, analyzes, and interprets audience data to provide insights into consumer behavior, preferences, and motivations for strategic decision-making.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

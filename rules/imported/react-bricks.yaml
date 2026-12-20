@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: react-bricks
+name: React Bricks
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''react'']'
+      attr: src
+      regex: 'react(?:-)?bricks\.'
+relations:
+  implies:
+    - {id: react}
+  requires: [react]
+meta:
+  website: https://reactbricks.com
+  saas: true
+  pricing: [mid, recurring]
+  description: React Bricks is a visual editing CMS based on React components.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

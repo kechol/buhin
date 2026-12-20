@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: demio
+name: Demio
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#demio-js'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: DEMIO_API_URI
+      exists: true
+meta:
+  website: https://www.demio.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Demio is a webinar platform designed for marketing purposes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

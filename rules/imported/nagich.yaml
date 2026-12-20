@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: nagich
+name: Nagich
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.nagich\.co(?:m|\.il)/core/([\d.]+)/accessibility\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: interdeal.version
+      regex: '([\d.]+)'
+      version: '$1'
+meta:
+  website: https://www.nagich.co.il
+  saas: true
+  pricing: [poa]
+  description: Nagich is a website accessibility overlay provider from Israel.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

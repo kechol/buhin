@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: binance-pay
+name: Binance Pay
+categories: [payment-processors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''app.binance.com/payment/secpay'']'
+      exists: true
+meta:
+  website: https://pay.binance.com
+  pricing: [freemium]
+  description: Binance Pay is a contactless, borderless, and secure cryptocurrency payment technology designed by Binance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

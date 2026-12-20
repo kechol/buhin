@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: jquery-blockui
+name: jQuery BlockUI
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/jquery.blockUI.js'
+relations:
+  requires: [jquery]
+meta:
+  website: https://jquery.malsup.com/block
+  description: jQuery BlockUI is a plugin that simulates synchronous behavior in AJAX by temporarily blocking user interaction and adding DOM elements that visually indicate restricted activity until the block is removed.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

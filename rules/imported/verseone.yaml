@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: verseone
+name: VerseOne
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'Intranet VerseOne'
+    - id: meta-1
+      in: html.meta
+      name: generator
+      regex: 'VerseOne (?:ECM|CMS) v([\d.]+)'
+      version: '$1'
+meta:
+  website: https://www.verseone.com
+  saas: true
+  description: VerseOne is a provider of Content Management Systems (CMS) for the healthcare and housing sectors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

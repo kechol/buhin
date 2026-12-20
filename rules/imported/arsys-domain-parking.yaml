@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: arsys-domain-parking
+name: Arsys Domain Parking
+categories: [domain-parking]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[rel=''stylesheet''][href*=''arsys.es/css/parking2.css'']'
+      exists: true
+meta:
+  website: https://www.arsys.es
+  description: Arsys is a Spanish domain registrar.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

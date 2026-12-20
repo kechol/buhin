@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: sonobi
+name: Sonobi
+categories: [advertising]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: 'apex.go.sonobi.com'
+meta:
+  website: https://sonobi.com
+  saas: true
+  description: Sonobi is an ad technology developer that designs advertising tools and solutions for the media publishers, brand advertisers and media agencies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: tinybird
+name: Tinybird
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tinybird.co/js/index.js'
+    - id: js-0
+      in: js.global
+      path: Tinybird
+      exists: true
+meta:
+  website: https://www.tinybird.co/
+  saas: true
+  pricing: [freemium, payg]
+  description: Tinybird is a cloud-native data processing platform that allows developers and data teams to build real-time data pipelines and perform complex data transformations and analysis at scale.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

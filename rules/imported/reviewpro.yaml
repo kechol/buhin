@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: reviewpro
+name: ReviewPro
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sapi.reviewpro.com/'
+meta:
+  website: https://reviewpro.shijigroup.com
+  saas: true
+  description: ReviewPro is a hotel guest review system designed to collect and analyze guest feedback.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

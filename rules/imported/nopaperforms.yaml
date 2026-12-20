@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: nopaperforms
+name: NoPaperForms
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'track.nopaperforms.com'
+meta:
+  website: https://www.nopaperforms.com
+  saas: true
+  pricing: [mid, recurring]
+  description: NoPaperForms is a cloud-based platform that automates and manages student enrollment processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

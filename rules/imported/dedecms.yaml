@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: dedecms
+name: DedeCMS
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'dedeajax'
+    - id: js-0
+      in: js.global
+      path: DedeContainer
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://dedecms.com
+  cpe: 'cpe:2.3:a:dedecms:dedecms:*:*:*:*:*:*:*:*'
+  description: DedeCMS is an open-source content management system developed by Shanghai Zhi Zhuo Network Technology, known for its customizable templates and strong SEO capabilities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

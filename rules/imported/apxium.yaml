@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: apxium
+name: Apxium
+categories: [payment-processors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div > apx-appskin-page-header'
+      exists: true
+meta:
+  website: https://www.apxium.com
+  saas: true
+  pricing: [poa]
+  description: Apxium is a software solution designed for automating accounts payable processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

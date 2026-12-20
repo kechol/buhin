@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: base44
+name: Base44
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: apple-mobile-web-app-title
+      contains: 'base44'
+meta:
+  website: https://base44.com/
+  description: Base44 is an AI-powered, no-code platform that lets users build functional web apps from natural language prompts instead of writing code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: aos
+name: AOS
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '^AdministerAOS'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'unpkg\.com/aos@([\d\.]+)/dist/aos\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/typo3conf/ext/udem_vendor/Resources/Public/aos-([\d\.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: ' body[data-aos-easing]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: AOS.init
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AOS.refresh
+      exists: true
+    - id: js-2
+      in: js.global
+      path: AOS.refreshHard
+      exists: true
+meta:
+  website: https://michalsnik.github.io/aos/
+  oss: true
+  description: JavaScript library to animate elements on your page as you scroll.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

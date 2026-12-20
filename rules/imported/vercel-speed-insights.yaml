@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: vercel-speed-insights
+name: Vercel Speed Insights
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/_vercel/speed-insights/script.js'
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-sdkn=''@vercel/speed-insights/next'']'
+      attr: data-sdkv
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: si
+      exists: true
+meta:
+  website: https://vercel.com/docs/speed-insights
+  description: Vercel Speed Insights provides you with a detailed view of your website's performance metrics, based on Core Web Vitals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

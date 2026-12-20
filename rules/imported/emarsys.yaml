@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: emarsys
+name: Emarsys
+categories: [marketing-automation, customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:static|cdn)\.scarabresearch\.com'
+    - id: js-0
+      in: js.global
+      path: Scarab
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ScarabQueue
+      exists: true
+meta:
+  website: https://emarsys.com/
+  description: Emarsys is a cloud-based B2C marketing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

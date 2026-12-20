@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: locomotivecms
+name: LocomotiveCMS
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.locomotive.works/'
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]*/sites/[a-z\d]{24}/theme/stylesheets'
+relations:
+  implies:
+    - {id: ruby-on-rails}
+meta:
+  website: https://www.locomotivecms.com
+  oss: true
+  description: LocomotiveCMS is a Ruby on Rails-based content management system (CMS) known for its flexibility and developer-friendly approach to building and managing websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

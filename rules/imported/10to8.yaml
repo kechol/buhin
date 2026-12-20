@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: 10to8
+name: 10to8
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<a [^>]*id="TTE[^"]'
+    - id: xhr-0
+      in: net.request
+      contains: '10to8.com'
+meta:
+  website: https://10to8.com/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

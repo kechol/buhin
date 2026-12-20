@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: orchard-core
+name: Orchard Core
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-generator
+      equals: 'Orchard'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      contains: 'OrchardCore'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Orchard'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/OrchardCore.'
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://orchardcore.net
+  cpe: 'cpe:2.3:a:orchardcore:orchard_core:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Orchard Core is an open-source modular and multi-tenant application framework built with ASP.NET Core, and a content management system (CMS).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

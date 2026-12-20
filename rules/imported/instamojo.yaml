@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: instamojo
+name: Instamojo
+categories: [payment-processors]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: INITIAL_STATE.seller.avatar
+      contains: '.instamojo.com/'
+    - id: js-1
+      in: js.global
+      path: Instamojo
+      exists: true
+meta:
+  website: https://www.instamojo.com/
+  description: Instamojo is a Bangalore-based company that provides a platform for selling digital goods and collecting payment online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

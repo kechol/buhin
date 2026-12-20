@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: simplocms
+name: simploCMS
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: simplocms_session
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^simploCMS;'
+meta:
+  website: https://www.simplo.cz/co-umime/
+  description: simploCMS is a CMS utilized by a Czech team across various project types, including ecommerce development, web applications, and corporate website projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

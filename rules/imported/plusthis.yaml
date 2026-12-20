@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: plusthis
+name: PlusThis
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.plusthis.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.plusthis.com'
+meta:
+  website: https://www.plusthis.com
+  saas: true
+  pricing: [low, recurring]
+  description: PlusThis is a campaign toolkit for marketing automation that offers tools to streamline, integrate, and enhance marketing workflows.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

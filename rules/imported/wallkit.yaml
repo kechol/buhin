@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: wallkit
+name: Wallkit
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.wallkit\.net/js/integration/latest/wallkit-integration-library\.min\.js\?ver=([\d\.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: WALLKIT_CDN_URL
+      contains: '.wallkit.net'
+meta:
+  website: https://wallkit.net
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Wallkit is a plug-and-play subscription management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

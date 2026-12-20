@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: pyrocms
+name: PyroCMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-streams-distribution
+      contains: 'PyroCMS'
+    - id: cookies-0
+      in: http.cookie
+      name: pyrocms
+      exists: true
+relations:
+  implies:
+    - {id: laravel}
+meta:
+  website: https://pyrocms.com
+  cpe: 'cpe:2.3:a:pyrocms:pyrocms:*:*:*:*:*:*:*:*'
+  oss: true
+  description: PyroCMS is an open-source content management system (CMS) built on the Laravel framework, designed for creating and managing websites with a focus on flexibility, modularity, and ease of use.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

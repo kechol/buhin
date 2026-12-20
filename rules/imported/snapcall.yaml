@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: snapcall
+name: SnapCall
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.snapcall.io'
+    - id: js-0
+      in: js.global
+      path: sc_api
+      contains: 'api.snapcall.io'
+    - id: js-1
+      in: js.global
+      path: snapcallAPI
+      exists: true
+meta:
+  website: https://www.snapcall.io
+  saas: true
+  pricing: [poa]
+  description: SnapCall is a Video AI solution designed to enhance customer support by providing real-time video interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

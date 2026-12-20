@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: centos
+name: CentOS
+categories: [operating-systems]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'CentOS'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      contains: 'CentOS'
+meta:
+  website: https://centos.org
+  cpe: 'cpe:2.3:o:centos:centos:*:*:*:*:*:*:*:*'
+  description: CentOS is a Linux distribution that provides a free, community-supported computing platform functionally compatible with its upstream source, Red Hat Enterprise Linux (RHEL).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

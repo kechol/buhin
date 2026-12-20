@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: payload-cms
+name: Payload CMS
+categories: [cms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'payloadcms\.com|payload-theme'
+meta:
+  website: https://payloadcms.com
+  oss: true
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: Payload CMS is a headless and extensible JavaScript content management system designed for application development.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

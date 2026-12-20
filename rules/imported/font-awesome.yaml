@@ -1,0 +1,63 @@
+schema: buhin.rule/v1
+id: font-awesome
+name: Font Awesome
+categories: [font-scripts]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:F|f)o(?:n|r)t-?(?:A|a)wesome(?:.*?([0-9a-fA-F]{7,40}|[\d]+(?:.[\d]+(?:.[\d]+)?)?)|)'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '\.fontawesome\.com/([0-9a-z]+).js'
+    - id: dom-0
+      in: html.dom
+      select: '[class*=''fa'']'
+      attr: class
+      regex: '(?:^|\s)fa(?:-[a-z0-9-]+)?(?:\s|$)'
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''awesome'']'
+      attr: href
+      regex: '(?:([\d\.]+)/)?(?:css/)?font-awesome(?:\.min)?\.css'
+      version: '$1'
+    - id: dom-2
+      in: html.dom
+      select: 'link[href*=''font-awesome'']'
+      attr: href
+      regex: '/font-awesome/([\d\.]+)/css/'
+      version: '$1'
+    - id: dom-3
+      in: html.dom
+      select: 'link[href*=''fontawesome-free'']'
+      attr: href
+      regex: '/fontawesome-free(?:/|-)([\d\.]+)?'
+      version: '$1'
+    - id: dom-4
+      in: html.dom
+      select: 'link[href*=''kit-pro.fontawesome.com'']'
+      attr: href
+      regex: '/kit-pro\.fontawesome\.com/releases/v([\d\.]+)/'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: FontAwesomeCdnConfig
+      exists: true
+    - id: js-1
+      in: js.global
+      path: FontAwesomeKitConfig.asyncLoading
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ___FONT_AWESOME___
+      exists: true
+meta:
+  website: https://fontawesome.com/
+  pricing: [low, freemium, recurring]
+  description: Font Awesome is a font and icon toolkit based on CSS and Less.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

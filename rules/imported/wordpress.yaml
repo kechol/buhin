@@ -1,0 +1,73 @@
+schema: buhin.rule/v1
+id: wordpress
+name: WordPress
+categories: [cms, blogs]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-pingback
+      regex: '/xmlrpc\.php$'
+    - id: headers-1
+      in: http.header
+      name: link
+      contains: 'rel="https://api.w.org/"'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^WordPress(?: ([\d.]+))?'
+      version: '$1'
+    - id: meta-1
+      in: html.meta
+      name: shareaholic:wp_version
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^(?:[^?#]*/)?wp-embed\.min\.js(?:[?#]|$)'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '^(?:https?:)?//wp-static\.assets\.sh(?::[0-9]+)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'div[class*=''wp-block-group''] > div[class*=''wp-block-'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[rel~=stylesheet][href*=''/wp-content/''] ~ link[rel~=stylesheet][href*=''/wp-includes/'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'link[rel~=stylesheet][href*=''/wp-includes/''] ~ link[rel~=stylesheet][href*=''/wp-content/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: wp.ajax
+      exists: true
+    - id: js-1
+      in: js.global
+      path: wp.receiveEmbedMessage
+      exists: true
+    - id: js-2
+      in: js.global
+      path: wp_username
+      exists: true
+    - id: js-3
+      in: js.global
+      path: wpb_prepare_tab_content
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://wordpress.org
+  cpe: 'cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*'
+  oss: true
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. Features include a plugin architecture and a template system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

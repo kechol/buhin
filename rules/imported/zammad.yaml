@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: zammad
+name: Zammad
+categories: [issue-trackers]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script[id*=''zammad_form_script'']'
+      exists: true
+meta:
+  website: https://zammad.org
+  saas: true
+  description: Zammad is a web-based, open-source support and ticketing system designed for managing user inquiries and organizing customer service workflows.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

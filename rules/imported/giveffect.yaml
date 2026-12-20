@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: giveffect
+name: Giveffect
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.giveffect.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.giveffect.com'
+meta:
+  website: https://www.giveffect.com
+  saas: true
+  pricing: [poa]
+  description: Giveffect is a not-for-profit customer relationship management system designed to support organizational operations and engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

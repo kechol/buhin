@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: chatwith-io
+name: ChatWith.io
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.tochat.be/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''//chatwith.io/''][target=''_self'']'
+      exists: true
+meta:
+  website: https://chatwith.io
+  saas: true
+  pricing: [onetime, low]
+  description: ChatWith.io is a versatile platform enabling WhatsApp link management, statistics tracking, and specialised services like WhatsApp Business Dating and widgets for efficient customer engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

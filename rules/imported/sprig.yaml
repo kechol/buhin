@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: sprig
+name: Sprig
+categories: [surveys, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.userleap.com/'
+    - id: js-0
+      in: js.global
+      path: UserLeap
+      exists: true
+meta:
+  website: https://sprig.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Sprig is a UX analysis and management tool to understand what motivates customers to sign up, engage, and remain loyal to products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

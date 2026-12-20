@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: howler-js
+name: Howler.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'howler@([\d.]+)/dist/howler\.min\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'howler/([\d.]+)/howler(?:\.core)?\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Howler
+      exists: true
+    - id: js-1
+      in: js.global
+      path: HowlerGlobal
+      exists: true
+meta:
+  website: https://howlerjs.com
+  oss: true
+  saas: false
+  description: Howler.js is an audio library with support for the Web Audio API and a fallback mechanism for HTML5 Audio.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

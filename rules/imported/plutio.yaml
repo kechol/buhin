@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: plutio
+name: Plutio
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.plutio.com/'']'
+      exists: true
+meta:
+  website: https://www.plutio.com
+  saas: true
+  pricing: [low, recurring]
+  description: Plutio is an all-in-one platform for business management, team collaboration, and client interaction.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

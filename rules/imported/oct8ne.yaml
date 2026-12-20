@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: oct8ne
+name: Oct8ne
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.oct8ne.com/'
+    - id: js-0
+      in: js.global
+      path: oct8ne.agentsAvailable
+      exists: true
+    - id: js-1
+      in: js.global
+      path: oct8neApi
+      exists: true
+    - id: js-2
+      in: js.global
+      path: oct8neVars.pluginVersion
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://oct8ne.com
+  saas: true
+  pricing: [poa]
+  description: Oct8ne is a visual customer service software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

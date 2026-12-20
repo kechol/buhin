@@ -1,0 +1,55 @@
+schema: buhin.rule/v1
+id: optimizely-content-management
+name: Optimizely Content Management
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.episerver.net'
+    - id: cookies-0
+      in: http.cookie
+      name: EPi:StateMarker
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: EPiServer
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: EPiSessionId
+      exists: true
+    - id: cookies-3
+      in: http.cookie
+      name: EPiTrace
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'EPiServer'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.episerver.net/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/EPiServer.Forms/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: epi.EPiServer
+      exists: true
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://www.optimizely.com/products/content/
+  cpe: 'cpe:2.3:a:episerver:episerver:*:*:*:*:*:*:*:*'
+  pricing: [poa]
+  description: Optimizely Content Management (formerly EPiServer) is digital content, ecommerce, and marketing management solution designed for editors and marketers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

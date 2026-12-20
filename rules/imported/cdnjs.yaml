@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: cdnjs
+name: cdnjs
+categories: [cdn]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdnjs.cloudflare.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdnjs.cloudflare.com/'']'
+      exists: true
+relations:
+  implies:
+    - {id: cloudflare}
+meta:
+  website: https://cdnjs.com
+  oss: true
+  description: cdnjs is a free distributed JS library delivery service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

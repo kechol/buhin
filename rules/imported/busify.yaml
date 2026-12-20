@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: busify
+name: Busify
+categories: [ticket-booking]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.app.busify.com/''], link[href*=''app.busify.com/'']'
+      exists: true
+meta:
+  website: https://www.busify.com
+  saas: true
+  description: Busify is a bus software platform that enables operators to issue tickets, enhance customer experiences, and manage fleets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: gobot
+name: Gobot
+categories: [live-chat]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _gobot
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getgobot.com/'
+    - id: js-0
+      in: js.global
+      path: gobot
+      exists: true
+meta:
+  website: https://www.getgobot.com
+  saas: true
+  description: Gobot is a tool that increases website leads, sales, and engagement through a conversational bot.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

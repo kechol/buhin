@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: infonline
+name: INFOnline
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^https?://(?:[^/]+\.)?i(?:oam|v)wbox\.de/'
+    - id: js-0
+      in: js.global
+      path: iam_data
+      exists: true
+    - id: js-1
+      in: js.global
+      path: szmvars
+      exists: true
+meta:
+  website: https://www.infonline.de
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: omni-cms
+name: Omni CMS
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''a.cms.omniupdate.com/11/'']'
+      exists: true
+meta:
+  website: https://moderncampus.com/products/web-content-management.html
+  saas: true
+  pricing: [poa]
+  description: Omni CMS (formerly OU Campus) is a web content management system developed by Modern Campus. Modern Campus is a SaaS-based student lifecycle management software designed to manage continuing education and non-degree programs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

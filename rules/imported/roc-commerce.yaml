@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: roc-commerce
+name: ROC Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: 'search.roccommerce.com'
+    - id: js-0
+      in: js.global
+      path: RocConfig.api
+      exists: true
+    - id: js-1
+      in: js.global
+      path: RocTemplates
+      exists: true
+meta:
+  website: https://www.roccommerce.com
+  saas: true
+  description: ROC Commerce is an omni-channel commerce solution designed for B2B and B2C businesses, enabling streamlined ecommerce operations across multiple platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

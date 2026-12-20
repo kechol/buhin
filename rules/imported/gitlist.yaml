@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: gitlist
+name: gitlist
+categories: [development]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<p>Powered by <a[^>]+>GitList ([\d.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+    - {id: git}
+meta:
+  website: https://gitlist.org
+  cpe: 'cpe:2.3:a:gitlist:gitlist:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

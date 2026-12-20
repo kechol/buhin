@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: optimizely-commerce
+name: Optimizely Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: EPi:StateMarker
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'EPiServer'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.optimizely.com/products/commerce/b2c/
+  pricing: [poa]
+  description: Optimizely Commerce is a complete suite for digital ecommerce and content management that uses artificial intelligence to deliver personalised experiences, individualised search rankings and product recommendations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

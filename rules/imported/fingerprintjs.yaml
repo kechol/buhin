@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: fingerprintjs
+name: FingerprintJS
+categories: [javascript-libraries, browser-fingerprinting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'fingerprint(?:/fp)?(\d)?(?:\.min)?\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'fingerprintjs(?:\-pro|2)?(?:@|/)(\d.*?)?/'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Fingerprint
+      regex: '(\d)?$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: Fingerprint2
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Fingerprint2.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-3
+      in: js.global
+      path: FingerprintJS
+      exists: true
+meta:
+  website: https://fingerprintjs.com
+  oss: true
+  saas: true
+  pricing: [payg]
+  description: FingerprintJS is a browser fingerprinting library that queries browser attributes and computes a hashed visitor identifier from them.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: iamport
+name: Iamport
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.iamport\.kr/js/iamport\.payment-([\d\.]+)\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: IMP.request_pay
+      exists: true
+meta:
+  website: https://www.iamport.kr
+  saas: true
+  pricing: [payg]
+  description: Iamport is an information technology company based in South Korea.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

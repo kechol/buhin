@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: appwrite
+name: Appwrite
+categories: [development]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'appwrite.io'
+    - id: xhr-0
+      in: net.request
+      contains: 'cloud.appwrite.io'
+meta:
+  website: https://appwrite.io
+  cpe: 'cpe:2.3:a:appwrite:appwrite:*:*:*:*:*:*:*:*'
+  oss: true
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: Appwrite is an end-to-end backend server for web, mobile or native applications packaged as a set of Docker microservices.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: jameda
+name: Jameda
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn1.jameda-elements.de/'
+meta:
+  website: https://www.jameda.de
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Jameda is an online appointment scheduling system for doctors, enabling patients to book medical consultations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: yahoo-advertising
+name: Yahoo Advertising
+categories: [advertising, retargeting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:adinterax|adserver\.yahoo)\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''bc.yahoo.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: adxinserthtml
+      exists: true
+    - id: js-1
+      in: js.global
+      path: yahooCvLoad
+      exists: true
+    - id: js-2
+      in: js.global
+      path: yahoo_retargeting_pv_id
+      exists: true
+    - id: js-3
+      in: js.global
+      path: yahoo_ydn_conv_label
+      exists: true
+    - id: js-4
+      in: js.global
+      path: yahoo_ydn_conv_transaction_id
+      exists: true
+meta:
+  website: https://www.adtech.yahooinc.com
+  description: Yahoo Advertising includes a comprehensive suite of web, mobile, and video ad products across native, audience, and premium display, which are accessible through a new buying platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

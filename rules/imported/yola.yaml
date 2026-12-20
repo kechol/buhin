@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: yola
+name: Yola
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.yola(?:cdn)?\.(?:net|com)/'
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-url*=''.yolacdn.net/'']'
+      exists: true
+meta:
+  website: https://www.yola.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Yola is a website builder and website hosting company headquartered in San Francisco.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

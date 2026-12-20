@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: taggrs-io
+name: Taggrs.io
+categories: [tag-managers]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      contains: '<!-- Server Side Tracking by Taggrs.io'
+    - id: html-1
+      in: html.raw
+      contains: '<!-- Server Side Tagging by Taggrs.io'
+meta:
+  website: https://taggrs.io
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

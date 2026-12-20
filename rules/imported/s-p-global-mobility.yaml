@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: s-p-global-mobility
+name: S&P Global Mobility
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'vcu.collserve.com'
+meta:
+  website: https://www.spglobal.com/mobility/en/index.html
+  saas: true
+  description: S&P Global Mobility, formerly Dataium is a platform that analyzes online automotive shopping behavior.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

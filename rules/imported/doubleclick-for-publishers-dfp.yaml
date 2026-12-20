@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: doubleclick-for-publishers-dfp
+name: DoubleClick for Publishers (DFP)
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'googletagservices\.com/tag/js/gpt(?:_mobile)?\.js'
+meta:
+  website: https://www.google.com/dfp
+  saas: true
+  pricing: [freemium]
+  description: DoubleClick for Publishers (DFP) is a hosted ad serving platform that streamlines your ad management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

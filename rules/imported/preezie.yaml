@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: preezie
+name: Preezie
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ui-widgets.preezie.io/'
+    - id: js-0
+      in: js.global
+      path: PREEZIE_GUIDE
+      exists: true
+    - id: js-1
+      in: js.global
+      path: preezieJsonpFunction
+      exists: true
+    - id: js-2
+      in: js.global
+      path: preeziePageScriptExecuted
+      exists: true
+meta:
+  website: https://preezie.com
+  saas: true
+  description: Preezie is a provider of tools and education that enables retailers to implement an online sales assistant through a guided conversion and product discovery platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

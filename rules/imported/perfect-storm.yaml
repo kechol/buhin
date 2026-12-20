@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: perfect-storm
+name: Perfect Storm
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.perfectstormnow.com'
+meta:
+  website: https://www.perfectstormnow.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Perfect Storm is an all-in-one platform for real estate lead generation and customer relationship management, designed to support business scaling.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: roompot
+name: Roompot
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.roompot.com'']'
+      exists: true
+meta:
+  website: https://www.roompot.com
+  saas: true
+  pricing: [poa]
+  description: Roompot is a provider of holiday parks, specialising in the management and operation of parks and campsites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: mexty
+name: Mexty
+categories: [lms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'Mexty Team'
+    - id: meta-1
+      in: html.meta
+      name: creator
+      equals: 'Mexty'
+meta:
+  website: https://mexty.ai
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Mexty is a no-code, AI-powered authoring platform that enables educators to create interactive lessons, activities, and courses quickly.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

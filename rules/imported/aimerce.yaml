@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: aimerce
+name: Aimerce
+categories: [marketing-automation, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.aimerce.ai/'
+    - id: js-0
+      in: js.global
+      path: AimerceAnalytics
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.aimerce.ai/
+  saas: true
+  description: Aimerce is an AI-powered, privacy-focused solution that utilises first-party data to support Shopify brands in a cookieless environment, enhancing data potential and increasing marketing revenue.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

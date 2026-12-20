@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: immediacms
+name: immediaCMS
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: simpleCmsMetadata
+      exists: true
+meta:
+  website: https://immediac.com/content-management-system
+  saas: true
+  description: immediaCMS is a content management system that enables users to create, edit, and organize digital content through a centralized platform for website and media management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

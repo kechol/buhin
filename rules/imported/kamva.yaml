@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: kamva
+name: Kamva
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '[CK]amva'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.mykamva.ir'
+    - id: js-0
+      in: js.global
+      path: Kamva
+      exists: true
+meta:
+  website: https://kamva.ir
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

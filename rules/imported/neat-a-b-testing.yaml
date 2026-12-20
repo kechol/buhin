@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: neat-a-b-testing
+name: Neat A/B testing
+categories: [a-b-testing, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.neatab.com/'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://neatab.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Neat A/B Testing is a Shopify app built by NeatShift.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

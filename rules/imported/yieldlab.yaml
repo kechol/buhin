@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: yieldlab
+name: Yieldlab
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^https?://(?:[^/]+\.)?yieldlab\.net/'
+meta:
+  website: https://yieldlab.de
+  description: Yieldlab is a German company that provides programmatic advertising technology solutions to optimize ad performance and maximize digital ad spend returns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

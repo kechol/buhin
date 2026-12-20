@@ -1,0 +1,54 @@
+schema: buhin.rule/v1
+id: snowplow-analytics
+name: Snowplow Analytics
+categories: [analytics, iaas]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _sp_id
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: sp
+      exists: true
+      weight: 0.5
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sp.js'
+      weight: 0.5
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'd1fc8wv8zag5ca\.cloudfront\.net/.+/sp\.js'
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: 'cdn\.jsdelivr\.net/gh/snowplow/sp-js-assets@(?:.+)/sp\.js'
+    - id: scriptSrc-3
+      in: html.script.src
+      regex: 'cdnjs\.cloudflare\.com/ajax/libs/snowplow/(?:.+)/sp.*\.js'
+    - id: scriptSrc-4
+      in: html.script.src
+      regex: 'unpkg\.com/@snowplow/javascript-tracker@(?:.+)/dist/sp.*\.js'
+    - id: scriptSrc-5
+      in: html.script.src
+      regex: 'cdn\.jsdelivr\.net/npm/@snowplow/javascript-tracker@(?:.+)/dist/sp\.js'
+    - id: js-0
+      in: js.global
+      path: GlobalSnowplowNamespace
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Snowplow
+      exists: true
+meta:
+  website: https://snowplowanalytics.com
+  oss: true
+  saas: true
+  pricing: [poa]
+  description: Snowplow is an open-source behavioral data management platform for businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

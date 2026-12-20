@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: video-greet
+name: Video Greet
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: __vg.video_greet_button_src
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/videogreet-gift-messages
+  pricing: [freemium]
+  description: Video Greet lets your customers add a video message to gifts with QR codes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

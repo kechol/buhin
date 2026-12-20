@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: animation-addons
+name: Animation Addons
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/extension-for-animation-addons/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '/animation-addons.com'
+relations:
+  requires: [wordpress, elementor]
+meta:
+  website: https://animation-addons.com
+  pricing: [onetime]
+  description: Animation Addons is a WordPress plugin that extends the Elementor page builder with advanced animation effects and widgets for creating visually dynamic content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: bluehost
+name: Bluehost
+categories: [hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: host-header
+      contains: 'c2hhcmVkLmJsdWVob3N0LmNvbQ=='
+    - id: dns-0
+      in: dns.ns
+      contains: '.bluehost.com'
+meta:
+  website: https://www.bluehost.com
+  pricing: [payg, recurring]
+  description: Bluehost is a large web host known for its WordPress expertise, variety of “one-stop-shop” services, and bargain prices.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

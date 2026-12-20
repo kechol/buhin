@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: centium
+name: Centium
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'bookings.centiumsoftware.com'
+    - id: dom-0
+      in: html.dom
+      select: 'div#page-footer > div[class*=''centiumLink''], form[action*=''bookings.centiumsoftware.com/''][target=''_blank'']'
+      exists: true
+meta:
+  website: http://centiumsoftware.com
+  saas: true
+  description: Centium is a provider of technology solutions specializing in property and event management software for the hospitality industry, landmark world events, and the aviation sector.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

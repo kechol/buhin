@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: moment-js
+name: Moment.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'moment(?:\.min)?\.js'
+    - id: js-0
+      in: js.global
+      path: moment
+      exists: true
+    - id: js-1
+      in: js.global
+      path: moment.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://momentjs.com
+  cpe: 'cpe:2.3:a:momentjs:moment:*:*:*:*:*:*:*:*'
+  description: Moment.js is a free and open-source JavaScript library that removes the need to use the native JavaScript Date object directly.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

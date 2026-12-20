@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: jboard
+name: JBoard
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.jboard.io'
+    - id: js-0
+      in: js.global
+      path: $JBoardAPI
+      exists: true
+    - id: js-1
+      in: js.global
+      path: $jBoard.adminUserToken
+      exists: true
+meta:
+  website: https://jboard.io
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: JBoard is a platform for creating and managing job boards with no coding required, enabling users to post, organize, and maintain job listings.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

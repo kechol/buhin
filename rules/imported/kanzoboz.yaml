@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: kanzoboz
+name: KanzOboz
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''kanzoboz.ru/''] > img[src*=''rating.kanzoboz.ru'']'
+      exists: true
+meta:
+  website: https://kanzoboz.ru
+  saas: true
+  description: KanzOboz is a platform for online shopping and advertising, specializing in fashion and lifestyle products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

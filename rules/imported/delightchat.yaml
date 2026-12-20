@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: delightchat
+name: DelightChat
+categories: [shopify-apps]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div#delightchat-widget, div#delightchat-welcome-widget'
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.delightchat.io
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: DelightChat is a customer service platform for Shopify, offering omnichannel support via Email, Live Chat, Facebook, Instagram, and WhatsApp, all managed through a shared inbox.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

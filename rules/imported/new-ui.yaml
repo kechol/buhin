@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: new-ui
+name: New UI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'data-new-ui-theme'
+meta:
+  website: https://new-ui.com/
+  saas: true
+  description: New UI is a framework designed for developing user interfaces for SaaS applications and websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

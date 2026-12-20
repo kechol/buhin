@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: sourcepoint
+name: Sourcepoint
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _sp_enable_dfp_personalized_ads
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'SOURCEPOINT_MMS_DOMAIN'
+    - id: dom-0
+      in: html.dom
+      select: 'body.f_sourcepoint_ccpa_on'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: tealium_sourcepoint
+      exists: true
+meta:
+  website: https://sourcepoint.com
+  saas: true
+  pricing: [poa]
+  description: Sourcepoint is the data privacy software company for the digital marketing ecosystem.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

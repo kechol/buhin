@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: adnabu
+name: AdNabu
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '/adnabu-shopify'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.adnabu.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: AdNabu is a software solution for managing product feeds on Shopify, enabling organization and optimization for online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

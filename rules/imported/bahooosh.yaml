@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: bahooosh
+name: Bahooosh
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: bahooosh_session
+      exists: true
+meta:
+  website: https://bahooosh.com
+  saas: true
+  pricing: [low, recurring]
+  description: Bahooosh is an online business management platform that integrates AI-powered site building and ecommerce CMS features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

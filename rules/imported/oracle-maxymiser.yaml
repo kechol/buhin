@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: oracle-maxymiser
+name: Oracle Maxymiser
+categories: [a-b-testing, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'service.maxymiser.net'
+    - id: js-0
+      in: js.global
+      path: maxy
+      exists: true
+      weight: 0.2
+    - id: js-1
+      in: js.global
+      path: mmsystem.getConfig
+      exists: true
+      weight: 0.8
+meta:
+  website: https://www.oracle.com/uk/cx/marketing/personalization-testing
+  saas: true
+  pricing: [poa]
+  description: Oracle Maxymiser is a real-time behavioral targeting, in-session personalisation, and product recommendations platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

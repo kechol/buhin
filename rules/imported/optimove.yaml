@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: optimove
+name: Optimove
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.optimove\.net/.+v([\d\.]+)\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: optimoveSDK
+      exists: true
+    - id: js-1
+      in: js.global
+      path: optimoveSDKVersion
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.optimove.com
+  saas: true
+  pricing: [high, recurring]
+  description: Optimove is a relationship marketing hub powered by a combination of advanced customer modeling, predictive micro-segmentation and campaign automation technologies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: narrativ
+name: Narrativ
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.narrativ.com/'
+meta:
+  website: https://narrativ.com/
+  description: Narrativ is a subscription technology platform for brands to acquire new customers through trusted creators.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

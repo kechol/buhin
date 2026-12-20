@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: full-slate
+name: Full Slate
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.fullslate.com'
+meta:
+  website: https://www.fullslate.com
+  saas: true
+  pricing: [low, recurring]
+  description: Full Slate is an appointment scheduling software designed to help businesses manage bookings, client information, and availability.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

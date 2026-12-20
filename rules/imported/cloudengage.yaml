@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: cloudengage
+name: CloudEngage
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cloudengage.com/'
+    - id: js-0
+      in: js.global
+      path: CloudEngage
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CloudEngageHead
+      exists: true
+meta:
+  website: https://cloudengage.com
+  saas: true
+  pricing: [poa]
+  description: CloudEngage is a platform enabling no-code personalization for enhanced revenue and customer satisfaction.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

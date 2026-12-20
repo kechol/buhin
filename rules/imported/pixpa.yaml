@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pixpa
+name: Pixpa
+categories: [photo-galleries, page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'themeassets.pixpa.com/'
+meta:
+  website: https://www.pixpa.com
+  saas: true
+  pricing: [low, recurring]
+  description: Pixpa is a software that enables photographers, artists and creative designers build and manage online presence by letting them create a professional portfolio website without the need of any coding skills.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: synerise
+name: Synerise
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'snrcdn\.net/sdk/(3\.0)/synerise-javascript-sdk\.min\.js'
+      version: '$1'
+meta:
+  website: https://synerise.com/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

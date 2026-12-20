@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: insider
+name: Insider
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'api\.useinsider\.\w+/'
+    - id: js-0
+      in: js.global
+      path: Insider
+      exists: true
+      weight: 0.2
+meta:
+  website: https://useinsider.com
+  saas: true
+  pricing: [poa]
+  description: Insider is the first integrated Growth Management Platform helping digital marketers drive growth across the funnel, from Acquisition to Activation, Retention, and Revenue from a unified platform powered by Artificial Intelligence and Machine Learning.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

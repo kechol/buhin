@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: accentuate-custom-fields
+name: Accentuate Custom Fields
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.accentuate.io/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[style*=''.accentuate.io/''], a[data-bg*=''.accentuate.io/''], div[style*=''.accentuate.io/''], img[src*=''.accentuate.io/''], img[data-src*=''.accentuate.io/'']'
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.accentuate.io
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Accentuate Custom Fields is the professional and de facto solution to easily extend your Shopify store with your own custom fields such multi-language text fields, images, checkboxes, dates, selection list and custom JSON objects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

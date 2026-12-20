@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: plesk
+name: Plesk
+categories: [hosting-panels]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '^Plesk(?:L|W)in'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by-plesk
+      regex: '^Plesk'
+    - id: meta-0
+      in: html.meta
+      name: plesk-build
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'common.js?plesk'
+    - id: js-0
+      in: js.global
+      path: Plesk.Form
+      exists: true
+meta:
+  website: https://www.plesk.com
+  cpe: 'cpe:2.3:a:plesk:plesk:*:*:*:*:*:*:*:*'
+  pricing: [low, recurring]
+  description: Plesk is a web hosting and server data centre automation software with a control panel developed for Linux and Windows-based retail hosting service providers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: booking-com-widget
+name: Booking.com widget
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'q.bstatic.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''.booking.com/''][target=''_blank''], img[src*=''q-xx.bstatic.com/'']'
+      exists: true
+relations:
+  implies:
+    - {id: booking-com}
+meta:
+  website: https://www.booking.com/affiliate-program/v2/selfmanaged.html
+  description: Booking.com is one of the largest ecommerce travel companies in the world. As an affiliate member, you can make up to 40% commission.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,51 @@
+schema: buhin.rule/v1
+id: ipfs
+name: IPFS
+categories: [network-storage]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-cf-ipfs-cache-status
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-ipfs-datasize
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-ipfs-gateway-host
+      exists: true
+    - id: headers-3
+      in: http.header
+      name: x-ipfs-lb-pop
+      exists: true
+    - id: headers-4
+      in: http.header
+      name: x-ipfs-path
+      exists: true
+    - id: headers-5
+      in: http.header
+      name: x-ipfs-pop
+      exists: true
+    - id: headers-6
+      in: http.header
+      name: x-ipfs-root
+      exists: true
+    - id: headers-7
+      in: http.header
+      name: x-ipfs-root-cid
+      exists: true
+    - id: headers-8
+      in: http.header
+      name: x-ipfs-roots
+      exists: true
+meta:
+  website: https://ipfs.tech/
+  description: IPFS is a peer-to-peer hypermedia protocol that provides a distributed hypermedia web.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: blue
+name: Blue
+categories: [retargeting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getblue.io'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.getblue.io'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: blueProductId
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bluecpy_id
+      exists: true
+meta:
+  website: https://web.getblue.io/en/
+  saas: true
+  pricing: [poa]
+  description: Blue is a ecommerce data marketing, lead generation, real time bidding and recommendation solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

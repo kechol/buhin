@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: qukasoft
+name: Qukasoft
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.qukasoft.com/'']'
+      exists: true
+meta:
+  website: https://www.qukasoft.com
+  saas: true
+  pricing: [low, recurring]
+  description: Qukasoft is an online solution that offers integration for your ecommerce platform with leading online marketplaces, expanding your reach to potential customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

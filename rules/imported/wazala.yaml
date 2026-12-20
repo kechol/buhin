@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: wazala
+name: Wazala
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.wazala.com/'
+    - id: js-0
+      in: js.global
+      path: WazalaWidget
+      exists: true
+meta:
+  website: https://www.wazala.com
+  saas: true
+  pricing: [low, recurring]
+  description: Wazala is an ecommerce shopping cart solution, enabling users to open and manage online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

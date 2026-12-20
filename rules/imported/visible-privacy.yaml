@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: visible-privacy
+name: Visible Privacy
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//bc-prod-config.empathy.co/'
+meta:
+  website: https://visibleprivacy.com/
+  saas: true
+  description: Visible Privacy is a privacy-focused Consent Management Platform compatible with major CMS and ecommerce systems.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

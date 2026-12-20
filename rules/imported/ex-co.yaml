@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: ex-co
+name: EX.CO
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.ex.co'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.playbuzz.com'
+    - id: js-0
+      in: js.global
+      path: __EXCO
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __EXCO_INTEGRATION_TYPE
+      exists: true
+    - id: js-2
+      in: js.global
+      path: excoPixelUrl
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'prd-collector-anon.ex.co'
+meta:
+  website: https://ex.co
+  pricing: [poa]
+  description: EX.CO (formerly Playbuzz) is an online publishing platform for publishers, brand agencies, and individual content creators to create content in interactive formats such as polls, quizzes, lists, video snippets, slideshows, and countdowns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

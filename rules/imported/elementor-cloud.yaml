@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: elementor-cloud
+name: Elementor Cloud
+categories: [hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Elementor Cloud'
+relations:
+  implies:
+    - {id: wordpress}
+    - {id: elementor}
+meta:
+  website: https://elementor.com
+  pricing: [recurring, low]
+  description: Elementor Cloud is a platform for creating and hosting WordPress websites with Elementor.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

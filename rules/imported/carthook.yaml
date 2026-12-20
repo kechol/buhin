@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: carthook
+name: CartHook
+categories: [cart-abandonment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.c.carthook.com'
+relations:
+  requires: [shopify]
+meta:
+  website: https://carthook.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: CartHook is a solution for creating post-purchase upsell offers on Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

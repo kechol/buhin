@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: tagalys
+name: Tagalys
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tagalys.com'
+meta:
+  website: https://www.tagalys.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Tagalys is an ecommerce personalization software that enables data-driven product discovery, recommendations, and merchandising optimization across online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

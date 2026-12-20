@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: rbs-change
+name: RBS Change
+categories: [cms, ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'RBS Change'
+    - id: html-0
+      in: html.raw
+      regex: '<html[^>]+xmlns:change='
+    - id: dom-0
+      in: html.dom
+      select: 'html[xmlns\:change*=''www.rbs.fr'']'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.rbschange.fr
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: airdata
+name: Airdata
+categories: [ticket-booking]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BOOKING_BASE_API_URL
+      contains: 'api.airdata.vn'
+meta:
+  website: https://airdata.vn
+  saas: true
+  pricing: [low, recurring]
+  description: Airdata is a ticket booking system for agents in Vietnam, offering unique features to maximize benefits for businesses in managing and selling flight tickets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

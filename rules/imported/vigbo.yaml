@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: vigbo
+name: Vigbo
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _gphw_mode
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.(?:vigbo|gophotoweb)\.com/'
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]* href=[^>]+(?:\.vigbo\.com|\.gophotoweb\.com)'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.vigbo.com''], link[href*=''.gophotoweb.com'']'
+      exists: true
+meta:
+  website: https://vigbo.com
+  saas: true
+  pricing: [low, recurring]
+  description: Vigbo is a platform for building and managing websites and web applications with a focus on user-friendly design and minimal coding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

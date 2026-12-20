@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: mailerlite-website-builder
+name: MailerLite Website Builder
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.mailerlite.com/moment/moment.min.js'
+relations:
+  requires: [mailerlite, caddy]
+meta:
+  website: https://www.mailerlite.com/features/website-builder
+  saas: true
+  pricing: [freemium]
+  description: MailerLite Website Builder is a free drag & drop website builder with interactive blocks and ecommerce integrations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

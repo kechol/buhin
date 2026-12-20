@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: datalife-engine
+name: DataLife Engine
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'DataLife Engine'
+    - id: js-0
+      in: js.global
+      path: dle_root
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: apache-http-server}
+meta:
+  website: https://dle-news.ru
+  cpe: 'cpe:2.3:a:dleviet:datalife_engine:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

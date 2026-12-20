@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: siteglide
+name: Siteglide
+categories: [cms, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'siteglide.js'
+relations:
+  implies:
+    - {id: platformos}
+meta:
+  website: https://www.siteglide.com
+  saas: true
+  pricing: [low]
+  description: SiteGlide is a Digital Experience Platform (DEP) for ecommerce stores, membership sites and customer portals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

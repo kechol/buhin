@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: microsoft-ajax-content-delivery-network
+name: Microsoft Ajax Content Delivery Network
+categories: [cdn]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ajax.aspnetcdn.com/ajax/'
+meta:
+  website: https://docs.microsoft.com/en-us/aspnet/ajax/cdn/overview
+  description: Microsoft Ajax Content Delivery Network hosts popular third party JavaScript libraries such as jQuery and enables you to easily add them to your web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

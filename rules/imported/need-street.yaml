@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: need-street
+name: Need Street
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'data.needstreet.com'
+meta:
+  website: https://www.needstreet.com
+  saas: true
+  description: Need Street is a web and mobile platform that connects healthcare providers with patients, enabling digital communication and management of healthcare services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

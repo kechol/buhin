@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: alumniq
+name: AlumnIQ
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: alumniq-online-giving
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.alumniq.com/giving/to/'']'
+      exists: true
+meta:
+  website: https://www.alumniq.com/platform/
+  pricing: [poa]
+  description: AlumnIQ is a set of services to manage events, giving, email, volunteers, class agents, and more, all designed to work with your database of record.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

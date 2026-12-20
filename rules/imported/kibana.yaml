@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: kibana
+name: Kibana
+categories: [search-engines, javascript-graphics]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: kbn-name
+      contains: 'kibana'
+    - id: headers-1
+      in: http.header
+      name: kbn-version
+      regex: '^([\d.]+)$'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      contains: '<title>Kibana</title>'
+    - id: url-0
+      in: page.url
+      contains: 'kibana#/dashboard/'
+relations:
+  implies:
+    - {id: node-js}
+    - {id: elasticsearch}
+meta:
+  website: https://www.elastic.co/products/kibana
+  cpe: 'cpe:2.3:a:elasticsearch:kibana:*:*:*:*:*:*:*:*'
+  description: Kibana is an open-source data visualisation dashboard for Elasticsearch. It provides visualisation capabilities on top of the content indexed on an Elasticsearch cluster. Users can create bar, line and scatter plots, or pie charts and maps on top of large volumes of data.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

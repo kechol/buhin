@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: chatango
+name: Chatango
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'st.chatango.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''st.chatango.com'']'
+      exists: true
+meta:
+  website: https://chatango.com
+  saas: true
+  pricing: [freemium]
+  description: Chatango is a website used for connecting to a large selection of users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

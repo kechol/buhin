@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: billbee
+name: Billbee
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: text-0
+      in: html.text
+      regex: '\bBillbee\b'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.billbee.io
+  saas: true
+  pricing: [poa]
+  description: Billbee is an order processing and inventory management solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

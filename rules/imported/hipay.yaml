@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: hipay
+name: HiPay
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.hipay.com/'
+    - id: js-0
+      in: js.global
+      path: HiPay
+      exists: true
+meta:
+  website: https://hipay.com/
+  pricing: [poa]
+  description: HiPay is a payment gateway provider and payment orchestration platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

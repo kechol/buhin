@@ -1,0 +1,46 @@
+schema: buhin.rule/v1
+id: adobe-experience-manager
+name: Adobe Experience Manager
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/etc/designs/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '/etc/clientlibs/'
+    - id: scriptSrc-2
+      in: html.script.src
+      contains: '/etc.clientlibs/'
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'aem-(?:GridColumn|apps/)|AEMMode'
+    - id: html-0
+      in: html.raw
+      regex: '<div class="[^"]*parbase'
+    - id: html-1
+      in: html.raw
+      regex: '<div[^>]+data-component-path="[^"+]jcr:'
+    - id: html-2
+      in: html.raw
+      regex: '<div class="[^"]*aem-Grid'
+    - id: dom-0
+      in: html.dom
+      select: 'div[class*=''parbase''], div[data-component-path*=''jcr:''], div[class*=''aem-Grid'']'
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.adobe.com/marketing/experience-manager.html
+  cpe: 'cpe:2.3:a:adobe:experience_manager:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [poa]
+  description: Adobe Experience Manager (AEM) is a content management solution for building websites, mobile apps and forms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

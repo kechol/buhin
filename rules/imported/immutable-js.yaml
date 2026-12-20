@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: immutable-js
+name: Immutable.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^immutable\.(?:min\.)?js$'
+    - id: js-0
+      in: js.global
+      path: Immutable
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Immutable.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://facebook.github.io/immutable-js/
+  oss: true
+  description: Immutable.js is a JavaScript library developed by Facebook that provides immutable data structures for more predictable state management in applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

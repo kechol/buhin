@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: elm
+name: Elm
+categories: [programming-languages, javascript-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Elm.Main.embed
+      exists: true
+      version: '0.18'
+    - id: js-1
+      in: js.global
+      path: Elm.Main.init
+      exists: true
+      version: '0.19'
+meta:
+  website: https://elm-lang.org/
+  oss: true
+  description: Elm is a statically typed functional programming language created by Evan Czaplicki in 2012 for building web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

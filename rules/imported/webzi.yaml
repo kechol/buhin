@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: webzi
+name: WebZi
+categories: [cms, page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Webzi\.ir\sWebsite\sBuilder$'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//webzi.ir/'
+    - id: js-0
+      in: js.global
+      path: WebziCart
+      exists: true
+    - id: js-1
+      in: js.global
+      path: WebziValidate
+      exists: true
+meta:
+  website: https://webzi.ir
+  saas: true
+  pricing: [recurring]
+  description: WebZi is a professional website builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

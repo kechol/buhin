@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: opal
+name: Opal
+categories: [development]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#opal-elementor-frontend-js, link[href*=''opal-boostrap.css'']'
+      exists: true
+meta:
+  website: https://opalrb.org
+  oss: true
+  description: Opal is a Ruby-to-JavaScript compiler that allows Ruby code to run in web browsers by converting it into JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

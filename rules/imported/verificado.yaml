@@ -1,0 +1,48 @@
+schema: buhin.rule/v1
+id: verificado
+name: Verificado
+categories: [reviews, widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.verificado.ai/js/widget/onsite-feedback-widget.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'cdn-mz-gj-vai\.verificado\.ai/(?:js/)?widget/'
+    - id: dom-0
+      in: html.dom
+      select: '#verificadoAIwidget'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: '.verificadoai-plp-rating'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'html[data-verificado]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: VerificadoAI.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: verificadoAIKeyId
+      exists: true
+    - id: js-2
+      in: js.global
+      path: verificadoAIUriBaseCdn
+      exists: true
+meta:
+  website: https://verificado.ai
+  saas: true
+  pricing: [poa, recurring]
+  description: Verificado is a SaaS platform for collecting, moderating and publishing verified product and seller reviews on ecommerce sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

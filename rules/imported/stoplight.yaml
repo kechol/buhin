@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: stoplight
+name: Stoplight
+categories: [documentation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//stoplight.io/'
+meta:
+  website: https://stoplight.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Stoplight is a company that offers a platform for API design, documentation, testing, and collaboration throughout the API development lifecycle.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

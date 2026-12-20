@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: tomatocart
+name: TomatoCart
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'TomatoCart'
+    - id: js-0
+      in: js.global
+      path: AjaxShoppingCart
+      exists: true
+meta:
+  website: https://tomatocart.com
+  cpe: 'cpe:2.3:a:tomatocart:tomatocart:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

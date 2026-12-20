@@ -1,0 +1,17 @@
+schema: buhin.rule/v1
+id: doubleclick-campaign-manager-dcm
+name: DoubleClick Campaign Manager (DCM)
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '2mdn.net'
+meta:
+  website: https://www.doubleclickbygoogle.com/solutions/digital-marketing/campaign-manager/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

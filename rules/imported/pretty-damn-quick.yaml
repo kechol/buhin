@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: pretty-damn-quick
+name: Pretty Damn Quick
+categories: [a-b-testing, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'pdq-scripts.pdqprod.link'
+    - id: js-0
+      in: js.global
+      path: initPDQscript
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://www.prettydamnquick.com/
+  description: Pretty Damn Quick is a Shopify app for eCommerce brands to deliver personalized checkout experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

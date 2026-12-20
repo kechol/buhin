@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: alpine-js
+name: Alpine.js
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/alpine(?:\.min)?\.js'
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]+[^\w-]x-data[^\w-][^<]+'
+      weight: 0.75
+    - id: js-0
+      in: js.global
+      path: Alpine
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Alpine.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: deferLoadingAlpine
+      exists: true
+meta:
+  website: https://alpinejs.dev
+  oss: true
+  description: Alpine.js is a minimal framework for composing behavior directly in your markup.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

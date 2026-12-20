@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: liveinternet
+name: Liveinternet
+categories: [analytics]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<script [^>]*>[\s\S]*//counter\.yadro\.ru/hit'
+    - id: html-1
+      in: html.raw
+      contains: '<!--LiveInternet counter-->'
+    - id: html-2
+      in: html.raw
+      contains: '<!--/LiveInternet-->'
+    - id: html-3
+      in: html.raw
+      contains: '<a href="http://www.liveinternet.ru/click"'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''/www.liveinternet.ru/click''][target=''_blank'']'
+      exists: true
+meta:
+  website: https://liveinternet.ru/rating/
+  description: LiveInternet is a website analytics service that provides traffic statistics and performance rankings for various websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

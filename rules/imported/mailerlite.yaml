@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: mailerlite
+name: MailerLite
+categories: [email, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.mailerlite.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.mailerlite.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: MailerLiteObject
+      exists: true
+meta:
+  website: https://www.mailerlite.com
+  saas: true
+  pricing: [freemium, payg, recurring]
+  description: MailerLite is an email marketing tool and website builder for businesses of all shapes and sizes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

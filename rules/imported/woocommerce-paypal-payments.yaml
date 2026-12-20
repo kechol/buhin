@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: woocommerce-paypal-payments
+name: WooCommerce PayPal Payments
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/woocommerce-paypal-payments/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/woocommerce-paypal-payments/'']'
+      exists: true
+relations:
+  implies:
+    - {id: paypal}
+  requires: [wordpress]
+meta:
+  website: https://github.com/woocommerce/woocommerce-paypal-payments
+  oss: true
+  description: WooCommerce PayPal Payments is a latest WordPress plugin with most complete payment processing solution. Accept PayPal exclusives, credit/debit cards and local payment methods.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

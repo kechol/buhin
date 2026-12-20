@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: klip
+name: Klip
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: KLIP_APP_DATA.ATCPath
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://klipcoupons.com
+  saas: true
+  description: Klip is a tool for creating product page coupons designed to enhance customer engagement, boost conversions, and improve retention.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,43 @@
+schema: buhin.rule/v1
+id: ckeditor
+name: CKEditor
+categories: [rich-text-editors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'style[data-cke]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: CKEDITOR
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CKEDITOR.version
+      regex: '^([\d\.])$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: CKEDITOR_BASEPATH
+      exists: true
+    - id: js-3
+      in: js.global
+      path: CKEDITOR_VERSION
+      regex: '^([\d\.])$'
+      version: '5-$1'
+    - id: js-4
+      in: js.global
+      path: apex.libVersions.ckeditor5
+      regex: '^([\d\.])$'
+      version: '5-$1'
+meta:
+  website: https://ckeditor.com
+  cpe: 'cpe:2.3:a:ckeditor:ckeditor:*:*:*:*:*:*:*:*'
+  description: CKEditor is a WYSIWYG rich text editor which enables writing content directly inside of web pages or online applications. Its core code is written in JavaScript and it is developed by CKSource. CKEditor is available under open-source and commercial licenses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

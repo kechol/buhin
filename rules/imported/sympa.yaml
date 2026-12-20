@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: sympa
+name: Sympa
+categories: [webmail]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Sympa'
+    - id: html-0
+      in: html.raw
+      regex: '<a href="https?://www\.sympa\.org">\s*Powered by Sympa\s*</a>'
+relations:
+  implies:
+    - {id: perl}
+meta:
+  website: https://www.sympa.org/
+  cpe: 'cpe:2.3:a:sympa:sympa:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Sympa is an open-source mailing list management (MLM) software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: dianomi
+name: Dianomi
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.dianomi.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.dianomi.com/'']'
+      exists: true
+meta:
+  website: https://www.dianomi.com
+  saas: true
+  pricing: [high, recurring, payg]
+  description: Dianomi is an advertiser campaign management software for financial services, premium lifestyle, technology and corporate sectors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

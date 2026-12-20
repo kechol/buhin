@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: peel
+name: Peel
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'www.peel-shopping.com'
+meta:
+  website: https://www.peel.fr
+  saas: true
+  description: Peel is an open source shopping cart system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

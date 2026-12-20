@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: easypolls
+name: EasyPolls
+categories: [surveys]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.easypolls.net'
+meta:
+  website: https://easypolls.net
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: EasyPolls is a tool that allows poll creation and sharing across websites, Facebook, Twitter, or via a direct link to the poll, enabling users to engage audiences across multiple platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: huggy
+name: Huggy
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.huggy.io/'
+    - id: js-0
+      in: js.global
+      path: Huggy.closeBox
+      exists: true
+meta:
+  website: https://www.huggy.io
+  saas: true
+  pricing: [mid, recurring, payg, poa]
+  description: Huggy is a service automation platform that centralizes operations and integrates chatbots capable of responding at any time.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

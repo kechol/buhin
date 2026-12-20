@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: tealium
+name: Tealium
+categories: [tag-managers, customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^(?:https?:)?//tags\.tiqcdn\.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/tealium/utag\.js$'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'tealium_js_path'
+    - id: js-0
+      in: js.global
+      path: TEALIUMENABLED
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TealiumUtils
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __tealium_twc_switch
+      exists: true
+meta:
+  website: https://tealium.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Tealium provides a sales enterprise tag management system and marketing software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

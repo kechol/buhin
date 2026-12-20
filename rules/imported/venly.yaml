@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: venly
+name: Venly
+categories: [miscellaneous]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'Venly'
+    - id: js-0
+      in: js.global
+      path: VenlyConnect
+      exists: true
+meta:
+  website: https://www.venly.io
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Venly is a blockchain technology provider creating products to help companies succeed in Web3.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

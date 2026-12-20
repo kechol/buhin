@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: adobe-target
+name: Adobe Target
+categories: [a-b-testing, personalisation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: adobe.target
+      exists: true
+    - id: js-1
+      in: js.global
+      path: adobe.target.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://www.adobe.com/marketing/target.html
+  saas: true
+  pricing: [poa]
+  description: Adobe Target is an A/B testing, multi-variate testing, personalisation, and optimisation application
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

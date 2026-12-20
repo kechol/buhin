@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: livebooks
+name: LiveBooks
+categories: [page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div[data-img-server*=''static.livebooks.com'']'
+      exists: true
+meta:
+  website: https://livebooks.com
+  saas: true
+  pricing: [low, recurring]
+  description: LiveBooks is a platform offering mobile-friendly websites built using customized website templates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

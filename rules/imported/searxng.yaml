@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: searxng
+name: SearXNG
+categories: [search-engines]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^searxng/([\d.]+)'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/static/themes/[\w-]+/sxng-core\.min\.js'
+meta:
+  website: https://docs.searxng.org
+  oss: true
+  description: SearXNG is a free, open-source metasearch engine that aggregates results from other search services without tracking its users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

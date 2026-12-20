@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: gentoo
+name: Gentoo
+categories: [operating-systems]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'gentoo'
+meta:
+  website: https://www.gentoo.org
+  cpe: 'cpe:2.3:o:gentoo:linux:*:*:*:*:*:*:*:*'
+  description: Gentoo is a free operating system based on Linux.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

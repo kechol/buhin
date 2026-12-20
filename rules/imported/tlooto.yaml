@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: tlooto
+name: tlooto
+categories: [editors]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: tlooto.copilot
+      exists: true
+meta:
+  website: https://tlooto.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: tlooto is an AI assistant designed to support academic writing, research tasks, and information synthesis for educational and scholarly use.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

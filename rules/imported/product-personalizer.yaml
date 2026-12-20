@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: product-personalizer
+name: Product Personalizer
+categories: [shopify-apps, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/product-personalizer/pplr_common.js'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://productpersonalizer.com
+  saas: true
+  pricing: [low, recurring]
+  description: Product Personalizer apps can help you to customise your products and offer a more personalised experience for your customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

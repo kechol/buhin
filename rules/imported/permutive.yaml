@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: permutive
+name: Permutive
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.permutive.com'
+    - id: js-0
+      in: js.global
+      path: permutive
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'api.permutive.com'
+meta:
+  website: https://permutive.com
+  saas: true
+  pricing: [poa]
+  description: Permutive is a publisher-focused data management platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

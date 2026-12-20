@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: akilli-ticaret
+name: Akilli Ticaret
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.akilliticaret.com/'
+    - id: js-0
+      in: js.global
+      path: akillitel
+      exists: true
+relations:
+  requires: [microsoft-asp-net]
+meta:
+  website: https://akilliticaret.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Akilli Ticaret is an all-in-one ecommerce platform from Turkey.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

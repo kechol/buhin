@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: frontastic
+name: Frontastic
+categories: [page-builders]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: frontastic-request-id
+      exists: true
+meta:
+  website: https://www.frontastic.cloud/
+  saas: true
+  description: Frontastic is a Commerce Frontend Platform that unites business and development teams to build commerce sites on headless.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

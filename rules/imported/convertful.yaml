@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: convertful
+name: Convertful
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.convertful.com'
+    - id: js-0
+      in: js.global
+      path: Convertful.$containers
+      exists: true
+meta:
+  website: https://convertful.com
+  saas: true
+  pricing: [low, recurring]
+  description: Convertful is a tool that automates conversions by turning website traffic into leads and sales in real time.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

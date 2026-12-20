@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: coinhive-captcha
+name: CoinHive Captcha
+categories: [security, cryptominers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'https?://authedmine\.com/(?:lib/captcha|captcha)'
+    - id: dom-0
+      in: html.dom
+      select: 'div.coinhive-captcha'
+      exists: true
+meta:
+  website: https://coinhive.com
+  description: Coinhive Captcha provides captcha service that is simple to integrate, where your users’ devices need to solve a number of hashes, adjustable by you, in order to login or post a comment to your site.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

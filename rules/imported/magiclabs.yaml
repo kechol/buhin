@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: magiclabs
+name: MagicLabs
+categories: [authentication]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.auth.magic.link'
+    - id: js-0
+      in: js.global
+      path: Magic.AuthEventOnReceived
+      exists: true
+meta:
+  website: https://magic.link
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: MagicLabs is a platform that simplifies creating and using Web3 wallets by eliminating the need for seed phrases or downloads, providing a way to build on-chain solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

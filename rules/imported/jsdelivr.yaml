@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: jsdelivr
+name: jsDelivr
+categories: [cdn]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.jsdelivr.net'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.jsdelivr.net'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'cdn.jsdelivr.net'
+meta:
+  website: https://www.jsdelivr.com/
+  description: JSDelivr is a free public CDN for open-source projects. It can serve web files directly from the npm registry and GitHub repositories without any configuration.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

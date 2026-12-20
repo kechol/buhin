@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: artifactory-web-server
+name: Artifactory Web Server
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'Artifactory(?:/([\d.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: artifactory}
+meta:
+  website: https://jfrog.com/open-source/#os-arti
+  cpe: 'cpe:2.3:a:jfrog:artifactory:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

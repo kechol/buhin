@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: formless
+name: Formless
+categories: [form-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: __formless_cleanup_signals
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __formless_init
+      exists: true
+meta:
+  website: https://formless.ai
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Formless is an AI-powered solution that creates interactive forms, enabling natural conversation, asking and answering questions, and engaging users at any touchpoint.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: sakura-internet
+name: Sakura Internet
+categories: [hosting]
+detect:
+  any:
+    - id: dns-0
+      in: dns.ns
+      contains: '.gslbN.sakura.ne.jp'
+meta:
+  website: https://www.sakura.ad.jp
+  pricing: [payg]
+  description: Sakura Internet is a web hosting provider that has been operating for almost 30 years.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

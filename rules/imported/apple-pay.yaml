@@ -1,0 +1,55 @@
+schema: buhin.rule/v1
+id: apple-pay
+name: Apple Pay
+categories: [payment-processors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '[aria-labelledby=''pi-apple_pay'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'script#apple-pay'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'script#apple-pay-shop-capabilities'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'input#applePayMerchantId'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ApplePay
+      exists: true
+    - id: js-1
+      in: js.global
+      path: applePayButtonClicked
+      exists: true
+    - id: js-2
+      in: js.global
+      path: braintree.applePay
+      exists: true
+    - id: js-3
+      in: js.global
+      path: checkout.enabledpayments.applepay
+      equals: 'true'
+    - id: js-4
+      in: js.global
+      path: dw.applepay
+      exists: true
+    - id: js-5
+      in: js.global
+      path: enableApplePay
+      exists: true
+meta:
+  website: https://www.apple.com/apple-pay
+  description: Apple Pay is a mobile payment and digital wallet service by Apple that allows users to make payments in person, in iOS apps, and on the web.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

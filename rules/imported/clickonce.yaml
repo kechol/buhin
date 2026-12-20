@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: clickonce
+name: ClickOnce
+categories: [development]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href=''https://go.microsoft.com/fwlink/?LinkId=154571'']'
+      regex: 'ClickOnce and .NET Framework Resources'
+    - id: css-0
+      in: css.rule
+      contains: '.ClickOnceInfoText'
+meta:
+  website: https://learn.microsoft.com/en-us/visualstudio/deployment/clickonce-security-and-deployment
+  description: ClickOnce is a Microsoft .NET deployment technology that enables the creation of self-updating Windows-based applications that can be installed and run with minimal user interaction.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

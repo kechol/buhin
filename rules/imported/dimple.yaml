@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: dimple
+name: dimple
+categories: [javascript-graphics, javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'dimple(?:\/lib\/[\w\.]+)?(?:\/theme\/js\/[\w\.-]+)?\.js(?:\?ver=((?:\d+\.)+\d+))?'
+      version: '$1'
+relations:
+  requires: [d3]
+meta:
+  website: http://dimplejs.org/
+  oss: true
+  description: dimple.js is a powerful and flexible open-source charting API for d3 letting you quickly and easily create and combine bar, line, area and scatter charts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

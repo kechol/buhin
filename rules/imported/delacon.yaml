@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: delacon
+name: Delacon
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: dela_247_call
+      exists: true
+    - id: js-1
+      in: js.global
+      path: delaconphonenums
+      exists: true
+meta:
+  website: https://www.delacon.com.au
+  saas: true
+  pricing: [payg, recurring]
+  description: Delacon provides Australian businesses with Call Tracking, Call Management and Speech Analytics solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

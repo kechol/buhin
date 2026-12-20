@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: varbase
+name: Varbase
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'meta[content=''Varbase''],div[class*=''varbase_''],div[class*=''_varbase''],div[class*=''varbase-''],div[class*=''block-varbase''],div[class*=''blockvarbase'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: drupalSettings.ajaxPageState.libraries
+      regex: '.+varbase_.+'
+relations:
+  implies:
+    - {id: drupal}
+meta:
+  website: https://www.vardot.com/solutions/varbase
+  cpe: 'cpe:2.3:a:vardot:varbase:*:*:*:*:*:*:*:*'
+  oss: true
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

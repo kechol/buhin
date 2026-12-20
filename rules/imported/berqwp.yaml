@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: berqwp
+name: BerqWP
+categories: [performance]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BerqWPcacheResource
+      exists: true
+    - id: js-1
+      in: js.global
+      path: berqwp_add_assets_browser_cache
+      exists: true
+    - id: js-2
+      in: js.global
+      path: berqwp_readyState
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://berqwp.com/
+  saas: true
+  pricing: [low, recurring]
+  description: BerqWP is a speed optimization plugin designed to help websites pass the core web vitals assessment and improve overall speed scores for better performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

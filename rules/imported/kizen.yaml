@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: kizen
+name: Kizen
+categories: [marketing-automation, personalisation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[data-kizen-track]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: KIZEN
+      exists: true
+meta:
+  website: https://kizen.com
+  saas: true
+  pricing: [poa]
+  description: Kizen is an automation and AI personalization solution designed to simplify and accelerate the adoption of relevant AI technologies in the healthcare, insurance, and financial services industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

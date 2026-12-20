@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: adscale
+name: AdScale
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.adscale.com/'
+    - id: js-0
+      in: js.global
+      path: _adscale
+      exists: true
+    - id: js-1
+      in: js.global
+      path: adscaleAddToCart
+      exists: true
+    - id: js-2
+      in: js.global
+      path: adscaleViewProduct
+      exists: true
+meta:
+  website: https://www.adscale.com
+  saas: true
+  pricing: [mid, recurring, payg]
+  description: AdScale is a cloud-based, AI-powered performance optimisation platform which utilises machine learning to automate and optimise AdWords campaigns across Google Search, Google Shopping, Google Display, and YouTube.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

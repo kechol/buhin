@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: wuilt
+name: Wuilt
+categories: [cms, page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''wuilt-assets-v'']'
+      attr: src
+      regex: 'wuilt-assets-v\d+-dev\.s\d+\.amazonaws\.com/'
+relations:
+  implies:
+    - {id: react}
+    - {id: node-js}
+meta:
+  website: https://wuilt.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Wuilt is the first Arab platform of its kind to help individuals and businesses create ready-made websites and ecommerce stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

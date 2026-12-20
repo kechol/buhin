@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: sequra
+name: SeQura
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'live.sequracdn.com/'
+    - id: js-0
+      in: js.global
+      path: Sequra
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SequraConfiguration
+      exists: true
+    - id: js-2
+      in: js.global
+      path: sequraProducts
+      exists: true
+meta:
+  website: https://www.sequra.es
+  saas: true
+  pricing: [payg]
+  description: SeQura is a FinTech company based in Barcelona, providing digital flexible payment solutions, with a geographical focus on Southern Europe and Latin America.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

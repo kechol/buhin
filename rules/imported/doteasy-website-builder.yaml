@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: doteasy-website-builder
+name: Doteasy Website Builder
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: fsData.fs
+      contains: '.dotezcdn.com'
+meta:
+  website: https://www.doteasy.com/website-builder/
+  saas: true
+  pricing: [low, recurring]
+  description: Doteasy Website Builder is a tool provided by Doteasy, a web hosting company that enables users to create and personalise their own websites without necessitating any technical knowledge or expertise in website design.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: flexslider
+name: FlexSlider
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'jquery\.flexslider(?:\.min)?\.js$'
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://woocommerce.com/flexslider/
+  description: FlexSlider is a free jQuery slider plugin.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

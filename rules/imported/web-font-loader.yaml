@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: web-font-loader
+name: Web Font Loader
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/)?webfontloader(?:\.min)?(?:[-\.][\d\w]{0,32})?\.js'
+      version: '$1'
+meta:
+  website: https://github.com/typekit/webfontloader
+  oss: true
+  description: WebFont Loader is a versatile JavaScript library that provides enhanced control and flexibility in managing web fonts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: goat-slider
+name: Goat Slider
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: GoatSliderCarousel
+      exists: true
+    - id: js-1
+      in: js.global
+      path: GoatSliderSlider
+      exists: true
+meta:
+  website: https://goatslider.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Goat Slider is a webflow library that enables users to construct advanced sliders for their sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

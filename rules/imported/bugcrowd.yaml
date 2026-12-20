@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: bugcrowd
+name: Bugcrowd
+categories: [security]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'bugcrowd-verification'
+meta:
+  website: https://www.bugcrowd.com
+  description: Bugcrowd is a crowdsourced cybersecurity platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

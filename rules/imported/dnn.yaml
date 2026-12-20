@@ -1,0 +1,68 @@
+schema: buhin.rule/v1
+id: dnn
+name: DNN
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: cookie
+      contains: 'dnn_IsMobile='
+    - id: headers-1
+      in: http.header
+      name: dnnoutputcache
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-compressed-by
+      contains: 'DotNetNuke'
+    - id: cookies-0
+      in: http.cookie
+      name: DotNetNukeAnonymous
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'DotNetNuke'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/js/dnncore.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '/js/dnn.js'
+    - id: html-0
+      in: html.raw
+      contains: '<!-- by DotNetNuke Corporation'
+    - id: html-1
+      in: html.raw
+      contains: '<!-- DNN Platform'
+    - id: js-0
+      in: js.global
+      path: DotNetNuke
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __dnncore
+      exists: true
+    - id: js-2
+      in: js.global
+      path: dnn.apiversion
+      regex: '^([\d\.]+)$'
+      version: '$1'
+    - id: js-3
+      in: js.global
+      path: dnnJscriptVersion
+      exists: true
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://www.dnnsoftware.com/
+  cpe: 'cpe:2.3:a:dnnsoftware:dotnetnuke:*:*:*:*:*:*:*:*'
+  oss: true
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

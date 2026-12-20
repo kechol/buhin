@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: insignal
+name: Insignal
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.insignal.co/'
+meta:
+  website: https://insignal.co/
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Insignal is a cloud-based application that tracks website traffic, heatmap, timeline, feedback, session recordings, and survey solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

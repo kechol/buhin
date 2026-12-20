@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: matori-net
+name: MATORI.NET
+categories: [reverse-proxies]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: 'MATORI.NET'
+relations:
+  implies:
+    - {id: openresty}
+meta:
+  website: https://matori.net
+  description: MATORI.NET is a fully managed reverse proxy.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

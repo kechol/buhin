@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: sevenrooms
+name: SevenRooms
+categories: [widgets, appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'sevenrooms\.\w+/widget/embed\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''sevenrooms'']'
+      attr: src
+      regex: '\.sevenrooms\.\w+/'
+    - id: js-0
+      in: js.global
+      path: SevenroomsWidget
+      exists: true
+meta:
+  website: https://sevenrooms.com
+  description: SevenRooms is an fully-integrated reservation, seating and restaurant management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: snigel-adconsent
+name: snigel AdConsent
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:staging-)?cdn\.snigelweb\.com/(?:snhb|adconsent)/'
+    - id: js-0
+      in: js.global
+      path: adconsent.version
+      regex: '^([\d.]+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: snhb.baseSettings
+      exists: true
+      weight: 0.5
+    - id: js-2
+      in: js.global
+      path: snhb.info.cmpVersion
+      exists: true
+meta:
+  website: https://www.snigel.com/adconsent/
+  saas: true
+  pricing: [poa]
+  description: snigel AdConsent is a IAB-registered consent management platfrom (CMP) which help keep sites speed intact while remaining compliant with GDPR and CCPA.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

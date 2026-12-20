@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: tyslo-easysell
+name: Tyslo EasySell
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: openTysloForm
+      exists: true
+    - id: js-1
+      in: js.global
+      path: tysloApplyDiscount
+      exists: true
+    - id: js-2
+      in: js.global
+      path: tysloConfigVersion
+      exists: true
+    - id: js-3
+      in: js.global
+      path: tysloEasysellConfig
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://tyslo.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Tyslo EasySell replaces default Shopify checkout process by embedding (or popup) a simple order form on the product or cart page.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

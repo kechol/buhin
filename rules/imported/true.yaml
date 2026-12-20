@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: "true"
+name: "true"
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.usetrue.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.usetrue.com'
+meta:
+  website: https://usetrue.com
+  saas: true
+  pricing: [low, recurring]
+  description: true is a social proof platform that helps organizations increase conversions and credibility by displaying verified user interactions and trust signals on digital properties.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

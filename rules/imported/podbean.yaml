@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: podbean
+name: Podbean
+categories: [hosting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.podbean.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''podbean.com'']'
+      exists: true
+meta:
+  website: https://podbean.com
+  description: Podbean is a podcast hosting platform whose players and media are embedded on sites via podbean.com domains.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: live-story
+name: Live Story
+categories: [cms, page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: LSHelpers
+      exists: true
+    - id: js-1
+      in: js.global
+      path: LiveStory
+      exists: true
+meta:
+  website: https://www.livestory.nyc
+  saas: true
+  pricing: [mid, recurring]
+  description: Live Story is a platform designed for creating interactive, visual stories and presentations, offering tools for integrating multimedia content and data to build engaging narratives for professional use.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

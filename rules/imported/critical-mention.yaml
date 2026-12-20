@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: critical-mention
+name: Critical Mention
+categories: [analytics]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.criticalmention.com'
+meta:
+  website: https://www.criticalmention.com
+  saas: true
+  pricing: [poa]
+  description: Critical Mention is a media monitoring technology that tracks, collects, and analyzes content from broadcast, online, and social media sources to provide insights into coverage and trends.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

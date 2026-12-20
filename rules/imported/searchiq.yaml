@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: searchiq
+name: SearchiQ
+categories: [search-engines]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: siqConfig.version
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: siq_version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.searchiq.co
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: SearchiQ is a cloud-based search engine solution that can be integrated into a website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

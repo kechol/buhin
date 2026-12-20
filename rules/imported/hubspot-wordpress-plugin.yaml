@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: hubspot-wordpress-plugin
+name: HubSpot WordPress plugin
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: leadin_wordpress.leadinPluginVersion
+      regex: '^([\d.]+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: hubspot}
+    - {id: hubspot-analytics}
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/leadin/
+  description: HubSpot is a platform with all the tools and integrations you need for marketing, sales, and customer service. HubSpot WordPress plugin allows you to manage contacts (CRM), engage visitors with live chat and chatbots, add beautiful forms to pages, create engaging email marketing campaigns, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

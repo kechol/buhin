@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: infoset
+name: Infoset
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: InfosetChat
+      exists: true
+    - id: js-1
+      in: js.global
+      path: InfosetRoot
+      exists: true
+meta:
+  website: https://infoset.app
+  saas: true
+  pricing: [recurring, low]
+  description: Infoset is an advanced communication and support solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

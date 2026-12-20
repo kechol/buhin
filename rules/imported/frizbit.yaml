@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: frizbit
+name: Frizbit
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.frizbit.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.frizbit.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: frizbit.configurationManager
+      exists: true
+    - id: js-1
+      in: js.global
+      path: frizbit.remoteConfigs
+      exists: true
+meta:
+  website: https://frizbit.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Frizbit is a marketing tool that helps digital marketeers increase web traffic and revenue by combining web push notification.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

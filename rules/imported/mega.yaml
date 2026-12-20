@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: mega
+name: Mega
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.gomega.ai'
+    - id: js-0
+      in: js.global
+      path: MegaTag.getAttribution
+      exists: true
+meta:
+  website: https://www.gomega.ai
+  saas: true
+  pricing: [high, recurring]
+  description: Mega is a platform that applies artificial intelligence to automate and improve search engine optimization processes and paid advertising campaign performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

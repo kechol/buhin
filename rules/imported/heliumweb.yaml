@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: heliumweb
+name: HeliumWeb
+categories: [web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Adrikikicp Development'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'helium/src/helium.js/helium_web.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'http://maven.enriquitomcfh.ml/helium.js/helium_web.js'
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: 'http://maven.enriquitomcfh.ml/helium.js/helium_web.min.js'
+    - id: js-0
+      in: js.global
+      path: helium.js
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://heliumweb.adrikikicp-development.ml
+  oss: true
+  saas: true
+  pricing: [freemium]
+  description: HeliumWeb is a server-side (backend) web framework written in PHP & JavaScript
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

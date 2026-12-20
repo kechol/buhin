@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: floatbot
+name: Floatbot
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.floatbot.ai/'
+    - id: dom-0
+      in: html.dom
+      select: '#flb-widget-handle'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: flb.base_url
+      contains: '.floatbot.ai/'
+    - id: js-1
+      in: js.global
+      path: 'flb.botId '
+      exists: true
+meta:
+  website: https://floatbot.ai
+  saas: true
+  pricing: [freemium, high]
+  description: Floatbot is a conversational AI Platform, facilitating the construction and deployment of voicebot, chatbot, and agent assist functionalities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

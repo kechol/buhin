@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: support-hero
+name: Support Hero
+categories: [documentation, issue-trackers]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.supporthero.io/''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: supportHeroWidget
+      exists: true
+    - id: js-1
+      in: js.global
+      path: supporthero
+      exists: true
+meta:
+  website: https://www.supporthero.com/
+  saas: true
+  pricing: [mid, recurring]
+  description: Support Hero is a knowledge base solution to reduce inbound support requests.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

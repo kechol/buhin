@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: exactmetrics
+name: ExactMetrics
+categories: [wordpress-plugins, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/google-analytics-dashboard-for-wp/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: ExactMetrics
+      exists: true
+    - id: js-1
+      in: js.global
+      path: exactmetrics_frontend
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.exactmetrics.com
+  pricing: [freemium, low, recurring]
+  description: ExactMetrics (formerly Google Analytics Dashboard for WP) plugin helps you properly setup all the powerful Google Analytics tracking features without writing any code or hiring a developer.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

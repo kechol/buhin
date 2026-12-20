@@ -1,0 +1,46 @@
+schema: buhin.rule/v1
+id: face-age
+name: Face Age
+categories: [javascript-libraries, artificial-intelligence]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.jsdelivr\.net/npm/face-age@([\d.]+)'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'cdn\.jsdelivr\.net/npm/face-age(?:/|$)'
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: 'unpkg\.com/face-age@([\d.]+)'
+      version: '$1'
+    - id: scriptSrc-3
+      in: html.script.src
+      regex: 'unpkg\.com/face-age(?:/|$)'
+    - id: dom-0
+      in: html.dom
+      select: '.faceAge-main-module'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'iframe#FaceAge-module-iframe'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: FaceAge.prototype.render
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'core.getfaceage.com'
+meta:
+  website: https://getfaceage.com
+  oss: true
+  saas: true
+  description: Face Age is an AI-powered JavaScript SDK for facial skin analysis.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: rocket-chat
+name: Rocket.Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      regex: '^Rocket.Chat$'
+    - id: js-0
+      in: js.global
+      path: RocketChat.livechat
+      exists: true
+meta:
+  website: https://rocket.chat
+  cpe: 'cpe:2.3:a:rocket.chat:rocket.chat:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Rocket.Chat is a communication hub that facilitates team collaboration and organizes conversations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

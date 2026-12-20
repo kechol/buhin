@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: mod-dav
+name: mod_dav
+categories: [web-server-extensions]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '\b(?:mod_)?DAV\b(?:/([\d.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: apache-http-server}
+meta:
+  website: https://webdav.org/mod_dav
+  description: Mod_dav is an Apache module to provide WebDAV capabilities for your Apache web server. It is an open-source module, provided under an Apache-style license.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

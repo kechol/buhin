@@ -1,0 +1,47 @@
+schema: buhin.rule/v1
+id: nette-framework
+name: Nette Framework
+categories: [web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '^Nette Framework'
+    - id: cookies-0
+      in: http.cookie
+      name: nette-browser
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '<input[^>]+data-nette-rules'
+    - id: html-1
+      in: html.raw
+      regex: '<div[^>]+id="snippet-'
+    - id: html-2
+      in: html.raw
+      regex: '<input[^>]+id="frm-'
+    - id: dom-0
+      in: html.dom
+      select: 'input[data-nette-rules], div[id^=''snippet-''], input[id^=''frm-'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Nette
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Nette.version
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://nette.org
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

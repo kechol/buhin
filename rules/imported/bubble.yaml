@@ -1,0 +1,48 @@
+schema: buhin.rule/v1
+id: bubble
+name: Bubble
+categories: [page-builders, web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-bubble-capacity-limit
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-bubble-capacity-used
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-bubble-perf
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _bubble_page_load_data
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bubble_environment
+      exists: true
+    - id: js-2
+      in: js.global
+      path: bubble_hostname_modifier
+      exists: true
+    - id: js-3
+      in: js.global
+      path: bubble_version
+      exists: true
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://bubble.io
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Bubble is a no-code platform that lets anyone build web apps without writing any code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

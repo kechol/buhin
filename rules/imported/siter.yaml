@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: siter
+name: Siter
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: readySiterPage
+      exists: true
+    - id: js-1
+      in: js.global
+      path: renderSiterPage
+      exists: true
+meta:
+  website: https://siter.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Siter is a responsive, no-code site builder that uses a drag-and-drop interface for creating websites without the need for programming skills.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

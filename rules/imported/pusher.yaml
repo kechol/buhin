@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: pusher
+name: Pusher
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: PUSHER_APP_ID
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Pusher.Runtime
+      exists: true
+meta:
+  website: https://pusher.com
+  saas: true
+  description: Pusher is a platform that enables real-time experiences for mobile and web applications through scalable messaging and data synchronization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

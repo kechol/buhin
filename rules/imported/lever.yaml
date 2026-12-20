@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: lever
+name: Lever
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.lever.co'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''jobs.lever.co/'']'
+      exists: true
+meta:
+  website: https://www.lever.co
+  saas: true
+  pricing: [poa]
+  description: Lever is a software company headquartered in San Francisco, California and Toronto, Canada that provides an applicant tracking system for hiring.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

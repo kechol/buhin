@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: cookie-seal
+name: Cookie Seal
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cookieseal.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''assets.cookieseal.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: CookieSeal
+      exists: true
+    - id: js-1
+      in: js.global
+      path: cookieSeal.consentEnabled
+      exists: true
+meta:
+  website: https://cookieseal.com
+  saas: true
+  pricing: [low, recurring]
+  description: Cookie Seal is a tool or system that helps you manage and configure the use of cookies on your website in accordance with data protection laws, ensuring compliance with relevant regulations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

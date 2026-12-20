@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: the-events-calendar
+name: The Events Calendar
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/the-events-calendar(?:-pro)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/the-events-calendar/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: TribeCalendar
+      exists: true
+    - id: js-1
+      in: js.global
+      path: tribe_l10n_datatables
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://theeventscalendar.com
+  pricing: [freemium, low, recurring]
+  description: The Events Calendar is a free event management plugin for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

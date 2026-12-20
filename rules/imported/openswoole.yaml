@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: openswoole
+name: OpenSwoole
+categories: [web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'OpenSwoole(?:/([\d.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://openswoole.com
+  oss: true
+  description: OpenSwoole is a high-performance, asynchronous, event-driven, coroutine-based PHP framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

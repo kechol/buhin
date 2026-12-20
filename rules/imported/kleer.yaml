@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: kleer
+name: Kleer
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'member.kleer.com/'
+meta:
+  website: https://www.kleer.com
+  saas: true
+  description: Kleer is a cloud-based platform that allows dentists to design and manage their own membership plans, offering them directly to uninsured patients.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

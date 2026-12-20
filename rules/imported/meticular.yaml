@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: meticular
+name: Meticular
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'analytics.metikular.ch'
+meta:
+  website: https://www.metikular.ch
+  saas: true
+  description: Meticular is a Swiss platform that provides business solutions and services to support organizational operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

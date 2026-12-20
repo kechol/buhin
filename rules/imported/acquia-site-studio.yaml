@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: acquia-site-studio
+name: Acquia Site Studio
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'sites/\w*/files/cohesion'
+    - id: dom-0
+      in: html.dom
+      select: 'div[class*=''coh-component coh-component-instance'']'
+      exists: true
+relations:
+  implies:
+    - {id: acquia-cloud-platform}
+meta:
+  website: https://www.acquia.com/products/drupal-cloud/site-studio
+  saas: true
+  description: Site Studio (formerly Cohesion) is a low-code, Drupal add-on page builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

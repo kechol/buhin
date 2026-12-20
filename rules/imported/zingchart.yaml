@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: zingchart
+name: ZingChart
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: zingchart
+      exists: true
+meta:
+  website: https://www.zingchart.com
+  oss: true
+  saas: true
+  pricing: [recurring, mid]
+  description: ZingChart is a open-source and free JavaScript library for building interactive and intuitive charts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

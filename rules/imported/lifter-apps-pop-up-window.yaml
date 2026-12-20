@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: lifter-apps-pop-up-window
+name: Lifter Apps Pop-up Window
+categories: [widgets]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: '(?:\.lifterpopup\.com|popup\.lifterapps\.com)'
+relations:
+  requires: [shopify]
+meta:
+  website: https://lifterapps.com
+  saas: true
+  pricing: [low, recurring]
+  description: Lifter Apps Pop-up Window is a customizable on-site feature designed to capture visitor emails and highlight sales promotions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

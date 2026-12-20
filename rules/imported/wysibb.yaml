@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: wysibb
+name: WysiBB
+categories: [rich-text-editors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/jquery.wysibb.min.js'
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://wysibb.com
+  oss: true
+  description: WysiBB very simple and functional open-source WYSIWYG BBCode editor based on jQuery.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

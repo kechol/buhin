@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: pixieset-store
+name: Pixieset Store
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: PixiesetProductEditor
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PixiesetProductOptionSelection
+      exists: true
+meta:
+  website: https://pixieset.com
+  saas: true
+  pricing: [payg]
+  description: Pixieset Store lets you sell professional print products, digital downloads, and other items directly from your galleries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

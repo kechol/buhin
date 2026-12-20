@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: optinmonster
+name: OptinMonster
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: OptinMonsterApp
+      exists: true
+meta:
+  website: https://optinmonster.com
+  pricing: [low, recurring]
+  description: OptinMonster is a conversion optimisation tool that allows you to grow your email list.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

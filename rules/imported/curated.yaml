@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: curated
+name: Curated
+categories: [content-curation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'push.curated.co'
+    - id: js-0
+      in: js.global
+      path: CURATED.fCTA
+      exists: true
+meta:
+  website: https://www.curated.co
+  saas: true
+  pricing: [low, recurring]
+  description: Curated is a platform that helps organize engaging content and support ongoing customer relationship development through consistent and relevant interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

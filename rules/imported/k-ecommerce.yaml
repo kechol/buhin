@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: k-ecommerce
+name: k-eCommerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'k-eCommerce'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.k-ecommerce.com/''][target=''_blank'']'
+      exists: true
+meta:
+  website: https://www.k-ecommerce.com
+  saas: true
+  pricing: [poa]
+  description: 'k-eCommerce is mdf commerce’s platform for SMBs, providing all-in-one ecommerce and digital payment solutions integrated to Microsoft Dynamics and SAP Business One. '
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

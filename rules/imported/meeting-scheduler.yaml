@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: meeting-scheduler
+name: Meeting Scheduler
+categories: [widgets, appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'bookmenow\.info/(?:runtime|main).+\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''bookmenow.info/book'']'
+      exists: true
+meta:
+  website: https://bookmenow.info
+  description: Meeting Scheduler is a schedule appointments widget.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

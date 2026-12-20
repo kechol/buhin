@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: enkod
+name: Enkod
+categories: [marketing-automation, customer-data-platform]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: enKodBox.token
+      exists: true
+meta:
+  website: https://enkod.io
+  saas: true
+  description: Enkod is a CDP platform designed for marketing automation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

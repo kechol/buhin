@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: k-sup
+name: K-Sup
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^K-Sup \(([\d.R]+)\)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.ksup.org/
+  oss: true
+  description: K-Sup is an open-source CMS/portal solution dedicated to higher education and research created by Kosmos Education.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

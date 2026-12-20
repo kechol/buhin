@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: underscore-js
+name: Underscore.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'underscore.*\.js(?:\?ver=([\d.]+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: _.VERSION
+      regex: '^(.+)$'
+      weight: 0
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: _.restArguments
+      exists: true
+relations:
+  excludes: [lodash]
+meta:
+  website: https://underscorejs.org
+  description: Underscore.js is a JavaScript library which provides utility functions for common programming tasks. It is comparable to features provided by Prototype.js and the Ruby language, but opts for a functional programming design instead of extending object prototypes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

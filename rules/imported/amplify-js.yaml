@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: amplify-js
+name: Amplify JS
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/)?amplify(?:-production)?(?:\.core)?(?:\.store)?(?:\.min)?(?:[-\.][\d\w]{0,40})?\.js'
+      version: '$1'
+meta:
+  website: https://amplifyjs.com/
+  oss: true
+  description: AmplifyJS is a set of components designed to solve common web application problems with a simplistic API. Amplify's goal is to simplify all forms of data handling by providing a unified API for various data sources.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

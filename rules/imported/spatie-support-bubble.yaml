@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: spatie-support-bubble
+name: Spatie Support Bubble
+categories: [live-chat]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div.spatie-support-bubble'
+      exists: true
+relations:
+  implies:
+    - {id: laravel}
+    - {id: tailwind-css}
+meta:
+  website: https://github.com/spatie/laravel-support-bubble
+  oss: true
+  description: Spatie Support Bubble is a non-intrusive support form.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

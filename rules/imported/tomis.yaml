@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: tomis
+name: Tomis
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'tomis-bot.firebaseapp.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'script#tomis_script-js'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: TOMIS
+      exists: true
+meta:
+  website: https://tomis.tech
+  saas: true
+  pricing: [poa]
+  description: Tomis is a digital marketing tour operator, specialising in promoting travel services through online channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

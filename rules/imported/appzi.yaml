@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: appzi
+name: Appzi
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.appzi.io/'
+    - id: js-0
+      in: js.global
+      path: appzi.At
+      exists: true
+    - id: js-1
+      in: js.global
+      path: appziSettings
+      exists: true
+    - id: js-2
+      in: js.global
+      path: apzbtgtr
+      exists: true
+meta:
+  website: https://www.appzi.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Appzi is a customer experience software that is a user feedback and bug reporting tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: setupad
+name: Setupad
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'stpd.cloud/'
+    - id: xhr-0
+      in: net.request
+      regex: '(?:\.stpd\.cloud|\.setupad\.(?:io|com|net))'
+meta:
+  website: https://setupad.com
+  description: Setupad is a header-bidding monetization platform; sites load its wrapper from stpd.cloud and bid via prebid.setupad.io.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

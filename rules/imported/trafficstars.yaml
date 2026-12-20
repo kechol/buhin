@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: trafficstars
+name: TrafficStars
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tsyndicate.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''tsyndicate.com/''], a[href*=''trafficstars.com'']'
+      exists: true
+meta:
+  website: https://trafficstars.com
+  saas: true
+  pricing: [payg]
+  description: TrafficStars is a self-served ad network and ad exchange that operates mainly in adult-related verticals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

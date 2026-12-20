@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: recras
+name: Recras
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.recras.nl/'
+    - id: js-0
+      in: js.global
+      path: RecrasBooking
+      exists: true
+    - id: js-1
+      in: js.global
+      path: submitRecrasForm
+      exists: true
+meta:
+  website: https://www.recras.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: Recras is a Dutch-based booking engine that manages reservations, schedules, and operational data for service providers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

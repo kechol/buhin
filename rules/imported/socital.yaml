@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: socital
+name: Socital
+categories: [ecommerce, marketing-automation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#socital-script'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: socital
+      exists: true
+meta:
+  website: https://socital.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Socital is an on-site campaign toolkit designed for ecommerce platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

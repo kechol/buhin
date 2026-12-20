@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: missionsuite
+name: MissionSuite
+categories: [marketing-automation, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.themissionsuite.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.themissionsuite.com'
+meta:
+  website: https://www.themissionsuite.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Mission Suite is an all-in-one marketing software solution which combines CRM, email marketing, marketing automation, and inbound marketing tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

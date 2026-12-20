@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: pobuca
+name: Pobuca
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.loyalty.pobuca.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.loyalty.pobuca.com'
+meta:
+  website: https://pobuca.com
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: Pobuca is a cloud-based software platform for managing customer loyalty programs and engagement initiatives.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: soundcloud
+name: SoundCloud
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.sndcdn.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.soundcloud.com/''], img[src*=''.sndcdn.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: SC.Widget.Events.PLAY
+      exists: true
+meta:
+  website: https://developers.soundcloud.com/docs/api/html5-widget
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: SoundCloud widget gives you the ability to upload, manage and share tracks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

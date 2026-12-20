@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: cookie-information-plugin
+name: Cookie Information plugin
+categories: [wordpress-plugins, cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/wp-gdpr-compliance/'
+relations:
+  implies:
+    - {id: cookie-information}
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/wp-gdpr-compliance
+  pricing: [freemium, low, recurring]
+  description: Cookie Information plugin helps your website stay compliant with GDPR using a free cookie pop-up, consent log, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

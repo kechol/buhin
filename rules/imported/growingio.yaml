@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: growingio
+name: GrowingIO
+categories: [analytics]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: gr_user_id
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: grwng_uid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'assets\.growingio\.com/([\d.]+)/gio\.js'
+      version: '$1'
+meta:
+  website: https://www.growingio.com/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

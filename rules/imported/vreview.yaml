@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: vreview
+name: VReview
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'script.vreview.tv/'
+    - id: js-0
+      in: js.global
+      path: vreviewWidget
+      exists: true
+meta:
+  website: https://vreview.tv
+  saas: true
+  pricing: [low, recurring, poa]
+  description: VReview is an AI review marketing solution that boosts a shopping mall's purchase conversion rate by utilising customer reviews.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

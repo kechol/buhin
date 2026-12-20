@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: ownpage
+name: Ownpage
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'script.ownpage.fr/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'loadOwnpageScript'
+meta:
+  website: https://www.ownpage.fr
+  saas: true
+  description: Ownpage is a technology services provider that enables publishers to personalize their newsletters, websites, and applications, enhancing content delivery for media platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

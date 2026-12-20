@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: q4-cookie-monster
+name: Q4 Cookie Monster
+categories: [widgets, cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'widgets\.q4app\.com/widgets/q4\.cookiemonster\.([\d\.]+)\.min\.js'
+      version: '$1'
+meta:
+  website: https://q4mobile.github.io/q4widgets-jquery-ui/doc_html/q4.cookieMonster.html
+  description: Q4 Cookie Monster is an cookie compliance widget built by Q4.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: grab-pay-later
+name: Grab Pay Later
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'grab-paylater.js'
+    - id: js-0
+      in: js.global
+      path: GrabWidget
+      exists: true
+    - id: js-1
+      in: js.global
+      path: grab_widget_money_format
+      exists: true
+meta:
+  website: https://www.grab.com/sg/finance/pay-later/
+  saas: true
+  description: Grab Pay Later is a buy now pay later solution offered by Grab.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

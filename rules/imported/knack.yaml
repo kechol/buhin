@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: knack
+name: Knack
+categories: [database-managers, web-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'loader.knack.com/'
+    - id: js-0
+      in: js.global
+      path: Knack
+      exists: true
+meta:
+  website: https://www.knack.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Knack is a tool designed to build online databases and web applications, providing a platform for creating custom applications without extensive programming knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

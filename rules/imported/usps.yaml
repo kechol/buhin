@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: usps
+name: USPS
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: text-0
+      in: html.text
+      regex: '\bUnited States Postal Service\b'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.usps.com
+  description: The United States Postal Service (USPS) is an independent agency of the executive branch of the United States federal government responsible for providing postal service in the United States.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

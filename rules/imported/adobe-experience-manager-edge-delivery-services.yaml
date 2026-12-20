@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: adobe-experience-manager-edge-delivery-services
+name: Adobe Experience Manager Edge Delivery Services
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^.+/scripts/aem\.js$'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '^.+/scripts/lib-franklin\.js$'
+meta:
+  website: https://www.aem.live
+  cpe: 'cpe:2.3:a:adobe:experience_manager:*:*:*:*:*:*:*:*'
+  description: Edge Delivery Services in Adobe Experience Manager Sites as a Cloud Service, also know as Helix, Franklin, Next-Generation Composability is a fast and lightweight content management system from Adobe.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

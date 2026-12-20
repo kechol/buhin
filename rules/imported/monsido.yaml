@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: monsido
+name: Monsido
+categories: [analytics, cookie-compliance, accessibility]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _monsido
+      exists: true
+    - id: js-1
+      in: js.global
+      path: monsido_tracking
+      exists: true
+meta:
+  website: https://monsido.com
+  saas: true
+  pricing: [poa]
+  description: Monsido provides a website management platform that automates processes, ensures regulatory compliance, improves collaboration in web and marketing teams, and streamlines reporting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: glpi
+name: GLPI
+categories: [web-frameworks, crm]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: glpi:csrf_token
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '//.*glpi.+common\.min\.js\?v=(\d+\.\d+\.\d+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id*=''footer-login''] > a'
+      regex: 'GLPI\s+version\s+([\d\.]+)'
+      version: '$1'
+    - id: dom-1
+      in: html.dom
+      select: 'input[name=''_glpi_csrf_token'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: glpiUnsavedFormChanges
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://glpi-project.org
+  cpe: 'cpe:2.3:a:glpi-project:glpi:*:*:*:*:*:*:*:*'
+  oss: true
+  pricing: [mid, recurring]
+  description: GLPI is an open-source IT Asset Management, issue tracking and service desk system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

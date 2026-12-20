@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: youzan
+name: Youzan
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'm.youzan.com'
+meta:
+  website: https://www.youzan.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Youzan is a Chinese shopping platform that provides businesses with tools for ecommerce, online store management, and customer engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

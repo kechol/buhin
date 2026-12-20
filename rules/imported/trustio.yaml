@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: trustio
+name: Trustio
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.trustio.se'
+    - id: js-0
+      in: js.global
+      path: createTrustioIcon
+      exists: true
+    - id: js-1
+      in: js.global
+      path: trustioPoints
+      exists: true
+meta:
+  website: https://trustio.se
+  saas: true
+  description: Trustio is a platform that collects customer reviews on behalf of Swedish e-retailers to provide insights into their business performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

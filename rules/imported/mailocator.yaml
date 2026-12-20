@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: mailocator
+name: Mailocator
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.mailocator.com'
+    - id: js-0
+      in: js.global
+      path: Mailocator5
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MailocatorTestDisplay
+      exists: true
+meta:
+  website: https://mailocator.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: Mailocator is a display platform designed to enhance conversions by facilitating lead collection, data gathering, and sales growth.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

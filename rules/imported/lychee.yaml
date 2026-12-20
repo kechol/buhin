@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: lychee
+name: Lychee
+categories: [photo-galleries]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Lychee v([\d\.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: lychee
+      exists: true
+    - id: js-1
+      in: js.global
+      path: lychee.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://lycheeorg.github.io
+  oss: true
+  description: Lychee is a photo-management tool designed to operate on your server or web-space.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

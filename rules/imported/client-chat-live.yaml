@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: client-chat-live
+name: Client Chat Live
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.clientchatlive.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''platform.clientchatlive.com/'']'
+      exists: true
+meta:
+  website: https://clientchatlive.com
+  saas: true
+  pricing: [poa]
+  description: Client Chat Live is a tool that converts website visitors into clients through live chat functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: brynk
+name: BRYNK
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.brynk.org'
+meta:
+  website: https://www.brynk.com
+  saas: true
+  pricing: [mid, recurring]
+  description: BRYNK is an all-in-one platform for managing memberships, donors, events, and payments or fundraising activities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

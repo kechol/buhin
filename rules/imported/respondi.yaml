@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: respondi
+name: Respondi
+categories: [form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'embed.respondi.app'
+    - id: js-0
+      in: js.global
+      path: respondiElement
+      exists: true
+meta:
+  website: https://respondi.app
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Respondi is a tool for creating forms, including surveys, questionnaires, quizzes, and other custom data collection formats.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

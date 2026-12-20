@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: contao
+name: Contao
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Contao Open Source CMS'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/typolight.css''], link[href*=''/contao.css'']'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://contao.org
+  cpe: 'cpe:2.3:a:contao:contao_cms:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Contao is an open source CMS that allows you to create websites and scalable web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

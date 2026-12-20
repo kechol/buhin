@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: reviewgrower
+name: Reviewgrower
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.reviewgrower.com'
+meta:
+  website: https://reviewgrower.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Reviewgrower is a white-label reputation management platform that provides tools and services to improve online presence, increase reviews, convert prospects, and boost Google rankings.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,52 @@
+schema: buhin.rule/v1
+id: google-adsense
+name: Google AdSense
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'googlesyndication.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'ad.ca.doubleclick.net'
+    - id: scriptSrc-2
+      in: html.script.src
+      contains: '2mdn.net'
+    - id: scriptSrc-3
+      in: html.script.src
+      contains: 'ad.ca.doubleclick.net'
+    - id: dom-0
+      in: html.dom
+      select: 'amp-ad[type=''adsense'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Goog_AdSense_
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Goog_AdSense_OsdAdapter
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __google_ad_urls
+      exists: true
+    - id: js-3
+      in: js.global
+      path: adsbygoogle
+      exists: true
+    - id: js-4
+      in: js.global
+      path: google_ad_
+      exists: true
+meta:
+  website: https://www.google.com/adsense/start/
+  saas: true
+  description: Google AdSense is a program run by Google through which website publishers serve advertisements that are targeted to the site content and audience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

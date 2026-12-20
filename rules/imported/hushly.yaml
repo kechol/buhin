@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: hushly
+name: Hushly
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.hushly.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.hushly.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __hly_widget_object
+      exists: true
+meta:
+  website: https://www.hushly.com
+  saas: true
+  pricing: [payg]
+  description: Hushly is an all-in-one B2B marketing software platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

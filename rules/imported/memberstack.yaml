@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: memberstack
+name: MemberStack
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: memberstack
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'memberstack.js'
+    - id: url-0
+      in: page.url
+      regex: '^https?//.+\.memberstack\.io'
+    - id: js-0
+      in: js.global
+      path: MemberStack
+      exists: true
+meta:
+  website: https://www.memberstack.io
+  saas: true
+  pricing: [payg, low, recurring]
+  description: MemberStack is a no-code membership platform for Webflow.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

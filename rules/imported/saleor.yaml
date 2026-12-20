@@ -1,0 +1,45 @@
+schema: buhin.rule/v1
+id: saleor
+name: Saleor
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''saleor''], img[srcset*=''saleor''], link[imagesrcset*=''saleor'']'
+      attr: imagesrcset
+      regex: '/_next.+-saleor-'
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''saleor''], img[srcset*=''saleor''], link[imagesrcset*=''saleor'']'
+      attr: src
+      contains: 'saleor.imgix.net'
+    - id: dom-2
+      in: html.dom
+      select: 'img[src*=''saleor''], img[srcset*=''saleor''], link[imagesrcset*=''saleor'']'
+      attr: srcset
+      regex: '/_next.+-saleor-'
+    - id: js-0
+      in: js.global
+      path: __NEXT_DATA__.runtimeConfig.SALEOR
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ___NEXT_DATA__.runtimeConfig.SALEOR
+      exists: true
+relations:
+  implies:
+    - {id: graphql}
+meta:
+  website: https://saleor.io
+  cpe: 'cpe:2.3:a:saleor:saleor:*:*:*:*:*:*:*:*'
+  oss: true
+  saas: true
+  pricing: [freemium, high, recurring]
+  description: Saleor is a headless, GraphQL ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

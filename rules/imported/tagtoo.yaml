@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: tagtoo
+name: Tagtoo
+categories: [advertising]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: tagtoo_advertiser_id
+      exists: true
+    - id: js-1
+      in: js.global
+      path: tagtoo_ga
+      exists: true
+    - id: js-2
+      in: js.global
+      path: tagtoo_s
+      exists: true
+meta:
+  website: https://tagtoo.com
+  saas: true
+  description: Tagtoo is an ad platform that provides businesses with digital advertising solutions, specializing in targeted display and programmatic ads to help brands reach their audience more across various online channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

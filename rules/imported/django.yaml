@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: django
+name: Django
+categories: [web-frameworks]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: django_language
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '(?:powered by <a[^>]+>Django ?([\d.]+)?<\/a>|<input[^>]*name=["'']csrfmiddlewaretoken["''][^>]*>)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'input[name=''csrfmiddlewaretoken'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __admin_media_prefix__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: django
+      exists: true
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://djangoproject.com
+  cpe: 'cpe:2.3:a:djangoproject:django:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Django is a Python-based free and open-source web application framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

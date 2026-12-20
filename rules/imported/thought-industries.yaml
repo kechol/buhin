@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: thought-industries
+name: Thought Industries
+categories: [lms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'thoughtindustries.com'
+meta:
+  website: https://www.thoughtindustries.com
+  saas: true
+  description: Thought Industries is an enterprise learning platform designed for customer, partner, and professional training, offering a structured learning experiences system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

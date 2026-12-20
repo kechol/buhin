@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: tend
+name: Tend
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: tend.event
+      exists: true
+    - id: js-1
+      in: js.global
+      path: tendKey
+      exists: true
+meta:
+  website: https://tend.io
+  saas: true
+  pricing: [low, recurring]
+  description: Tend is a conversion optimization tool designed to analyze visitor behavior and identify areas of interaction on websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

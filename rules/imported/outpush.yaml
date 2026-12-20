@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: outpush
+name: Outpush
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.pushmaster-cdn.xyz/'
+    - id: js-0
+      in: js.global
+      path: pushmasterTag
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.pushmaster-cdn.xyz'
+meta:
+  website: https://outpush.io
+  description: Outpush monetizes web push notifications; publishers load an SDK from cdn.pushmaster-cdn.xyz which beacons to ingest.pushmaster-cdn.xyz.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

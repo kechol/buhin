@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: classeh
+name: Classeh
+categories: [lms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'fanavar.org'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''apps.classeh.ir''][target=''_blank'']'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: react}
+    - {id: python}
+meta:
+  website: https://fanavar.org
+  saas: true
+  pricing: [recurring]
+  description: Classeh is a LMS that allows user to participate in webinars and also use LMS options like messanger,finances,homework,quiz and some extra options like sending messages and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

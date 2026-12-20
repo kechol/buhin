@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: zendapps
+name: ZendApps
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.zend-apps.com/'
+relations:
+  requires: [shopify]
+meta:
+  website: https://zendapps.com
+  saas: true
+  description: ZendApps is a tool designed to grow Shopify stores by streamlining operations and enhancing performance through automated features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

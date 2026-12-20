@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: tauros-media
+name: Tauros Media
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.taurosmedia.com/'
+meta:
+  website: https://www.taurosmedia.com
+  saas: true
+  description: Tauros Media is an ecommerce and omni-channel system provider offering integrated solutions for businesses to manage online and offline operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

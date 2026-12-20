@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: smart-analytics
+name: Smart Analytics
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.smartanalytics.io'
+meta:
+  website: https://smartanalytics.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Smart Analytics is an AI-powered platform that helps increase sales and reduce advertising costs through automated data analysis.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

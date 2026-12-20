@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: s-corepion
+name: S-COREpion
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'S-COREpion CMS'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://s-corepion.ru
+  pricing: [poa, recurring, onetime]
+  description: S-COREpion is a PHP and MySQL-based content management system (CMS) used for creating and managing websites and web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

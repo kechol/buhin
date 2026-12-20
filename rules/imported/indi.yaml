@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: indi
+name: Indi
+categories: [referral-marketing]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: indi.formatStats
+      exists: true
+    - id: js-1
+      in: js.global
+      path: indiCountly.check_any_consent
+      exists: true
+    - id: js-2
+      in: js.global
+      path: indi_carousel.productCta
+      exists: true
+meta:
+  website: https://indi.com
+  description: Indi is a video social network where everyone - artists, brands, retailers, nonprofits, celebrities and individuals - can connect with fans and supporters to interact directly with your brand utilising exclusive Video Challenges and Video Threads tailor made by you.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

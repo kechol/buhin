@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: bigdatacloud-ip-geolocation
+name: BigDataCloud IP Geolocation
+categories: [geolocation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'bigdatacloud.net'
+    - id: xhr-0
+      in: net.request
+      contains: 'api.bigdatacloud.net'
+meta:
+  website: https://www.bigdatacloud.com/packages/ip-geolocation
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: BigDataCloud IP Geolocation API provides detailed and accurate locality and security metrics of an IP address.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

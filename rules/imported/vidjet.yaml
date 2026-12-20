@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: vidjet
+name: Vidjet
+categories: [video-players]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app-api.vidjet.io'
+    - id: js-0
+      in: js.global
+      path: Vidjet.init
+      exists: true
+meta:
+  website: https://www.vidjet.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Vidjet is a shoppable-video platform designed for modern ecommerce stores, allowing videos to be embedded on websites and triggered based on visitor actions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

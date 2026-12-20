@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: sidearm-sports
+name: SIDEARM Sports
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: sidearmComponents
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sidearmsports
+      exists: true
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://sidearmsports.com/websites
+  pricing: [poa]
+  description: SIDEARM Sports provides the software and technology that powers the websites, livestats, and video streaming for athletic programs North America.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

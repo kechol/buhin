@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: django-cms
+name: Django CMS
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/djangocms_'
+relations:
+  implies:
+    - {id: python}
+    - {id: django}
+meta:
+  website: https://www.django-cms.org
+  oss: true
+  description: Django CMS is a free and open source content management system platform for publishing content on the World Wide Web and intranets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

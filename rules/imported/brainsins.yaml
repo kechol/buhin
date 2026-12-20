@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: brainsins
+name: BrainSINS
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'mw.brainsins.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'cloudfront\.net/brainsins(?:_v)?(\d+)\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: BrainSINS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: BrainSINSRecommender
+      exists: true
+    - id: js-2
+      in: js.global
+      path: brainsins_token
+      exists: true
+    - id: js-3
+      in: js.global
+      path: launchBrainSINS
+      exists: true
+meta:
+  website: https://brainsins.com
+  saas: true
+  pricing: [poa]
+  description: BrainSINS is a personalisation technology and ecommerce analytics services to online retailers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

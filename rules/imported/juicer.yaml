@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: juicer
+name: Juicer
+categories: [content-curation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.juicer.io/'
+    - id: js-0
+      in: js.global
+      path: Juicer.Active
+      exists: true
+    - id: js-1
+      in: js.global
+      path: JuicerBackbone.$
+      exists: true
+meta:
+  website: https://www.juicer.io
+  saas: true
+  pricing: [freemium, low, recurring, payg]
+  description: Juicer is a tool that aggregates brand hashtags and social media posts into a unified feed for websites, enabling moderation and content curation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

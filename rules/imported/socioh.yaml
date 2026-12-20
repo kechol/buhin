@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: socioh
+name: Socioh
+categories: [retargeting]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''socioh.com''] [rel=''canonical'']'
+      exists: true
+meta:
+  website: https://socioh.com
+  saas: true
+  pricing: [high, recurring]
+  description: Socioh is a social media marketing and retargeting platform designed to help businesses increase visibility, engagement, and conversions through targeted advertising and campaign management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

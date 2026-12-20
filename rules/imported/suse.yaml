@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: suse
+name: SUSE
+categories: [operating-systems]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'SUSE(?:/?\s?-?([\d.]+))?'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      regex: 'SUSE(?:/?\s?-?([\d.]+))?'
+      version: '$1'
+meta:
+  website: https://suse.com
+  description: SUSE is a Linux-based server operating system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

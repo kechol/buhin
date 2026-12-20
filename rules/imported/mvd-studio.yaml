@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: mvd-studio
+name: MVD Studio
+categories: [cms, ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-built-by
+      contains: 'MVD Studio'
+    - id: headers-1
+      in: http.header
+      name: x-generator
+      contains: 'MVD Studio'
+    - id: headers-2
+      in: http.header
+      name: x-powered-by
+      contains: 'MVD Studio'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'MVD Studio'
+relations:
+  implies:
+    - {id: laravel}
+    - {id: php}
+meta:
+  website: https://mvdstudio.com.uy
+  description: MVD Studio is a Laravel-based platform built by MVD Studio (Uruguay) for e-commerce stores and bespoke web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

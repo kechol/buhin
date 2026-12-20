@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: sitevision-cms
+name: Sitevision CMS
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: SiteVisionLTM
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'sitevision/system-resource/(?:[\w\d]+)/js/docready-min\.js'
+      weight: 0.25
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'sitevision/system-resource/(?:[\w\d]+)/js/AppRegistry\.js'
+      weight: 0.25
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: 'sitevision/system-resource/(?:[\w\d]+)/webapps/webapp_sdk-min\.js'
+      weight: 0.5
+    - id: scriptSrc-3
+      in: html.script.src
+      regex: 'sitevision/system-resource/(?:[\w\d]+)/envision/envision\.js'
+      weight: 0.5
+meta:
+  website: https://www.sitevision.se
+  saas: true
+  pricing: [recurring, payg]
+  description: Sitevision CMS is a platform for web publishing that consists of flexible and pre-made modules. Available as self-hosed software and Cloud SaaS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: coinimp
+name: Coinimp
+categories: [cryptominers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'https?://www\.hashing\.win/scripts/min\.js'
+    - id: js-0
+      in: js.global
+      path: Client.Anonymous
+      exists: true
+      weight: 0.5
+meta:
+  website: https://www.coinimp.com
+  description: CoinImp is a cryptocurrency mining service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

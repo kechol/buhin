@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: thawte
+name: Thawte
+categories: [ssl-tls-certificate-authorities]
+detect:
+  any:
+    - id: certIssuer-0
+      in: tls.cert.issuer
+      contains: 'Thawte'
+meta:
+  website: https://www.thawte.com
+  saas: true
+  pricing: [low, recurring]
+  description: Thawte is a provider of SSL certificates, offering a site seal as a visual indicator of website security.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

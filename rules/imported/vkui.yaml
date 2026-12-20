@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: vkui
+name: VKUI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'html.vkui'
+      exists: true
+meta:
+  website: https://vkcom.github.io/VKUI
+  oss: true
+  description: VKUI is a set of React components with which you can create interfaces that are visually indistinguishable from our iOS and Android applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

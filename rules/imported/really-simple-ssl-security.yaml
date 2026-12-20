@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: really-simple-ssl-security
+name: Really Simple SSL & Security
+categories: [security]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'body[data-rsssl]'
+      exists: true
+meta:
+  website: https://really-simple-ssl.com
+  description: Really Simple SSL & Security is an easy to install and performant security solution for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

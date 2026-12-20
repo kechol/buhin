@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: adition
+name: Adition
+categories: [advertising]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.adition.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: adition
+      exists: true
+    - id: js-1
+      in: js.global
+      path: initialize_adition
+      exists: true
+meta:
+  website: https://www.adition.com
+  saas: true
+  description: Adition is a provider of programmatic advertising solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

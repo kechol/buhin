@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: nginx
+name: Nginx
+categories: [web-servers, reverse-proxies]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'nginx(?:/([\d.]+))?'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-fastcgi-cache
+      exists: true
+meta:
+  website: https://nginx.org/en
+  cpe: 'cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*'
+  description: Nginx is a web server that can also be used as a reverse proxy, load balancer, mail proxy and HTTP cache.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

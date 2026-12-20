@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: mico
+name: Mico
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.mico-cloud.jp/'
+meta:
+  website: https://mico-inc.com
+  saas: true
+  pricing: [poa]
+  description: Mico is a customer relationship management platform that supports personalized, continuous communication between businesses and customers and includes tools to improve brand visibility across search engines and AI-driven platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

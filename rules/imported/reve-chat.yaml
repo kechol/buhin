@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: reve-chat
+name: REVE Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.revechat.com'
+    - id: js-0
+      in: js.global
+      path: $REVECHAT_MEDIA_GALLERY
+      exists: true
+meta:
+  website: https://www.revechat.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: REVE Chat is an AI-powered platform that automates and enhances customer service interactions through chatbots and live chat support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

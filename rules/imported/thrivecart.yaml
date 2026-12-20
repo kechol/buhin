@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: thrivecart
+name: ThriveCart
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'thrivecart.js'
+    - id: js-0
+      in: js.global
+      path: ThriveCart
+      exists: true
+meta:
+  website: https://thrivecart.com
+  saas: true
+  pricing: [mid, onetime]
+  description: ThriveCart is a sales cart solution that lets you create checkout pages for your online products and services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

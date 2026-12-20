@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: twitter-analytics
+name: Twitter Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'analytics.twitter.com'
+meta:
+  website: https://analytics.twitter.com
+  saas: true
+  pricing: [freemium]
+  description: Twitter Analytics is a built-in data-tracking platform that shows you insights specific to your Twitter account and activity.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

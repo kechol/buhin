@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: avada-avaship
+name: Avada AVASHIP
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'freeshippingbar.apps.avada.io/'
+    - id: js-0
+      in: js.global
+      path: AVADA_FSB.bars
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/avaship
+  saas: true
+  pricing: [freemium]
+  description: Avada AVASHIP is an order tracking Shopify app.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

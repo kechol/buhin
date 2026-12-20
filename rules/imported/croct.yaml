@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: croct
+name: Croct
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: croct.initialize
+      exists: true
+meta:
+  website: https://croct.com
+  saas: true
+  pricing: [freemium, low, recurring, payg, poa]
+  description: Croct is a headless CMS that incorporates A/B testing and personalization features for content management and digital delivery.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

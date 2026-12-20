@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: cubyn
+name: Cubyn
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cubyn.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.cubyn.com'
+    - id: text-0
+      in: html.text
+      regex: '\bCubyn\b'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.cubyn.com
+  description: Cubyn is B2B logistics company headquartered in France.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

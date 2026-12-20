@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: fondue
+name: Fondue
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'public.getfondue.com/'
+    - id: js-0
+      in: js.global
+      path: Fondue
+      exists: true
+meta:
+  website: https://www.getfondue.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Fondue is a platform that helps businesses drive profitable growth by ditching discount codes and giving cash back instead.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

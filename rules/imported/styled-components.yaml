@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: styled-components
+name: styled-components
+categories: [javascript-frameworks, development]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '[sc-component-id]'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'style[data-styled-version]'
+      attr: data-styled-version
+      regex: '(^.+$)'
+      version: '$1'
+    - id: dom-2
+      in: html.dom
+      select: 'style[data-styled], style[data-styled-components], [sc-component-id]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: styled
+      exists: true
+relations:
+  implies:
+    - {id: react}
+meta:
+  website: https://styled-components.com
+  description: Styled components is a CSS-in-JS styling framework that uses tagged template literals in JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

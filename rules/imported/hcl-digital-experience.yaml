@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: hcl-digital-experience
+name: HCL Digital Experience
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: ibm-web2-location
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: itx-generated-timestamp
+      exists: true
+    - id: url-0
+      in: page.url
+      contains: '/wps/wcm/'
+    - id: js-0
+      in: js.global
+      path: ibmCfg.themeConfig.modulesWebAppBaseURI
+      contains: '/wps/themeModules'
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.hcltechsw.com/dx
+  cpe: 'cpe:2.3:a:ibm:websphere_portal:*:*:*:*:*:*:*:*'
+  pricing: [high, poa]
+  description: HCL Digital Experience software empowers you to create, manage and deliver engaging omni-channel digital experiences to virtually all audiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

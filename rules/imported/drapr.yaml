@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: drapr
+name: Drapr
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'draprpubsubtest.firebaseapp.com/'
+    - id: js-0
+      in: js.global
+      path: drapr_data
+      exists: true
+    - id: js-1
+      in: js.global
+      path: drapr_deferLoading
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.drapr.com
+  description: Drapr is an ecommerce startup and online application based on technology that enables customers to quickly create 3D avatars and virtually try on clothing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: slaask
+name: Slaask
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.slaask.com/'
+    - id: js-0
+      in: js.global
+      path: _slaaskLoader
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _slaaskSettings
+      exists: true
+meta:
+  website: https://get.slaask.com
+  saas: true
+  pricing: [low, recurring]
+  description: Slaask is a customer messaging app designed for all Slack users to streamline customer service communication within the Slack interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

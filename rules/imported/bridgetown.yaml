@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: bridgetown
+name: Bridgetown
+categories: [static-site-generator]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^/_bridgetown/static/.+\.js$'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href^=''/_bridgetown/static/'']'
+      exists: true
+relations:
+  implies:
+    - {id: ruby}
+meta:
+  website: https://www.bridgetownrb.com
+  oss: true
+  description: Bridgetown is an open-source static site generator built with Ruby, facilitating the creation of fast and efficient websites by generating static HTML and CSS files.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

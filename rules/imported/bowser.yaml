@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: bowser
+name: bowser
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/)?bowser(?:\.min)?(?:[-\.][\d\w]{0,64})?\.js'
+      version: '$1'
+meta:
+  website: https://opencollective.com/bowser
+  oss: true
+  description: A small, fast and rich-API browser/platform/engine detector for both browser and node.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

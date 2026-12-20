@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: zip
+name: Zip
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'quadpay.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'static.zipmoney.com.au'
+    - id: scriptSrc-2
+      in: html.script.src
+      contains: 'zip.co'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''widgets.quadpay.com/''], div[data-quadpay-src*=''.quadpay.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: QuadPayShopify
+      exists: true
+    - id: js-1
+      in: js.global
+      path: checkout.enabledpayments.zip
+      equals: 'true'
+    - id: js-2
+      in: js.global
+      path: quadpayID
+      exists: true
+meta:
+  website: https://www.zip.co/
+  saas: true
+  pricing: [payg]
+  description: Zip is a payment service that lets you receive your purchase now and spread the total cost over a interest-free payment schedule.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

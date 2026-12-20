@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: pendo
+name: Pendo
+categories: [analytics, user-onboarding]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.pendo.io/'
+    - id: js-0
+      in: js.global
+      path: pendo.HOST
+      contains: '.pendo.io'
+    - id: js-1
+      in: js.global
+      path: pendo.VERSION
+      regex: '(.+)'
+      weight: 0.01
+      version: '$1'
+    - id: dns-0
+      in: dns.txt
+      contains: 'pendo-domain-verification='
+meta:
+  website: https://www.pendo.io
+  saas: true
+  pricing: [freemium, poa]
+  description: Pendo is a product analytics platform used in release to enrich the product experience and provide insights to the product management team.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

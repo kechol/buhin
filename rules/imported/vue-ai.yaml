@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: vue-ai
+name: Vue.ai
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'vuex.vue.ai'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'vue_ai.js'
+    - id: js-0
+      in: js.global
+      path: getVueUrlSegments
+      exists: true
+    - id: js-1
+      in: js.global
+      path: vuex
+      exists: true
+meta:
+  website: https://vue.ai
+  saas: true
+  description: Vue.ai is an AI-powered experience management suite which combines the power of product, customer and business intelligence using computer vision and NLP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

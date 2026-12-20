@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: catberry-js
+name: Catberry.js
+categories: [javascript-frameworks, web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Catberry'
+    - id: js-0
+      in: js.global
+      path: catberry
+      exists: true
+    - id: js-1
+      in: js.global
+      path: catberry.version
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://catberry.github.io/
+  oss: true
+  description: Catberry.js is a framework for building isomorphic web applications that render on both the server and client sides using JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

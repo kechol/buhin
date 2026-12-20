@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: chart-js
+name: Chart.js
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/Chart(?:\.bundle)?(?:\.min)?\.js'
+      weight: 0.75
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'chartjs\.org/dist/([\d.]+(?:-[^/]+)?|master|latest)/Chart.*\.js'
+      version: '$1'
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: 'cdnjs\.cloudflare\.com/ajax/libs/Chart\.js/([\d.]+(?:-[^/]+)?)/Chart.*\.js'
+      version: '$1'
+    - id: scriptSrc-3
+      in: html.script.src
+      regex: 'cdn\.jsdelivr\.net/(?:npm|gh/chartjs)/chart\.js@([\d.]+(?:-[^/]+)?|latest)/dist/Chart.*\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Chart
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: Chart.defaults.doughnut
+      exists: true
+    - id: js-2
+      in: js.global
+      path: chart.ctx.bezierCurveTo
+      exists: true
+meta:
+  website: https://www.chartjs.org
+  description: Chart.js is an open-source JavaScript library that allows you to draw different types of charts by using the HTML5 canvas element.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

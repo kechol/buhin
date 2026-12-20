@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: debian
+name: Debian
+categories: [operating-systems]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'Debian'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      regex: '(?:Debian|dotdeb|(potato|woody|sarge|etch|lenny|squeeze|wheezy|jessie|stretch|buster|sid))'
+      version: '$1'
+meta:
+  website: https://debian.org
+  cpe: 'cpe:2.3:o:debian:debian_linux:*:*:*:*:*:*:*:*'
+  description: Debian is a Linux software which is a free open-source software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

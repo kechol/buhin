@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: chorus
+name: Chorus
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _chorus_geoip_continent
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: chorus_preferences
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Chorus.AddScript
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ChorusAds.beforeAdsRequested
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ChorusCampaigns.recordClickUrl
+      exists: true
+meta:
+  website: https://getchorus.voxmedia.com
+  saas: true
+  pricing: [poa]
+  description: Chorus is the only all-in-one publishing, audience, and revenue platform built for modern media companies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

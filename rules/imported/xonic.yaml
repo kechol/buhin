@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: xonic
+name: Xonic
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: keywords
+      contains: 'xonic-solutions'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'core/jslib/jquery.xonic.js.php'
+    - id: html-0
+      in: html.raw
+      contains: 'Powered by <a href="http://www.xonic-solutions.de/index.php" target="_blank">xonic-solutions Shopsoftware</a>'
+meta:
+  website: https://www.xonic-solutions.de
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

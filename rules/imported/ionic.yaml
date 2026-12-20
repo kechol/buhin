@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: ionic
+name: Ionic
+categories: [web-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Ionic.config
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Ionic.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://ionicframework.com
+  oss: true
+  description: Ionic is an open-source framework that enables developers to create cross-platform mobile, web, and desktop applications using web technologies like HTML, CSS, and JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: stencil-hellostencil-com
+name: Stencil (hellostencil.com)
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Stencil (hellostencil.com)'
+meta:
+  website: https://hellostencil.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Stencil is an AI app builder that creates, hosts and publishes web apps from a plain-language description.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

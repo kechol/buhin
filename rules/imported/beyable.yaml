@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: beyable
+name: Beyable
+categories: [personalisation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: beyable-cart
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: beyable-cartd
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'msecnd\.net/api/beYableJSv(\d+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: BEYABLE
+      exists: true
+    - id: js-1
+      in: js.global
+      path: beYableDomain
+      exists: true
+    - id: js-2
+      in: js.global
+      path: beYableKey
+      exists: true
+meta:
+  website: https://beyable.com
+  saas: true
+  pricing: [poa]
+  description: Beyable is a suite of tools that analyze website traffic to understand visitors' behaviors in real-time, through multi-channel in order to optimise conversion rate.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

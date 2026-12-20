@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: stetic-analytics
+name: Stetic Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: stetic.track
+      exists: true
+meta:
+  website: https://www.stetic.com
+  saas: true
+  description: Stetic Analytics is a platform that consolidates data tracking, reporting, and insights into a single system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

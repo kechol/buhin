@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: loopi
+name: Loopi
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.loopi-velo.fr/'
+meta:
+  website: https://www.loopi.fr
+  saas: true
+  description: Loopi is a digital ecosystem offering tools, integrations, and resources for tourism professionals to create, manage, and distribute multimodal tourist circuits.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

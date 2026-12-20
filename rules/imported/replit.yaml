@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: replit
+name: Replit
+categories: [development]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: expect-ct
+      contains: '.repl.it/'
+    - id: headers-1
+      in: http.header
+      name: replit-cluster
+      exists: true
+meta:
+  website: https://replit.com
+  pricing: [freemium, low, recurring]
+  description: Replit is a platform for creating and sharing software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: thridify
+name: Thridify
+categories: [augmented-reality]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'thridify.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.thridify.store'
+    - id: js-0
+      in: js.global
+      path: getThridifyFrame
+      exists: true
+    - id: js-1
+      in: js.global
+      path: thridifyData
+      exists: true
+meta:
+  website: https://www.thridify.store
+  saas: true
+  description: Thirdify is a tool that enables businesses to convert browsers into buyers using 3D and AR technologies, with no app installation or coding required.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

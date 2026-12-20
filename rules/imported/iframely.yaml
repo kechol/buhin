@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: iframely
+name: Iframely
+categories: [widgets]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: iframely.ASPECT_WRAPPER_CLASS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: loadIframelyEmbedJs
+      exists: true
+meta:
+  website: https://iframely.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Iframely is a uniform delivery service for rich media embeds and URL metadata across various platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

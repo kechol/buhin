@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: upserve
+name: Upserve
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.upserve.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''app.upserve.com/'']'
+      exists: true
+meta:
+  website: https://onlineordering.upserve.com
+  saas: true
+  pricing: [payg]
+  description: Upserve is a restaurant management solution featuring an Android or iOS-based point-of-sale system, online ordering, contactless payments, automated inventory management, sales analytics, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

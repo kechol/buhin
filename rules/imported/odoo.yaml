@@ -1,0 +1,52 @@
+schema: buhin.rule/v1
+id: odoo
+name: Odoo
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Odoo'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/web/js/(?:web\.assets_common/|website\.assets_frontend/)'
+      weight: 0.25
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/web/(?:assets|content)/(?:[\w-]+/){1,3}web\.assets_frontend'
+      weight: 0.25
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]* href=[^>]+/web/css/(?:web\.assets_common/|website\.assets_frontend/)'
+      weight: 0.25
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/web/css/web.assets_common/''], link[href*=''/web/css/website.assets_frontend/'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''/web/assets/''][href*=''/web.assets_frontend'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: odoo.csrf_token
+      exists: true
+    - id: js-1
+      in: js.global
+      path: odoo.session_info
+      exists: true
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://odoo.com
+  cpe: 'cpe:2.3:a:odoo:odoo:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Odoo is business management software which includes CRM, ecommerce, billing, accounting, manufacturing, warehouse, project management, and inventory management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

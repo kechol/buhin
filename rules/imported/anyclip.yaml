@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: anyclip
+name: AnyClip
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.anyclip.com'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.anyclip.com''], video[poster*=''.anyclip.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: anyclip
+      exists: true
+meta:
+  website: https://www.anyclip.com
+  saas: true
+  pricing: [payg]
+  description: AnyClip is a video engagement platform that uses an AI-driven content analysis engine to analyze and categorize video content in real-time to create personalised video feeds.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

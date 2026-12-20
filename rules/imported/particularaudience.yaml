@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: particularaudience
+name: ParticularAudience
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.particularaudience.com/'
+meta:
+  website: https://particularaudience.com
+  saas: true
+  pricing: [poa]
+  description: ParticularAudience is a platform utilizing AI for item-based personalization services, emphasizing privacy in a connected commerce landscape to enhance revenue streams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: breakdance
+name: Breakdance
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BreakdanceFrontend
+      exists: true
+    - id: js-1
+      in: js.global
+      path: BreakdanceHeaderBuilder
+      exists: true
+    - id: js-2
+      in: js.global
+      path: BreakdanceSwiper
+      exists: true
+meta:
+  website: https://breakdance.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Breakdance is a page builder that features a drag-and-drop interface for users to create pages using full site editing functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

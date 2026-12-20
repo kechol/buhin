@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: edgemesh
+name: Edgemesh
+categories: [performance]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: edgemesh
+      exists: true
+meta:
+  website: https://edgemesh.com/
+  description: Edgemesh is web acceleration platform for e-commerce brands
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

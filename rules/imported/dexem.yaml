@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: dexem
+name: Dexem
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.dexem.net/'
+meta:
+  website: https://www.dexem.com
+  saas: true
+  pricing: [poa]
+  description: Dexem is an AI-powered platform for managing and analyzing calls, offering tools to track, monitor, and improve call performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

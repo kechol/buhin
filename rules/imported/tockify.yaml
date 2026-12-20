@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: tockify
+name: Tockify
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'public.tockify.com/'
+meta:
+  website: https://tockify.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Tockify is a customizable web calendar platform designed for embedding interactive event calendars into websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

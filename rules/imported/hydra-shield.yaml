@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: hydra-shield
+name: Hydra-Shield
+categories: [reverse-proxies]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^Hydra-Shield\sV([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://hydra-shield.fr
+  pricing: [freemium, low, recurring]
+  description: Hydra-Shield is an anti-DDoS protection reverse proxy that filters and mitigates malicious traffic to safeguard servers from distributed denial-of-service attacks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

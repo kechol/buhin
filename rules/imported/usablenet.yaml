@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: usablenet
+name: UsableNet
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.usablenet.com/pt/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.usablenet.com/pt/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: enableUsableNetAssistive
+      exists: true
+meta:
+  website: https://usablenet.com
+  saas: true
+  pricing: [poa, recurring]
+  description: UsableNet is a technology for web accessibility and digital transformation, providing end-to-end services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

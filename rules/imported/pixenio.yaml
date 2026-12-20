@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: pixenio
+name: Pixenio
+categories: [page-builders]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: pxnssid
+      exists: true
+meta:
+  website: https://pixenio.com
+  saas: true
+  pricing: [low, recurring]
+  description: Pixenio is a responsive website builder that enables users to create fast, SEO-optimized sites with simplicity comparable to managing social media profiles.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: solusquare-omnicommerce-cloud
+name: Solusquare OmniCommerce Cloud
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _solusquare
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Solusquare'
+relations:
+  implies:
+    - {id: adobe-coldfusion}
+meta:
+  website: https://www.solusquare.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

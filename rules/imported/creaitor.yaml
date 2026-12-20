@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: creaitor
+name: Creaitor
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.creaitor.ai/'
+meta:
+  website: https://www.creaitor.ai
+  saas: true
+  pricing: [low, recurring]
+  description: Creaitor is an AI-driven platform that offers tools for content creation and SEO optimization to help content producers enhance their online presence.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

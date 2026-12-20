@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ultanimus
+name: Ultanimus
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '[/.]ultanimus\.com/s\.js'
+    - id: js-0
+      in: js.global
+      path: ultanimus.track
+      exists: true
+meta:
+  website: https://ultanimus.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Ultanimus is a cookieless web and product analytics platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

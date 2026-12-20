@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: shopify-consent-management
+name: Shopify Consent Management
+categories: [cookie-compliance, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cookie_consent_shopify.js'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/customer-privacy-banner
+  description: Shopify Consent Management let's you create a tracking consent banner for EU customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

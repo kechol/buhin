@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: wordads
+name: WordAds
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.pubmine.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.pubmine.com'']'
+      exists: true
+meta:
+  website: https://wordads.co
+  saas: true
+  pricing: [freemium, payg]
+  description: WordAds is an advertising platform run by Automatic that allows bloggers and website owners to place advertisements on their blogs and websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

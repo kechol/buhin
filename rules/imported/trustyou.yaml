@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: trustyou
+name: TrustYou
+categories: [widgets]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''api.trustyou.com'']'
+      attr: src
+      exists: true
+meta:
+  website: https://www.trustyou.com
+  saas: true
+  description: TrustYou is guest feedback and hotel reputation software company located in Germany.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

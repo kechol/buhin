@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: choices
+name: Choices
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'choices\.js(?:@|/)?([\d\.]+)?.+choices\.min\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '/modules/choices/js/choices.js'
+    - id: js-0
+      in: js.global
+      path: Choices
+      exists: true
+meta:
+  website: https://github.com/Choices-js/Choices
+  oss: true
+  description: Choices.js is a lightweight, configurable select box/text input plugin.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: affiliate-b
+name: Affiliate B
+categories: [affiliate-programs, advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 't.afi-b.com'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''www.afi-b.com'']'
+      exists: true
+meta:
+  website: https://affiliate-b.com
+  description: Affiliate B is an advertising system that allows site operators (HP, blogs, e-mail newsletters, etc.) to place advertiser advertisements on their own sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: prebid
+name: Prebid
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/prebid.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'adnxs\.com/[^"]*(?:prebid|/pb\.js)'
+    - id: js-0
+      in: js.global
+      path: PREBID_TIMEOUT
+      exists: true
+    - id: js-1
+      in: js.global
+      path: pbjs
+      exists: true
+    - id: js-2
+      in: js.global
+      path: pbjs.version
+      regex: 'v([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://prebid.org
+  oss: true
+  description: Prebid is an open-source header bidding wrapper. It forms the core of our Nucleus ad platform, helping maximize revenue and performance for publishers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

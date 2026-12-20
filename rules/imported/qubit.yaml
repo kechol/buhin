@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: qubit
+name: Qubit
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.goqubit.com'
+    - id: js-0
+      in: js.global
+      path: QUBIT_WORKER
+      exists: true
+meta:
+  website: https://www.coveo.com/en/qubit
+  saas: true
+  pricing: [low, recurring]
+  description: Qubit is a platform that enables personalized ecommerce experiences through data-driven insights and intelligent automation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

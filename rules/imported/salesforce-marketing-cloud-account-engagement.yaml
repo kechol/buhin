@@ -1,0 +1,56 @@
+schema: buhin.rule/v1
+id: salesforce-marketing-cloud-account-engagement
+name: Salesforce Marketing Cloud Account Engagement
+categories: [marketing-automation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-pardot-lb
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-pardot-route
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-pardot-rsp
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[scr*=''.pardot.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: piAId
+      exists: true
+    - id: js-1
+      in: js.global
+      path: piCId
+      exists: true
+    - id: js-2
+      in: js.global
+      path: piHostname
+      exists: true
+    - id: js-3
+      in: js.global
+      path: piProtocol
+      exists: true
+    - id: js-4
+      in: js.global
+      path: piTracker
+      exists: true
+    - id: dns-0
+      in: dns.txt
+      contains: 'pardot'
+meta:
+  website: https://www.salesforce.com/products/marketing-cloud/marketing-automation
+  saas: true
+  pricing: [high, recurring]
+  description: Salesforce Marketing Cloud Account Engagement (formerly known as Pardot) is an application specifically designed for B2B marketing automation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

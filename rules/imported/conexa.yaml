@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: conexa
+name: Conexa
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.conexa.ai'
+meta:
+  website: https://conexa.ai
+  saas: true
+  description: Conexa is a business scaling technology partner platform designed to support growth through strategic solutions and automation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

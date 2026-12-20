@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: lead-prosper
+name: Lead Prosper
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.leadprosper.io'
+meta:
+  website: https://leadprosper.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Lead Prosper is a lead distribution platform that facilitates connections between lead suppliers and lead buyers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: visual-portfolio
+name: Visual Portfolio
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: VPData.screenSizes
+      exists: true
+    - id: js-1
+      in: js.global
+      path: VPData.version
+      regex: '([\d\.]+)'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://visualportfolio.co
+  pricing: [onetime]
+  description: Visual Portfolio is a plugin with a robust set of features, designed to help you create galleries that effectively display your creative projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

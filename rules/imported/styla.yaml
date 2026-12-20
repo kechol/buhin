@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: styla
+name: Styla
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: styla.init
+      exists: true
+meta:
+  website: https://www.styla.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Styla is a content commerce suite that automatically designs content and integrates shopping features, enhancing customer engagement and driving sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

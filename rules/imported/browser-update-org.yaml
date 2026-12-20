@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: browser-update-org
+name: Browser-Update.org
+categories: [widgets, javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: $bu_.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: $bu_getBrowser
+      exists: true
+meta:
+  website: https://browser-update.org
+  description: Browser-update.org is a tool to unobtrusively notify visitors that they should update their web browser in order to use your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

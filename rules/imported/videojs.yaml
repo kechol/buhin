@@ -1,0 +1,47 @@
+schema: buhin.rule/v1
+id: videojs
+name: VideoJS
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'zencdn.net/c/video.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'cdnjs\.cloudflare\.com\/ajax\/libs\/video\.js\/([\d\.]+)\/'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'div.video-js'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: VideoJS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: videojs
+      exists: true
+    - id: js-2
+      in: js.global
+      path: videojs.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+    - id: css-0
+      in: css.rule
+      contains: '.video-js'
+      weight: 0.25
+    - id: css-1
+      in: css.rule
+      contains: '.vjs-big-play-button'
+      weight: 0.75
+meta:
+  website: https://videojs.com
+  description: Video.js is a JavaScript and CSS library that makes it easier to work with and build on HTML5 video.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: 11sight
+name: 11Sight
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.11sight.com/'
+    - id: js-0
+      in: js.global
+      path: elevensight
+      exists: true
+    - id: js-1
+      in: js.global
+      path: elevensightApp
+      exists: true
+meta:
+  website: https://www.11sight.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: 11Sight is an AI-powered, omnichannel platform enabling users to receive inbound video calls from any online channel, facilitating sales conversations and lead conversions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

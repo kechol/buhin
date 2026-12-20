@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: leadbyte
+name: LeadByte
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.leadbyte.co.uk/'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''.leadbyte.co.uk/'']'
+      exists: true
+meta:
+  website: https://www.leadbyte.co.uk
+  saas: true
+  description: LeadByte is a lead management platform that helps businesses capture, validate, and distribute leads in real time to optimize revenue conversion.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: picatcha
+name: Picatcha
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.picatcha.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.picatcha.com'
+meta:
+  website: https://picatcha.com
+  saas: true
+  description: Picatcha is a CAPTCHA technology designed to provide a usable and secure way to verify human users and prevent automated access.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

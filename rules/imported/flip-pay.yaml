@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: flip-pay
+name: Flip-Pay
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.flip-pay.com'
+    - id: js-0
+      in: js.global
+      path: flipPay.getCustomerAcessStatus
+      exists: true
+    - id: js-1
+      in: js.global
+      path: flipPayConfig
+      exists: true
+meta:
+  website: https://www.flip-pay.com
+  saas: true
+  description: Flip-Pay is a platform that provides advanced content monetization solutions, offering end-to-end paywall services for publishers and digital businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

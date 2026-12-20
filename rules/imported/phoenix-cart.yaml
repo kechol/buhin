@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: phoenix-cart
+name: Phoenix Cart
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ceid
+      exists: true
+meta:
+  website: https://phoenixcart.org
+  oss: true
+  pricing: [freemium]
+  description: Phoenix Cart is an open source software that allows users to set up an online store and sell their products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: cartera
+name: Cartera
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cartera.com'
+meta:
+  website: https://www.cartera.com
+  saas: true
+  description: Cartera is an ecommerce system that enables businesses to manage online sales, product listings, and transactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

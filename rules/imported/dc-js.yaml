@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: dc-js
+name: dc.js
+categories: [javascript-graphics, javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/(?:dc\/)?)?(?:/|-)dc(?:\.leaflet)?\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: dcAPIKey
+      exists: true
+meta:
+  website: https://dc-js.github.io/dc.js/
+  description: A multi-dimensional charting library built to work natively with crossfilter and rendered using d3.js
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

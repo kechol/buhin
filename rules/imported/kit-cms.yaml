@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: kit-cms
+name: KIT CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Kontrolit KIT CMS'
+meta:
+  website: https://www.kontrolit.net
+  saas: true
+  description: KIT CMS is a .NET-based content management system created by Kontrolit.net for building and managing dynamic websites and digital content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

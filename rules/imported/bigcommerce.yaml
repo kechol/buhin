@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: bigcommerce
+name: BigCommerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: platform
+      regex: '^bigcommerce'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:\.|plugins/)?bigcommerce(?:\.com)?/(?:assets)?'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'bigcommerceProductId'
+    - id: url-0
+      in: page.url
+      contains: 'mybigcommerce.com'
+    - id: dom-0
+      in: html.dom
+      select: 'img[data-src*=''.bigcommerce.com''], img[src*=''.bigcommerce.com''], link[href*=''.bigcommerce.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: bigcommerce_config
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bigcommerce_i18n
+      exists: true
+meta:
+  website: https://www.bigcommerce.com
+  saas: true
+  pricing: [low, recurring]
+  description: BigCommerce is a hosted ecommerce platform that allows business owners to set up an online store and sell their products online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

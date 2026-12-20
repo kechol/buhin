@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: artsai
+name: ArtsAI
+categories: [advertising]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      contains: 'arttrk.com/pixel'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*="arttrk.com/pixel"]'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'arttrk.com'
+meta:
+  website: https://artsai.com
+  description: ArtsAI is an AI-driven advertising attribution and measurement platform that tracks campaign performance via its arttrk.com pixel.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

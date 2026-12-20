@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: outplay
+name: Outplay
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.outplayhq.co'
+    - id: js-0
+      in: js.global
+      path: outplayhq
+      exists: true
+meta:
+  website: https://outplay.ai
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Outplay is a sales engagement platform that uses AI to optimize interactions and support fast-scaling small and medium-sized businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: redux-framework
+name: Redux Framework
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: framework
+      regex: 'Redux\s([\d\.]+)'
+      version: '$1'
+    - id: meta-1
+      in: html.meta
+      name: generator
+      regex: 'Redux\s([\d\.]+)'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://redux.io
+  oss: true
+  description: Redux Framework is a modular PHP library that allows developers to create customisable settings panels and controls for WordPress projects, providing a consistent user interface for managing options and settings.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

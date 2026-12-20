@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: chroma-js
+name: chroma.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'chroma(?:\.min)?\.js(?:\?ver=((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/)?chroma(?:\.min)?\.js'
+      version: '$1'
+meta:
+  website: https://www.vis4.net/chromajs/
+  oss: true
+  description: chroma.js is a small-ish zero-dependency JavaScript library for all kinds of color conversions and color scales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

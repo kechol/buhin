@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: formester
+name: Formester
+categories: [form-builders]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.formester.com'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''app.formester.com''], iframe[src*=''app.formester.com'']'
+      exists: true
+meta:
+  website: https://formester.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Formester is a platform for creating interactive forms with AI, supporting logic jumps and automation without requiring coding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

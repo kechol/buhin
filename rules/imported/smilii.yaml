@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: smilii
+name: Smilii
+categories: [hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: platform
+      equals: 'Smilii'
+meta:
+  website: https://smilii.net
+  saas: true
+  pricing: [low, recurring]
+  description: Smilii is a family-owned web hosting provider and internet domain registrar offering domain registration and website hosting services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: civicrm
+name: CiviCRM
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''/civicrm/contribute/transact''], link[href*=''/com_civicrm/civicrm/'']'
+      exists: true
+meta:
+  website: https://civicrm.org
+  cpe: 'cpe:2.3:a:civicrm:civicrm:*:*:*:*:*:*:*:*'
+  oss: true
+  description: CiviCRM is a web-based suite of internationalised open-source software for constituency relationship management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: smartlook
+name: Smartlook
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.smartlook.com/'
+    - id: js-0
+      in: js.global
+      path: smartlook
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: smartlook_key
+      exists: true
+      weight: 0.5
+meta:
+  website: https://www.smartlook.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Smartlook is a qualitative analytics solution for websites and mobile apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

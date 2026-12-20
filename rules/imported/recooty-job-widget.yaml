@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: recooty-job-widget
+name: Recooty Job Widget
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'jobwidget.recooty.com'
+    - id: js-0
+      in: js.global
+      path: RecootyWidget.init
+      exists: true
+meta:
+  website: https://recooty.com/job-widget-tool
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Recooty Job Widget is a web integration tool that allows businesses to embed live job listings directly onto their websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: varify
+name: Varify
+categories: [a-b-testing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.varify.io/'
+    - id: js-0
+      in: js.global
+      path: varify.debug
+      exists: true
+    - id: js-1
+      in: js.global
+      path: webpackChunkvarify_io
+      exists: true
+meta:
+  website: https://varify.io
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Varify is an A/B testing platform that provides traffic flat rates for data-driven web page optimization aimed at increasing conversions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

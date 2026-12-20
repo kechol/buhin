@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: sitegpt
+name: SiteGPT
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//sitegpt.ai/widget/'
+    - id: js-0
+      in: js.global
+      path: $sitegpt.push
+      exists: true
+    - id: js-1
+      in: js.global
+      path: $sitegpt_widget
+      exists: true
+meta:
+  website: https://sitegpt.ai
+  saas: true
+  pricing: [low, recurring, poa]
+  description: SiteGPT is an AI-powered chatbot that delivers personalized customer support by generating responses grounded in a site’s existing content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

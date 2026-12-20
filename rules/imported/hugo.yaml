@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: hugo
+name: Hugo
+categories: [static-site-generator]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Hugo ([\d.]+)?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''hugo.'']'
+      attr: href
+      regex: '(?:go)?hugo(?:\..+)?\.(?:com|io)'
+      weight: 0
+    - id: dom-1
+      in: html.dom
+      select: 'a[href*=''hugo.'']'
+      contains: 'Hugo'
+      weight: 0.99
+meta:
+  website: https://gohugo.io
+  oss: true
+  description: Hugo is an open-source static site generator written in Go.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

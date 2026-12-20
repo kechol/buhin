@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: elopage
+name: Elopage
+categories: [lms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.myelopage.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''elopage.com'']'
+      exists: true
+meta:
+  website: https://elopage.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Elopage is a tool made for entrepreneurs to setup, manage, and scale their digital businesses around digital products, online courses, memberships, tickets, and digital services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

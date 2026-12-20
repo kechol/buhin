@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: eploy
+name: Eploy
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: Eploy.Session
+      exists: true
+    - id: js-0
+      in: js.global
+      path: $Eploy
+      exists: true
+meta:
+  website: https://www.eploy.co.uk
+  saas: true
+  pricing: [poa]
+  description: Eploy is an end-to-end multilingual e-recruitment platform that helps to manage the entire recruitment process from job requisition through to onboarding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: sitepark-infosite
+name: Sitepark InfoSite
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^InfoSite\s([\d\.]+)\s-\sSitepark\sInformation\sEnterprise\sServer$'
+      version: '$1'
+relations:
+  implies:
+    - {id: sitepark-ies}
+meta:
+  website: https://www.sitepark.com/mittelstand/content-management-system/index.php
+  pricing: [poa]
+  description: Sitepark InfoSite is a content management system and complete application of Sitepark IES which written in PHP and paired with a MySQL database.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

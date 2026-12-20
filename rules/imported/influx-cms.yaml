@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: influx-cms
+name: Influx CMS
+categories: [cms, marketing-automation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Influx CMS'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''www.influxmarketing.com''] > svg[class*=''influx-footer-logo'']'
+      exists: true
+relations:
+  requires: [react, gatsby]
+meta:
+  website: https://www.influxmarketing.com
+  saas: true
+  description: Influx CMS is a medical marketing platform specialising in custom web design and marketing for doctors, surgeons, and medical spas.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

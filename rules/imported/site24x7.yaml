@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: site24x7
+name: Site24x7
+categories: [rum]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.site24x7rum.com'
+    - id: js-0
+      in: js.global
+      path: S247RumQueueImpl
+      exists: true
+    - id: js-1
+      in: js.global
+      path: s247RUM
+      exists: true
+    - id: js-2
+      in: js.global
+      path: site24x7RumError
+      exists: true
+    - id: js-3
+      in: js.global
+      path: site24x7rum
+      exists: true
+meta:
+  website: https://www.site24x7.com
+  saas: true
+  pricing: [low, recurring]
+  description: Site24x7 is a cloud-based website and server monitoring platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

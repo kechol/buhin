@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: roof
+name: Roof
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.roof.ai/'
+    - id: js-0
+      in: js.global
+      path: RoofWebMessenger
+      exists: true
+    - id: js-1
+      in: js.global
+      path: openRoofChat
+      exists: true
+meta:
+  website: https://www.roofai.com
+  saas: true
+  description: Roof is a platform that supports real estate companies in increasing online revenue through integrated digital solutions powered by artificial intelligence and online marketing services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

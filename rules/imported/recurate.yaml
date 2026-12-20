@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: recurate
+name: Recurate
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: '"(?:vendor|title)?"\:"Recurate"'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''support@recurate.com'']'
+      attr: href
+      contains: 'mailto:support@recurate.com'
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''/recurate-site.css'']'
+      attr: href
+      regex: 'cdn\.shopify\.com/.+/recurate-site\.css'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.recurate.com
+  description: Recurate is a tech-enabled resale service that empowers brands & retailers to establish their own integrated resale platforms directly on their ecommerce sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

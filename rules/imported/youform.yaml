@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: youform
+name: Youform
+categories: [form-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: youForm.blurActiveElement
+      exists: true
+meta:
+  website: https://youform.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Youform is a no-code form builder to create conversational style forms for collecting leads, surveys, and feedback.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

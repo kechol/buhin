@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: applied-csr24
+name: Applied CSR24
+categories: [authentication]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.csr24.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'portal.csr24.com'
+meta:
+  website: https://www1.appliedsystems.com/en-us/solutions/for-agents/mobility/applied-csr24/?_gl=1*jl1i3u*_up*MQ..*_gs*MQ..&gclid=CjwKCAiAn9a9BhBtEiwAbKg6fvbF0KJMjT1nWOuoNHScUZDHi_lH5kKLqrnAy0DtTbe6LIIgn-toYRoCp4MQAvD_BwE
+  saas: true
+  description: CSR24 is a portal login used by insurance agencies and brokerages that allows clients to access and review their policies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

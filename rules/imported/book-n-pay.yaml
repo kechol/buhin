@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: book-n-pay
+name: Book N Pay
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.booknpay.net/'
+meta:
+  website: https://booknpay.net
+  saas: true
+  description: Book N Pay is a platform for booking and paying for various services and activities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

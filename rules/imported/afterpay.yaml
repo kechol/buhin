@@ -1,0 +1,74 @@
+schema: buhin.rule/v1
+id: afterpay
+name: Afterpay
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'portal.afterpay.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'static.afterpay.com'
+    - id: scriptSrc-2
+      in: html.script.src
+      contains: 'present-afterpay.js'
+    - id: scriptSrc-3
+      in: html.script.src
+      contains: 'afterpay-products.min.js'
+    - id: scriptSrc-4
+      in: html.script.src
+      regex: 'js\.stripe\.com/v3/fingerprinted/js/elements-afterpay-clearpay-message-.+\.js'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'AFTERPAY'
+    - id: dom-0
+      in: html.dom
+      select: '#afterpay, .afterpay, .AfterpayMessage, [aria-label=''Afterpay''], link[href*=''/wp-content/plugins/afterpay-gateway-for-woocommerce/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: AfterPay
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Afterpay
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Afterpay.version
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-3
+      in: js.global
+      path: AfterpayAttractWidget
+      exists: true
+    - id: js-4
+      in: js.global
+      path: AfterpayGenericErrorHtml
+      exists: true
+    - id: js-5
+      in: js.global
+      path: AfterpayWidgetHtml
+      exists: true
+    - id: js-6
+      in: js.global
+      path: afterpay_product
+      exists: true
+    - id: js-7
+      in: js.global
+      path: checkout.enabledpayments.afterpay
+      equals: 'true'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.afterpay.com/
+  cpe: 'cpe:2.3:a:afterpay:afterpay:*:*:*:*:*:*:*:*'
+  saas: true
+  description: Afterpay is a 'buy now, pay later' platform that makes it possible to pay off purchased goods in fortnightly instalments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

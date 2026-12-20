@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: enquisite
+name: Enquisite
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'log.enquisite.com'
+meta:
+  website: https://enquisite.com
+  saas: true
+  description: Enquisite is a platform that provides web analytics and metrics not typically available through standard webmaster tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

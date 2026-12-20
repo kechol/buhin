@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: flask
+name: Flask
+categories: [web-frameworks, web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'Werkzeug/?([\d\.]+)?'
+      version: '$1'
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://github.com/pallets/flask/
+  cpe: 'cpe:2.3:a:palletsprojects:flask:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Flask is a Python micro web framework ideal for rapidly constructing web applications, offering minimalism, flexibility, and modularity.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

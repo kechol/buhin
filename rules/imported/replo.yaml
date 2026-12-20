@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: replo
+name: Replo
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'replocdn.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id=''replo-fullpage-element'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'script[id=''replo-deps-element-id'']'
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.replo.app
+  saas: true
+  pricing: [mid, recurring]
+  description: Replo is a platform offering customizable landing pages designed for ecommerce teams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

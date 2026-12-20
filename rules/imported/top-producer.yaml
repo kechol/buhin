@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: top-producer
+name: Top Producer
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.topproducerwebsite.com/'
+meta:
+  website: https://www.topproducer.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Top Producer is an all-in-one business management platform, tailored for real estate as a CRM solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

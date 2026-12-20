@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: pimcore
+name: Pimcore
+categories: [cms, ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'pimcore'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/pimcorecore/js/targeting.js'
+    - id: dom-0
+      in: html.dom
+      select: '.pimcore_area_content'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://pimcore.com/en/digital-experience-platform
+  cpe: 'cpe:2.3:a:pimcore:pimcore:*:*:*:*:*:*:*:*'
+  oss: true
+  pricing: [poa]
+  description: Pimcore is an open-source digital platform that aggregates, enriches, and manages enterprise data and provides up-to-date, consistent, and personalised experiences to customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

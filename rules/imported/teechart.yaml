@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: teechart
+name: TeeChart
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Tee.Animation
+      exists: true
+meta:
+  website: http://216.92.101.67/product/html5
+  saas: true
+  pricing: [low, recurring]
+  description: TeeChart is a JavaScript charting library that plots graphs in compatible browsers using native JavaScript and the HTML5 Canvas element.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

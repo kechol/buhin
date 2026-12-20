@@ -1,0 +1,17 @@
+schema: buhin.rule/v1
+id: cloudns
+name: ClouDNS
+categories: [hosting]
+detect:
+  any:
+    - id: dns-0
+      in: dns.ns
+      regex: '\.cloudns\.(?:net|uk)'
+meta:
+  website: https://www.cloudns.net/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

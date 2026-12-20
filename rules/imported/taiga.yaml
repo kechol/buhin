@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: taiga
+name: Taiga
+categories: [issue-trackers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: taigaConfig
+      exists: true
+relations:
+  implies:
+    - {id: django}
+    - {id: angularjs}
+meta:
+  website: https://taiga.io
+  oss: true
+  pricing: [low, recurring, poa]
+  description: Taiga is an open-source agile project management software that supports Scrum and Kanban methodologies for cross-functional teams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: translate-wordpress
+name: Translate WordPress
+categories: [wordpress-plugins, translation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/google-language-translator/.+scripts\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://gtranslate.io
+  description: Translate WordPress is a website translator plugin which can translate any website to any language automatically. Translate WordPress plugin is now a part of GTranslate family.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

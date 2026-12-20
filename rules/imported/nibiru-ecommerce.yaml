@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: nibiru-ecommerce
+name: Nibiru Ecommerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'Nibiru Ecommerce'
+meta:
+  website: https://nibiru.uy
+  saas: true
+  pricing: [poa, recurring]
+  description: Nibiru Ecommerce is a Uruguay-based SaaS platform for building and managing online stores with no sales commissions, offering integrations, scalability, and full control from day one.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

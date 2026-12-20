@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: super-builder
+name: Super Builder
+categories: [page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''super-static-assets.''], link[href*=''super.so''], img[srcset*=''super-static-assets.'']'
+      exists: true
+relations:
+  implies:
+    - {id: notion}
+    - {id: next-js}
+meta:
+  website: https://super.so
+  oss: false
+  saas: true
+  pricing: [low, recurring]
+  description: Super Builder is a new tool for creating sleek landing pages right in Notion.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

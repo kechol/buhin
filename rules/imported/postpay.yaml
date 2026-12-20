@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: postpay
+name: Postpay
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.postpay\.io/(?:.+\?ver=([\d\.]+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: PostpayJsConfig
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: postpay
+      exists: true
+      weight: 0.25
+    - id: js-2
+      in: js.global
+      path: wc_postpay_init_params
+      exists: true
+      weight: 0.25
+meta:
+  website: https://postpay.io
+  saas: true
+  pricing: [payg]
+  description: Postpay is a payment solution that allows you to split your purchase amount into instalments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

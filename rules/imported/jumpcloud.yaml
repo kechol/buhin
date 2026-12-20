@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: jumpcloud
+name: JumpCloud
+categories: [authentication]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _jumpcloud_user_console_
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.jumpcloud.com/'
+meta:
+  website: https://jumpcloud.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: JumpCloud is a cloud-based directory services platform offering single sign-on (SSO) and Active Directory-as-a-Service (ADaaS) functionalities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

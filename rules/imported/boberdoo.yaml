@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: boberdoo
+name: Boberdoo
+categories: [marketing-automation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.boberdoo.com/'']'
+      exists: true
+meta:
+  website: https://www.boberdoo.com
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Boberdoo is a performance marketing software platform that connects buyers and sellers in real time, enabling scalable lead distribution and transaction management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

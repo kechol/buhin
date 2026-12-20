@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pagetiger
+name: Pagetiger
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.pagetiger.com/'
+meta:
+  website: https://www.pagetiger.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Pagetiger is a platform that offers pre-made templates and an in-house creative agency to help users create content quickly and securely.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

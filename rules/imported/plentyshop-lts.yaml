@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: plentyshop-lts
+name: plentyShop LTS
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-plenty-shop
+      contains: 'Ceres'
+meta:
+  website: https://www.plentymarkets.com/product/modules/online-shop/
+  oss: true
+  description: The official template plugin developed by plentymarkets. plentyShop LTS is the default template for plentymarkets online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

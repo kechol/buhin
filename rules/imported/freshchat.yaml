@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: freshchat
+name: Freshchat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'wchat.freshchat.com/js/widget.js'
+    - id: js-0
+      in: js.global
+      path: Freshbots
+      exists: true
+meta:
+  website: https://www.freshworks.com/live-chat-software/
+  saas: true
+  pricing: [low, recurring]
+  description: Freshchat is a cloud-hosted live messaging and engagement application.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

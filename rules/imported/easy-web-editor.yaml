@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: easy-web-editor
+name: Easy Web Editor
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'visualvision.com '
+meta:
+  website: https://easywebeditor.com
+  saas: true
+  pricing: [onetime]
+  description: Easy Web Editor is a website builder platform that enables users to create and manage web pages through a visual interface without requiring advanced coding knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

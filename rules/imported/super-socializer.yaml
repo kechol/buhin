@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: super-socializer
+name: Super Socializer
+categories: [authentication, wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'plugins/super-socializer/.+?ver=([\d.]+)'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://super-socializer-wordpress.heateor.com
+  oss: true
+  description: Super Socializer is a multipurpose social media plugin for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

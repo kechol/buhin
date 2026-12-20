@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: klarna-checkout
+name: Klarna Checkout
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      regex: '\.klarna(?:cdn|services)\.(?:net|com)'
+    - id: cookies-0
+      in: http.cookie
+      name: ku1-sid
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: ku1-vid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.klarnaservices.com/lib.js'
+    - id: dom-0
+      in: html.dom
+      select: '[aria-labelledby=''pi-klarna'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: KlarnaOnsiteService
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _klarnaCheckout
+      exists: true
+meta:
+  website: https://www.klarna.com/international/
+  saas: true
+  pricing: [payg, low, recurring]
+  description: Klarna Checkout is a complete payment solution where Klarna handles a store's entire checkout.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

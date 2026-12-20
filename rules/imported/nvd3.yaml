@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: nvd3
+name: NVD3
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'nv\.d3(?:\.min)?\.js'
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]* href=[^>]+nv\.d3(?:\.min)?\.css'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''nv.d3.css''], link[href*=''nv.d3.min.css'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: nv.addGraph
+      exists: true
+    - id: js-1
+      in: js.global
+      path: nv.version
+      regex: '^(.+)$'
+      weight: 0
+      version: '$1'
+relations:
+  implies:
+    - {id: d3}
+meta:
+  website: https://nvd3.org
+  description: NVD3 is a JavaScript visualisation library that is a free open-source tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

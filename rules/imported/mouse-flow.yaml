@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: mouse-flow
+name: Mouse Flow
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.mouseflow.com'
+    - id: js-0
+      in: js.global
+      path: _mfq
+      exists: true
+meta:
+  website: https://mouseflow.com/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: kapa-ai
+name: Kapa.ai
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.kapa.ai'
+    - id: js-0
+      in: js.global
+      path: Kapa
+      exists: true
+    - id: js-1
+      in: js.global
+      path: KapaWidget.init
+      exists: true
+meta:
+  website: https://www.kapa.ai
+  saas: true
+  pricing: [poa]
+  description: Kapa.ai is a platform that converts documents into an LLM-powered chatbot for information retrieval and question answering.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

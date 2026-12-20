@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: toastr
+name: toastr
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: toastr.version
+      regex: '(.*)'
+      version: '$1'
+meta:
+  website: https://github.com/CodeSeven/toastr
+  oss: true
+  description: toastr is a Javascript library for non-blocking notifications. The goal is to create a simple core library that can be customized and extended.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

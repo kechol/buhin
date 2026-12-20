@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: zoho-commerce
+name: Zoho Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Zoho Commerce'
+meta:
+  website: https://www.zoho.com/commerce/
+  saas: true
+  pricing: [low, recurring]
+  description: Zoho Commerce is a cloud-based ecommerce platform by Zoho Corporation, facilitating online store creation and management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

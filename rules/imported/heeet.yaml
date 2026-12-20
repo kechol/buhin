@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: heeet
+name: Heeet
+categories: [analytics, marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: heeet
+      exists: true
+    - id: js-1
+      in: js.global
+      path: heeetJourneyParams
+      exists: true
+    - id: js-2
+      in: js.global
+      path: heeetParams
+      exists: true
+    - id: js-3
+      in: js.global
+      path: heeetSaveJourney
+      exists: true
+meta:
+  website: https://www.heeet.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Heeet is a lead tracking and marketing analytics tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: sobi-2
+name: SOBI 2
+categories: [miscellaneous]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '(?:<!-- start of Sigsiu Online Business Index|<div[^>]* class="sobi2)'
+    - id: js-0
+      in: js.global
+      path: sobi2Cats
+      exists: true
+relations:
+  implies:
+    - {id: joomla}
+meta:
+  website: https://www.sigsiu.net/sobi2.html
+  description: SOBI2 is an older version of the SOBI (Simple Open Business Index) directory extension for Joomla. It was used for creating and managing directory listings on Joomla-powered websites, allowing users to list businesses, services, or other types of entries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

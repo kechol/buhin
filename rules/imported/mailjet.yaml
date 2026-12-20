@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: mailjet
+name: Mailjet
+categories: [email]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'mailjet.com'
+meta:
+  website: https://www.mailjet.com/
+  description: Mailjet is an email delivery service for marketing and developer teams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

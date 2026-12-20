@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: spotzi
+name: Spotzi
+categories: [analytics, geolocation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'Spotzi'
+    - id: js-0
+      in: js.global
+      path: Spotzi
+      exists: true
+meta:
+  website: https://www.spotzi.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Spotzi is a provider of geomarketing solutions, focusing on data analytics and marketing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

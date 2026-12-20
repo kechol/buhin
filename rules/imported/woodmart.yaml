@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: woodmart
+name: Woodmart
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: woodmartThemeModule
+      exists: true
+    - id: js-1
+      in: js.global
+      path: woodmart_settings
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://woodmart.xtemos.com
+  saas: true
+  pricing: [onetime]
+  description: Woodmart is a multipurpose WordPress theme offering for website creation and customization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

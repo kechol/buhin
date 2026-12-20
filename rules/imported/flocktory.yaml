@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: flocktory
+name: Flocktory
+categories: [referral-marketing, loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.flocktory.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.flocktory.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: flocktory
+      exists: true
+    - id: js-1
+      in: js.global
+      path: flocktoryPurchase
+      exists: true
+meta:
+  website: https://www.flocktory.com
+  saas: true
+  pricing: [poa]
+  description: Flocktory is a social referral marketing platform that enables users to share personalised offers via social networks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

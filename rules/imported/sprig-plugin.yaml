@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: sprig-plugin
+name: Sprig plugin
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form[sprig], button[sprig], input[sprig], div.sprig-component'
+      exists: true
+relations:
+  requires: [craft-cms]
+meta:
+  website: https://putyourlightson.com/plugins/sprig
+  description: Sprig is a free plugin for Craft CMS that allows you to create reactive components from Twig templates ​or PHP classes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

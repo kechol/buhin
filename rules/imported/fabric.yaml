@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: fabric
+name: Fabric
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: powered-by
+      contains: 'FabricInc'
+    - id: dom-0
+      in: html.dom
+      select: 'img[data-src*=''fabric.imgix.net/'']'
+      exists: true
+meta:
+  website: https://fabric.inc
+  saas: true
+  pricing: [poa]
+  description: Fabric is a headless commerce platform helping direct-to-consumer and B2B brands utilize an ecommerce platform designed for their needs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

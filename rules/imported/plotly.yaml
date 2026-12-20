@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: plotly
+name: Plotly
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'https?://cdn\.plot\.ly/plotly'
+    - id: js-0
+      in: js.global
+      path: Plotly.version
+      regex: '([\d.])'
+      version: '$1'
+relations:
+  implies:
+    - {id: d3}
+meta:
+  website: https://plot.ly/javascript/
+  oss: true
+  description: Plotly is a data visualization library and platform that enables the creation of interactive, high-quality charts, graphs, and dashboards for web applications and data analysis using languages like JavaScript, Python, and R.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: inmoment
+name: InMoment
+categories: [analytics, surveys]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.inmoment.com'
+    - id: headers-1
+      in: http.header
+      name: content-security-policy-report-only
+      contains: '.inmoment.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.inmoment\.com(?:\.\w+)?/'
+meta:
+  website: https://inmoment.com
+  saas: true
+  pricing: [poa]
+  description: InMoment provides SaaS based customer survey and enterprise feedback management solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: wp-portfolio
+name: WP Portfolio
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/astra-portfolio/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wpportfolio.net
+  pricing: [mid, recurring, onetime]
+  description: WP Portfolio is a premium standalone WordPress plugin designed for creating and showcasing portfolios.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

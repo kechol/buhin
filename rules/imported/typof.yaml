@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: typof
+name: Typof
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: typof_session
+      exists: true
+      weight: 0.5
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'portal/js/typof.js'
+      weight: 0.5
+meta:
+  website: https://typof.com
+  saas: true
+  pricing: [freemium, recurring, low]
+  description: Typof is an ecommerce platform for artisans that allows to create a premium website and sell items directly to the consumer.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

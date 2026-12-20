@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: asisteclick
+name: AsisteClick
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.asisteclick.com'
+    - id: js-0
+      in: js.global
+      path: loadAsisteClick
+      exists: true
+meta:
+  website: https://asisteclick.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: AsisteClick is a customer service solution that uses chatbots and an omnichannel platform to streamline support across multiple communication channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: referral-rocket
+name: Referral Rocket
+categories: [referral-marketing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.referralrocket.io'
+meta:
+  website: https://referralrocket.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Referral Rocket is a software solution for referral and affiliate marketing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

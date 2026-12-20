@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: opnform
+name: OpnForm
+categories: [form-builders]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: OpnForm_session
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.opnform.com'
+meta:
+  website: https://opnform.com
+  saas: true
+  pricing: [low, recurring]
+  description: OpnForm is a web-based tool for creating and sharing forms without requiring coding knowledge, enabling users to design and distribute forms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

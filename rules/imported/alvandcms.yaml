@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: alvandcms
+name: AlvandCMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'AlvandCMS\s([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://alvandcms.com
+  pricing: [poa]
+  description: Alvand is a PHP-based CMS with a modular architecture to enhance scalability and maintainability. It utilizes caching, reduces database queries and employs optimization mechanisms to improve request processing performance. The system supports RESTful APIs, user access management and built-in SEO. It features an independent templating system and dynamic cache management to minimize page load times. It's compatible with MySQL and MariaDB and includes security measures to prevent common attacks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

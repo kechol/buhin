@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: krible
+name: Krible
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.krible.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.krible.ru'
+meta:
+  website: https://krible.ru
+  saas: true
+  pricing: [low, recurring]
+  description: Krible is a live chat management platform designed to facilitate real-time customer interactions and support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

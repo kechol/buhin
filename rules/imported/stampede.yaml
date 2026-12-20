@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: stampede
+name: Stampede
+categories: [marketing-automation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'stampede.ai'
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'Stampede'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.stampede.ai'
+meta:
+  website: https://stampede.ai
+  saas: true
+  pricing: [poa]
+  description: Stampede is a platform that consolidates guest engagement technologies into one seamless system for managing interactions and operational touchpoints.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

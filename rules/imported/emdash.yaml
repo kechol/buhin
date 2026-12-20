@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: emdash
+name: EmDash
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^EmDash(?:\s([\d.]+))?$'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''/_emdash/api/media/file/''], img[src*=''%2F_emdash%2Fapi%2Fmedia%2Ffile%2F''], img[srcset*=''/_emdash/api/media/file/''], img[srcset*=''%2F_emdash%2Fapi%2Fmedia%2Ffile%2F''], link[href*=''/_emdash/api/media/file/''], meta[content*=''/_emdash/api/media/file/'']'
+      exists: true
+relations:
+  implies:
+    - {id: astro}
+meta:
+  website: https://emdashcms.com
+  oss: true
+  description: EmDash is an open-source CMS built on Astro that runs on Cloudflare Workers or Node.js.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

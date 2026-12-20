@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: wp-automatic
+name: WP Automatic
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/wp-automatic/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wpautomatic.com
+  pricing: [onetime]
+  description: WP Automatic is a WordPress plugin that automates the process of creating posts on your WordPress site by automatically fetching content from various sources like RSS feeds, Amazon, eBay, ClickBank, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

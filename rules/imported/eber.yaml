@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: eber
+name: Eber
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.eber.co/'
+    - id: js-0
+      in: js.global
+      path: Eber
+      exists: true
+    - id: js-1
+      in: js.global
+      path: EberVars.channelId
+      exists: true
+    - id: js-2
+      in: js.global
+      path: intervalEberJQuery
+      exists: true
+meta:
+  website: https://eber.co
+  saas: true
+  pricing: [high, recurring]
+  description: Eber is a consumer engagement management platform for retail, F&B, hotels, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

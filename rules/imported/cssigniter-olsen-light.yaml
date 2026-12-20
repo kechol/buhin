@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: cssigniter-olsen-light
+name: CSSIgniter Olsen Light
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/olsen-light/.+scripts(?:\.min)?\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.cssigniter.com/themes/olsen-light
+  pricing: [freemium, onetime, recurring, low]
+  description: CSSIgniter Olsen Light is a clean, minimal, stylish and elegant WordPress blog theme, perfect for lifestyle, food, cooking, fashion, travel, wedding, health & fitness, photography and beauty blogging.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

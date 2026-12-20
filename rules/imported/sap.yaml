@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: sap
+name: SAP
+categories: [crm]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'SAP NetWeaver Application Server'
+meta:
+  website: https://sap.com
+  cpe: 'cpe:2.3:a:sap:netweaver_application_server:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

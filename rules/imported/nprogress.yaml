@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: nprogress
+name: NProgress
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/nprogress.min.js'
+    - id: js-0
+      in: js.global
+      path: NProgress.version
+      regex: '([\d.]+)'
+      version: '$1'
+meta:
+  website: https://ricostacruz.com/nprogress/
+  oss: true
+  description: NProgress is a JavaScript library that displays a nanoscopic progress bar at the top of websites or web applications. It includes trickle animations to indicate loading activity, enhancing user experience by showing that content is being loaded.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

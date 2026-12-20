@@ -1,0 +1,54 @@
+schema: buhin.rule/v1
+id: mediawiki
+name: MediaWiki
+categories: [wikis]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: wiki\d+_session
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^MediaWiki ?(.+)$'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '<body[^>]+class="mediawiki"'
+    - id: html-1
+      in: html.raw
+      regex: '<(?:a|img)[^>]+>Powered by MediaWiki</a>'
+    - id: html-2
+      in: html.raw
+      regex: '<a[^>]+/Special:WhatLinksHere/'
+    - id: dom-0
+      in: html.dom
+      select: 'body[class*=''mediawiki'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: mw.util.toggleToc
+      exists: true
+    - id: js-1
+      in: js.global
+      path: wgTitle
+      exists: true
+    - id: js-2
+      in: js.global
+      path: wgVersion
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.mediawiki.org
+  cpe: 'cpe:2.3:a:mediawiki:mediawiki:*:*:*:*:*:*:*:*'
+  description: MediaWiki is a free and open-source wiki engine.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

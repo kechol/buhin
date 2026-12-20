@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: adroll
+name: AdRoll
+categories: [advertising, retargeting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:a|s)\.adroll\.com'
+    - id: scripts-0
+      in: html.script.inline
+      regex: '(?:d|s)\.adroll\.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.adroll.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: adroll_adv_id
+      exists: true
+    - id: js-1
+      in: js.global
+      path: adroll_pix_id
+      exists: true
+    - id: js-2
+      in: js.global
+      path: adroll_version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://adroll.com
+  saas: true
+  pricing: [low, recurring]
+  description: AdRoll is a digital marketing technology platform that specialises in retargeting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

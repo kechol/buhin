@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: anima
+name: Anima
+categories: [development]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: __ANIMA_PROJECT_DATA__
+      exists: true
+meta:
+  website: https://www.animaapp.com/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Anima is an AI-powered tool designed to assist users in converting their designs into functional code, creating interactive prototypes, and streamlining the automation of design systems.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

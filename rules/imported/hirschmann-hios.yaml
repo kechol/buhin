@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: hirschmann-hios
+name: Hirschmann HiOS
+categories: [operating-systems]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div'
+      regex: '(HiSecOS-|HiOS-.+-)(\d+\.\d+\.\d+)'
+      version: '$2'
+    - id: dom-1
+      in: html.dom
+      select: 'h2'
+      regex: '(HiSecOS-|HiOS-.+-)(\d+\.\d+\.\d+)'
+      version: '$2'
+relations:
+  requires: [java, google-web-toolkit]
+meta:
+  website: https://hirschmann.com/
+  cpe: 'cpe:2.3:o:belden:hirschmann_hios:*:*:*:*:*:*:*:*'
+  description: Hirschmann HiOS is an operating system for industrial network equipment.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

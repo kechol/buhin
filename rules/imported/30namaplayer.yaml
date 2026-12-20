@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: 30namaplayer
+name: 30namaPlayer
+categories: [video-players]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'section[class*=''player30nama'']'
+      exists: true
+meta:
+  website: https://30nama.com/
+  description: 30namaPlayer is a modified version of Video.js to work with videos on HTML using javascript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

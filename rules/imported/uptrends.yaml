@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: uptrends
+name: Uptrends
+categories: [rum, issue-trackers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.uptrendsdata.com/'
+    - id: js-0
+      in: js.global
+      path: UTBOOMR.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.uptrends.com
+  saas: true
+  pricing: [payg]
+  description: Uptrends is a website and web performance monitoring solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: shop-pay
+name: Shop Pay
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.shopify.com/shopifycloud/shopify_pay/'
+    - id: dom-0
+      in: html.dom
+      select: '[aria-labelledby=''pi-shopify_pay'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'ul[data-shopify-buttoncontainer] li'
+      contains: 'ShopPay'
+    - id: js-0
+      in: js.global
+      path: ShopPay
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ShopifyPay.apiHost
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://shop.app
+  description: Shop Pay is an accelerated checkout that lets customers save their email address, credit card, and shipping and billing information so they can complete their transaction faster the next time they are directed to the Shopify checkout.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

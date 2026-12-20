@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: variance
+name: Variance
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''variancecharts.com/''], script#variance-js'
+      exists: true
+meta:
+  website: https://variancecharts.com
+  saas: true
+  pricing: [freemium]
+  description: Variance is a provider of custom charting data graphics tools for web platforms, utilizing HTML and CSS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: editplus
+name: EditPlus
+categories: [editors]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'EditPlus'
+meta:
+  website: https://www.editplus.com
+  saas: true
+  pricing: [onetime]
+  description: EditPlus is a text, HTML, PHP, and Java editor with a Hex Viewer for Windows, offering Notepad replacement capabilities along with features for web authors and programmers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

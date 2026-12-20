@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: roller
+name: Roller
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe#roller-widget, template[data-nitro-marker-id=''roller-checkout'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: RollerCheckout
+      exists: true
+    - id: js-1
+      in: js.global
+      path: RollerConstants
+      exists: true
+    - id: js-2
+      in: js.global
+      path: rollerDL
+      exists: true
+meta:
+  website: https://www.roller.software
+  saas: true
+  pricing: [low, recurring]
+  description: Roller is an all-in-one software that helps operators boost revenue and deliver a better guest experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

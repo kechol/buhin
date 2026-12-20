@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: mutiny
+name: Mutiny
+categories: [personalisation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: mutiny
+      exists: true
+    - id: js-1
+      in: js.global
+      path: mutinyData
+      exists: true
+    - id: js-2
+      in: js.global
+      path: mutinyEditor
+      exists: true
+    - id: js-3
+      in: js.global
+      path: mutinyWpJsonp
+      exists: true
+meta:
+  website: https://www.mutinyhq.com
+  saas: true
+  pricing: [poa]
+  description: Mutiny is a no-code AI platform designed to aid marketers in converting top-of-funnel demand into revenue without requiring the expertise of engineers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

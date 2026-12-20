@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: moka-hr
+name: Moka HR
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: MOKA_RETRY
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _MOKA_ENV_
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __moka__extension__kit
+      exists: true
+meta:
+  website: https://mokahr.com
+  saas: true
+  description: Moka HR is an AI-driven human resources management system offering full-module support for streamlined employee administration.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

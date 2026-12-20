@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: pulse-secure
+name: Pulse Secure
+categories: [remote-access]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: DSSIGNIN
+      exists: true
+    - id: url-0
+      in: page.url
+      contains: '/dana-na/auth/'
+meta:
+  website: https://www.pulsesecure.net/products/remote-access-overview/
+  cpe: 'cpe:2.3:a:pulsesecure:pulse_connect_secure:*:*:*:*:*:*:*:*'
+  description: Pulse Secure allows to deploy VPNs to securely to your internal resources.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: sirdata
+name: Sirdata
+categories: [customer-data-platform, cookie-compliance, segmentation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:choices|cache)\.consentframework\.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'js.sddan.com/'
+    - id: js-0
+      in: js.global
+      path: SDDAN.cmp
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Sddan.cmpLoaded
+      exists: true
+meta:
+  website: https://www.sirdata.com
+  saas: true
+  pricing: [poa]
+  description: Sirdata is a self-service, third party data-collecting platform that specialises in the collection of behavioural data, predictive targeting and selling of audience segments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: casasoft
+name: CasaSoft
+categories: [marketing-automation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.casasoft.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: casawpOptionParams
+      exists: true
+meta:
+  website: https://casasoft.ch
+  saas: true
+  pricing: [mid, recurring]
+  description: CasaSoft is a provider of digital solutions tailored for real estate marketing needs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

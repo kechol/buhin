@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: popsy
+name: Popsy
+categories: [page-builders]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'assets.popsy.co/'
+meta:
+  website: https://popsy.co
+  saas: true
+  pricing: [low, recurring]
+  description: Popsy is a no-code website builder designed for creators to build and publish websites without programming knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

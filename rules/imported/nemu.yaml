@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: nemu
+name: Nemu
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'trackings.nemu.com.br'
+    - id: js-0
+      in: js.global
+      path: trackingNemu
+      exists: true
+meta:
+  website: https://usenemu.com
+  saas: true
+  pricing: [poa]
+  description: Nemu is a platform that enables end-to-end tracking to monitor and optimize campaign performance, supporting improved profitability.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

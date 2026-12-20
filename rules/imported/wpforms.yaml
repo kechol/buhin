@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: wpforms
+name: WPForms
+categories: [wordpress-plugins, form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/wpforms(?:-lite)?/.+(?:frontend\.min|wpforms)\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: wpforms
+      exists: true
+    - id: js-1
+      in: js.global
+      path: wpforms_settings
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wpforms.com
+  cpe: 'cpe:2.3:a:wpforms:wpforms:*:*:*:*:pro:wordpress:*:*'
+  pricing: [freemium, low, recurring]
+  description: WPForms is a drag and drop WordPress form builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

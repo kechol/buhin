@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: qgiv
+name: Qgiv
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//secure.qgiv.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''//secure.qgiv.com/'']'
+      exists: true
+meta:
+  website: https://www.qgiv.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Qgiv is an online fundraising platform helping nonprofit, faith-based, healthcare, and education organisations raise funds.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

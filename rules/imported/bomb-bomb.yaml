@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: bomb-bomb
+name: Bomb Bomb
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.bombbomb.com'
+meta:
+  website: https://bombbomb.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: BombBomb is a CRM platform that integrates lead capture and video messaging to manage customer relationships and enhance engagement throughout the sales process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

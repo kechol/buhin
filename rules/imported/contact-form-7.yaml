@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: contact-form-7
+name: Contact Form 7
+categories: [wordpress-plugins, form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/contact-form-7/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/contact-form-7/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: wpcf7
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://contactform7.com
+  pricing: [freemium]
+  description: Contact Form 7 is an WordPress plugin which can manage multiple contact forms. The form supports Ajax-powered submitting, CAPTCHA, Akismet spam filtering.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

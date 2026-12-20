@@ -1,0 +1,47 @@
+schema: buhin.rule/v1
+id: woocommerce
+name: WooCommerce
+categories: [ecommerce, wordpress-plugins]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: woocommerce_recently_viewed
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'WooCommerce ([\d.]+)'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^(?!.*?/wp-content/plugins/[^/]+/js/integrations/woocommerce\.js(?:\?ver=[\d.]+)?$).*woocommerce'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '^(?!.*?/wp-content/plugins/[^/]+/js/integrations/woocommerce\.js(?:\?ver=[\d.]+)?$).*/woocommerce(?:\.min)?\.js(?:\?ver=([0-9.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: '.woocommerce, .woocommerce-no-js, link[rel*=''woocommerce'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: wc_add_to_cart_params
+      exists: true
+    - id: js-1
+      in: js.global
+      path: woocommerce_params
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://woocommerce.com
+  cpe: 'cpe:2.3:a:woocommerce:woocommerce:*:*:*:*:*:wordpress:*:*'
+  oss: true
+  description: WooCommerce is an open-source ecommerce plugin for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,63 @@
+schema: buhin.rule/v1
+id: zenbasket
+name: ZenBasket
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: zenbasket_session
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'ZenBasket'
+      weight: 0.5
+    - id: meta-1
+      in: html.meta
+      name: zenbasket-platform
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.getzenbasket.com/'
+    - id: url-0
+      in: page.url
+      regex: '^https?//.+\.getzenbasket\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''getzenbasket.com'']'
+      attr: src
+      regex: '(?:cdn\.|assets\.|[a-z]{2}\.images\.)getzenbasket\.com'
+      weight: 0.5
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''getzenbasket.com'']'
+      attr: href
+      regex: '(?:cdn\.|assets\.|[a-z]{2}\.images\.)getzenbasket\.com'
+      weight: 0.5
+    - id: js-0
+      in: js.global
+      path: ZenBasket
+      contains: ';confidence:25'
+    - id: js-1
+      in: js.global
+      path: ZenBasketApp
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ZenBasketStore
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.getzenbasket.com'
+meta:
+  website: https://getzenbasket.com
+  saas: true
+  pricing: [low, mid, recurring, freemium]
+  description: ZenBasket is a modern e-commerce website builder that allows users to create, customize, and manage online stores with drag-and-drop features and integrated payment solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

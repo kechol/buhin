@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: tablefever
+name: TableFever
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tablefever.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.tablefever.com'
+meta:
+  website: https://www.tablefever.com
+  saas: true
+  description: TableFever is a platform that helps locate top restaurants, make reservations, and explore nearby dining options for a curated culinary experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

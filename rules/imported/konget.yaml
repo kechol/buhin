@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: konget
+name: Konget
+categories: [analytics, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.konget.ru/'
+    - id: js-0
+      in: js.global
+      path: __KONGET_PUBLIC__
+      exists: true
+meta:
+  website: https://konget.ru
+  saas: true
+  pricing: [low, recurring]
+  description: Konget is a platform that integrates applications for lead generation, a builder for automated outgoing calls, and a suite of marketing statistics and analytics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

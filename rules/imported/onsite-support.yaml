@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: onsite-support
+name: Onsite Support
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.onsitesupport.io'
+meta:
+  website: https://onsitesupport.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Onsite Support is a platform that uses AI-enhanced helpdesk tools to reduce operational costs, minimize product returns, and accelerate customer service response times.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

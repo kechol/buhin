@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: betterdocs
+name: BetterDocs
+categories: [documentation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: betterdocs.FEEDBACK
+      exists: true
+    - id: js-1
+      in: js.global
+      path: betterdocs_pro.FEEDBACK
+      exists: true
+    - id: js-2
+      in: js.global
+      path: betterdocspublic.post_id
+      exists: true
+meta:
+  website: https://betterdocs.co
+  pricing: [onetime]
+  description: BetterDocs is an advanced documentation and knowledge base plugin for WordPress and Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: genesys-cloud
+name: Genesys Cloud
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'apps\.mypurecloud\.\w+/widgets/([\d.]+)'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'apps\.mypurecloud\.\w+'
+    - id: js-0
+      in: js.global
+      path: PURECLOUD_WEBCHAT_FRAME_CONFIG
+      exists: true
+meta:
+  website: https://www.genesys.com
+  saas: true
+  pricing: [low, recurring]
+  description: Genesys Cloud is an all-in-one cloud-based contact center software built to improve the customer experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

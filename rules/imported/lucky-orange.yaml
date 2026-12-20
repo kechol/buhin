@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: lucky-orange
+name: Lucky Orange
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.luckyorange.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.luckyorange.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __wtw_lucky_site_id
+      exists: true
+meta:
+  website: https://www.luckyorange.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Lucky Orange is a conversion optimisation tool with features including heatmaps, session recording, conversion funnels, form analytics, and chat.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

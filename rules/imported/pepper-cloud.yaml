@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: pepper-cloud
+name: Pepper Cloud
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''app.peppercloud.com/''], text[id*=''Powered_by_Pepper_Cloud''] [data-name*=''Powered by Pepper Cloud'']'
+      exists: true
+meta:
+  website: https://peppercloud.com
+  saas: true
+  pricing: [poa]
+  description: Pepper Cloud is a SaaS provider offering CRM solutions for small and middle scale companies across multiple industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

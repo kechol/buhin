@@ -1,0 +1,57 @@
+schema: buhin.rule/v1
+id: athos-commerce
+name: Athos Commerce
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.searchspring.net'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'js\.klevu\.\w+/klevu-js-v([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: SearchSpring
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SearchSpringConf
+      exists: true
+    - id: js-2
+      in: js.global
+      path: SearchSpringInit
+      exists: true
+    - id: js-3
+      in: js.global
+      path: klevu.version
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-4
+      in: js.global
+      path: klevu_apiKey
+      exists: true
+    - id: js-5
+      in: js.global
+      path: klevu_layout
+      exists: true
+    - id: js-6
+      in: js.global
+      path: klevu_sessionId
+      exists: true
+    - id: js-7
+      in: js.global
+      path: sendKlevuAnalytics
+      exists: true
+meta:
+  website: https://athoscommerce.com/
+  saas: true
+  pricing: [mid, recurring]
+  description: Athos Commerce is a site search and merchandising platform designed to help ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: twenty-twenty-three
+name: Twenty Twenty-Three
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'style#webfonts-inline-css'
+      contains: '/wp-content/themes/twentytwentythree/assets/fonts/'
+    - id: dom-1
+      in: html.dom
+      select: 'style#wp-webfonts-inline-css'
+      contains: '/wp-content/themes/twentytwentythree/assets/fonts/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/themes/twentytwentythree
+  pricing: [freemium]
+  description: Twenty Twenty-Three is the default WordPress theme for 2023.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

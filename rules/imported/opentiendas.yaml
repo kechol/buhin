@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: opentiendas
+name: OpenTiendas
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'OpenTiendas'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/opentiendasfont/font/opentiendasfont.woff2'']'
+      exists: true
+meta:
+  website: https://www.opentiendas.com
+  saas: true
+  pricing: [mid, recurring, payg]
+  description: OpenTiendas is a hosted no-code All in One ecommerce technology that allows anyone to create online stores with advanced features without plugins.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

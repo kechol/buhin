@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: blocksy
+name: Blocksy
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/blocksy/(?:.+main\.js(?:\?ver=([\d\.]+)))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/blocksy/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: blocksyJsonP
+      exists: true
+    - id: js-1
+      in: js.global
+      path: blocksyResponsiveMenuCache
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://creativethemes.com/blocksy
+  pricing: [freemium, low, recurring, onetime]
+  description: Blocksy is a modern and lightweight WordPress theme designed for a variety of websites, including blogs, portfolios, ecommerce stores, and business websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

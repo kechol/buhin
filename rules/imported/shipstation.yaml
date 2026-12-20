@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: shipstation
+name: ShipStation
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: url-0
+      in: page.url
+      contains: 'track.shipstation.com'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''//track.shipstation.com/'']'
+      exists: true
+meta:
+  website: https://www.shipstation.com
+  saas: true
+  pricing: [payg, recurring]
+  description: ShipStation is a web-based shipping software designed to help ecommerce businesses streamline their shipping processes. It allows businesses to import, manage, and ship their orders from multiple sales channels, including marketplaces, shopping carts, and ecommerce platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

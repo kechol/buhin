@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: abla
+name: Abla
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 's.abla.io/abla.js'
+    - id: xhr-0
+      in: net.request
+      contains: '.abla.io'
+meta:
+  website: https://abla.io
+  description: Abla is a French privacy-friendly, cookieless web analytics service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

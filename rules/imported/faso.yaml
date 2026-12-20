@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: faso
+name: FASO
+categories: [page-builders]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-faso-server-execution-time
+      exists: true
+    - id: cookies-0
+      in: http.cookie
+      name: fasocloudflarecache
+      exists: true
+meta:
+  website: https://www.faso.com
+  saas: true
+  pricing: [low, recurring]
+  description: FASO is a web platform developed by BoldBrush that enables artists to create and manage professional fine art portfolio websites online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

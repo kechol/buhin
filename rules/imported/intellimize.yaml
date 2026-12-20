@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: intellimize
+name: Intellimize
+categories: [a-b-testing, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.intellimize.co/'
+    - id: js-0
+      in: js.global
+      path: intellimize
+      exists: true
+meta:
+  website: https://www.intellimize.com
+  saas: true
+  pricing: [high, recurring]
+  description: Intellimize is a platform that utilizes machine learning to optimize website experiences and increase conversions in real-time.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

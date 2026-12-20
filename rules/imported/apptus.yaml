@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: apptus
+name: Apptus
+categories: [personalisation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: apptus.customerKey
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: apptus.sessionKey
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.esales\.apptus\.com.+(?:apptus-esales-api-([\d.]+))\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: ApptusEsales
+      exists: true
+    - id: js-1
+      in: js.global
+      path: apptusConfig
+      exists: true
+    - id: js-2
+      in: js.global
+      path: apptusDebug
+      exists: true
+meta:
+  website: https://www.apptus.com
+  saas: true
+  pricing: [poa]
+  description: Apptus is an AI-powered ecommerce optimisation software provider.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

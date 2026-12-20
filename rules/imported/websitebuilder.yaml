@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: websitebuilder
+name: WebsiteBuilder
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^[\w\s.&-]{0,40}\bWebsite Builder$'
+    - id: js-0
+      in: js.global
+      path: _site.urls.dataproxy
+      contains: '.mywebsitebuilder.com'
+meta:
+  website: https://www.websitebuilder.com
+  saas: true
+  pricing: [low, recurring]
+  description: WebsiteBuilder is a page-builder for creating web pages without knowledge of programming languages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

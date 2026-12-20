@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: reconline
+name: Reconline
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.reconline.com'
+meta:
+  website: http://reconline.com
+  saas: true
+  description: Reconline is a cloud-based online reservation system designed for hotels and hotel groups to manage bookings and availability.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

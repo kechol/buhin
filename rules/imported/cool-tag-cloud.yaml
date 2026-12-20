@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: cool-tag-cloud
+name: Cool Tag Cloud
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link#cool-tag-cloud-css[href*=''/wp-content/plugins/cool-tag-cloud/''], .cool-tag-cloud, .widget_cool_tag_cloud, .cool-tag-cloud-open, .cool-tag-cloud-close, .cool-tag-cloud-inner'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/cool-tag-cloud
+  oss: true
+  description: A simple tag cloud system for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

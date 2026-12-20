@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: hashnode
+name: Hashnode
+categories: [blogs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'hashnode.com'
+    - id: url-0
+      in: page.url
+      regex: '^https?://[^/]+\.(?:hashnode)\.dev'
+    - id: dom-0
+      in: html.dom
+      select: 'div.css-zigog8'
+      exists: true
+meta:
+  website: https://hashnode.com/
+  description: Hashnode is a free developer blogging platform that allows you to publish articles on your own domain and helps you stay connected with a global developer community.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

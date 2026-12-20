@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: google-forms
+name: Google Forms
+categories: [form-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''docs.google.com/forms/'']'
+      exists: true
+meta:
+  website: https://www.google.com/forms/about/
+  description: Google Forms is a free online form builder that allows you to create and publish online forms, surveys, quizzes, order forms, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

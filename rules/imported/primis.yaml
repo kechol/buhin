@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: primis
+name: Primis
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.sekindo.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.sekindo.com'']'
+      attr: src
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''.sekindo.com'']'
+      attr: src
+      exists: true
+    - id: js-0
+      in: js.global
+      path: SekindoNativeSkinApi
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sekindoDisplayedPlacement
+      exists: true
+    - id: js-2
+      in: js.global
+      path: sekindoFlowingPlayerOn
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.sekindo.com'
+meta:
+  website: https://www.primis.tech
+  saas: true
+  description: Primis is a video discovery platform for publishers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: mapme
+name: Mapme
+categories: [maps]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''viewer.mapme.com/'']'
+      exists: true
+meta:
+  website: https://mapme.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Mapme is an interactive map builder that allows users to create custom maps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

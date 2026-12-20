@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: cloudflare-bot-management
+name: Cloudflare Bot Management
+categories: [security]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: __cf_bm
+      exists: true
+relations:
+  implies:
+    - {id: cloudflare}
+meta:
+  website: https://www.cloudflare.com/en-gb/products/bot-management/
+  saas: true
+  description: Cloudflare bot management solution identifies and mitigates automated traffic to protect websites from bad bots.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

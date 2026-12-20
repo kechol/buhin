@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: epicor
+name: Epicor
+categories: [accounting]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Epicor_Common
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Epicor_SalesrepPricing
+      exists: true
+meta:
+  website: https://www.epicor.com
+  saas: true
+  description: Epicor is an enterprise resource planning software suite built to support manufacturing, distribution, retail, and service industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

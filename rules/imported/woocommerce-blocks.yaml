@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: woocommerce-blocks
+name: WooCommerce Blocks
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/woo-gutenberg-products-block/'']'
+      attr: href
+      regex: '/wp-content/plugins/woo-gutenberg-products-block/.+\.css(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress, woocommerce]
+meta:
+  website: https://github.com/woocommerce/woocommerce-gutenberg-products-block
+  oss: true
+  description: WooCommerce Blocks offers a range of Gutenberg blocks you can use to build and customise your site.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

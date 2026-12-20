@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: seko-omnireturns
+name: Seko OmniReturns
+categories: [returns]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//cdn.omniparcelreturns.com/'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.sekologistics.com/us/global-cross-border-returns
+  saas: true
+  pricing: [recurring, poa, payg]
+  description: Seko OmniReturns is an online portal used on ecommerce websites for customers to create returns and shipping labels globally. Seko is a global logistics company offering both the technology and reverse logistics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

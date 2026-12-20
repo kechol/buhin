@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: ecomx
+name: EcomX
+categories: [marketing-automation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''app.ecomx.ai/'']'
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.ecomx.ai
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: EcomX is a platform that automatically generates SEO-optimized product, collection, and blog content using AI.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

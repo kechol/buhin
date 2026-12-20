@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: liveramp
+name: LiveRamp
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'liveramp-site-verification='
+meta:
+  website: https://liveramp.com
+  saas: true
+  description: LiveRamp is an identity resolution and data collaboration platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

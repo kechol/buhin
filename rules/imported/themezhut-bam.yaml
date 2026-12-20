@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: themezhut-bam
+name: ThemezHut Bam
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/bam(?:-pro)?/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themezhut.com/themes/bam
+  pricing: [freemium, onetime]
+  description: ThemezHut Bam is a great flexible WordPress theme for blogging sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: deepmarkit
+name: DeepMarkit
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'portal.deepmarkit.com'
+meta:
+  website: https://www.deepmarkit.com
+  saas: true
+  description: Deepmarkit is a customer acquisition platform designed to help businesses attract, engage, and convert potential clients through targeted digital marketing and promotional campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: buttonizer
+name: Buttonizer
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'wp-content/plugins/buttonizer-multifunctional-button/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'cdn.buttonizer.io/'
+    - id: js-0
+      in: js.global
+      path: Buttonizer
+      exists: true
+meta:
+  website: https://buttonizer.pro
+  pricing: [freemium, recurring, low]
+  description: Buttonizer is a widget that enables website owners to incorporate custom and attention-grabbing call-to-action (CTA) buttons into their website design.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

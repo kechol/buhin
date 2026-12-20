@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: huberway
+name: Huberway
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: huberway_session
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.huberway.com
+  saas: true
+  pricing: [low, recurring]
+  description: Huberway is a content management system, based on PHP and JavaScript, used to create advanced sales portals oriented towards industrialization 4.0.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

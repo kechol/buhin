@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: versatailor
+name: VersaTailor
+categories: [analytics]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'versatailor.com'
+    - id: js-0
+      in: js.global
+      path: versatailor
+      exists: true
+meta:
+  website: https://versatailor.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: VersaTailor is a web analytics tool for online businesses that offers hour-by-hour filtering and the ability to exclude authenticated users from analytics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

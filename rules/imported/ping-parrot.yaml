@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: ping-parrot
+name: Ping Parrot
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.pingparrot.com/'
+meta:
+  website: https://www.pingparrot.com
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: Ping Parrot is an AI powered chatbot that allows any website to create a bot that is trained on their data.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: acquia-customer-data-platform
+name: Acquia Customer Data Platform
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^https?:\/\/.+\.agilone\.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '^https?:\/\/scripts\.agilone\.com\/latest\/a1.js'
+    - id: dom-0
+      in: html.dom
+      select: '[data-function*=''Agilone'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: $A1
+      exists: true
+    - id: js-1
+      in: js.global
+      path: $A1Config
+      exists: true
+    - id: js-2
+      in: js.global
+      path: agiloneObject
+      exists: true
+meta:
+  website: https://www.acquia.com/products/marketing-cloud/customer-data-platform
+  saas: true
+  description: Acquia Customer Data Platform (formerly AgilOne) is a customer data platform for Drupal.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

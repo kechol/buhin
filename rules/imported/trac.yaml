@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: trac
+name: Trac
+categories: [issue-trackers]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: trac_form_token
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: trac_session
+      exists: true
+    - id: html-0
+      in: html.raw
+      contains: '<a id="tracpowered'
+    - id: html-1
+      in: html.raw
+      regex: 'Powered by <a href="[^"]*"><strong>Trac(?:[ /]([\d.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[type*=''text/x-trac-wiki'']'
+      exists: true
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://trac.edgewall.org
+  description: Trac is an enhanced wiki and issue tracking system for software development projects, using a minimalistic approach to web-based software project management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: tg-track
+name: TG Track
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.tgtrack.ru/'
+meta:
+  website: https://tgtrack.ru
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: TG Track is a Telegram bot that analyzes subscription data upon registration.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

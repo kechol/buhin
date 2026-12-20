@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: betty-blocks
+name: Betty Blocks
+categories: [development, paas]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: description
+      equals: 'Made with Betty Blocks'
+relations:
+  implies:
+    - {id: react}
+meta:
+  website: https://www.bettyblocks.com
+  saas: true
+  pricing: [poa]
+  description: Betty Blocks is a cloud-based application development solution featuring a no-code, drag-and-drop interface for developing business applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

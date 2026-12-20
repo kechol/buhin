@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: tint-wiz
+name: Tint Wiz
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''app.tintwiz.com/'']'
+      exists: true
+meta:
+  website: https://tintwiz.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Tint Wiz is a customer management platform designed to streamline operations, increase sales and provide exceptional service to customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,54 @@
+schema: buhin.rule/v1
+id: amazon-web-services
+name: Amazon Web Services
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-amz-delete-marker
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-amz-err-code
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-amz-err-message
+      exists: true
+    - id: headers-3
+      in: http.header
+      name: x-amz-id-2
+      exists: true
+    - id: headers-4
+      in: http.header
+      name: x-amz-req-time-micros
+      exists: true
+    - id: headers-5
+      in: http.header
+      name: x-amz-request-id
+      exists: true
+    - id: headers-6
+      in: http.header
+      name: x-amz-rid
+      exists: true
+    - id: headers-7
+      in: http.header
+      name: x-amz-version-id
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.amazonaws.com'
+    - id: dns-0
+      in: dns.ns
+      contains: '.awsdns-'
+meta:
+  website: https://aws.amazon.com/
+  saas: true
+  description: Amazon Web Services (AWS) is a comprehensive cloud services platform offering compute power, database storage, content delivery and other functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

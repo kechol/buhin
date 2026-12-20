@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: chargeafter
+name: ChargeAfter
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.chargeafter.com'
+    - id: js-0
+      in: js.global
+      path: ChargeAfter
+      exists: true
+meta:
+  website: https://chargeafter.com/
+  saas: true
+  description: 'ChargeAfter is a platform that connects retailers and lenders to offer consumers personalized Point of Sale Financing options at checkout from multiple lenders. '
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: cart-js
+name: Cart.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:shopify-cartjs/([\d\.]+)|assets)/rivets-cart\.min\.js'
+      version: '$1'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://cartjs.org
+  oss: true
+  description: Cart.js is a very small open-source Javascript library that makes the addition of powerful Ajax cart functionality to your Shopify theme a breeze.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

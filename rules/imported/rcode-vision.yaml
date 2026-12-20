@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: rcode-vision
+name: Rcode Vision
+categories: [development]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'Rcode Vision'
+meta:
+  website: https://www.rcodevision.com
+  saas: true
+  description: Rcode Vision is a platform that develops and delivers web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

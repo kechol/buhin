@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: solo
+name: Solo
+categories: [page-builders]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.soloist.ai'
+meta:
+  website: https://soloist.ai
+  saas: true
+  pricing: [freemium]
+  description: Solo is a free AI website creator that builds professional websites for businesses using minimal inputs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

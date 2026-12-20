@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: rankmath-seo
+name: RankMath SEO
+categories: [wordpress-plugins, seo]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/seo-by-rank-math(?:-pro)?/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/seo-by-rank-math/''], script.rank-math-schema-pro, script.rank-math-schema'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://rankmath.com
+  pricing: [freemium, low, recurring]
+  description: RankMath SEO is a search engine optimisation plugin for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

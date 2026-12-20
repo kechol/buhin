@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: pancake
+name: Pancake
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'analytics.pancake.vn'
+    - id: js-0
+      in: js.global
+      path: PancakeAnalytics
+      exists: true
+meta:
+  website: https://pancake.vn
+  saas: true
+  pricing: [mid, recurring]
+  description: Pancake is an omnichannel business messaging platform that centralizes customer communications across multiple channels into a single system for managing conversations, routing messages, and maintaining consistent engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

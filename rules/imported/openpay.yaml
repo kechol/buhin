@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: openpay
+name: OpenPay
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'openpay\.com.au'
+meta:
+  website: https://www.openpay.com.au/
+  description: Openpay is an innovative online and in-store payment solution enabling you to purchase now and pay later, with no interest.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

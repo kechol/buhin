@@ -1,0 +1,48 @@
+schema: buhin.rule/v1
+id: firebase
+name: Firebase
+categories: [databases, development]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: vary
+      contains: 'x-fh-requested-host'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/(?:([\d.]+)/)?firebase(?:\.min)?\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/firebasejs/([\d.]+)/firebase'
+      version: '$1'
+    - id: scripts-0
+      in: html.script.inline
+      regex: '\.gstatic\.com/firebasejs/([\d\.]+)/'
+      version: '$1'
+    - id: scripts-1
+      in: html.script.inline
+      regex: 'firebase(?:Config|io\.com)'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.firebaseapp.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: firebase.SDK_VERSION
+      regex: '([\d.]+)$'
+      version: '$1'
+    - id: xhr-0
+      in: net.request
+      regex: 'fire(?:base|store)\.googleapis\.com|\.firebaseio\.com'
+meta:
+  website: https://firebase.google.com
+  cpe: 'cpe:2.3:a:google:firebase_cloud_messaging:*:*:*:*:*:*:*:*'
+  pricing: [freemium, payg]
+  description: Firebase is a Google-backed application development software that enables developers to develop iOS, Android and Web apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

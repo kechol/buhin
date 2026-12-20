@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: phoenix-site
+name: Phoenix Site
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: phoenix_p_session
+      exists: true
+    - id: js-0
+      in: js.global
+      path: phxsite.pages_version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://phoenixsite.nl
+  saas: true
+  pricing: [low, recurring]
+  description: Phoenix Site software has been developed by the Internet Marketing Union and is especially intended for entrepreneurs (without technical knowledge) who want to score better in Google (SEO) and get more leads and customers (conversion) from their website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

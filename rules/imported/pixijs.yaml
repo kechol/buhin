@@ -1,0 +1,43 @@
+schema: buhin.rule/v1
+id: pixijs
+name: PIXIjs
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'pixi(?:\.min|-legacy)?\.js$'
+    - id: url-0
+      in: page.url
+      regex: '.+\.pixijs\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'div[class*=''pixi-hitbox'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: PIXI
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PIXI.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: PIXI_WEBWORKER_URL
+      exists: true
+    - id: js-3
+      in: js.global
+      path: webpackChunkpixi_docusaurus
+      exists: true
+meta:
+  website: https://www.pixijs.com
+  oss: true
+  description: PIXIjs is a free open-source 2D engine used to make animated websites and HTML5 games.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

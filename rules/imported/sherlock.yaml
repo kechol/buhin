@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: sherlock
+name: Sherlock
+categories: [crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Sherlock_favourite_properties
+      exists: true
+meta:
+  website: https://sherlocksoftware.com
+  saas: true
+  pricing: [poa]
+  description: Sherlock is a platform that offers specialized real estate property management software, including trust accounting, for residential, commercial, sales, and holiday properties.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: devuelving
+name: Devuelving
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: devuelving_session
+      exists: true
+meta:
+  website: https://www.devuelving.com
+  saas: true
+  description: Devuelving is an online store franchise system designed to support the management, operation, and scaling of e-commerce businesses through centralized tools and processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

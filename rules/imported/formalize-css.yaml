@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: formalize-css
+name: Formalize CSS
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/js/jquery.formalize.js'
+    - id: js-0
+      in: js.global
+      path: FORMALIZE.init
+      exists: true
+meta:
+  website: https://formalize.me
+  saas: true
+  description: Formalize CSS is a stylesheet that standardizes the appearance and behavior of HTML form elements across browsers to ensure consistent rendering.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

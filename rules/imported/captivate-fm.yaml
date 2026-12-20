@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: captivate-fm
+name: Captivate.fm
+categories: [widgets]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''player.captivate.fm/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: CAPTIVATE_PLAYER_APP_URL
+      exists: true
+meta:
+  website: https://www.captivate.fm
+  saas: true
+  pricing: [low, recurring]
+  description: Captivate.fm is a podcast hosting and analytics platform that provides tools for creating, hosting, and distributing podcasts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

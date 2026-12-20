@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: waveme
+name: Waveme
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/waveme/'']'
+      exists: true
+relations:
+  implies:
+    - {id: gutenberg}
+    - {id: waveform}
+  requires: [wordpress]
+meta:
+  website: https://music.flatfull.com/waveme/about/
+  pricing: [onetime]
+  description: Waveme is a WordPress theme that is suitable for individuals or businesses involved in the music industry, such as music producers, record labels, artist managers, or independent artists.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

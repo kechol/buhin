@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: sedna-system
+name: Sedna System
+categories: [control-systems]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'client.sednasystem.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''client.sednasystem.com/'']'
+      exists: true
+meta:
+  website: https://sednasystem.io
+  saas: true
+  description: Sedna System is a real-time yacht management platform designed to monitor operations, track vessel status, and optimize onboard resources.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

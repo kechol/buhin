@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: apereo-cas
+name: Apereo CAS
+categories: [authentication]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'head > title'
+      regex: 'CAS – (?:Central Authentication Service|Service Central d''Authentification)'
+relations:
+  implies:
+    - {id: java}
+    - {id: php}
+meta:
+  website: https://www.apereo.org/projects/cas
+  oss: true
+  description: Apereo CAS is an open and well-documented authentication protocol. The primary implementation of the protocol is an open-source Java server component by the same name hosted here, with support for a plethora of additional authentication protocols and features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: podsights
+name: Podsights
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.pdst.fm'
+meta:
+  website: https://podsights.com/
+  description: Podsights is attribution technology platform that brands and agencies use to measure and scale their podcast advertising
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

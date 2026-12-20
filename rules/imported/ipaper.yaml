@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: ipaper
+name: iPaper
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'embeds.ipaper.io'
+    - id: js-0
+      in: js.global
+      path: iPaper.API
+      exists: true
+    - id: js-1
+      in: js.global
+      path: iPaperDebugger
+      exists: true
+meta:
+  website: https://www.ipaper.io
+  saas: true
+  pricing: [high, recurring]
+  description: iPaper is a platform that converts printed materials into interactive digital catalogs designed to enhance customer engagement and support sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

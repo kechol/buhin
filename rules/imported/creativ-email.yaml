@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: creativ-email
+name: Creativ.eMail
+categories: [wordpress-plugins, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/creative-mail-by-constant-contact/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.creativemail.com
+  pricing: [freemium, low, recurring]
+  description: Creativ.eMail is a email editor WordPress plugin which simplifies email marketing campaign creation and pulls your WordPress blog posts, website images and WooCommerce products right into your email content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

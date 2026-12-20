@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: birdeye
+name: Birdeye
+categories: [marketing-automation, widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'birdeye.com/embed'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'birdeye.com'
+    - id: js-0
+      in: js.global
+      path: bfiframe
+      exists: true
+meta:
+  website: https://birdeye.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Birdeye is an all-in-one customer experience platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

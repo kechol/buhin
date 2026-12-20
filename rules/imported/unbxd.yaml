@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: unbxd
+name: Unbxd
+categories: [personalisation, search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cloudfront.net/unbxdAnalytics.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'unbxd\.s\d\.amazonaws\.com'
+    - id: js-0
+      in: js.global
+      path: Unbxd.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://unbxd.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Unbxd is an ecommerce product discovery platform that applies artificial intelligence and advanced data sciences to connect shoppers to the products they are most likely to buy.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

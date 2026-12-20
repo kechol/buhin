@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: aftership-returns-center
+name: AfterShip Returns Center
+categories: [returns]
+detect:
+  any:
+    - id: url-0
+      in: page.url
+      regex: 'https.+\.returnscenter\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.returnscenter.com'']'
+      exists: true
+meta:
+  website: https://www.aftership.com/returns
+  saas: true
+  pricing: [freemium, payg]
+  description: AfterShip Returns Center is an interactive self-service return solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

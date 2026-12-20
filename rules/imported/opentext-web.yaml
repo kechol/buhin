@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: opentext-web
+name: OpenText Web
+categories: [cms]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^>]+published by Open Text Web Solutions'
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://www.opentext.com/products/content-management-system
+  description: OpenText Web is a web content management platform that supports hybrid headless environments, allowing developers to use preferred tools and enabling marketers to author, test, and publish content seamlessly, with a focus on performance, scalability, and compliance​.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

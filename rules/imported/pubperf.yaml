@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pubperf
+name: Pubperf
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 't.pubperf.com/'
+meta:
+  website: https://www.pubperf.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Pubperf is an analytics suite designed for digital publishers to measure, monitor, and optimize audience engagement, advertising performance, and content effectiveness across multiple platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

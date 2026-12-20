@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: model-viewer
+name: <model-viewer>
+categories: [augmented-reality]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/model-viewer/dist/model-viewer.min.js'
+    - id: dom-0
+      in: html.dom
+      select: 'model-viewer'
+      exists: true
+meta:
+  website: https://modelviewer.dev
+  oss: true
+  description: <model-viewer> is an open-source web component developed by Google and maintained through GitHub. <model-viewer> aims at putting 3D content on the web easily with a few lines of HTML code. This was first introduced with Chrome 72 in July 2019 and enables users to view 3D in the browser and mobile devices.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

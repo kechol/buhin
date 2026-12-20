@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: about-you-commerce-suite
+name: ABOUT YOU Commerce Suite
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.aboutyou.de/''], img[src*=''cdn.aboutyou.de/'']'
+      exists: true
+meta:
+  website: https://commercesuite.aboutyou.com
+  saas: true
+  pricing: [poa]
+  description: ABOUT YOU Commerce Suite is an enterprise ready infrastructure solution designed for ecommerce companies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

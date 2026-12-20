@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: plait
+name: Plait
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.plaithealth.com'
+    - id: js-0
+      in: js.global
+      path: $plait
+      exists: true
+    - id: js-1
+      in: js.global
+      path: plaitSDK
+      exists: true
+    - id: js-2
+      in: js.global
+      path: plaitSettings
+      exists: true
+meta:
+  website: http://plaithealth.com
+  saas: true
+  pricing: [poa]
+  description: Plait is a productivity software for health practices that supports team collaboration with patients to enhance efficiency and drive business growth.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: zeeg
+name: Zeeg
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.zeeg.me/embed.min.js'
+    - id: js-0
+      in: js.global
+      path: Zeeg
+      exists: true
+    - id: xhr-0
+      in: net.request
+      regex: '(?:api|assets|uploads|page-analytics)\.zeeg\.me'
+meta:
+  website: https://zeeg.me
+  description: Zeeg is an appointment-scheduling platform whose booking widgets are embedded via assets.zeeg.me.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

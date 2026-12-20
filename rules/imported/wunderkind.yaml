@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: wunderkind
+name: Wunderkind
+categories: [marketing-automation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.smarterhq.io'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.bounceexchange.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.smarterhq.io/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.smarterhq.io'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: bouncex
+      exists: true
+meta:
+  website: https://www.wunderkind.co
+  saas: true
+  pricing: [poa]
+  description: Wunderkind (Formerly BounceX) is a software for behavioural marketing technologies, created to de-anonymise site visitors, analyse their digital behaviour and create relevant digital experiences regardless of channel or device.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

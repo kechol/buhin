@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: october-cms
+name: October CMS
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: october_session
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'OctoberCMS'
+    - id: js-0
+      in: js.global
+      path: ocJSON
+      exists: true
+relations:
+  implies:
+    - {id: laravel}
+meta:
+  website: https://octobercms.com
+  oss: true
+  description: October is a free, open-source, self-hosted CMS platform based on the Laravel PHP Framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

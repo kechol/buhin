@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: nukeviet-cms
+name: Nukeviet CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'NukeViet v([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: nv_DigitalClock
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: nv_is_change_act_confirm
+      exists: true
+      weight: 0.5
+meta:
+  website: https://nukeviet.vn/en/
+  oss: true
+  description: NukeViet CMS is a Vietnamese content management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

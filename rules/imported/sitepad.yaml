@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: sitepad
+name: SitePad
+categories: [static-site-generator]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^SitePad(?:\s([\d\.]+))?$'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://sitepad.com
+  pricing: [freemium, recurring, low]
+  description: SitePad is a WYSIWYG drag and drop website building and maintenance program.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

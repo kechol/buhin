@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: weblication
+name: Weblication
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Weblication® CMS'
+relations:
+  implies:
+    - {id: php}
+    - {id: xslt}
+meta:
+  website: https://weblication.de
+  cpe: 'cpe:2.3:a:weblication:cms_core_\&_grid:*:*:*:*:*:*:*:*'
+  pricing: [recurring, onetime, payg]
+  description: Weblication is an enterprise-class website content management system developed by Scholl Communications AG in Germany.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: doctave
+name: Doctave
+categories: [documentation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Doctave'
+meta:
+  website: https://www.doctave.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Doctave is a platform for creating modern Markdown and OpenAPI-based developer documentation portals using a Git-friendly docs-as-code workflow.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

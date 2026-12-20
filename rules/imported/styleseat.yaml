@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: styleseat
+name: StyleSeat
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.styleseat.com'
+meta:
+  website: https://www.styleseat.com
+  saas: true
+  description: StyleSeat is a web-based appointment scheduling platform that enables users to book and manage beauty and personal care services online through a centralized system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

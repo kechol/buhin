@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: cux
+name: Cux
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _cux.send
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _cuxSettings
+      exists: true
+    - id: js-2
+      in: js.global
+      path: _cux_q
+      exists: true
+meta:
+  website: https://cux.io
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Cux is a UX automation tool designed to enhance conversion rates by analysing and utilising behavioural patterns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

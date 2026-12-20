@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: paycove
+name: Paycove
+categories: [payment-processors]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'paycove.io/js/'
+meta:
+  website: https://www.paycove.io
+  saas: true
+  pricing: [poa]
+  description: Paycove is a revenue operations platform that unifies payments, billing, and reporting in a single system to streamline financial workflows and provide centralized visibility into transactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

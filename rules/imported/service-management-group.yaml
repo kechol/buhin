@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: service-management-group
+name: Service Management Group
+categories: [surveys]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.smg.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''api.smg.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: smgETrackParams
+      exists: true
+meta:
+  website: https://www.smg.com
+  saas: true
+  pricing: [poa]
+  description: Service Management Group offers customer experience measurement, employee engagement, social monitoring, publishing, and brand research services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

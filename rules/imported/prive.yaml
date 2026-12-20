@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: prive
+name: Prive
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tryprive.com'
+    - id: js-0
+      in: js.global
+      path: PRIVE_SHOPPER_PORTAL_WIDGET
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PRIVE_WIDGET
+      exists: true
+meta:
+  website: https://www.tryprive.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Prive is a subscription service that enables users to register for multiple services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: importify
+name: Importify
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.importify.net/'
+meta:
+  website: https://www.importify.com/
+  saas: true
+  pricing: [low, recurring]
+  description: Importify is a dropshipping app that sources products from hundreds of suppliers, facilitating their integration into your online store for sale.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

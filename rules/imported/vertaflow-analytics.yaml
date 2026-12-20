@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: vertaflow-analytics
+name: VertaFlow Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'vertaflow.io/v1/pixel.js'
+meta:
+  website: https://vertaflow.io
+  description: VertaFlow Analytics is a lightweight, cookie-free, first-party analytics pixel that tracks pageviews, clicks, scroll depth, and UTM campaigns, sending events to VertaFlow CRM.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

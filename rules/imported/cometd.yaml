@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: cometd
+name: CometD
+categories: [message-boards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/cometd/jquery.cometd.js'
+    - id: js-0
+      in: js.global
+      path: cometMsgReceived
+      exists: true
+relations:
+  requires: [jquery]
+meta:
+  website: https://cometd.org
+  saas: true
+  description: CometD is a scalable clustered web messaging platform that provides a HTTP-based event routing bus using the Ajax Push technology pattern known as Comet.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

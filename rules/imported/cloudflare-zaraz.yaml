@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: cloudflare-zaraz
+name: Cloudflare Zaraz
+categories: [performance]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: zaraz
+      exists: true
+    - id: js-1
+      in: js.global
+      path: zarazData
+      exists: true
+meta:
+  website: https://www.cloudflare.com/products/zaraz/
+  saas: true
+  pricing: [freemium, poa]
+  description: Cloudflare Zaraz gives you complete control over third-party tools and services for your website, and allows you to offload them to Cloudflare’s edge, improving the speed and security of your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

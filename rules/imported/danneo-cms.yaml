@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: danneo-cms
+name: Danneo CMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: 'CMS Danneo ([\d.]+)'
+      version: '$1'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Danneo CMS ([\d.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: apache-http-server}
+    - {id: php}
+meta:
+  website: https://danneo.ru/
+  oss: true
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

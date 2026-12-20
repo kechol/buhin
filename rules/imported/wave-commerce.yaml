@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: wave-commerce
+name: Wave Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.wavecommerce.hk/'
+    - id: js-0
+      in: js.global
+      path: waveLocalPickup
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.wavecommerce.hk
+  saas: true
+  description: Wave Commerce is a platform that supports brands with Shopify development and direct-to-consumer ecommerce growth.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: js-charts
+name: JS Charts
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'jscharts.{0,32}\.js'
+    - id: js-0
+      in: js.global
+      path: JSChart
+      exists: true
+meta:
+  website: https://www.jscharts.com
+  description: JS Charts is a JavaScript-based tool for creating customizable charts, such as bar, pie, and line charts, with minimal coding required for integration into web projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

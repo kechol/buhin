@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: gatsby-cloud-image-cdn
+name: Gatsby Cloud Image CDN
+categories: [cdn]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[srcset*=''/_gatsby/image/''], source[srcset*=''/_gatsby/image/'']'
+      exists: true
+meta:
+  website: https://www.gatsbyjs.com/products/cloud/image-cdn
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Image CDN is a new feature of hosting on Gatsby Cloud. Instead of processing images at build time, Image CDN defers and offloads image processing to the edge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

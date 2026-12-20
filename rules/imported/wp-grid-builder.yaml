@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: wp-grid-builder
+name: WP Grid Builder
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/wp-grid-builder/frontend/assets/js/layout\.js\?ver=([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: WP_Grid_Builder
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wpgridbuilder.com
+  saas: true
+  pricing: [low, recurring]
+  description: WP Grid Builder is a WordPress plugin that enables the creation of advanced grid layouts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

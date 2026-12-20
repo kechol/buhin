@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: square
+name: Square
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.squareup.com'
+    - id: js-0
+      in: js.global
+      path: SqPaymentForm
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Square.Analytics
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __BOOTSTRAP_STATE__.storeInfo.square_application_id
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.squareup.com'
+meta:
+  website: https://squareup.com/
+  saas: true
+  pricing: [payg]
+  description: Square is a mobile payment company that offers business software, payment hardware products and small business services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

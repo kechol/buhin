@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: icomm
+name: icomm
+categories: [marketing-automation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.icommarketing.com'
+    - id: headers-1
+      in: http.header
+      name: server
+      equals: 'ICOMMKT'
+meta:
+  website: https://icommkt.com
+  saas: true
+  pricing: [poa]
+  description: icomm is a platform that helps companies manage their marketing automation strategy using AI-powered tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

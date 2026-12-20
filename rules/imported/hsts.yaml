@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: hsts
+name: HSTS
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: strict-transport-security
+      exists: true
+    - id: url-0
+      in: page.url
+      regex: '^https://[\w\d\.\-]+(?:\.dev)(?:/.+||/)$'
+meta:
+  website: https://www.rfc-editor.org/rfc/rfc6797#section-6.1
+  description: HTTP Strict Transport Security (HSTS) informs browsers that the site should only be accessed using HTTPS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

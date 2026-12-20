@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: pinboard
+name: Pinboard
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'feeds.pinboard.in'
+    - id: js-0
+      in: js.global
+      path: Pinboard_Linkroll
+      exists: true
+    - id: js-1
+      in: js.global
+      path: pinboardNS_callback
+      exists: true
+meta:
+  website: https://pinboard.in
+  saas: true
+  description: Pinboard is a widget that displays bookmarks directly on a website for easy access and organization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

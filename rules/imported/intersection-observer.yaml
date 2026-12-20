@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: intersection-observer
+name: Intersection Observer
+categories: [performance, javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.jsdelivr\.net/npm/intersection-observer@([\d\.]+)'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/assets/(?:.+)?intersection-observer\.[\d\w\.]+\.js'
+meta:
+  website: https://www.w3.org/TR/intersection-observer
+  description: Intersection Observer is a browser API that provides a way to observe the visibility and position of a DOM element relative to the containing root element or viewport.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

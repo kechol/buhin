@@ -1,0 +1,47 @@
+schema: buhin.rule/v1
+id: kaltura
+name: Kaltura
+categories: [video-players, livestreaming]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'api\.kaltura\.(?:nordu\.net|com)/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'kalturaPlayer'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.kaltura.com''], div.kaltura-zone'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Kplayer
+      exists: true
+    - id: js-1
+      in: js.global
+      path: kGetKalturaEmbedSettings
+      exists: true
+    - id: js-2
+      in: js.global
+      path: kGetKalturaPlayerList
+      exists: true
+    - id: js-3
+      in: js.global
+      path: kalturaIframeEmbed
+      exists: true
+    - id: js-4
+      in: js.global
+      path: restoreKalturaKDPCallback
+      exists: true
+meta:
+  website: https://corp.kaltura.com
+  saas: true
+  pricing: [recurring, payg, poa]
+  description: Kaltura is a video content management platform that allows users to upload, manage, share, publish, and stream videos.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

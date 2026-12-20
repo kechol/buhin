@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: 2clickshop
+name: 2ClickShop
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'Trol Intermedia / 2ClickShop'
+meta:
+  website: https://2click.pl
+  saas: true
+  pricing: [mid, recurring]
+  description: 2ClickShop is an ecommerce platform integrated with ERP systems, catering to both B2B and B2C transactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

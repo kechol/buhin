@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: almatjar
+name: AlMatjar
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^AlMatjar.store ECommerce Builder$'
+meta:
+  website: https://almatjar.store
+  saas: true
+  pricing: [low, recurring]
+  description: AlMatjar is an online store builder designed to help users create and manage ecommerce websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

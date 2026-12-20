@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: helhost
+name: Helhost
+categories: [hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Helhost'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.helhost.com/'
+    - id: dns-0
+      in: dns.ns
+      contains: '.helhost.com'
+meta:
+  website: https://www.helhost.com
+  pricing: [low, recurring, payg]
+  description: Helhost is a web hosting provider and internet domain registrar from Democratic Republic of Congo.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

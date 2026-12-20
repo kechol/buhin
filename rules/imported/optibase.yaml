@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: optibase
+name: Optibase
+categories: [a-b-testing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.optibase.io/'
+    - id: js-0
+      in: js.global
+      path: optibaseScriptLoaded
+      exists: true
+relations:
+  requires: [webflow]
+meta:
+  website: https://www.optibase.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Optibase is an A/B testing app for Webflow, enabling data-driven decisions by testing various elements such as copy, design, or entire pages, aimed at improving site conversions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

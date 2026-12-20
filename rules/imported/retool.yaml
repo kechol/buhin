@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: retool
+name: Retool
+categories: [development]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'retool(?:-edge)?(?:\.com)?(?:\/embed)?\/?(?:runtime)?~?(?:app)?(?:custom-components)?(?:\.\w{0,20})?\.js'
+    - id: url-0
+      in: page.url
+      regex: '^https://retool\.[\d\w\-]+\.(?:com|io)/'
+    - id: js-0
+      in: js.global
+      path: RETOOL_PAGE_SUSPEND_DETECTED
+      exists: true
+meta:
+  website: https://retool.com
+  pricing: [low, freemium, recurring]
+  description: Retool is a development platform that enables the rapid creation and customisation of internal tools, including admin dashboards and database interfaces, through a combination of drag-and-drop components and code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

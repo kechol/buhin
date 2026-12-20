@@ -1,0 +1,48 @@
+schema: buhin.rule/v1
+id: fastly
+name: Fastly
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: fastly-debug-digest
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: vary
+      contains: 'Fastly-SSL'
+    - id: headers-2
+      in: http.header
+      name: x-fastly-request-id
+      exists: true
+    - id: headers-3
+      in: http.header
+      name: server
+      contains: 'Fastly'
+    - id: headers-4
+      in: http.header
+      name: x-fastly-origin
+      exists: true
+    - id: headers-5
+      in: http.header
+      name: x-fastly-request-id
+      exists: true
+    - id: headers-6
+      in: http.header
+      name: x-via-fastly
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.fastly.net'
+meta:
+  website: https://www.fastly.com
+  cpe: 'cpe:2.3:a:fastly:fastly:*:*:*:*:*:*:*:*'
+  pricing: [payg]
+  description: Fastly is a cloud computing services provider. Fastly's cloud platform provides a content delivery network, Internet security services, load balancing, and video & streaming services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

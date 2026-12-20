@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: bloomreach-discovery
+name: Bloomreach Discovery
+categories: [search-engines, a-b-testing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.brsrvr.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.brcdn.com/'
+    - id: js-0
+      in: js.global
+      path: BrTrk.scriptVersion
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: br_data.acct_id
+      exists: true
+meta:
+  website: https://www.bloomreach.com/en/products/discovery
+  saas: true
+  pricing: [high, recurring]
+  description: Bloomreach Discovery is a powerful combination of AI-powered site search, SEO, recommendations, and product merchandising.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: endurance-page-cache
+name: Endurance Page Cache
+categories: [wordpress-plugins, caching]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-endurance-cache-level
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://github.com/bluehost/endurance-page-cache
+  oss: true
+  description: Endurance Page Cache adds basic file-based caching to WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

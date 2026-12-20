@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: war-pe
+name: WAR.PE
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//war.pe/warp.js'
+meta:
+  website: https://war.pe
+  saas: true
+  description: WAR.PE is a platform designed to enhance the web experience by promoting user privacy and security.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

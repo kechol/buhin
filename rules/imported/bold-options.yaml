@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: bold-options
+name: Bold Options
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'option.boldapps.net'
+    - id: js-0
+      in: js.global
+      path: BOLD.options
+      exists: true
+    - id: js-1
+      in: js.global
+      path: BOLD.options.app_script_version
+      regex: '([\d\.]+)'
+      version: '$1'
+relations:
+  requires: [shopify]
+meta:
+  website: https://boldcommerce.com/shopify
+  saas: true
+  description: Bold Options is a system that provides unlimited product options for selection and management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: orderlogic-app
+name: OrderLogic app
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: OrderLogic.ALERTS_KEY
+      exists: true
+    - id: js-1
+      in: js.global
+      path: OrderLogic.DEFAULT_MONEY_FORMAT
+      exists: true
+    - id: js-2
+      in: js.global
+      path: OrderLogic.cartData
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/orderlogic
+  saas: true
+  pricing: [low, recurring]
+  description: OrderLogic app allows you to define minimum and maximum product quantities for all products in your Shopify store.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: webready
+name: Webready
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Webready
+      exists: true
+meta:
+  website: https://usewebready.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Webready is a platform that enables users to create custom vacation rental websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

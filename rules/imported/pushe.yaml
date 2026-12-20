@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: pushe
+name: Pushe
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.pushe.co/'
+    - id: js-0
+      in: js.global
+      path: Pushe.EVENTS
+      exists: true
+meta:
+  website: https://pushe.co
+  saas: true
+  description: Pushe is a push notification system designed for real-time message delivery and user engagement across web and mobile platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

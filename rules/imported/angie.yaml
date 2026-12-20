@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: angie
+name: Angie
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^Angie(?:/([\d\.]+))?$'
+      version: '$1'
+relations:
+  implies:
+    - {id: perl}
+    - {id: c}
+meta:
+  website: https://angie.software/en/
+  oss: true
+  description: Angie is a drop-in replacement for the Nginx web server aiming to extend the functionality of the original version.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

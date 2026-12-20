@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: addevent
+name: AddEvent
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?://|\.)addevent\.com/'
+    - id: js-0
+      in: js.global
+      path: addeventatc
+      exists: true
+meta:
+  website: https://www.addevent.com
+  pricing: [low, recurring, freemium]
+  description: AddEvent is used to Add to Calendar and event tools for websites and newsletters.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

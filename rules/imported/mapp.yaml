@@ -1,0 +1,57 @@
+schema: buhin.rule/v1
+id: mapp
+name: Mapp
+categories: [analytics, marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: WebtrekkV3
+      exists: true
+    - id: js-1
+      in: js.global
+      path: webtrekk
+      exists: true
+    - id: js-2
+      in: js.global
+      path: webtrekkConfig
+      exists: true
+    - id: js-3
+      in: js.global
+      path: webtrekkHeatmapObjects
+      exists: true
+    - id: js-4
+      in: js.global
+      path: webtrekkLinktrackObjects
+      exists: true
+    - id: js-5
+      in: js.global
+      path: webtrekkUnloadObjects
+      exists: true
+    - id: js-6
+      in: js.global
+      path: webtrekkV3
+      exists: true
+    - id: js-7
+      in: js.global
+      path: wtSmart
+      exists: true
+    - id: js-8
+      in: js.global
+      path: wt_tt
+      exists: true
+    - id: js-9
+      in: js.global
+      path: wt_ttv2
+      exists: true
+meta:
+  website: https://mapp.com
+  saas: true
+  pricing: [poa]
+  description: Mapp is designed specifically to help consumer-facing brands run highly personalised, cross-channel marketing campaigns powered by real-time customer data and generated insights.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

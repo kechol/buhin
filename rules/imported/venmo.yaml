@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: venmo
+name: Venmo
+categories: [payment-processors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '[aria-labelledby=''pi-venmo''], [data-venmo-supported=''true'']'
+      exists: true
+meta:
+  website: https://venmo.com
+  description: Venmo is a mobile payment service owned by PayPal. Venmo account holders can transfer funds to others via a mobile phone app.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

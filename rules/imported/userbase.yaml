@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: userbase
+name: Userbase
+categories: [authentication]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: userbase
+      exists: true
+meta:
+  website: https://userbase.com
+  oss: true
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Userbase is a tool facilitating login integration and user data persistence for static websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

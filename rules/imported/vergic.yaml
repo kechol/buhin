@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: vergic
+name: Vergic
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'us-content.vergic.com/'
+meta:
+  website: https://www.vergic.com
+  saas: true
+  pricing: [low, recurring]
+  description: Vergic is a platform facilitating real-time online engagement between site owners, customer service agents, and individual customers, prospects, or visitors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

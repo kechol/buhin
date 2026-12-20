@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: instapage
+name: Instapage
+categories: [page-builders, a-b-testing, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.instapagemetrics.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'heatmap-events-collector.instapage.com'
+    - id: js-0
+      in: js.global
+      path: _instapageSnowplow
+      exists: true
+    - id: js-1
+      in: js.global
+      path: instapageSp
+      exists: true
+relations:
+  implies:
+    - {id: lua}
+    - {id: node-js}
+meta:
+  website: https://instapage.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Instapage is a cloud-based landing page platform designed for marketing teams and agencies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

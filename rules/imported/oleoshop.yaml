@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: oleoshop
+name: Oleoshop
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Oleoshop.com'
+meta:
+  website: https://www.oleoshop.com
+  saas: true
+  pricing: [low, recurring]
+  description: Oleoshop is a platform that enables businesses to create and manage their own online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

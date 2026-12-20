@@ -1,0 +1,50 @@
+schema: buhin.rule/v1
+id: tailwind-css
+name: Tailwind CSS
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'Tailwind CSS'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.tailwindcss(?:tailwind-config-cdn)?\.(?:com|js)|/npm/@tailwindcss/browser'
+    - id: dom-0
+      in: html.dom
+      select: 'link[rel=''stylesheet''][href*=''.css'']'
+      attr: href
+      regex: 'assets.*index\.v(\d+\.\d+\.\d+)\.css'
+      version: '$1'
+    - id: dom-1
+      in: html.dom
+      select: 'link[rel=''stylesheet''][href*=''tailwind'']'
+      attr: href
+      regex: 'tailwindcss[@|/](?:\^)?([\d.]+)(?:/[a-z]+)?/(?:tailwind|base|components|utilities)(?:\.min)?\.css'
+      version: '$1'
+    - id: dom-2
+      in: html.dom
+      select: 'style'
+      regex: '/\/\*! tailwindcss v([\d.]+) \| MIT License \| https:\/\/tailwindcss\.com\*\/'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: hexToTailwindColorVar
+      exists: true
+    - id: js-1
+      in: js.global
+      path: tailwind
+      exists: true
+    - id: css-0
+      in: css.rule
+      regex: '--tw-(?:rotate|translate|space-x|text-opacity|border-opacity|bg-opacity|scale|ring|blur|shadow|brightness|contrast|grayscale|invert|sepia)'
+meta:
+  website: https://tailwindcss.com/
+  description: Tailwind is a utility-first CSS framework for rapidly building custom user interfaces.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

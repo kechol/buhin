@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: searchtap
+name: Searchtap
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.searchtap.io'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id*=''shopify-section-searchtap'']'
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://searchtap.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Searchtap is a hosted search-as-a-service platform that enables websites to integrate fast and scalable search functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

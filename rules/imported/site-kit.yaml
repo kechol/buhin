@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: site-kit
+name: Site Kit
+categories: [analytics, wordpress-plugins]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Site Kit by Google ?([\d.]+)?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://sitekit.withgoogle.com/
+  description: Site Kit is a one-stop solution for WordPress users to use everything Google has to offer to make them successful on the web.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

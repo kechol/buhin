@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: nosto-visual-ugc
+name: Nosto Visual UGC
+categories: [content-curation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.stackla.com/'
+    - id: js-0
+      in: js.global
+      path: Stackla
+      exists: true
+    - id: js-1
+      in: js.global
+      path: stacklaWidgetJsonp
+      exists: true
+meta:
+  website: https://www.nosto.com/products/visual-ugc/
+  saas: true
+  pricing: [high, recurring]
+  description: Nosto Visual UGC (Earlier known as Stackla) is a cloud-based content marketing platform that helps discover, curate, display and engage with user-generated content across all digital marketing platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: citruspay
+name: CitrusPay
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'checkout-static.citruspay.com/'
+meta:
+  website: https://consumers.citruspay.com/
+  saas: true
+  pricing: [payg]
+  description: CitrusPay provides payement gateway and wallet services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

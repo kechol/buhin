@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: youcms
+name: youCMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^youCMS(?:\b|\s|\s*-)'
+meta:
+  website: https://www.youcms.eu
+  saas: true
+  description: youCMS is an enterprise content management system developed in Denmark, designed to support large-scale digital content organization and delivery.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

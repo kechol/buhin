@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: polyfill
+name: Polyfill
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'polyfill\.io/v([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://polyfill.io
+  oss: true
+  description: Polyfill is a service which accepts a request for a set of browser features and returns only the polyfills that are needed by the requesting browser.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

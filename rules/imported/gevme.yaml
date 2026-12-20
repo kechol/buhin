@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: gevme
+name: Gevme
+categories: [ticket-booking]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'GEVME Analytics'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'analytics.gevme.com'
+    - id: js-0
+      in: js.global
+      path: GEVME.analytics
+      exists: true
+    - id: js-1
+      in: js.global
+      path: GevmeActivityFeed
+      exists: true
+meta:
+  website: https://www.gevme.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Gevme is an omnichannel event management platform designed to streamline planning, coordination, and execution across physical, virtual, and hybrid events.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

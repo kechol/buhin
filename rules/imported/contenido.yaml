@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: contenido
+name: Contenido
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Contenido ([\d.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://contenido.org/en
+  cpe: 'cpe:2.3:a:contenido:contendio:*:*:*:*:*:*:*:*'
+  description: Contenido is a robust content management system (CMS) tailored for efficient creation and administration of digital content across websites and online projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

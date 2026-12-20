@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: f5-distributed-cloud-services
+name: F5 Distributed Cloud Services
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^volt-(?:adc|cdn)$'
+    - id: headers-1
+      in: http.header
+      name: x-volterra-location
+      exists: true
+relations:
+  implies:
+    - {id: envoy}
+meta:
+  website: https://www.f5.com/products/distributed-cloud-services
+  saas: true
+  description: F5 Distributed Cloud Services is a SaaS platform providing security, networking, and application management to deploy, secure, and operate applications in cloud-native environments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

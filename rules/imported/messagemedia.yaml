@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: messagemedia
+name: MessageMedia
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'chatwidget.messagemedia.com/'
+meta:
+  website: https://messagemedia.com
+  saas: true
+  pricing: [mid, recurring]
+  description: MessageMedia is a software service provider that helps businesses communicate with their customers and other contacts using SMS messages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

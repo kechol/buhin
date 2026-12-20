@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: trident-ab
+name: Trident AB
+categories: [a-b-testing]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'Trident/'
+relations:
+  requires: [shopify]
+meta:
+  website: https://tridentab.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Trident AB is a platform for optimizing websites through A/B testing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: candid-themes-fairy
+name: Candid Themes Fairy
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/fairy(?:-premium)?/.+custom\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.candidthemes.com/themes/fairy
+  pricing: [freemium, onetime]
+  description: Fairy is a free and minimal WordPress blog theme by Candid Themes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

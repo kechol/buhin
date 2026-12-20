@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: cartrocket
+name: CartRocket
+categories: [cart-abandonment]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: crt_conv_cp_vtr
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''cartrocket.com/'']'
+      exists: true
+meta:
+  website: https://cartrocket.com
+  saas: true
+  description: CartRocket is a tool for cart abandonment analytics, providing insights into dropped transactions to improve recovery strategies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

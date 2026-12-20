@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: commerce-engine
+name: Commerce Engine
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[srcset*=''cdn.commercengine.io'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'prod.api.commercengine.io'
+meta:
+  website: https://www.commercengine.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Commerce Engine is a headless SaaS platform that provides API-based ecommerce infrastructure including product search, order management, and fulfillment.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

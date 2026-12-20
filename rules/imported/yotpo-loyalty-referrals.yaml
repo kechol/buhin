@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: yotpo-loyalty-referrals
+name: Yotpo Loyalty & Referrals
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn(?:-loyalty)?\.(?:swellrewards|yotpo)\.com/'
+    - id: js-0
+      in: js.global
+      path: SwellConfig
+      exists: true
+    - id: js-1
+      in: js.global
+      path: swellAPI
+      exists: true
+meta:
+  website: https://www.yotpo.com/platform/loyalty/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Yotpo is a user-generated content marketing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

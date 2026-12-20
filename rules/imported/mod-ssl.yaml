@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: mod-ssl
+name: mod_ssl
+categories: [web-server-extensions]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'mod_ssl(?:/([\d.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: apache-http-server}
+meta:
+  website: https://modssl.org
+  cpe: 'cpe:2.3:a:modssl:mod_ssl:*:*:*:*:*:*:*:*'
+  description: mod_ssl is an optional module for the Apache HTTP Server. It provides strong cryptography for the Apache web server via the Secure Sockets Layer (SSL) and Transport Layer Security (TLS) cryptographic protocols by the help of the open-source SSL/TLS toolkit OpenSSL.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

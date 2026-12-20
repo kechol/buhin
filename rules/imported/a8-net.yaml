@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: a8-net
+name: A8.net
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'statics.a8.net'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.a8.net'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: A8salesCookieRepository
+      exists: true
+    - id: js-1
+      in: js.global
+      path: a8sales
+      exists: true
+    - id: js-2
+      in: js.global
+      path: map_A8
+      exists: true
+meta:
+  website: https://www.a8.net
+  description: ' A8.net is an affiliate marketing network.'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: akamai-web-application-protector
+name: Akamai Web Application Protector
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'ds-aksb-a\.akamaihd\.net/aksb.min.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'aksb.min.js'
+      weight: 0.5
+    - id: js-0
+      in: js.global
+      path: AKSB
+      exists: true
+      weight: 0.5
+relations:
+  implies:
+    - {id: akamai}
+meta:
+  website: https://www.akamai.com/us/en/products/security/web-application-protector-enterprise-waf-firewall-ddos-protection.jsp
+  saas: true
+  pricing: [poa]
+  description: Akamai Web Application Protector is designed for companies looking for a more automated approach to web application firewall (WAF) and distributed denial-of-service (DDoS) security.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

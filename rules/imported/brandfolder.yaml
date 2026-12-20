@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: brandfolder
+name: Brandfolder
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.brandfolder.com/'
+    - id: js-0
+      in: js.global
+      path: Brandfolder.account
+      exists: true
+meta:
+  website: https://brandfolder.com
+  saas: true
+  pricing: [poa]
+  description: Brandfolder is a cloud-based digital asset management platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

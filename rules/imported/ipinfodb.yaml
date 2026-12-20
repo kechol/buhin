@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: ipinfodb
+name: IPInfoDB
+categories: [geolocation]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: 'api.ipinfodb.com'
+meta:
+  website: https://www.ipinfodb.com/
+  saas: true
+  description: IPInfoDB is the API that returns the location of an IP address.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

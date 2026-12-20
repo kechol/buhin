@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: cituro
+name: cituro
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.cituro.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''cituro.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: buildCituroOptions
+      exists: true
+    - id: js-1
+      in: js.global
+      path: cituroLoader
+      exists: true
+    - id: js-2
+      in: js.global
+      path: cituroOptions
+      exists: true
+    - id: js-3
+      in: js.global
+      path: cituroWidget
+      exists: true
+    - id: xhr-0
+      in: net.request
+      regex: '(?:app|cdn)\.cituro\.com'
+meta:
+  website: https://www.cituro.com
+  description: cituro is a German online appointment-scheduling tool whose booking widget can be embedded on customer websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

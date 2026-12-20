@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: covery
+name: Covery
+categories: [security]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: handleCoveryFpKey
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sendCoveryFpKey
+      exists: true
+meta:
+  website: https://covery.ai
+  description: Covery is a risk management platform that provides KYC and device fingerprinting fraud detection tools to prevent identity theft and fraudulent transactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: unchained-engine
+name: Unchained Engine
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.github.com/repos/unchainedshop/'
+meta:
+  website: https://docs.unchained.shop
+  oss: true
+  description: Unchained Engine is an open-source ecommerce framework built for Node.js and Bun, designed to provide a scalable solution for developing online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

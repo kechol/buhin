@@ -1,0 +1,47 @@
+schema: buhin.rule/v1
+id: google-web-toolkit
+name: Google Web Toolkit
+categories: [web-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: gwt:property
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __gwt_
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __gwt_activeModules
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __gwt_getMetaProperty
+      exists: true
+    - id: js-3
+      in: js.global
+      path: __gwt_isKnownPropertyValue
+      exists: true
+    - id: js-4
+      in: js.global
+      path: __gwt_stylesLoaded
+      exists: true
+    - id: js-5
+      in: js.global
+      path: __gwtlistener
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://developers.google.com/web-toolkit
+  cpe: 'cpe:2.3:a:google:web_toolkit:*:*:*:*:*:*:*:*'
+  description: Google Web Toolkit (GWT) is an open-source Java software development framework that makes writing AJAX applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

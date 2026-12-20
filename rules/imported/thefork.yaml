@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: thefork
+name: Thefork
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[data-src*=''lafourchette'']'
+      attr: data-src
+      regex: 'module\.lafourchette.\w+'
+    - id: dom-1
+      in: html.dom
+      select: 'iframe[src*=''lafourchette'']'
+      attr: src
+      regex: 'module\.lafourchette.\w+'
+meta:
+  website: https://www.thefork.com
+  saas: true
+  pricing: [mid, freemium, recurring]
+  description: Thefork is a restaurant booking, managing system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

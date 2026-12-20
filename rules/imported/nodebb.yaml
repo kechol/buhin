@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: nodebb
+name: NodeBB
+categories: [message-boards]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'NodeBB'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/nodebb.min.js?'
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://nodebb.org
+  cpe: 'cpe:2.3:a:nodebb:nodebb:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [mid, recurring]
+  description: NodeBB forum software is powered by Node.js and built on either a Redis or MongoDB database.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

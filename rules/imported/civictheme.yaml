@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: civictheme
+name: CivicTheme
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[class*=''civictheme-image'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[class*=''civic-image'']'
+      exists: true
+meta:
+  website: https://www.civictheme.io/
+  oss: true
+  description: CivicTheme is an open source, inclusive and component-based design system. It was created so governments and corporations can rapidly assemble modern, consistent and compliant digital experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

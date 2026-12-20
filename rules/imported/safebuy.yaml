@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: safebuy
+name: SafeBuy
+categories: [reviews]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''www.safebuy.org.uk''] > img[src*=''.safebuy.org.uk'']'
+      exists: true
+meta:
+  website: https://www.safebuy.org.uk
+  saas: true
+  description: SafeBuy is a platform that reviews consumer feedback, verifies site links, ensures data privacy, and checks legal compliance to generate a reliable Universal Rating for customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

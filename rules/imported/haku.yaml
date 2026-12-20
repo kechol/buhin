@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: haku
+name: Haku
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.hakuapp.com/'
+    - id: js-0
+      in: js.global
+      path: addHakuRegisterEvent
+      exists: true
+    - id: js-1
+      in: js.global
+      path: addHakuSubmitEvent
+      exists: true
+meta:
+  website: https://hakusports.com
+  saas: true
+  description: Haku is a technology platform for endurance races that supports organizations in growing participation, increasing registrations, and improving event experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

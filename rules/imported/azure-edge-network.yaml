@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: azure-edge-network
+name: Azure Edge Network
+categories: [miscellaneous]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.azureedge.net'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.azureedge.net/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.azureedge.net/'']'
+      exists: true
+meta:
+  website: https://learn.microsoft.com/en-us/azure/cdn/cdn-overview
+  description: Azure Edge Network is a global network infrastructure provided by Microsoft Azure. It is designed to deliver content, applications, and services to end-users with low latency and high performance. The Azure Edge Network consists of a combination of Azure Content Delivery Network (CDN), Azure Front Door, and Azure Traffic Manager.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

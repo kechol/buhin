@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: forte
+name: Forte
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'checkout.forte.net'
+meta:
+  website: https://www.forte.net
+  saas: true
+  pricing: [payg]
+  description: Forte, a CSG Company offers merchants and partners a broad range of payment solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

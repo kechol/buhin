@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: theadx
+name: THEADX
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.theadx.com/'
+    - id: xhr-0
+      in: net.request
+      contains: '.theadx.com'
+meta:
+  website: https://www.theadx.com
+  description: THEADX is a Turkish advertising network and ad exchange that serves ad tags and tracking pixels via theadx.com.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

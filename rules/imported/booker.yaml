@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: booker
+name: Booker
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.booker.com'
+meta:
+  website: https://www.mindbodyonline.com/business/booker
+  saas: true
+  description: Booker is a spa and salon management platform that supports scheduling, client management, staff coordination, and payment processing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

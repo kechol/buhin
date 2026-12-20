@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: minmaxify
+name: MinMaxify
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: minMaxify.checkLimits
+      exists: true
+    - id: js-1
+      in: js.global
+      path: minMaxify.shop
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/order-limits-minmaxify
+  saas: true
+  pricing: [low, recurring]
+  description: MinMaxify is an app that allows Shopify store owners to set minimum and maximum values for customer orders built by Intillium.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

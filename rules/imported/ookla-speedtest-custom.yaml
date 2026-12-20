@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: ookla-speedtest-custom
+name: Ookla Speedtest Custom
+categories: [widgets]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.speedtestcustom.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.speedtestcustom.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.speedtestcustom.com''], a[href*=''.speedtestcustom.com'']'
+      exists: true
+meta:
+  website: https://www.ookla.com/speedtest-custom
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Speedtest Custom is a robust and accurate testing solution that is HTML5-based, Flash-free and supports both mobile and desktop browsers built by Ookla.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

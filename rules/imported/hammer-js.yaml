@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: hammer-js
+name: Hammer.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'hammer(?:\.min)?\.js'
+    - id: js-0
+      in: js.global
+      path: Ha.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: Hammer
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Hammer.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://hammerjs.github.io
+  description: Hammer.js is a JavaScript library for adding touch gestures like swipe, pinch, and rotate to web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

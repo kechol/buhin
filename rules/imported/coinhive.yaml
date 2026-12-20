@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: coinhive
+name: CoinHive
+categories: [cryptominers]
+detect:
+  any:
+    - id: scriptSrc-0-if
+      in: html.script.src
+      regex: '/(authedmine)(?:\.min)?\.js'
+      version: 'opt-in'
+    - id: scriptSrc-0-else
+      in: html.script.src
+      regex: '/coinhive(?:\.min)?\.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'coinhive.com/lib'
+    - id: url-0
+      in: page.url
+      regex: 'https?://cnhv\.co/'
+    - id: js-0
+      in: js.global
+      path: CoinHive
+      exists: true
+meta:
+  website: https://coinhive.com
+  description: Coinhive is a cryptocurrency mining service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

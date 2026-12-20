@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: cookiehub
+name: CookieHub
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: 'cookiehub.net'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cookiehub\.net/.*\.js'
+meta:
+  website: https://www.cookiehub.com
+  description: CookieHub is a platform that helps website owners comply with data privacy regulations such as GDPR and CCPA by providing tools for managing cookie consent, tracking consent preferences, and ensuring legal compliance related to online tracking and data collection practices.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

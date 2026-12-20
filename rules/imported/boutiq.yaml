@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: boutiq
+name: Boutiq
+categories: [shopify-apps, livestreaming]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: caazamApp
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.getboutiq.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Boutiq is a personal video shopping solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

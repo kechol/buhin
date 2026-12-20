@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: aivo
+name: Aivo
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: $aivo
+      exists: true
+    - id: js-1
+      in: js.global
+      path: aivoStorage
+      exists: true
+meta:
+  website: https://www.aivo.co
+  saas: true
+  pricing: [mid, freemium, recurring, poa]
+  description: Aivo is a conversational AI platform offering omnichannel tools and live agent solutions to automate customer experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: bask-health
+name: Bask Health
+categories: [paas]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'analytics.bask.health'
+meta:
+  website: https://bask.health
+  saas: true
+  description: Bask Health is a telehealth platform that enables the creation of custom digital health solutions for virtual care delivery and patient engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

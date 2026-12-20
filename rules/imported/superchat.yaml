@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: superchat
+name: Superchat
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.superchat.de/'
+    - id: js-0
+      in: js.global
+      path: Superchat.init
+      exists: true
+meta:
+  website: https://www.superchat.com/
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Superchat is an all-in-one messaging software that helps businesses build loyal customer relationships, send and automate newsletters, sell products, and answer questions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

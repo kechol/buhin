@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: uikit
+name: UIKit
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'uikit.*\.js'
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]+class="[^"]*(?:uk-container|uk-section)'
+meta:
+  website: https://getuikit.com
+  description: UIKit is the framework used for developing iOS applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

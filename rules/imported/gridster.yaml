@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: gridster
+name: Gridster
+categories: [widgets, javascript-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Gridster
+      exists: true
+    - id: js-1
+      in: js.global
+      path: GridsterCollision
+      exists: true
+    - id: js-2
+      in: js.global
+      path: GridsterCoords
+      exists: true
+    - id: js-3
+      in: js.global
+      path: GridsterDraggable
+      exists: true
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://dsmorse.github.io/gridster.js
+  oss: true
+  saas: true
+  description: Gridster is a jQuery plugin used to draw dashboards with drag-and-drop widgets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

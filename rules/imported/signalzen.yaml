@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: signalzen
+name: SignalZen
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.signalzen.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.signalzen.com'
+meta:
+  website: https://www.signalzen.com
+  saas: true
+  pricing: [low, recurring]
+  description: SignalZen is a customer support platform that enables teams to manage AI-powered conversations directly from Slack or Microsoft Teams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: quality-unit-help-desk
+name: Quality Unit Help Desk
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.qualityunit.liveagent'
+meta:
+  website: https://www.qualityunit.com
+  saas: true
+  pricing: [low, recurring]
+  description: Quality Unit Help Desk is a customer support and help desk software designed to manage and streamline customer service operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: box
+name: Box
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'box-domain-verification='
+meta:
+  website: https://www.box.com
+  saas: true
+  description: Box is a cloud content management and file sharing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

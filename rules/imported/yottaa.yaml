@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: yottaa
+name: Yottaa
+categories: [tag-managers, a-b-testing, performance]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: x-yottaa-metrics
+      exists: true
+    - id: meta-1
+      in: html.meta
+      name: x-yottaa-optimizations
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.yottaa\.\w+/'
+meta:
+  website: https://www.yottaa.com
+  description: Yottaa is an ecommerce optimisation platform that helps with conversions, performance and security.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

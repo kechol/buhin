@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: ant-design
+name: Ant Design
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]*class="ant-(?:btn|col|row|layout|breadcrumb|menu|pagination|steps|select|cascader|checkbox|calendar|form|input-number|input|mention|rate|radio|slider|switch|tree-select|time-picker|transfer|upload|avatar|badge|card|carousel|collapse|list|popover|tooltip|table|tabs|tag|timeline|tree|alert|modal|message|notification|progress|popconfirm|spin|anchor|back-top|divider|drawer)'
+    - id: html-1
+      in: html.raw
+      contains: '<i class="anticon anticon-'
+    - id: dom-0
+      in: html.dom
+      select: 'div[class*=''ant-collapse'']'
+      attr: class
+      contains: 'ant-collapse'
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''antd'']'
+      attr: href
+      regex: 'antd(?:@|/)?([\d\.]+)?(?:.+|)?\.css'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: __ANTD_STYLE_CACHE_MANAGER_FOR_SSR__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: antd.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://ant.design
+  oss: true
+  description: Ant Design is a UI library that can be used with data flow solutions and application frameworks in any React ecosystem.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

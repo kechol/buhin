@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: typo3-cms
+name: TYPO3 CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'TYPO3\s+(?:CMS\s+)?(?:[\d.]+)?(?:\s+CMS)?'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^/?typo3(?:conf|temp)/'
+    - id: url-0
+      in: page.url
+      contains: '/typo3/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''typo3conf''], link[href*=''typo3temp''], img[src*=''typo3conf''], img[src*=''typo3temp'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: webpackChunkTYPO3Webpack
+      exists: true
+    - id: probe-0
+      in: probe.body
+      path: /typo3/sysext/core/Resources/Public/Images/typo3_orange.svg
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://typo3.org/
+  cpe: 'cpe:2.3:a:typo3:typo3:*:*:*:*:*:*:*:*'
+  oss: true
+  description: TYPO3 is a free and open-source Web content management system written in PHP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

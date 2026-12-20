@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: raneto
+name: Raneto
+categories: [documentation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/scripts/raneto.js'
+meta:
+  website: https://raneto.com
+  saas: true
+  pricing: [freemium]
+  description: Raneto is a Markdown-powered open-source Knowledgebase for Node.js that uses static files to manage and serve structured documentation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

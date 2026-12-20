@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: rise-ai
+name: Rise.ai
+categories: [loyalty-rewards, referral-marketing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'strn.rise-ai.com/'
+    - id: js-0
+      in: js.global
+      path: Rise.shop
+      exists: true
+    - id: js-1
+      in: js.global
+      path: RiseStoreFront
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://rise.ai
+  saas: true
+  pricing: [payg, recurring]
+  description: Rise.ai is a strategic re-engagement solution that provides brands and retailers with a unique currency of their own.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

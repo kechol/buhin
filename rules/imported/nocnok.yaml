@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: nocnok
+name: NOCNOK
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'static.nocnok.com'
+meta:
+  website: https://www.nocnok.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: NOCNOK is a CRM for real estate agencies that uses AI to automate lead responses, reduce response time, and support sales workflow management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: hestia
+name: Hestia
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'themes/hestia.*\.js(?:\?ver=([0-9.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'body[class*=''hestia-theme'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[id*=''hestia'']'
+      attr: href
+      regex: 'hestia\S*\.css(?:\?ver=([0-9.]+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themeisle.com/themes/hestia/
+  description: Hestia is a modern WordPress theme for professionals a multipurpose one-page design, widgetized footer, blog/news page, and a clean look.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: realsatisfied
+name: RealSatisfied
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.realsatisfied.com'
+meta:
+  website: https://www.realsatisfied.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: RealSatisfied is a platform that enables the collection of client feedback and facilitates its promotion across online channels to enhance credibility and visibility.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

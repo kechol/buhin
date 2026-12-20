@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: dplayer
+name: DPlayer
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/dplayer.js'
+    - id: js-0
+      in: js.global
+      path: DPlayer
+      exists: true
+    - id: js-1
+      in: js.global
+      path: DPlayer.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://dplayer.js.org
+  oss: true
+  description: DPlayer is an HTML 5 video player that supports pop-up.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

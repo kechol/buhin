@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: re-plain
+name: Re:plain
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.replain.cc/'
+    - id: js-0
+      in: js.global
+      path: replainInitialized
+      exists: true
+meta:
+  website: https://replain.cc
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Re:plain is a live chat integration for WhatsApp, Facebook Messenger, and Telegram, allowing you to connect live chat to your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

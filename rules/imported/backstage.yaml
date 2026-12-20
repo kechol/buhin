@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: backstage
+name: Backstage
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.yourbackstage.io'
+meta:
+  website: https://yourbackstage.io
+  saas: true
+  description: Backstage is a provider of premium marketing templates designed for affiliates, offering ready-made emails, videos, and funnels to streamline campaign performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

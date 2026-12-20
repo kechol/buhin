@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: sections-design-shopify-app-optimization
+name: Sections.design Shopify App Optimization
+categories: [performance, shopify-apps]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div#shopify-section-app-optimization'
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://github.com/mirceapiturca/Sections/tree/master/App%20Optimization
+  oss: true
+  description: Sections.design Shopify App Optimization is a Shopify section written in liquid for the purpose of improving performance of Shopify stores by optimizing how Shopify app loads.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: quicksprout
+name: Quicksprout
+categories: [performance]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.quicksprout.com'
+    - id: js-0
+      in: js.global
+      path: _QS.CDN
+      contains: 'cdn.quicksprout.com'
+meta:
+  website: https://www.quicksprout.com
+  saas: true
+  description: Quicksprout is a website optimization service focused on improving site performance and user engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

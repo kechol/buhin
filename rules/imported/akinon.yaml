@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: akinon
+name: Akinon
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn-mgsm.akinon.net/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.akinoncloud.com'
+meta:
+  website: https://www.akinon.com/
+  pricing: [poa]
+  description: Akinon is a cloud-based headless commerce platform with an integrated application suite including omnichannel and marketplace capabilities, mobile and in-store solutions, and an OMS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

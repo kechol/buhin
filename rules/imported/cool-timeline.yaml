@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: cool-timeline
+name: Cool Timeline
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/plugins/cool-timeline/''], script[src*=''/cool-timeline/''], .cooltimeline-body'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/cool-timeline
+  oss: true
+  description: Creates vertical and horizontal history timeline blocks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

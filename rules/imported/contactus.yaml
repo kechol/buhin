@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: contactus
+name: ContactUs
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.contactus.com'
+meta:
+  website: https://contactus.com
+  saas: true
+  description: ContactUs is a custom ecommerce development and online marketing platform offering customer acquisition and prospect management solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

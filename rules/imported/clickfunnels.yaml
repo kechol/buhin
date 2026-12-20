@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: clickfunnels
+name: ClickFunnels
+categories: [marketing-automation, page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: 'cf:app_domain:'
+      contains: 'app.clickfunnels.com'
+    - id: js-0
+      in: js.global
+      path: CFAppDomain
+      contains: 'app.clickfunnels.com'
+    - id: js-1
+      in: js.global
+      path: CFSurveyParticipantID
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ClickFunnels
+      exists: true
+    - id: js-3
+      in: js.global
+      path: cfAddPolyfill
+      exists: true
+meta:
+  website: https://www.clickfunnels.com
+  saas: true
+  pricing: [mid, recurring]
+  description: ClickFunnels is an online sales funnel builder that helps businesses market, sell, and deliver their products online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

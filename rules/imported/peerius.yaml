@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: peerius
+name: Peerius
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.peerius.com/'
+    - id: js-0
+      in: js.global
+      path: PeeriusCallbacks
+      exists: true
+meta:
+  website: https://www.peerius.com
+  saas: true
+  description: Peerius is a platform that analyzes individual visitor behavior on websites to optimize the checkout process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

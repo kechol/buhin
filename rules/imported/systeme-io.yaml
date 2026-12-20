@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: systeme-io
+name: Systeme.io
+categories: [marketing-automation, affiliate-programs]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: systeme_affiliate
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//systeme.io/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.systeme.io'
+    - id: dom-0
+      in: html.dom
+      select: 'from[action*=''//systeme.io/''], a[href*=''//systeme.io/'']'
+      exists: true
+meta:
+  website: https://systeme.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Systeme.io is an all-in-one marketing platform that helps businesses create and launch sales funnels, affiliate programs, email marketing campaigns, online courses, blogs, and websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

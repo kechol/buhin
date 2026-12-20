@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: subversion
+name: Subversion
+categories: [development]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '\sSVN/([\d\.]+)\s'
+      version: '$1'
+meta:
+  website: https://subversion.apache.org
+  cpe: 'cpe:2.3:a:apache:subversion:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Subversion is a centralized version control system for managing files and directories across software development teams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

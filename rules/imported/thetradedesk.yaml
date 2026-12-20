@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: thetradedesk
+name: theTradeDesk
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.adsrvr.org/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''insight.adsrvr.org'']'
+      attr: src
+      exists: true
+    - id: js-0
+      in: js.global
+      path: TTDUniversalPixelApi
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ttd_dom_ready
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'adsvr.org'
+meta:
+  website: https://www.thetradedesk.com
+  saas: true
+  pricing: [payg]
+  description: theTradeDesk is an technology company that markets a software platform used by digital ad buyers to purchase data-driven digital advertising campaigns across various ad formats and devices.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

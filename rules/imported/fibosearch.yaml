@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: fibosearch
+name: FiboSearch
+categories: [search-engines]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: dgwt_wcas.ajax_search_endpoint
+      exists: true
+relations:
+  requires: [woocommerce]
+meta:
+  website: https://fibosearch.com
+  saas: true
+  pricing: [onetime, low, recurring]
+  description: FiboSearch is a WooCommerce product search plugin, formerly known as AJAX Search.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

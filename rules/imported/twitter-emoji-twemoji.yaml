@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: twitter-emoji-twemoji
+name: Twitter Emoji (Twemoji)
+categories: [font-scripts]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'twemoji(?:\.min)?\.js'
+    - id: js-0
+      in: js.global
+      path: twemoji
+      exists: true
+    - id: js-1
+      in: js.global
+      path: twemoji.base
+      regex: 'twemoji\.maxcdn\.com/v/([\d\.]+)/'
+      version: '$1'
+meta:
+  website: https://twitter.github.io/twemoji/
+  oss: true
+  description: Twitter Emoji is a set of open-source emoticons and emojis for Twitter, TweetDeck, and also for Android and iOS versions of the application.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

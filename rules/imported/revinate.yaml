@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: revinate
+name: Revinate
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'contact-api\.inguest\.com/.*/revinate-form\.js'
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'contact-api\.inguest\.com/.*/revinate-form\.js'
+meta:
+  website: https://www.revinate.com
+  saas: true
+  description: Revinate is a direct booking platform used in the hospitality industry to help hotels increase reservations and manage guest engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

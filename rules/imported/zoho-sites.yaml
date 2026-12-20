@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: zoho-sites
+name: Zoho Sites
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Zoho Sites ([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.zoho.com/sites/
+  saas: true
+  pricing: [low, recurring]
+  description: Zoho Sites is an all-in-one platform designed to help businesses create websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

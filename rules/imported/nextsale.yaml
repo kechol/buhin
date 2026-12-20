@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: nextsale
+name: Nextsale
+categories: [widgets, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:api|sdk)\.nextsale\.io/'
+    - id: js-0
+      in: js.global
+      path: NextsaleObject
+      exists: true
+meta:
+  website: https://nextsale.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Nextsale is a conversion optimisation platform that provides social proof and urgency tools for ecommerce websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

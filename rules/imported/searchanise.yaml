@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: searchanise
+name: Searchanise
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'searchanise(?:-.+\.kxcdn)?\.com/'
+    - id: js-0
+      in: js.global
+      path: Searchanise
+      exists: true
+meta:
+  website: https://start.searchanise.com
+  saas: true
+  pricing: [payg, low, recurring]
+  description: Searchanise is a complete search and filter solution for ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

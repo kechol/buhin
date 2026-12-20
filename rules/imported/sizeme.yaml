@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: sizeme
+name: SizeMe
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.api.sizemeai.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.sizemeai.com'
+meta:
+  website: https://www.sizemeai.com
+  saas: true
+  description: SizeMe is a platform that helps customers consistently find the correct size and fit for products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

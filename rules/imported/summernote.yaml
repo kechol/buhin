@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: summernote
+name: Summernote
+categories: [editors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/(?:S|s)ummernote(?:\.min)?\.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/summernote(?:@|-)([\d\.]+)/'
+      version: '$1'
+meta:
+  website: https://summernote.org
+  oss: true
+  description: Summernote is an open-source JavaScript library that offers a feature-rich WYSIWYG editor for web applications, allowing users to create and edit formatted content in a familiar word processor-like interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

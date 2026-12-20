@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: laravel-echo
+name: Laravel Echo
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Echo.connector
+      exists: true
+    - id: js-1
+      in: js.global
+      path: echo.connector
+      exists: true
+relations:
+  implies:
+    - {id: laravel}
+meta:
+  website: https://laravel.com/docs/broadcasting#client-side-installation
+  description: Laravel Echo is a JavaScript library that makes it painless to subscribe to channels and listen for events broadcast by Laravel.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

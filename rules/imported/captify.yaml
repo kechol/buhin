@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: captify
+name: Captify
+categories: [retargeting]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'data.captifymedia.com'
+meta:
+  website: https://www.captifytechnologies.com
+  saas: true
+  description: Captify is a platform that offers search retargeting by combining keyword-based search marketing with the reach of display advertising.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

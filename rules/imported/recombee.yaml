@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: recombee
+name: Recombee
+categories: [personalisation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: obsPostRecombee
+      exists: true
+    - id: js-1
+      in: js.global
+      path: obsRecombee
+      exists: true
+    - id: js-2
+      in: js.global
+      path: recombee
+      exists: true
+    - id: js-3
+      in: js.global
+      path: recombeeClient
+      exists: true
+meta:
+  website: https://www.recombee.com
+  oss: true
+  saas: true
+  pricing: [freemium, recurring, payg, poa]
+  description: Recombee is a Recommender as a Service offering a RESTful API and SDKs, custom-tailored by data scientists.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

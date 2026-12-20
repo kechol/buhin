@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: scrivito
+name: Scrivito
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Scrivito\sby\sInfopark\sAG\s\(scrivito\.com\)$'
+    - id: js-0
+      in: js.global
+      path: Scrivito
+      exists: true
+    - id: js-1
+      in: js.global
+      path: scrivito
+      exists: true
+meta:
+  website: https://www.scrivito.com
+  saas: true
+  pricing: [freemium, high, recurring]
+  description: Scrivito is a decoupled/headless enterprise web CMS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

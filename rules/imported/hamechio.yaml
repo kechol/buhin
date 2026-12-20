@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: hamechio
+name: Hamechio
+categories: [web-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'hamech.io/'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://hamech.io
+  oss: true
+  description: Hamechio is a web application framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

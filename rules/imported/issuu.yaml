@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: issuu
+name: Issuu
+categories: [miscellaneous, widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.issuu.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''issuu.com/''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: IssuuReaders
+      exists: true
+    - id: js-1
+      in: js.global
+      path: issuuPanel
+      exists: true
+meta:
+  website: https://issuu.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Issuu is a digital discovery and publishing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

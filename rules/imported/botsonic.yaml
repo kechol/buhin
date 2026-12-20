@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: botsonic
+name: Botsonic
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Botsonic
+      exists: true
+    - id: js-1
+      in: js.global
+      path: botsonicConfig-Botsonic
+      exists: true
+    - id: js-2
+      in: js.global
+      path: botsonic_widget
+      exists: true
+    - id: js-3
+      in: js.global
+      path: loaded-Botsonic
+      exists: true
+meta:
+  website: https://botsonic.com
+  saas: true
+  pricing: [low, recurring]
+  description: Botsonic is a no-code, custom AI chatbot builder that enables businesses to interact with their website visitors/users through natural language conversations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

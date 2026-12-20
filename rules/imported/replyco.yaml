@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: replyco
+name: Replyco
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.replyco.com/'
+    - id: js-0
+      in: js.global
+      path: replycoChat
+      exists: true
+meta:
+  website: https://replyco.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Replyco is a helpdesk software designed for ecommerce sellers to manage and centralise inbox messages across various marketplaces.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

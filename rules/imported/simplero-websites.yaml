@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: simplero-websites
+name: Simplero Websites
+categories: [lms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _simplero_session_id
+      exists: true
+relations:
+  implies:
+    - {id: cart-functionality}
+meta:
+  website: https://simplero.com/websites
+  saas: true
+  pricing: [mid, recurring]
+  description: Simplero Websites are a learning management system which suited for courses, coaching programs, memberships and digital products by Simplero.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

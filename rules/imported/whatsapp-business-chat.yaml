@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: whatsapp-business-chat
+name: WhatsApp Business Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/plugins/creame-whatsapp-me.*joinchat\.min\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''api.whatsapp.com/send''], a[href*=''web.whatsapp.com/send''], div[class*=''wptwa-container''], a[href*=''wa.link''][target=''_blank''], link[href*=''plugins/creame-whatsapp-me'']'
+      exists: true
+meta:
+  website: https://www.whatsapp.com/business
+  description: WhatsApp Business is a free to download app available on Android and iPhone using which businesses can connect with their customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

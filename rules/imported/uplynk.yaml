@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: uplynk
+name: Uplynk
+categories: [media-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.uplynk.com'
+    - id: dom-0
+      in: html.dom
+      select: 'video[src*=''.uplynk.com/''], img[data-thumbnailurl*=''.uplynk.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: UPLYNK
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _uplynk_async_wget2_data
+      exists: true
+meta:
+  website: https://www.uplynk.com
+  pricing: [payg, recurring, high]
+  description: Uplynk is a video streaming platform that provides tools for live and on-demand video delivery, including encoding, transcoding, and content management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

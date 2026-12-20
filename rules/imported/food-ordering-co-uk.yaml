@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: food-ordering-co-uk
+name: Food-Ordering.co.uk
+categories: [ecommerce, reservations-delivery]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: GetOrderAcceptFor
+      exists: true
+      weight: 0.25
+    - id: js-1
+      in: js.global
+      path: StoreToC
+      exists: true
+      weight: 0.25
+    - id: js-2
+      in: js.global
+      path: disablecollection
+      contains: 'No'
+      weight: 0.25
+    - id: js-3
+      in: js.global
+      path: disabledelivery
+      contains: 'No'
+      weight: 0.25
+relations:
+  requires: [microsoft-asp-net, bootstrap, plesk, google-maps]
+meta:
+  website: https://www.food-ordering.co.uk
+  saas: true
+  pricing: [low, recurring, onetime]
+  description: Food-Ordering.co.uk is a multi-lingual food ordering system for several hospitality scenarios including online ordering for delivery/takeout, in-store ordering (order at table, room service, self ordering kiosk), telephone ordering with callerID, and table booking.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: triggerbee
+name: Triggerbee
+categories: [personalisation, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 't.myvisitors.se'
+    - id: js-0
+      in: js.global
+      path: triggerbee
+      exists: true
+meta:
+  website: https://triggerbee.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Triggerbee is an onsite personalisation platform that lets you use customer and behavioral data to build and launch personalised campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

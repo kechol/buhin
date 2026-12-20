@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: andersnoren-fukasawa
+name: AndersNoren Fukasawa
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/themes/fukasawa/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://andersnoren.se/teman/fukasawa-wordpress-theme
+  pricing: [freemium]
+  description: AndersNoren Fukasawa is a minimal masonry style blog WordPress theme for photographers and collectors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

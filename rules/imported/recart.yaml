@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: recart
+name: Recart
+categories: [cart-abandonment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.recart.com'
+    - id: js-0
+      in: js.global
+      path: __recart
+      exists: true
+    - id: js-1
+      in: js.global
+      path: recart
+      exists: true
+meta:
+  website: https://recart.com/
+  description: Recart is a tool to engage users who abandoned their shopping cart via Facebook Messenger.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

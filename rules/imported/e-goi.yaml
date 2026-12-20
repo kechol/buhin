@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: e-goi
+name: e-goi
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.e-goi.com/egoimmerce.js'
+    - id: js-0
+      in: js.global
+      path: Egoimmerce
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _egoiaq
+      exists: true
+meta:
+  website: https://www.e-goi.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: e-goi is a multichannel marketing automation software for ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: topic-intelligence
+name: Topic Intelligence
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'platform.topicintelligence.ai'
+meta:
+  website: https://topicintelligence.ai
+  saas: true
+  description: Topic Intelligence is a platform that employs artificial intelligence to identify, analyze, and interpret underlying themes and concepts within textual data.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

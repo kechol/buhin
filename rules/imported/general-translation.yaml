@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: general-translation
+name: General Translation
+categories: [javascript-libraries, translation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-generaltranslation-locale
+      exists: true
+    - id: cookies-0
+      in: http.cookie
+      name: generaltranslation.enable-i18n
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: generaltranslation.locale
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: generaltranslation.locale-routing-enabled
+      exists: true
+    - id: cookies-3
+      in: http.cookie
+      name: generaltranslation.referrer-locale
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __generaltranslation
+      exists: true
+meta:
+  website: https://generaltranslation.com
+  oss: true
+  saas: true
+  pricing: [freemium, recurring]
+  description: General Translation is an internationalization platform with open-source i18n libraries for React, Next.js and Vue and an AI translation service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: lily
+name: Lily
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: lilyCustomerId
+      exists: true
+    - id: js-1
+      in: js.global
+      path: lilyHash
+      exists: true
+    - id: js-2
+      in: js.global
+      path: lilyPl
+      exists: true
+relations:
+  requires: [bigcommerce]
+meta:
+  website: https://www.getlily.io
+  saas: true
+  description: Lily is a BigCommerce app that rewards customers with loyalty points for making purchases, signing up, following or sharing on social media, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

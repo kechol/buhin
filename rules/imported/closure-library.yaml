@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: closure-library
+name: Closure Library
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script'
+      regex: 'Copyright\sThe\sClosure\sLibrary\sAuthors'
+meta:
+  website: https://github.com/google/closure-library
+  oss: true
+  description: Closure Library is a JavaScript library developed by Google for building robust web applications, offering utilities for DOM manipulation, event handling, data structures, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

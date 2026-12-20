@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: flamp
+name: Flamp
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.flamp.ru'
+meta:
+  website: https://flamp.ru
+  saas: true
+  description: Flamp is a city review widget that displays user-generated ratings and reviews of local businesses, helping visitors assess service quality and reputation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: nextgen-gallery
+name: NextGEN Gallery
+categories: [photo-galleries, wordpress-plugins]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: nextgen
+      regex: '^([\d.]+)'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/nextgen-gallery/js/'
+    - id: html-0
+      in: html.raw
+      regex: '<!-- <meta name="NextGEN" version="([\d.]+)" /> -->'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: nextgen_lightbox_settings.static_path
+      contains: '/wp-content/plugins/nextgen-gallery/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.imagely.com/wordpress-gallery-plugin
+  cpe: 'cpe:2.3:a:imagely:nextgen_gallery:*:*:*:*:*:*:*:*'
+  description: NextGEN Gallery is a free open-source image management plugin for the WordPress content management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

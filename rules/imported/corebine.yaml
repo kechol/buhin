@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: corebine
+name: Corebine
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '#corebine-app'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: corebine
+      exists: true
+meta:
+  website: https://corebine.com
+  pricing: [poa]
+  description: Corebine is a content management system designed for Sports
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

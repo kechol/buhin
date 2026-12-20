@@ -1,0 +1,49 @@
+schema: buhin.rule/v1
+id: axeptio
+name: Axeptio
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: axeptio_all_vendors
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: axeptio_authorized_vendors
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: axeptio_cookies
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''axeptio.imgix.net/''], div#axeptio_overlay'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: axeptioBuildTimestamp
+      exists: true
+    - id: js-1
+      in: js.global
+      path: axeptioHandleVendors
+      exists: true
+    - id: js-2
+      in: js.global
+      path: axeptioSDK
+      exists: true
+    - id: js-3
+      in: js.global
+      path: axeptioSettings
+      exists: true
+meta:
+  website: https://www.axept.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Axeptio is a trusted third party that collects and archive users' consent in a GDPR compliant fashion.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

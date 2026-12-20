@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: microweber
+name: Microweber
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '[Mm]icroweber(?:\/includes)?(?:\/api)?(?:\/libs)?[\w\.\/-]{0,45}(?:\.min)?\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'meta[content=''Microweber'']'
+      exists: true
+meta:
+  website: https://microweber.com
+  cpe: 'cpe:2.3:a:microweber:microweber:*:*:*:*:*:*:*:*'
+  oss: true
+  pricing: [low, recurring]
+  description: Open Source drag and drop style hosted CMS system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

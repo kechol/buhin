@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: loja-virtual
+name: Loja Virtual
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/js/ljvt_v(\d+)/'
+      weight: 0.2
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'cdn1.solojavirtual.com'
+    - id: js-0
+      in: js.global
+      path: id_loja_virtual
+      exists: true
+    - id: js-1
+      in: js.global
+      path: link_loja_virtual
+      exists: true
+    - id: js-2
+      in: js.global
+      path: loja_sem_dominio
+      exists: true
+meta:
+  website: https://www.lojavirtual.com.br
+  saas: true
+  pricing: [low, recurring]
+  description: Loja Virtual is an all-in-one ecommerce platform from Brazil.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

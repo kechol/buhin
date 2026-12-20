@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ihomefinder-idx
+name: iHomefinder IDX
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.idxhome.com/'
+    - id: js-0
+      in: js.global
+      path: ihfJquery
+      exists: true
+meta:
+  website: https://www.ihomefinder.com
+  saas: true
+  pricing: [mid, recurring]
+  description: iHomefinder provides IDX property search, built-in CRM, and marketing tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

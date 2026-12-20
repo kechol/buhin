@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: acquia-campaign-factory
+name: Acquia Campaign Factory
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'mautic.net'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'maestro.mautic.com'
+relations:
+  implies:
+    - {id: mautic}
+meta:
+  website: https://www.acquia.com/products/marketing-cloud/campaign-factory
+  saas: true
+  description: Acquia Campaign Factory is centralized marketing management system powered by Mautic.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: uscreen
+name: Uscreen
+categories: [video-players]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '.powered-by-uscreen'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: analyticsHost
+      contains: 'stats.uscreen.io'
+meta:
+  website: https://uscreen.tv/
+  saas: true
+  pricing: [mid, recurring]
+  description: Uscreen is a CMS to monetize VOD and live content. They provide site hosting, video hosting, and a payment gateway for selling video based content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

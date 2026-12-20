@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: floori
+name: Floori
+categories: [augmented-reality]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: webpackChunkfloori
+      exists: true
+meta:
+  website: https://floori.io
+  saas: true
+  pricing: [poa]
+  description: Floori is an online tool designed to help users visualize different types of flooring in their home.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

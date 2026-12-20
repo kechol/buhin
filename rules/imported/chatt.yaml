@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: chatt
+name: Chatt
+categories: [payment-processors, live-chat, reviews]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'getchatt.com'
+meta:
+  website: https://getchatt.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Chatt is an all-in-one platform that provides businesses with reviews, messaging, and payment solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

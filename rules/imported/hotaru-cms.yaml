@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: hotaru-cms
+name: Hotaru CMS
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: hotaru_mobile
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Hotaru CMS'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://hotarucms.org
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

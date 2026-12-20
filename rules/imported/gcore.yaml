@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: gcore
+name: Gcore
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-id
+      regex: '^[\w-]+-gc\d{2}$'
+    - id: headers-1
+      in: http.header
+      name: x-id-fe
+      regex: '^[\w-]+-gc\d{2}$'
+meta:
+  website: https://gcore.com
+  pricing: [payg, recurring]
+  description: Gcore is a public cloud and content delivery network (CDN) company.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

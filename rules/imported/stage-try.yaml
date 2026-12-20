@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: stage-try
+name: Stage Try
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.stagetry.io/'
+    - id: js-0
+      in: js.global
+      path: stage_cart_change_events
+      exists: true
+    - id: js-1
+      in: js.global
+      path: stage_cart_total_price
+      exists: true
+meta:
+  website: https://stagetry.com
+  saas: true
+  pricing: [payg, recurring]
+  description: Stage Try is an end-to-end ecommerce platform amplifying AOV and conversions of online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

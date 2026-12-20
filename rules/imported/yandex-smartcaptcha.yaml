@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: yandex-smartcaptcha
+name: Yandex SmartCaptcha
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-yandex-captcha
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'Yandex SmartCaptcha'
+    - id: dom-0
+      in: html.dom
+      select: 'div#smartcaptcha-status'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: smartCaptcha
+      exists: true
+meta:
+  website: https://cloud.yandex.com/en/services/smartcaptcha
+  saas: true
+  pricing: [freemium, payg]
+  description: Yandex SmartCaptcha is a service for verifying queries to identify user requests and block bots.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

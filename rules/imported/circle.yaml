@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: circle
+name: Circle
+categories: [message-boards]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: '_circle_session:'
+      exists: true
+      weight: 0.5
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.circle.so/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: circleUser
+      exists: true
+      weight: 0.5
+meta:
+  website: https://circle.so
+  saas: true
+  pricing: [mid, recurring]
+  description: Circie is an all-in-one community platform for businesses that brings together engaging courses, discussions, members, live streams, chat, events, and memberships.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: smash-balloon-instagram-feed
+name: Smash Balloon Instagram Feed
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/instagram-feed/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/instagram-feed/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://smashballoon.com/instagram-feed
+  pricing: [freemium, low, recurring]
+  description: Instagram Feed displays Instagram posts from your Instagram accounts, either in the same single feed or in multiple different ones. Created by Smash Balloon.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

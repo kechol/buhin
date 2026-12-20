@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: aws-waf-captcha
+name: AWS WAF Captcha
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-amzn-waf-action
+      equals: 'captcha'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'captcha.awswaf.com/'
+relations:
+  implies:
+    - {id: amazon-web-services}
+meta:
+  website: https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha.html
+  saas: true
+  pricing: [recurring, payg]
+  description: AWS WAF Captcha helps block unwanted bot traffic by requiring users to successfully complete challenges before their web request are allowed to reach AWS WAF protected resources.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: reviews-io
+name: Reviews.io
+categories: [reviews]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.reviews.io/company-reviews/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: reviewsio_hasVoted
+      exists: true
+    - id: js-1
+      in: js.global
+      path: reviewsio_shareLink
+      exists: true
+meta:
+  website: https://www.reviews.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Reviews.io is a review collection tool for companies to collect merchant (company) & product reviews from genuine customers, then share these on Google.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

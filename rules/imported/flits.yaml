@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: flits
+name: Flits
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: flitsObjects.accountPage
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://getflits.com
+  saas: true
+  pricing: [low, recurring]
+  description: Flits is a customer account pages that get all your shopper data in one place.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: clevy
+name: Clevy
+categories: [crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: clevyWidget.showIframe
+      exists: true
+meta:
+  website: https://www.clevy.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Clevy is a platform that automates internal processes and queries within organizations, streamlining operations and improving efficiency.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: think-up-themes-minamaze
+name: Think Up Themes Minamaze
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/minamaze(?:-pro)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link#minamaze-style-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.thinkupthemes.com/themes/minamaze
+  pricing: [freemium, onetime]
+  description: Think Up Themes Minamaze is a multipurpose WordPress theme that is available for free download and also offers a pro version.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

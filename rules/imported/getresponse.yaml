@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: getresponse
+name: GetResponse
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getresponse.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''.getresponse.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: GRAPP
+      exists: true
+    - id: js-1
+      in: js.global
+      path: GRWF2
+      exists: true
+meta:
+  website: https://www.getresponse.com
+  saas: true
+  pricing: [freemium, recurring, payg]
+  description: GetResponse is an email marketing app that allows you to create a mailing list and capture data onto it.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: framer-sites
+name: Framer Sites
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'framerusercontent.com'
+    - id: js-0
+      in: js.global
+      path: Framer
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Framer.Animatable
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Framer.version
+      regex: '([\d\.]+)'
+      weight: 0
+      version: '$1'
+    - id: js-3
+      in: js.global
+      path: __framer_importFromPackage
+      exists: true
+relations:
+  implies:
+    - {id: react}
+meta:
+  website: https://framer.com/sites
+  oss: false
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Framer is primarily a design and prototyping tool. It allows you to design interactive prototypes of websites and applications using production components and real data.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

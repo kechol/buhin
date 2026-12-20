@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: nacelle
+name: Nacelle
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '[class*=''nacelle'']'
+      exists: true
+      weight: 0.51
+    - id: js-0
+      in: js.global
+      path: __NEXT_DATA__.props.pageProps.page.nacelleEntryId
+      exists: true
+    - id: js-1
+      in: js.global
+      path: nacelleEventData
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'storefront.api.nacelle.com'
+relations:
+  implies:
+    - {id: graphql}
+meta:
+  website: https://nacelle.com
+  saas: true
+  pricing: [high, recurring]
+  description: Nacelle is a headless ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

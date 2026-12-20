@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: 8base
+name: 8base
+categories: [database-managers, paas]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: 'api.8base.com'
+meta:
+  website: https://8base.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: 8base is a low-code development platform for building and running enterprise-grade digital products including SaaS solutions, marketplaces and other go-to-market applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

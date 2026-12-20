@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: notion
+name: Notion
+categories: [page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'html.notion-html'
+      exists: true
+    - id: dns-0
+      in: dns.txt
+      contains: 'notion-domain-verification='
+meta:
+  website: https://notion.so
+  cpe: 'cpe:2.3:a:notion:notion:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [freemium, recurring, low, poa]
+  description: Notion is a collaboration platform with modified Markdown support that integrates kanban boards, tasks, wikis, and database.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

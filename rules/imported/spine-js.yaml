@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: spine-js
+name: Spine.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Spine
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Spine.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: pixi_spine.Spine
+      exists: true
+meta:
+  website: https://spine.github.io
+  oss: true
+  description: Spine is a lightweight MVC library for building JavaScript web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

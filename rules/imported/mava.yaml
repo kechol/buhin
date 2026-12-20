@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: mava
+name: Mava
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Mava.identify
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MavaWebChatToggle
+      exists: true
+meta:
+  website: https://www.mava.app
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: Mava is an AI-driven customer support platform that scales customer support and success by connecting to private, group, and community channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

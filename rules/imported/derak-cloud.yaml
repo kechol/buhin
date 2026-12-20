@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: derak-cloud
+name: DERAK.CLOUD
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: derak-umbrage
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: server
+      equals: 'DERAK.CLOUD'
+    - id: cookies-0
+      in: http.cookie
+      name: __derak_auth
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: __derak_user
+      exists: true
+    - id: js-0
+      in: js.global
+      path: derakCloud.init
+      exists: true
+meta:
+  website: https://derak.cloud
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

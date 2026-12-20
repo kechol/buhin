@@ -1,0 +1,56 @@
+schema: buhin.rule/v1
+id: bootstrap
+name: Bootstrap
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:/|-)bootstrap(?:[^/]*?([0-9a-fA-F]{7,40}|[\d]+(?:\.[\d]+(?:\.[\d]+)?)?)|)[^/]*?(?:\.min)?\.js'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '<style>\s+/\*!\s+\* Bootstrap v(\d\.\d\.\d)'
+      version: '$1'
+    - id: html-1
+      in: html.raw
+      regex: '<link[^>]* href=[^>]*?bootstrap(?:[^>]*?([0-9a-fA-F]{7,40}|[\d]+(?:.[\d]+(?:.[\d]+)?)?)|)[^>-]*?(?:\.min)?\.css'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'body[data-bs-theme]'
+      attr: data-bs-theme
+      regex: '^(.*)$'
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*="cdn.jsdelivr.net/npm/bootstrap"]'
+      attr: href
+      regex: 'bootstrap@([\d.]+)'
+    - id: dom-2
+      in: html.dom
+      select: 'style'
+      regex: '--bs-(?:gutter|emphasis|space-x|tertiary-bg|secondary-color)'
+    - id: js-0
+      in: js.global
+      path: bootstrap.Alert
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bootstrap.Alert.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: jQuery.fn.tooltip.Constructor.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://getbootstrap.com
+  cpe: 'cpe:2.3:a:getbootstrap:bootstrap:*:*:*:*:*:*:*:*'
+  description: Bootstrap is a free and open-source CSS framework directed at responsive, mobile-first front-end web development. It contains CSS and JavaScript-based design templates for typography, forms, buttons, navigation, and other interface components.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

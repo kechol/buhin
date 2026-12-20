@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: vdx-tv
+name: VDX.tv
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tribalfusion.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.exponential.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.tribalfusion.com''], link[href*=''.exponential.com'']'
+      exists: true
+meta:
+  website: https://vdx.tv
+  saas: true
+  pricing: [poa]
+  description: VDX.tv (formerly Exponential) is a global advertising technology company that is transforming the way brands connect with relevant audiences in today's converging video landscape.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

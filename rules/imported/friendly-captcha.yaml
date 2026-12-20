@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: friendly-captcha
+name: Friendly Captcha
+categories: [security]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'x-frc-client","js-(\d+(\.\d+)+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'div.frc-captcha'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      regex: '(?:^|\.)api\.friendlycaptcha\.com$'
+meta:
+  website: https://friendlycaptcha.com
+  saas: true
+  pricing: [low, freemium, recurring, poa]
+  description: Friendly Captcha is a proof-of-work based solution in which the user’s device does all the work.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

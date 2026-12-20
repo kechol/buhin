@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: desku
+name: Desku
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.desku.io/chat-widget.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'livechat.desku.io/cdn/widget.js'
+    - id: js-0
+      in: js.global
+      path: Desku
+      exists: true
+    - id: js-1
+      in: js.global
+      path: isDeskuManagerRunning
+      exists: true
+    - id: js-2
+      in: js.global
+      path: isDeskuWidgetAuthSetup
+      exists: true
+    - id: js-3
+      in: js.global
+      path: isdeskuManagerRunning
+      exists: true
+meta:
+  website: https://desku.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Desku is a customer support tool that helps ecommerce businesses manage and respond to customer inquiries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

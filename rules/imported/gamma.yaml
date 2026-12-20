@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: gamma
+name: Gamma
+categories: [development]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: gamma_visitor_id
+      exists: true
+    - id: js-0
+      in: js.global
+      path: gammaSiteAnimationsInitialized
+      exists: true
+    - id: js-1
+      in: js.global
+      path: gammaTiming
+      exists: true
+meta:
+  website: https://gamma.app
+  pricing: [freemium, low, recurring]
+  description: Gamma is an AI-powered platform for creating presentations, documents, and websites without requiring design or coding skills.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

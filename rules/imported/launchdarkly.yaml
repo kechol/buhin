@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: launchdarkly
+name: LaunchDarkly
+categories: [feature-management]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:\.|\-)launchdarkly(?:\.com/|\-sdk\.)'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.launchdarkly.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: DDC.WS.state
+      exists: true
+    - id: js-1
+      in: js.global
+      path: launchDarkly
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'app.launchdarkly.com'
+    - id: xhr-1
+      in: net.request
+      contains: 'events.launchdarkly.com'
+meta:
+  website: https://launchdarkly.com
+  saas: true
+  pricing: [payg, recurring]
+  description: LaunchDarkly is a continuous delivery and feature flags as a service platform that integrates into a company's current development cycle.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

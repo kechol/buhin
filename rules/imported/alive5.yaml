@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: alive5
+name: Alive5
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.websitealive.com/'
+    - id: js-0
+      in: js.global
+      path: alive5_environment
+      exists: true
+meta:
+  website: https://www.alive5.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Alive5 is a unified inbox for teams, handling SMS, web chat, and social conversations. It was formerly known as Website Alive.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

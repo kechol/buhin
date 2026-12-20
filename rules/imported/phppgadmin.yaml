@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: phppgadmin
+name: phpPgAdmin
+categories: [database-managers]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '(?:<title>phpPgAdmin</title>|<span class="appname">phpPgAdmin)'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://phppgadmin.sourceforge.net
+  cpe: 'cpe:2.3:a:phppgadmin_project:phppgadmin:*:*:*:*:*:*:*:*'
+  oss: true
+  description: phpPgAdmin is a web-based administration tool for managing PostgreSQL databases.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: github-pages
+name: GitHub Pages
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'GitHub.com'
+    - id: headers-1
+      in: http.header
+      name: x-github-request-id
+      exists: true
+    - id: url-0
+      in: page.url
+      regex: '^https?://[^/]+\.github\.io'
+meta:
+  website: https://pages.github.com/
+  description: GitHub Pages is a static site hosting service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

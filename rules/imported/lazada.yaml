@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: lazada
+name: Lazada
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: aplus-auto-exp
+      contains: 'lzdhome.desktop.'
+meta:
+  website: https://www.lazada.com
+  saas: true
+  pricing: [poa]
+  description: Lazada is a B2B2C marketplace model in which so-called merchants sell goods on their platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

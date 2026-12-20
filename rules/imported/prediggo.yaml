@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: prediggo
+name: Prediggo
+categories: [personalisation, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'js/prediggo/(?:[\w]+)\.js'
+    - id: js-0
+      in: js.global
+      path: Prediggo
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PrediggoSearchFormExternalAc
+      exists: true
+meta:
+  website: https://prediggo.com
+  saas: true
+  pricing: [poa]
+  description: Prediggo is an ecommerce personalisation and marketing automation software provider.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

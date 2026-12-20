@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: zipchat
+name: Zipchat
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.zipchat.ai'
+    - id: js-0
+      in: js.global
+      path: zipchatWidgetLoaded
+      exists: true
+meta:
+  website: https://zipchat.ai
+  saas: true
+  pricing: [mid, recurring]
+  description: Zipchat is an AI chatbot for ecommerce, designed to boost sales by automating customer interactions and assisting with purchasing decisions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

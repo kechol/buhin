@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: exactvisitor
+name: ExactVisitor
+categories: [analytics]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'track.exactvisitor.com'
+meta:
+  website: https://exactvisitor.com
+  saas: true
+  description: ExactVisitor is a tool that identifies and provides insights about individuals visiting a website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

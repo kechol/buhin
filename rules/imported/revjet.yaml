@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: revjet
+name: RevJet
+categories: [advertising]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.revjet.com'']'
+      exists: true
+meta:
+  website: https://www.revjet.com
+  saas: true
+  pricing: [poa]
+  description: RevJet is the first comprehensive Ad Experience Platform, for every audience, channel, format, inventory, and device.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

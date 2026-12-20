@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: flowbite
+name: Flowbite
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/flowbite(?:@([\d\.]+)/|\.bundle\.js)'
+      version: '$1'
+relations:
+  implies:
+    - {id: tailwind-css}
+meta:
+  website: https://github.com/themesberg/flowbite
+  oss: true
+  description: Flowbite is an open-source library of UI components based on the utility-first Tailwind CSS framework featuring dark mode support, a Figma design system, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

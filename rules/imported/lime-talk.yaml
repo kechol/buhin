@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: lime-talk
+name: Lime Talk
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.limetalk.com/'
+    - id: js-0
+      in: js.global
+      path: limetalk
+      exists: true
+    - id: js-1
+      in: js.global
+      path: limetalkLoader
+      exists: true
+meta:
+  website: https://www.limetalk.com
+  saas: true
+  description: Lime Talk is a real-time customer messaging platform designed for businesses to engage with website visitors and customers through live chat functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

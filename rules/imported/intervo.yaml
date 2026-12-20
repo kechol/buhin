@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: intervo
+name: Intervo
+categories: [development]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.intervo.ai'
+    - id: js-0
+      in: js.global
+      path: IntervoWidget
+      exists: true
+meta:
+  website: https://intervo.ai
+  oss: true
+  saas: true
+  pricing: [freemium, mid, recurring, payg, poa]
+  description: Intervo is a platform for building and managing enterprise-grade voice agents at scale, enabling reliable voice automation, system integration, and deployment across large organizations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

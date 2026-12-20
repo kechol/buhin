@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: rateparity
+name: RateParity
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'code.rateparity.com/'
+meta:
+  website: https://www.rateparity.com
+  saas: true
+  pricing: [recurring, mid]
+  description: RateParity is a conversion rate optimisation platform for hotels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

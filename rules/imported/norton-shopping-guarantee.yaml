@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: norton-shopping-guarantee
+name: Norton Shopping Guarantee
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'nsg.symantec.com/'
+    - id: js-0
+      in: js.global
+      path: DO_NORTON_SHOPPING
+      exists: true
+relations:
+  implies:
+    - {id: cart-functionality}
+meta:
+  website: https://norton.buysafe.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: Norton Shopping Guarantee offering a third-party shopping guarantee to customers provides added protection and validation that you are safe to buy from.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

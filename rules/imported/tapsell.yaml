@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: tapsell
+name: Tapsell
+categories: [advertising]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.mediaad.org'
+meta:
+  website: https://tapsell.com
+  saas: true
+  description: Tapsell is an Iranian digital advertising platform that enables businesses to manage and deliver targeted ads across digital channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

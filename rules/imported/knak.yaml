@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: knak
+name: Knak
+categories: [email]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.knak.io/'']'
+      exists: true
+meta:
+  website: https://knak.com
+  saas: true
+  pricing: [poa, recurring]
+  description: Knak is a platform that provides customisable email and landing page templates to simplify the creation of visually appealing marketing campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

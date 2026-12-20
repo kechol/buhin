@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: gleap
+name: Gleap
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Gleap
+      exists: true
+meta:
+  website: https://www.gleap.io
+  saas: true
+  pricing: [recurring, mid]
+  description: Gleap is an all-in-one customer feedback platform offering features like in-app bug reporting, live chat, AI support bots, product roadmaps, customer surveys, and marketing automation to enhance customer service and product development.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

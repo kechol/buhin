@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: coffeecup
+name: CoffeeCup
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^CoffeeCup Visual Site Designer'
+meta:
+  website: https://www.coffeecup.com
+  saas: true
+  pricing: [low, recurring]
+  description: CoffeeCup is a suite of web development tools for building sites, emails, and forms, with optional coding for added flexibility.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

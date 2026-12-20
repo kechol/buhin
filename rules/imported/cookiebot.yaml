@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: cookiebot
+name: Cookiebot
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'consent.cookiebot.com'
+    - id: js-0
+      in: js.global
+      path: Cookiebot.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://www.cookiebot.com
+  description: Cookiebot is a cloud-driven solution that automatically controls cookies and trackers, enabling full GDPR/ePrivacy and CCPA compliance for websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

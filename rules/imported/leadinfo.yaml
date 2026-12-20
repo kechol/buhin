@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: leadinfo
+name: Leadinfo
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.leadinfo.net'
+    - id: js-0
+      in: js.global
+      path: GlobalLeadinfoNamespace
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: leadinfo
+      exists: true
+      weight: 0.5
+meta:
+  website: https://www.leadinfo.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Leadinfo is a lead generation software that enables you to recognise B2B website visitors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

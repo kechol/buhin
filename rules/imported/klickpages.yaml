@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: klickpages
+name: KlickPages
+categories: [marketing-automation, page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: klickart:url
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.klickpages.com.br/'
+    - id: js-0
+      in: js.global
+      path: klickart.analytics
+      exists: true
+meta:
+  website: https://klickpages.com.br
+  saas: true
+  pricing: [low, recurring]
+  description: KlickPages is a landing page management software designed to help businesses execute email marketing campaigns and capture leads.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

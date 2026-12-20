@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: bettercms
+name: BetterCMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-bcms-edge
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'BetterCMS'
+    - id: dom-0
+      in: html.dom
+      select: '[data-bcms-field], [data-bcms-sections], [data-bcms-entry], img[src*=''cdn.bettercms.ai''], img[srcset*=''cdn.bettercms.ai''], source[srcset*=''cdn.bettercms.ai'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      regex: '(?:api|cdn)\.bettercms\.ai'
+meta:
+  website: https://bettercms.ai
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: BetterCMS is a headless and hybrid CMS with a visual editor, structured content and site hosting, for websites built with any framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

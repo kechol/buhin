@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: hypercloudhost
+name: Hypercloudhost
+categories: [hosting]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'hypercloudhost'
+meta:
+  website: https://hypercloudhost.com
+  saas: true
+  pricing: [low, recurring]
+  description: Hypercloudhost is a hosting service solution in Indonesia offering anti-DDoS protection and high-performance cloud hosting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: kartify
+name: Kartify
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'sellup.herokuapp.com/kartifyjs/kartify.js'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.gokartify.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Kartify is an ecommerce platform designed to support business growth through integrated tools for online selling and management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

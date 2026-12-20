@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: resupply
+name: Resupply
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.resupplyapp.com'
+meta:
+  website: https://resupplyapp.com
+  saas: true
+  description: Resupply is a service that offers 24-hour furniture donation pickups, supporting local nonprofits by facilitating the collection and redistribution of donated items.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

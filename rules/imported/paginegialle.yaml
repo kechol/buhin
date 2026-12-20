@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: paginegialle
+name: PagineGialle
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ssc.paginegialle.it/'
+meta:
+  website: https://www.paginegialle.it
+  saas: true
+  description: PagineGialle is a business website builder by ItaliaOnline that enables Italian businesses to create and manage professional websites and establish an online presence.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

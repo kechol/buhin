@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: newt
+name: Newt
+categories: [cms]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: '.newt.so'
+meta:
+  website: https://www.newt.so
+  saas: true
+  pricing: [mid, recurring, poa, freemium]
+  description: Newt is a headless CMS that allows you to create and manage structured content and distribute it to a variety of channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

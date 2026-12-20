@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: yaws
+name: Yaws
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'Yaws(?: ([\d.]+))?'
+      version: '$1'
+meta:
+  website: https://github.com/erlyaws/yaws
+  cpe: 'cpe:2.3:a:yaws:yaws:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Yaws (Yet Another Web Server) is an open-source web server designed to deliver dynamic content efficiently. It was developed by Claes (klacke) Wikström and is written in Erlang, a functional programming language.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

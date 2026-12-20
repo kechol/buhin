@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: vtiger
+name: Vtiger
+categories: [crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Vtiger
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Vtiger_Base_Js
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Vtiger_Helper_Js
+      exists: true
+meta:
+  website: https://www.vtiger.com
+  cpe: 'cpe:2.3:a:vtiger:vtiger_crm:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [payg, recurring]
+  description: Vtiger is a cloud-based suite of marketing, sales and help desk offerings, which can be deployed separately or as an integrated, all-in-one ecosystem.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: privy-app
+name: Privy App
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//shopify.privy.com/'
+relations:
+  implies:
+    - {id: privy}
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/privy
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Privy App helps you improve your website conversion rate, grow your email list, automate your email marketing, drive repeat purchases and much more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

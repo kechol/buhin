@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: master-slider-plugin
+name: Master Slider Plugin
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link#ms-main-css'
+      attr: href
+      regex: '/wp-content/plugins/masterslider/.+\.css(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: master-slider}
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/master-slider
+  description: Master Slider Plugin is an SEO friendly, responsive image and video slider plugin for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

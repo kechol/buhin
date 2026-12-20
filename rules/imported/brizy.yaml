@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: brizy
+name: Brizy
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BrizyLibs.Flatpickr
+      exists: true
+    - id: js-1
+      in: js.global
+      path: BrizyProLibs
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Brz.emit
+      exists: true
+meta:
+  website: https://www.brizy.io
+  saas: true
+  pricing: [low, recurring]
+  description: Brizy is a visual website builder that allows users to create and design websites using drag-and-drop functionality without the need for coding skills.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

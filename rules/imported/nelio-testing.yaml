@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: nelio-testing
+name: Nelio Testing
+categories: [a-b-testing]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: nabUniqueViews
+      exists: true
+    - id: js-0
+      in: js.global
+      path: nabSettings
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://neliosoftware.com/testing
+  cpe: 'cpe:2.3:a:neliosoftware:nelio_ab_testing:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [mid, recurring]
+  description: Nelio Testing is a plugin that allows testing everything on a WordPress site.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

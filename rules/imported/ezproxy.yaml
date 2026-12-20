@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: ezproxy
+name: EZproxy
+categories: [web-servers, reverse-proxies]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'EZproxy'
+relations:
+  excludes: [apache-http-server, nginx]
+meta:
+  website: https://www.oclc.org/en/ezproxy.html
+  saas: true
+  pricing: [low, recurring, poa]
+  description: 'EZproxy is a web server and a reverse proxy that is usually used by libraries as a reverse proxy in front of electronic educational resources databases (e.g.: Scopus, PubMed, or Web of Science) in order to provide authentication and protect privacy.'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

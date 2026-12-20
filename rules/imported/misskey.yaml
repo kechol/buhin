@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: misskey
+name: Misskey
+categories: [message-boards]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      contains: 'Misskey'
+    - id: html-0
+      in: html.raw
+      contains: '<!-- Thank you for using Misskey! @syuilo -->'
+meta:
+  website: https://join.misskey.page/
+  cpe: 'cpe:2.3:a:misskey:misskey:*:*:*:*:*:*:*:*'
+  description: Misskey is a distributed microblogging platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: ultimate-tables
+name: Ultimate Tables
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/ultimate-tables/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wphive.com/plugins/ultimate-tables
+  saas: true
+  description: Ultimate Tables is a tool for creating, managing, and designing tables without writing HTML code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

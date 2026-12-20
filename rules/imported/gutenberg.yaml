@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: gutenberg
+name: Gutenberg
+categories: [wordpress-plugins, editors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/gutenberg/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/gutenberg/'']'
+      attr: href
+      regex: '/wp-content/plugins/gutenberg/.+\.css(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://github.com/WordPress/gutenberg
+  oss: true
+  description: Gutenberg is the code name for the new block based editor introduced in WordPress 5.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

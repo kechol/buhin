@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: zensical
+name: Zensical
+categories: [documentation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'zensical-([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://zensical.org
+  oss: true
+  description: Zensical is an open-source platform that enables scalable technical-writing systems designed to maintain uninterrupted workflow.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

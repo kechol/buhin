@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: optimization-detective
+name: Optimization Detective
+categories: [wordpress-plugins, performance]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^optimization-detective ([\d.]+)?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/optimization-detective/
+  description: Performance plugin from the WordPress Performance Team, which captures real user metrics about what elements are displayed on the page across a variety of device form factors (e.g. desktop, tablet, and phone) in order to apply loading optimizations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

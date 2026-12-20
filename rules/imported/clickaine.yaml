@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: clickaine
+name: Clickaine
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.clickaine.com/'
+meta:
+  website: https://clickaine.com
+  saas: true
+  pricing: [low, recurring]
+  description: Clickaine is a traffic ad network that helps advertisers drive targeted traffic to their websites through various digital marketing solutions, offering a platform for publishers to monetize their traffic effectively.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

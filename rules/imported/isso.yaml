@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: isso
+name: Isso
+categories: [comment-systems]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Isso.fetchComments
+      exists: true
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://github.com/posativ/isso/
+  oss: true
+  description: Isso is a lightweight commenting server written in Python and JavaScript, referred to as "Ich schrei sonst" in German.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,52 @@
+schema: buhin.rule/v1
+id: retail-rocket
+name: Retail Rocket
+categories: [personalisation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: rr-testCookie
+      contains: 'testvalue'
+    - id: cookies-1
+      in: http.cookie
+      name: rrpvid
+      regex: '^\d+$'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.retailrocket.net'
+    - id: js-0
+      in: js.global
+      path: retailrocket
+      exists: true
+    - id: js-1
+      in: js.global
+      path: rrAddToBasket
+      exists: true
+      weight: 0.25
+    - id: js-2
+      in: js.global
+      path: rrApiOnReady
+      exists: true
+      weight: 0.25
+    - id: js-3
+      in: js.global
+      path: rrLibrary
+      exists: true
+      weight: 0.25
+    - id: js-4
+      in: js.global
+      path: rrPartnerId
+      exists: true
+      weight: 0.25
+meta:
+  website: https://retailrocket.net
+  saas: true
+  pricing: [poa]
+  description: Retail Rocket is a big data-based personalisation platform for ecommerce websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

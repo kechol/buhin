@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: scrapive
+name: Scrapive
+categories: [marketing-automation, reviews, search-engines, personalisation, live-chat, widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'scrapive\.com/scrapive-[a-z-]+\.iife\.js'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'window.__SCRAPIVE_LOADED__'
+    - id: js-0
+      in: js.global
+      path: __SCRAPIVE_EMBED__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __SCRAPIVE_LOADED__
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'tygo.scrapive.com'
+meta:
+  website: https://scrapive.com
+  saas: true
+  pricing: [poa, recurring]
+  description: Scrapive is an on-site and WhatsApp marketing platform that provides sales and conversion optimization solutions for ecommerce websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

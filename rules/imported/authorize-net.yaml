@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: authorize-net
+name: authorize.net
+categories: [payment-processors]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      regex: '\.authorize\.net\s'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.authorize.net/'
+    - id: html-0
+      in: html.raw
+      regex: 'authorizenet\\?/directpost_payment'
+    - id: html-1
+      in: html.raw
+      contains: 'js.authorize.net'
+    - id: js-0
+      in: js.global
+      path: config.authorizenet_public_client_key
+      exists: true
+meta:
+  website: https://www.authorize.net
+  saas: true
+  pricing: [recurring, payg]
+  description: Authorize.net is a secure online payment gateway service that enables businesses to accept payments through various channels, such as ecommerce websites, mobile devices, and retail stores, providing a trusted platform for processing credit card and electronic cheque payments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

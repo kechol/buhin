@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: mantis
+name: Mantis
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.mantisadnetwork.com/'
+    - id: js-0
+      in: js.global
+      path: mantis
+      exists: true
+    - id: js-1
+      in: js.global
+      path: mantistimer
+      exists: true
+meta:
+  website: https://www.mantisadnetwork.com
+  saas: true
+  pricing: [poa]
+  description: Mantis is an end-to-end advertising network catering to brands operating in the legal cannabis industry and ancillary markets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

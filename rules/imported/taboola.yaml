@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: taboola
+name: Taboola
+categories: [advertising]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: taboola_session_id
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.taboola.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.taboola.com'']'
+      attr: href
+      exists: true
+    - id: js-0
+      in: js.global
+      path: TRCImpl.global
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _taboola
+      exists: true
+    - id: js-2
+      in: js.global
+      path: taboola_view_id
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.taboola.com'
+meta:
+  website: https://www.taboola.com
+  saas: true
+  pricing: [payg]
+  description: Taboola is a content discovery & native advertising platform for publishers and advertisers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

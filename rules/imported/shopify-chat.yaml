@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: shopify-chat
+name: Shopify Chat
+categories: [live-chat, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.shopify.com/shopifycloud/shopify_chat/'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://www.shopify.com/inbox
+  description: Shopify Chat is Shopify's native live chat function that allows you to have real-time conversations with customers visiting your Shopify store.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

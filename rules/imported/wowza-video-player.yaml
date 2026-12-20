@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: wowza-video-player
+name: Wowza Video Player
+categories: [video-players]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: WowzaPlayer
+      exists: true
+    - id: js-1
+      in: js.global
+      path: WowzaPlayer.jsplayer
+      exists: true
+meta:
+  website: https://www.wowza.com/video/player
+  pricing: [mid, recurring, payg]
+  description: Wowza Video Player is a robust, industry standard player that provides HTML5, HLS, MPEG-DASH, and LL-DASH playback.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

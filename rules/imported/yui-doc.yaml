@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: yui-doc
+name: YUI Doc
+categories: [documentation]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '(?:<html[^>]* yuilibrary\.com/rdf/[\d.]+/yui\.rdf|<body[^>]+class="yui3-skin-sam)'
+    - id: dom-0
+      in: html.dom
+      select: 'body[class*=''yui3-skin-sam'']'
+      exists: true
+meta:
+  website: https://developer.yahoo.com/yui/yuidoc
+  description: YUI Doc is a Node.js application used at build time to generate API documentation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

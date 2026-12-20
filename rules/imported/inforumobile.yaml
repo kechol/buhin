@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: inforumobile
+name: InforUMobile
+categories: [live-chat]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''bot.frontcld.com/bot/chat'']'
+      exists: true
+meta:
+  website: https://www.inforu.co.il
+  saas: true
+  pricing: [poa]
+  description: InforUMobile is a multi-channel system that enables digital communication with customers, offering various channels for interacting and engaging with users, developed by the Shamir Systems Group.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

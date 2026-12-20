@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: react-router
+name: React Router
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:/react-router(@|/)([\d.]+)(?:/[a-z]+)?)?/react-router(?:\.min)?\.js'
+      version: '$2'
+    - id: js-0
+      in: js.global
+      path: __reactRouterVersion
+      regex: '^([\d\.]+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: react}
+meta:
+  website: https://reactrouter.com
+  oss: true
+  description: React Router provides declarative routing for React.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

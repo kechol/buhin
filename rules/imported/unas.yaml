@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: unas
+name: Unas
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: UnasID
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: UnasServiceProxyID
+      exists: true
+    - id: js-0
+      in: js.global
+      path: UNAS.shop
+      exists: true
+    - id: js-1
+      in: js.global
+      path: unas_shop_url
+      exists: true
+meta:
+  website: https://unas.hu
+  saas: true
+  pricing: [low, recurring]
+  description: Unas is an all-in-one ecommerce platform from Hungary.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

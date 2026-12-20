@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: umijs
+name: UmiJs
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/umi(\.[\w\d]{8})?\.js'
+    - id: js-0
+      in: js.global
+      path: g_umi.version
+      regex: '([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://umijs.org
+  oss: true
+  description: UmiJs is a scalable, enterprise-class frontend application framework that supports both configuration and conventional routing while maintaining functional completeness, such as dynamic routing, nested routing, and permission routing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

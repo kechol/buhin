@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: render
+name: Render
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-render-origin-server
+      contains: 'Render'
+meta:
+  website: https://render.com
+  pricing: [low, freemium, payg, recurring]
+  description: Render is a cloud computing platform that provides a wide range of services, including web hosting, cloud computing, and application development. Render offers several hosting options, including static site hosting, web application hosting, and managed databases.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

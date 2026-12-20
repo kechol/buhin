@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: dapta
+name: Dapta
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.dapta.ai/'
+    - id: js-0
+      in: js.global
+      path: daptaAgent.agent_context
+      exists: true
+    - id: js-1
+      in: js.global
+      path: toggleDaptaWidgetChat
+      exists: true
+meta:
+  website: https://dapta.ai
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Dapta is a real-time visitor segmentation and website personalization platform that uses AI to accelerate sales, marketing, and operations workflows for small and medium-sized businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

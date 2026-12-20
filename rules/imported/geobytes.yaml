@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: geobytes
+name: Geobytes
+categories: [geolocation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'gd.geobytes.com'
+meta:
+  website: https://geobytes.com
+  saas: true
+  description: Geobytes is a geolocation service that enables redirection of users and provides statistics on their geographic origin.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

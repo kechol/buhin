@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: rd-station
+name: RD Station
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'd335luupugsy2\.cloudfront\.net/js/loader-scripts/.*-loader\.js'
+    - id: js-0
+      in: js.global
+      path: RDStation
+      exists: true
+    - id: js-1
+      in: js.global
+      path: RDStationTrackingCodeChecker
+      exists: true
+meta:
+  website: https://rdstation.com.br
+  description: RD Station is a platform that helps medium and small businesses manage and automate their Digital Marketing strategy.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: privasee
+name: Privasee
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.privasee.io/'
+    - id: js-0
+      in: js.global
+      path: privasee
+      exists: true
+meta:
+  website: https://www.privasee.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Privasee is a self-compliance tool designed to simplify GDPR for SMEs, enabling them to understand their data and mitigate risks effectively.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

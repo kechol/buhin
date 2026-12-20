@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: spotify-web-api
+name: Spotify Web API
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.spotify.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: getSpotifyData
+      exists: true
+    - id: js-1
+      in: js.global
+      path: spotify_tracks
+      exists: true
+    - id: js-2
+      in: js.global
+      path: spotifyme
+      exists: true
+meta:
+  website: https://developer.spotify.com/documentation/web-api
+  pricing: [freemium]
+  description: Spotify Web API endpoints return JSON metadata about music artists, albums, and tracks, directly from the Spotify Data Catalogue.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

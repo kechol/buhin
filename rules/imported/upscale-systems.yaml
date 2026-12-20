@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: upscale-systems
+name: UpScale Systems
+categories: [marketing-automation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: title
+      equals: 'UpScale'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.upscale-systems.com'
+meta:
+  website: https://upscale-systems.com
+  saas: true
+  description: UpScale Systems is an all-in-one platform to enhance local businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

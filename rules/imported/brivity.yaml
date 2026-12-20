@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: brivity
+name: Brivity
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn1.brivityidx.com'
+    - id: js-0
+      in: js.global
+      path: getBrivityHomeMiddlewareBaseUrl
+      exists: true
+meta:
+  website: https://www.brivity.com
+  saas: true
+  pricing: [poa]
+  description: Brivity is a real estate CRM and software platform that helps agents manage contacts, automate workflows, track transactions, and support business development and deal management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

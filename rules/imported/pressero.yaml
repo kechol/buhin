@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: pressero
+name: Pressero
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Pressero'
+meta:
+  website: https://www.aleyant.com/pressero
+  saas: true
+  pricing: [poa]
+  description: Pressero is a web-to-print storefront platform that allows businesses to offer customizable print products, manage orders, and streamline the printing process through an online interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

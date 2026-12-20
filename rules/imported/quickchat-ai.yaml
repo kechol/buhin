@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: quickchat-ai
+name: Quickchat AI
+categories: [live-chat]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/quickchat-files/appquickchat/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: quickchat
+      exists: true
+    - id: js-1
+      in: js.global
+      path: quickchat_busy
+      exists: true
+meta:
+  website: https://quickchat.ai
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: Quickchat AI is a no-code platform that lets you create custom AI Assistants for your business.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

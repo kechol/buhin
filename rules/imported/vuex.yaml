@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: vuex
+name: Vuex
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Vuex.version
+      regex: '(.*)'
+      version: '$1'
+relations:
+  implies:
+    - {id: vue-js}
+meta:
+  website: https://vuex.vuejs.org/
+  oss: true
+  description: Vuex is a state management pattern + library for Vue.js applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: loop-returns
+name: Loop Returns
+categories: [returns]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.loopreturns.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Loop.config.variantParam
+      exists: true
+    - id: js-1
+      in: js.global
+      path: LoopOnstore
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.loopreturns.com
+  saas: true
+  pricing: [low, recurring]
+  description: Loop Returns is a return portal that automated all the returns and refunds of products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

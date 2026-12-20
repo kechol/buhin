@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: wishi
+name: Wishi
+categories: [personalisation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.wishi.me'
+    - id: js-0
+      in: js.global
+      path: Wishi.analytics
+      exists: true
+    - id: js-1
+      in: js.global
+      path: WishiAPI
+      exists: true
+    - id: js-2
+      in: js.global
+      path: WishiSDKVersion
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://wishi.me
+  saas: true
+  pricing: [mid, recurring]
+  description: Wishi is a curation and personalization platform that enhances online sales by providing embedded personal styling at scale.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

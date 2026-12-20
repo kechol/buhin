@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: salesforce-marketing-cloud-email-studio
+name: Salesforce Marketing Cloud Email Studio
+categories: [email]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.exacttarget.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.exacttarget.com/''][target=''_blank'']'
+      exists: true
+meta:
+  website: https://www.salesforce.com/products/marketing-cloud/email-marketing
+  saas: true
+  pricing: [mid, recurring]
+  description: Salesforce Marketing Cloud Email Studio is a powerful tool that allows you to build and send personalised emails.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

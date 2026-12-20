@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: shoptimized
+name: Shoptimized
+categories: [shopify-themes]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: isshoptimized
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://shoptimized.net
+  saas: true
+  pricing: [onetime, low, recurring]
+  description: Shoptimized is a Shopify theme and support package designed to enhance store functionality, performance, and user experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

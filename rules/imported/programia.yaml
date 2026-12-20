@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: programia
+name: Programia
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'Programia s.r.o., e-mail: info@programia.cz'
+meta:
+  website: https://www.programia.eu
+  saas: true
+  pricing: [poa]
+  description: Programia is a producer of advanced B2C and B2B systems integrated with ERP and economic systems.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

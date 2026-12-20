@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: grin
+name: Grin
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'grin-sdk.js'
+    - id: js-0
+      in: js.global
+      path: Grin
+      exists: true
+meta:
+  website: https://grin.co/
+  cpe: 'cpe:2.3:a:grin:grin:*:*:*:*:*:*:*:*'
+  saas: true
+  description: Grin is a influence marketing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

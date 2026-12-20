@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: datarize
+name: Datarize
+categories: [marketing-automation, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.datarize.ai/'
+meta:
+  website: https://datarize.ai
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Datarize is a CRM marketing solution designed to streamline customer relationship management and enhance targeted marketing efforts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

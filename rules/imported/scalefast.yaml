@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: scalefast
+name: Scalefast
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn-prod\.scalefast\.com/(?:.+\.js\?version=([\d\.]+))?'
+      version: '$1'
+meta:
+  website: https://www.scalefast.com
+  saas: true
+  pricing: [poa]
+  description: Scalefast is an outsourced ecommerce solution designed to build and manage global ecommerce for brands, with customer loyalty programs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: oracle-infinity
+name: Oracle Infinity
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'c.oracleinfinity.io'
+meta:
+  website: https://www.oracle.com/cx/marketing/digital-intelligence/
+  saas: true
+  pricing: [poa]
+  description: Oracle Infinity is a digital analytics platform for tracking, measuring, and optimizing the performance and visitor behavior of enterprise websites and mobile apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

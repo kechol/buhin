@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: shopaholic
+name: Shopaholic
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: shopaholic_cart_id
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: '[class*=''_shopaholic'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ShopaholicCart
+      exists: true
+relations:
+  requires: [october-cms]
+meta:
+  website: https://shopaholic.one
+  oss: true
+  description: Shopaholic is an open-source ecosystem of plugins and themes for rapid ecommerce website development that allows building projects from small to large online shops.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: follow-up-boss
+name: Follow Up Boss
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.followupboss.com'
+meta:
+  website: https://www.followupboss.com/customer-results/debra-beagle
+  saas: true
+  pricing: [mid, recurring]
+  description: Follow Up Boss is a real estate CRM system that manages leads, tracks client interactions, and organizes sales processes for real estate professionals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: mintpay
+name: Mintpay
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/mintpay/'
+meta:
+  website: https://mintpay.lk
+  saas: true
+  description: Mintpay is a system that allows purchases to be made immediately and paid for later in installments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

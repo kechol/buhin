@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: asknicely
+name: AskNicely
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.asknice.ly/'
+    - id: js-0
+      in: js.global
+      path: askNicelyConversation
+      exists: true
+meta:
+  website: https://www.asknicely.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: AskNicely is a platform that measures and improves customer happiness using the Net Promoter Score (NPS) framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

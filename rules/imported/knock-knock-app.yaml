@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: knock-knock-app
+name: Knock Knock App
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.knock-knockapp.com'
+    - id: js-0
+      in: js.global
+      path: Knock_knock_user
+      exists: true
+    - id: js-1
+      in: js.global
+      path: knock_widget_init
+      exists: true
+meta:
+  website: https://knockknockapp.ai
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Knock Knock App is a video call solution for instant communication with website visitors, designed to optimize inbound inquiries and increase sales from website and landing page traffic.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: starti-app
+name: starti.app
+categories: [mobile-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: startiapp.App
+      exists: true
+    - id: js-1
+      in: js.global
+      path: startiappAlternateIcons
+      exists: true
+    - id: js-2
+      in: js.global
+      path: startiappApp
+      exists: true
+    - id: js-3
+      in: js.global
+      path: startiappUser
+      exists: true
+meta:
+  website: https://starti.app
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: starti.app is a subscription-based platform that converts websites into mobile applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

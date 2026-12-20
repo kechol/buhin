@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: givesmart
+name: GiveSmart
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.givesmart.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.givesmart.com/'']'
+      exists: true
+meta:
+  website: https://www.givesmart.com
+  saas: true
+  pricing: [poa]
+  description: GiveSmart is an event fund gathering technology that offers customisable event size, mobile bidding, text-to-donate, enhanced dashboard and reporting, seating arrangement, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

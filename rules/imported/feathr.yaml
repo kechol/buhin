@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: feathr
+name: Feathr
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.feathr.co/'
+    - id: js-0
+      in: js.global
+      path: FeathrBoomerang.version
+      regex: '([\d.]+)'
+      version: '$1'
+meta:
+  website: https://www.feathr.co
+  saas: true
+  pricing: [poa]
+  description: Feathr is a suite of digital marketing tools designed specifically for event organizers, facilitating targeted outreach and audience engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

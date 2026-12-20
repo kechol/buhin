@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: salesmanago
+name: SALESmanago
+categories: [customer-data-platform, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.salesmanago.com/'
+    - id: js-0
+      in: js.global
+      path: SalesmanagoObject
+      exists: true
+meta:
+  website: https://www.salesmanago.com
+  saas: true
+  pricing: [poa]
+  description: SALESmanago is a no-code marketing automation and customer data platform designed for mid-sized buinesses and enterprises.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

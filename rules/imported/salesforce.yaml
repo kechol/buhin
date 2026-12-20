@@ -1,0 +1,55 @@
+schema: buhin.rule/v1
+id: salesforce
+name: Salesforce
+categories: [crm]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: com.salesforce
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]+="brandQuaternaryFgrs"'
+    - id: js-0
+      in: js.global
+      path: SFDCApp
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SFDCCmp
+      exists: true
+    - id: js-2
+      in: js.global
+      path: SFDCPage
+      exists: true
+    - id: js-3
+      in: js.global
+      path: SFDCSessionVars
+      exists: true
+    - id: js-4
+      in: js.global
+      path: pardot
+      exists: true
+    - id: js-5
+      in: js.global
+      path: piHostname
+      regex: 'pi.pardot'
+    - id: dns-0
+      in: dns.txt
+      contains: 'salesforce.com'
+    - id: dns-1
+      in: dns.txt
+      regex: '^00D[A-Za-z0-9]{12}='
+meta:
+  website: https://www.salesforce.com
+  cpe: 'cpe:2.3:a:salesforce:*:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [low]
+  description: Salesforce is a cloud computing service software (SaaS) that specializes in customer relationship management (CRM).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

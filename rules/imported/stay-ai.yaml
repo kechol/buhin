@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: stay-ai
+name: Stay AI
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'Stay AI'
+meta:
+  website: https://stay.ai
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Stay AI is a subscription management tool designed for Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: replyment
+name: Replyment
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.replyment.com/'
+meta:
+  website: https://replyment.com
+  saas: true
+  pricing: [low, recurring, onetime]
+  description: Engage with your customers effortlessly on their preferred messaging app using Replyment, including WhatsApp, Messenger, and more. We support 20+ apps and platforms for seamless engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

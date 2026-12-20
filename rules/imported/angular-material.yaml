@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: angular-material
+name: Angular Material
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/([\d.rc-]+)?/angular-material(?:\.min)?\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: ngMaterial
+      exists: true
+relations:
+  implies:
+    - {id: angularjs}
+  excludes: [material-design-lite]
+meta:
+  website: https://material.angularjs.org
+  description: Angular Material is a UI component library for Angular JS developers. Angular Material components assist in constructing attractive, consistent, and functional web pages and web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

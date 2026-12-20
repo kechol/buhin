@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: microcms
+name: microCMS
+categories: [cms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'microCMS:'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.microcms-assets.io/''], link[href*=''.microcms-assets.io/'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.microcms.io'
+meta:
+  website: https://microcms.io
+  saas: true
+  pricing: [freemium, low, recurring, payg]
+  description: microCMS is a Japan-based headless CMS that enables editors and developers to build delicate sites and apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

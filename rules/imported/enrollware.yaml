@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: enrollware
+name: Enrollware
+categories: [lms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'jquery.enrollware.js'
+meta:
+  website: https://www.enrollwaresolutions.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Enrollware is a CPR class management software that streamlines course scheduling, student registration, instructor tracking, and certification management for training providers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

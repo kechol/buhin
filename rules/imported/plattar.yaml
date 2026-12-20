@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: plattar
+name: Plattar
+categories: [augmented-reality]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: PlattarARAdapter
+      exists: true
+meta:
+  website: https://www.plattar.com
+  saas: true
+  pricing: [poa]
+  description: Plattar is a 3D and augmented reality platform for businesses that facilitates product customization to help retailers increase sales and reduce returns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

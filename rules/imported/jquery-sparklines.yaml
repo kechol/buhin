@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: jquery-sparklines
+name: jQuery Sparklines
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'jquery\.sparkline.*\.js'
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://omnipotent.net/jquery.sparkline/
+  description: jQuery Sparklines is a plugin that generates sparklines (small inline charts) directly in the browser using data supplied either inline in the HTML, or via javascript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

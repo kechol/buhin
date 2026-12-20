@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: minibc
+name: MiniBC
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'apps.minibc.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'apps.minibc.com'
+relations:
+  requires: [bigcommerce]
+meta:
+  website: https://www.minibc.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: MiniBC is a BigCommerce payment app builder that enables the creation and management of custom payment solutions within the BigCommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

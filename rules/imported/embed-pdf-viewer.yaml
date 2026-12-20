@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: embed-pdf-viewer
+name: Embed PDF Viewer
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '#embed-pdf-viewer-css, link[href*=''/wp-content/plugins/embed-pdf-viewer/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/embed-pdf-viewer
+  oss: true
+  description: Embed a PDF from the Media Library or elsewhere via oEmbed.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

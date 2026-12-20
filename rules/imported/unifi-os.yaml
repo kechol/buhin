@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: unifi-os
+name: UniFi OS
+categories: [operating-systems]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: unifiConstant.VERSION
+      regex: '^([\d+\.]+)$'
+      version: '$1'
+relations:
+  requires: [angularjs]
+meta:
+  website: https://www.ui.com/
+  cpe: 'cpe:2.3:a:ui:unifi_network_application:*:*:*:*:*:*:*:*'
+  description: UniFi OS is the operating system for UniFi products, which provides a user interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

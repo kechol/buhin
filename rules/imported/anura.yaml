@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: anura
+name: Anura
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'script.anura.io/'
+    - id: js-0
+      in: js.global
+      path: Anura
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _anuraResFun
+      exists: true
+meta:
+  website: https://www.anura.io
+  saas: true
+  pricing: [poa]
+  description: Anura is an ad fraud detection solution designed to identify and mitigate fraudulent activity across digital advertising platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: rei-chat
+name: REI Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'my.reichat.ai'
+meta:
+  website: https://reichat.ai
+  saas: true
+  pricing: [mid, recurring]
+  description: REI Chat is an AI-powered chatbot designed to understand and communicate within the real estate domain.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: redicom
+name: Redicom
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Redicom Prolepse'
+meta:
+  website: https://www.redicom.pt
+  saas: true
+  description: Redicom is a Portuguese-based platform specializing in premium ecommerce solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

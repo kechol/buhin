@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: here
+name: Here
+categories: [maps]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''//js\.api\.here\.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: H.buildInfo
+      exists: true
+    - id: js-1
+      in: js.global
+      path: H.geo
+      exists: true
+      weight: 0.5
+    - id: js-2
+      in: js.global
+      path: H.util
+      exists: true
+      weight: 0.5
+meta:
+  website: https://www.here.com
+  pricing: [freemium, payg, recurring]
+  description: HERE is a PaaS for creating custom maps, visualize location datasets, gather insights and buy and sell location assets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

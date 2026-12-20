@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: survicate
+name: Survicate
+categories: [surveys]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: 'api.survicate.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.survicate.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.survicate.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: survicate
+      exists: true
+meta:
+  website: https://survicate.com
+  saas: true
+  pricing: [freemium, recurring, payg]
+  description: Survicate is an all-in-one customer feedback tool that allows you collect feedback.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

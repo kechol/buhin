@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: triptease
+name: Triptease
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.triptease.io/'
+meta:
+  website: https://www.triptease.com
+  saas: true
+  pricing: [low, recurring]
+  description: Triptease is a SaaS that provides digital tools that create better experiences and relationships between hotels and guests.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: easyliao
+name: EasyLiao
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.easyliao.com'
+    - id: js-0
+      in: js.global
+      path: easyliaoIsPC
+      exists: true
+    - id: js-1
+      in: js.global
+      path: easyliao_design_init
+      exists: true
+meta:
+  website: https://easyliao.com
+  saas: true
+  description: EasyLiao is a pre-sales customer agent system developed in China, designed to support businesses in handling customer inquiries and engagement before a sale.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

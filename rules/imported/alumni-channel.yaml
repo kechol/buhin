@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: alumni-channel
+name: Alumni Channel
+categories: [crm]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      regex: 'Alumni Channel - www.alumnichannel.com'
+meta:
+  website: https://alumnichannel.com
+  saas: true
+  pricing: [onetime, high, recurring]
+  description: Alumni Channel is a platform facilitating organization and communication with alumni and members.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: cyberchimps-responsive
+name: CyberChimps Responsive
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/responsive(?:pro)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/responsive/''], link[href*=''/wp-content/themes/responsivepro/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://cyberchimps.com/responsive
+  pricing: [freemium, low, recurring]
+  description: CyberChimps Responsive is a modern, lightweight, fully customizable, fast and responsive WordPress theme.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

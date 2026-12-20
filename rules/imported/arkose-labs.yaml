@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: arkose-labs
+name: Arkose Labs
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.arkoselabs.com'
+    - id: headers-1
+      in: http.header
+      name: content-security-policy-report-only
+      contains: '.arkoselabs.com'
+meta:
+  website: https://www.arkoselabs.com
+  saas: true
+  pricing: [poa]
+  description: Arkose Labs is a toolkit for fraud prevention that provides solutions to detect and mitigate malicious activity across digital platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: inbox
+name: INBOX
+categories: [email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.useinbox.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''app.useinbox.com/'']'
+      exists: true
+meta:
+  website: https://useinbox.com
+  saas: true
+  pricing: [freemium, low, recurring, payg, poa]
+  description: INBOX is an email marketing system designed to create, manage, and track email campaigns for communication, promotions, or newsletters.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

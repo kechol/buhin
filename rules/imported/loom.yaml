@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: loom
+name: Loom
+categories: [livestreaming]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      regex: '(?:^|\.)loom\.com$'
+    - id: xhr-1
+      in: net.request
+      contains: 'luna.loom.com'
+    - id: dns-0
+      in: dns.txt
+      contains: 'loom-verification'
+    - id: dns-1
+      in: dns.txt
+      contains: 'loom-site-verification='
+meta:
+  website: https://www.loom.com
+  saas: true
+  pricing: [freemium, recurring, payg]
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

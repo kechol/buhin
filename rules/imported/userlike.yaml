@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: userlike
+name: UserLike
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'userlike.min.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'userlikelib.min.js'
+    - id: scriptSrc-2
+      in: html.script.src
+      contains: '//userlike-cdn-widgets.'
+    - id: scriptSrc-3
+      in: html.script.src
+      contains: 'api.userlike.com'
+    - id: js-0
+      in: js.global
+      path: __USERLIKE_MOUNT_GUARD__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: userlike
+      exists: true
+    - id: js-2
+      in: js.global
+      path: userlikeInit
+      exists: true
+meta:
+  website: https://userlike.com
+  saas: true
+  pricing: [freemium, payg]
+  description: Userlike is a cloud-based live chat solution that can be integrated with existing websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

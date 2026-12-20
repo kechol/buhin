@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: smallbox
+name: Smallbox
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Smallbox\sCMS\s(?:([\d.]+))?'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.smallbox.ca/'
+relations:
+  requires: [php]
+meta:
+  website: https://www.smallbox.ca
+  pricing: [poa, recurring]
+  description: Smallbox is a Canadian CMS platform and web agency offering a proprietary content management system with support for custom development, SEO tools, and digital marketing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

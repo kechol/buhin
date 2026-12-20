@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: cecil
+name: Cecil
+categories: [static-site-generator]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Cecil(?: ([0-9.]+))?$'
+      version: '$1'
+meta:
+  website: https://cecil.app
+  cpe: 'cpe:2.3:a:cecil:cecil:*:*:*:*:*:*:*:*'
+  description: Cecil is a CLI application, powered by PHP, that merge plain text files (written in Markdown), images and Twig templates to generate a static website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

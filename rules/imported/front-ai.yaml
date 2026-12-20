@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: front-ai
+name: Front AI
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.front.ai/'
+    - id: js-0
+      in: js.global
+      path: FrontCFcreateCookie
+      exists: true
+meta:
+  website: https://front.ai
+  saas: true
+  pricing: [poa]
+  description: Front AI is a platform that offers services for Conversational AI, Virtual Agents, and Service Bots to support automated customer interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

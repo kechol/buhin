@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: isay
+name: ISAY
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div.topbar-img img[src*=''/Areas/WebPart/Contents/FHeader/img/ataturk.svg'']'
+      exists: true
+relations:
+  requires: [microsoft-asp-net]
+meta:
+  website: https://www.icisleri.gov.tr/internet-sayfalari-yonetimi-isay
+  description: ISAY (Internet Pages Management) is a CMS service provided by the Turkish Ministry of Interior for governorships, district governorships and various official websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

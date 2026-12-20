@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: artibot
+name: ArtiBot
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ArtiBot
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _artibotLauncherInitializer
+      exists: true
+    - id: js-2
+      in: js.global
+      path: artibotApi
+      exists: true
+meta:
+  website: https://www.artibot.ai
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: ArtiBot is a chatbot designed for websites, providing automated assistance and customer engagement through conversational interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

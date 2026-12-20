@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: pliek
+name: Pliek
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: pliekConfig.key
+      exists: true
+meta:
+  website: https://pliek.io
+  saas: true
+  pricing: [onetime]
+  description: Pliek is a system that provides live sales notifications, enabling real-time updates on purchase activities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

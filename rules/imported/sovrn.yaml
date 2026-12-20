@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: sovrn
+name: Sovrn
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.(?:linksmart|lijit)\.com/'
+    - id: js-0
+      in: js.global
+      path: sovrn
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sovrn_render
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.lijit.com'
+meta:
+  website: https://www.sovrn.com
+  saas: true
+  description: Sovrn is a advertising products and services provider for publishers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

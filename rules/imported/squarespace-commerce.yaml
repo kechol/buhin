@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: squarespace-commerce
+name: Squarespace Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'Squarespace'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'assets\.squarespace\.\w+/universal/scripts-compressed/commerce-\w+-min\.[\w+\-]+\.js'
+    - id: js-0
+      in: js.global
+      path: SQUARESPACE_ROLLUPS.squarespace-commerce
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Static.SQUARESPACE_CONTEXT.templateVersion
+      regex: '^(\d(?:\.\d)?)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: squarespace}
+meta:
+  website: https://www.squarespace.com/ecommerce-website
+  saas: true
+  pricing: [low, recurring]
+  description: Squarespace Commerce is an ecommerce platform designed to facilitate the creation of websites and online stores, with domain registration and web hosting included.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: gitlab
+name: GitLab
+categories: [issue-trackers, development]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _gitlab_session
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: og:site_name
+      equals: 'GitLab'
+    - id: html-0
+      in: html.raw
+      regex: '<meta content="https?://[^/]+/assets/gitlab_logo-'
+    - id: html-1
+      in: html.raw
+      contains: '<header class="navbar navbar-fixed-top navbar-gitlab with-horizontal-nav">'
+    - id: js-0
+      in: js.global
+      path: GitLab
+      exists: true
+    - id: js-1
+      in: js.global
+      path: gl.dashboardOptions
+      exists: true
+relations:
+  implies:
+    - {id: ruby-on-rails}
+    - {id: vue-js}
+meta:
+  website: https://about.gitlab.com
+  cpe: 'cpe:2.3:a:gitlab:gitlab:*:*:*:*:*:*:*:*'
+  description: GitLab is a web-based DevOps lifecycle tool that provides a Git-repository manager providing wiki, issue-tracking and continuous integration and deployment pipeline features, using an open-source license.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

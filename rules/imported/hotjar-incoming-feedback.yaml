@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: hotjar-incoming-feedback
+name: Hotjar Incoming Feedback
+categories: [surveys]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.hotjar.com/preact-incoming-feedback'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''hotjar.com/incoming-feedback''][target=''_blank'']'
+      exists: true
+meta:
+  website: https://www.hotjar.com
+  description: Hotjar Incoming Feedback is a widget that sits at the edge of a page.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

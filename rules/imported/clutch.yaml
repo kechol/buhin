@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: clutch
+name: Clutch
+categories: [reviews, widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//widget.clutch.co/'
+meta:
+  website: https://clutch.co/content/add-review-widget-your-website
+  description: Clutch review widgets are stand-alone applications that you can embed on your website to show your dynamic ratings and reviews.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

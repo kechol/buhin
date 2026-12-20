@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: webbotify
+name: Webbotify
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.webbotify.com/'
+meta:
+  website: https://www.webbotify.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Webbotify is a chatbot platform that uses AI trained specifically on a website's content to provide automated responses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

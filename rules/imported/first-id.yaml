@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: first-id
+name: First-id
+categories: [advertising]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: firstid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//cdn.first-id.fr/sdk/'
+    - id: js-0
+      in: js.global
+      path: getFirstIdInfos
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.first-id.fr'
+meta:
+  website: https://www.first-id.fr
+  description: First-id is a French first-party publisher ID solution; it sets the firstid cookie, loads its SDK from cdn.first-id.fr and calls the api-*.prod.first-id.fr endpoints.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

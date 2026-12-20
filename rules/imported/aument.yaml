@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: aument
+name: Aument
+categories: [email, cart-abandonment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'aumentstaticfiles.s3.amazonaws.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'div#aumentDiscountCode, link[href*=''aumentstaticfiles.s3.amazonaws.com/'']'
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://aument.io
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Aument is an ecommerce toolbox with easy to use marketing actions and workflows.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

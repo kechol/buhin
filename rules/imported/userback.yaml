@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: userback
+name: Userback
+categories: [surveys, issue-trackers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Userback.access_token
+      exists: true
+meta:
+  website: https://userback.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Userback is a platform offering visual feedback and bug tracking solutions for websites and web applications, allowing users to provide feedback through screenshots and annotations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

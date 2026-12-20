@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: tickera
+name: Tickera
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/tickera/js/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://tickera.com
+  saas: true
+  pricing: [onetime, low, recurring]
+  description: Tickera is a WordPress plugin that enables event organizers to sell tickets directly from their websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

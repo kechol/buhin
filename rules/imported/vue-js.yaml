@@ -1,0 +1,74 @@
+schema: buhin.rule/v1
+id: vue-js
+name: Vue.js
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'vue[.-]([\d.]*\d)[^/]*\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '(?:/([\d.]+))?/vue(?:\.min)?\.js'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '<(?:[^s<>]|s[^v<>]|sv[^g<>])[^<>]*\sdata-v(?:ue)?-|<(?:s|sv)\sdata-v(?:ue)?-'
+    - id: dom-0
+      in: html.dom
+      select: '.vue-app'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''docsify/themes/vue.css'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'meta[data-vue-meta]'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'div[class*=''vue-scroll-picker-group''] > div[class*=''vue-scroll-picker'']'
+      exists: true
+    - id: dom-4
+      in: html.dom
+      select: 'div[class*=''Vue-Toastification__container'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Vue
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Vue.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: VueRoot
+      exists: true
+    - id: js-3
+      in: js.global
+      path: __VUE_HOT_MAP__
+      exists: true
+    - id: js-4
+      in: js.global
+      path: __VUE__
+      exists: true
+    - id: js-5
+      in: js.global
+      path: vueDLL
+      exists: true
+    - id: css-0
+      in: css.rule
+      contains: '.vue-notification-group'
+meta:
+  website: https://vuejs.org
+  description: Vue.js is an open-source model–view–viewmodel JavaScript framework for building user interfaces and single-page applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

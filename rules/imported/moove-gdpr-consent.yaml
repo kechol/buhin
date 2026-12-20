@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: moove-gdpr-consent
+name: Moove GDPR Consent
+categories: [cookie-compliance, wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: moove_frontend_gdpr_scripts
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.mooveagency.com/wordpress/gdpr-cookie-compliance-plugin
+  saas: true
+  pricing: [low, recurring]
+  description: Moove GDPR Consent is a GDPR Cookie Compliance plugin for Wordpress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

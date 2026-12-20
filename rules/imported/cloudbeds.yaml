@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: cloudbeds
+name: Cloudbeds
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cloudbeds.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.cloudbeds.com/''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: CloudBeds_widget
+      exists: true
+meta:
+  website: https://www.cloudbeds.com
+  saas: true
+  pricing: [payg, poa]
+  description: Cloudbeds is a cloud-based hotel management platform which includes tools for managing reservations, availability, rates, distribution channels, payments, guests, housekeeping, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

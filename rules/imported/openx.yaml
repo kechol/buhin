@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: openx
+name: OpenX
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'https?://[^/]*\.openx\.net'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'https?://[^/]*\.servedbyopenx\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.openx.net''], img[src*=''.openx.net''], link[href*=''.openx.net'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: openx.name
+      contains: 'openx'
+meta:
+  website: https://openx.com
+  cpe: 'cpe:2.3:a:openx:openx:*:*:*:*:*:*:*:*'
+  saas: true
+  description: OpenX is a programmatic advertising technology company.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

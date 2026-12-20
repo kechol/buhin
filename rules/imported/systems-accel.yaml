@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: systems-accel
+name: Systems Accel
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.systemsaccel.com'
+meta:
+  website: https://systemsaccel.com
+  saas: true
+  pricing: [low, recurring]
+  description: Systems Accel is an all-in-one platform designed to automate processes and boost sales for coaches, consultants, and service providers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

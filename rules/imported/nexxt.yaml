@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: nexxt
+name: Nexxt
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.nexxt.com/'
+    - id: js-0
+      in: js.global
+      path: _bydWto.host
+      contains: '.nexxt.com'
+meta:
+  website: https://www.nexxt.com
+  saas: true
+  description: Nexxt is a job finder-based system designed to help users search for employment opportunities by matching skills and preferences with job listings across various industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

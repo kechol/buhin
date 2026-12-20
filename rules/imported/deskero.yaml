@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: deskero
+name: Deskero
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.deskero.com/'
+    - id: js-0
+      in: js.global
+      path: deskeroUser
+      exists: true
+    - id: js-1
+      in: js.global
+      path: deskeroWidget.init
+      exists: true
+meta:
+  website: https://www.deskero.com/
+  saas: true
+  pricing: [low, recurring]
+  description: Deskero is a customizable cloud-based help desk software and support ticket system designed to manage customer service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

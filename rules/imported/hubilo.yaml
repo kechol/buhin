@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: hubilo
+name: Hubilo
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.hubilo.com'
+meta:
+  website: https://www.hubilo.com
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Hubilo is a platform offering branded interactive experiences, AI-driven content repurposing, and behavioral analytics to maximize webinar ROI.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

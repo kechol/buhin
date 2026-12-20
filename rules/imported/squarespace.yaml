@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: squarespace
+name: Squarespace
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'Squarespace'
+    - id: js-0
+      in: js.global
+      path: Squarespace
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Static.SQUARESPACE_CONTEXT.templateVersion
+      regex: '^(\d(?:\.\d)?)$'
+      version: '$1'
+meta:
+  website: https://www.squarespace.com
+  saas: true
+  pricing: [low, recurring]
+  description: Squarespace provides Software-as-a-Service (SaaS) for website building and hosting, and allows users to use pre-built website templates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

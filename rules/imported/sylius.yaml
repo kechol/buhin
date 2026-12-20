@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: sylius
+name: Sylius
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'syliusshop/script.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'syliusgtmenhancedecommerceplugin'
+    - id: dom-0
+      in: html.dom
+      select: 'div#sylius-locale-selector, body[class*=''sylius_homepage''], div#sylius-cart-button, img[src*=''sylius_shop_product_tiny_thumbnail''], input#sylius_add_to_cart_cartItem_variant'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: webpackChunkmonsieurbiz_sylius_toolbox_plugin
+      exists: true
+relations:
+  implies:
+    - {id: symfony}
+meta:
+  website: https://sylius.com
+  cpe: 'cpe:2.3:a:sylius:sylius:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Sylius is an open-source ecommerce framework based on Symfony full stack.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

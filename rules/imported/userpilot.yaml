@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: userpilot
+name: Userpilot
+categories: [user-onboarding, customer-data-platform]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: userpilot.triggerById
+      exists: true
+    - id: js-1
+      in: js.global
+      path: userpilotInitiatorSDK
+      exists: true
+    - id: js-2
+      in: js.global
+      path: userpilotPako
+      exists: true
+meta:
+  website: https://userpilot.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Userpilot is a cloud-based product experience platform designed for customer success and product teams to onboard users and increase product adoption through behavior-triggered experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: yapla
+name: Yapla
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Yapla\sv([\d\.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''\.yapla\.com/''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: yaplaConsent.cookieName
+      contains: 'yapla-consent'
+meta:
+  website: https://www.yapla.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Yapla is a web-based software platform that provides event management and fundraising solutions for non-profit organisations, associations, and event planners.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: moinmoin
+name: MoinMoin
+categories: [wikis]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: MOIN_SESSION
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'moin(?:_static(\d)(\d)(\d)|.+)/common/js/common\.js'
+      version: '$1.$2.$3'
+    - id: js-0
+      in: js.global
+      path: show_switch2gui
+      exists: true
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://moinmo.in
+  cpe: 'cpe:2.3:a:moinmo:moinmoin:*:*:*:*:*:*:*:*'
+  description: MoinMoin is a wiki engine implemented in Python.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

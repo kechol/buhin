@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: carbonmade
+name: Carbonmade
+categories: [cms, page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''carbon-media.accelerator.net/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Carbon.ActionKit
+      exists: true
+meta:
+  website: https://carbonmade.com
+  saas: true
+  pricing: [low, recurring]
+  description: Carbonmade is an online portfolio platform that provides tools and templates for creating and showcasing digital portfolios.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

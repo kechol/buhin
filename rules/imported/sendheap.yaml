@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: sendheap
+name: SendHeap
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.sendheap.com'
+meta:
+  website: https://sendheap.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: SendHeap is a platform that notifies customers about order updates and informs them of campaigns and price changes across multiple communication channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

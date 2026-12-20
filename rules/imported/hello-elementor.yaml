@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: hello-elementor
+name: Hello Elementor
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[id*=''elementor-hello'']'
+      attr: href
+      regex: 'elementor-hello\S*\.css(?:\?ver=([0-9.]+))?'
+      version: '$1'
+    - id: dom-1
+      in: html.dom
+      select: 'link[id*=''hello-elementor'']'
+      attr: href
+      regex: 'hello-elementor\S*\.css(?:\?ver=([0-9.]+))?'
+      version: '$1'
+    - id: dom-2
+      in: html.dom
+      select: 'script[id*=''hello-elementor'']'
+      exists: true
+relations:
+  implies:
+    - {id: elementor}
+  requires: [wordpress]
+meta:
+  website: https://elementor.com/hello-theme/
+  pricing: [low, freemium]
+  description: Hello Elementor is a WordPress theme built for the Elementor website builder platform. It uses minimal styling and scripts for maximum speed and design freedom.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

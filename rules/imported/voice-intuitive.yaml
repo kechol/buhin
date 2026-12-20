@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: voice-intuitive
+name: Voice Intuitive
+categories: [accessibility]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'static.voiceintuitive.com'
+meta:
+  website: https://voiceintuitive.com/en/voice-intuitive-tm/
+  saas: true
+  description: Voice Intuitive is a platform that enhances web content accessibility by providing voice and translation services, supporting multiple languages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

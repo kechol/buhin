@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: naver-analytics
+name: Naver Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: naver-site-verification
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'wcs.naver.net/wcslog.js'
+meta:
+  website: https://analytics.naver.com
+  saas: true
+  pricing: [freemium, payg]
+  description: Naver Analytics is a Korean based analytics service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

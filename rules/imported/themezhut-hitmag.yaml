@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: themezhut-hitmag
+name: ThemezHut HitMag
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/hitmag(?:-pro)?/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themezhut.com/themes/hitmag
+  pricing: [freemium, onetime]
+  description: ThemezHut HitMag is a stylish and powerful WordPress theme crafted for magazines, newspapers or personal blogs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

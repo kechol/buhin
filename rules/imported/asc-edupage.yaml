@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: asc-edupage
+name: aSc EduPage
+categories: [lms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.edupage.org'
+meta:
+  website: https://www.edupage.org
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: aSc EduPage is a cloud-based school management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

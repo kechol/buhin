@@ -51,7 +51,7 @@ func newRulesCmd(s *streams) *cobra.Command {
 		sub("propose <bundle>", "Have AI propose rules from a bundle's unexplained evidence", exactArgs(1), false),
 		sub("review", "Approve, edit or reject validated proposals one by one", noArgs, false),
 		newRulesImportCmd(s),
-		sub("build <rules-dir>", "Validate rules and compile them into a pack (maintainers)", exactArgs(1), true),
+		newRulesBuildCmd(s),
 	)
 	return cmd
 }
@@ -84,7 +84,14 @@ func newVersionCmd(s *streams) *cobra.Command {
 		Short: "Show the version of buhin and of the rule pack",
 		Args:  noArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			_, err := fmt.Fprintf(s.out, "buhin %s\n", version)
+			if _, err := fmt.Fprintf(s.out, "buhin %s\n", version); err != nil {
+				return err
+			}
+			p, source, _, err := loadPack()
+			if err != nil {
+				return err
+			}
+			_, err = fmt.Fprintf(s.out, "rules %s (built %s, %d rules, %s)\n", p.Version, p.Built, len(p.Rules), source)
 			return err
 		},
 	}

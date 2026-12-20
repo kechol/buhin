@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: ametys
+name: Ametys
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '(?:Ametys|Anyware Technologies)'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ametys.js'
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://ametys.org
+  cpe: 'cpe:2.3:a:ametys:ametys:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

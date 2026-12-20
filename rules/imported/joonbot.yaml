@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: joonbot
+name: Joonbot
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: JOONBOT_WIDGET_ID
+      exists: true
+    - id: js-1
+      in: js.global
+      path: joonbot.hide
+      exists: true
+meta:
+  website: https://joonbot.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Joonbot is a chatbot builder that enables users to create automated conversational flows without programming knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

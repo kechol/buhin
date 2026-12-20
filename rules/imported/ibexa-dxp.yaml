@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: ibexa-dxp
+name: Ibexa DXP
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '^Ibexa\sExperience\sv([\d\.]+)$'
+      version: '$1'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^eZ Platform'
+relations:
+  implies:
+    - {id: php}
+    - {id: symfony}
+meta:
+  website: https://www.ibexa.co
+  saas: true
+  pricing: [high, recurring]
+  description: Ibexa DXP is an open-source enterprise PHP content management system (CMS) and Digital Experience Platform (DXP) developed by the company Ibexa (known previously as eZ Systems).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

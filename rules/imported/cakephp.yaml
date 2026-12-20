@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: cakephp
+name: CakePHP
+categories: [web-frameworks]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: cakephp
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      contains: 'CakePHP'
+    - id: js-0
+      in: js.global
+      path: __cakeDebugBlockInit
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://cakephp.org
+  cpe: 'cpe:2.3:a:cakephp:cakephp:*:*:*:*:*:*:*:*'
+  oss: true
+  description: CakePHP is an open-source web framework. It follows the model–view–controller (MVC) approach and is written in PHP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

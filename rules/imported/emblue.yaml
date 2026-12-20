@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: emblue
+name: emBlue
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.embluemail\.com/(?:library/([\d.]+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: emblueOnSiteApp
+      exists: true
+meta:
+  website: https://www.embluemail.com/en
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: emBlue is an email and marketing automation platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

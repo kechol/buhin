@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: socure
+name: Socure
+categories: [authentication]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.socure.com/'
+    - id: js-0
+      in: js.global
+      path: SocureDocVSDK.launch
+      exists: true
+meta:
+  website: https://www.socure.com
+  saas: true
+  description: Socure is an identity management platform that provides tools for verifying, authenticating, and managing digital identities across online services and applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: akaunting
+name: Akaunting
+categories: [accounting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-akaunting
+      equals: 'Free Accounting Software'
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]+akaunting-green\.css'
+    - id: html-1
+      in: html.raw
+      regex: 'Powered By Akaunting: <a [^>]*href="https?://(?:www\.)?akaunting\.com[^>]+>'
+relations:
+  implies:
+    - {id: laravel}
+meta:
+  website: https://akaunting.com
+  cpe: 'cpe:2.3:a:akaunting:akaunting:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Akaunting is a free and online accounting software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: 7shifts
+name: 7Shifts
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''7shifts.com/''] > img[src*=''.7shifts.com/'']'
+      exists: true
+meta:
+  website: https://www.7shifts.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: 7Shifts is an all-in-one team management platform designed to streamline restaurant operations, providing tools for scheduling, communication, and task management to simplify day-to-day activities for both managers and staff.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

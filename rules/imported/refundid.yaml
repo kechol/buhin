@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: refundid
+name: Refundid
+categories: [returns]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.refundid.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: launchRefundidPopup
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://refundid.com
+  saas: true
+  pricing: [poa]
+  description: Refundid provides ecommerce customers instant refunds for their online returns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

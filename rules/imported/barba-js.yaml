@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: barba-js
+name: Barba.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: barba.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://barba.js.org
+  oss: true
+  description: Barba.js is a small and easy-to-use javascript library that helps you creating fluid and smooth transitions between your website's pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

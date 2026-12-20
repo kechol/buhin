@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: libravatar
+name: Libravatar
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.libravatar.org/avatar/'']'
+      exists: true
+meta:
+  website: https://www.libravatar.org/
+  oss: true
+  description: Libravatar is a service for fetching avatar images for e-mail addresses and OpenIDs in a privacy respecting way.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

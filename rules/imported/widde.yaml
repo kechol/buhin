@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: widde
+name: Widde
+categories: [video-players]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy-report-only
+      contains: '.widde.io'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.widde.io'
+meta:
+  website: https://widde.io
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Widde is a platform that enables the use of interactive ecommerce videos on webpages, enhancing the shopping experience and providing businesses with a competitive advantage.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

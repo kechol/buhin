@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: token-of-trust
+name: Token of Trust
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.tokenoftrust.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.tokenoftrust.com'
+meta:
+  website: https://tokenoftrust.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Token of Trust is a compliance and anti-fraud platform designed to help ecommerce businesses mitigate risk and support growth through end-to-end verification tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

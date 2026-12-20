@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: xeno-chat
+name: Xeno Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.xeno.app'
+    - id: js-0
+      in: js.global
+      path: _xeno._Utils
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _xenoLoader
+      exists: true
+meta:
+  website: https://xenoapp.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Xeno Chat is a messaging app that enables live responses to support customer attraction, conversion, and retention.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

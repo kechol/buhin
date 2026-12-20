@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: sessionly
+name: Sessionly
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//sessionly.io/'
+relations:
+  requires: [shopware, shopify]
+meta:
+  website: https://sessionly.hubspotpagebuilder.com
+  saas: true
+  pricing: [low, recurring]
+  description: Sessionly is a loyalty and referral program for Shopware and Shopify merchants, focusing on customer retention and acquisition through rewards and detailed analytics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

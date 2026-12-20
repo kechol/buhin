@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ecshop
+name: eCShop
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: powered
+      equals: 'eCShop'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.ecshop.com.br'
+meta:
+  website: https://www.ecshop.com.br
+  saas: true
+  pricing: [low, recurring]
+  description: eCShop is a Brazilian ecommerce platform designed for building and managing online shops.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

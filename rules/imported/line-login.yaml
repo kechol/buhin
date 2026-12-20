@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: line-login
+name: LINE Login
+categories: [authentication]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''access.line.me/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Constants.authorization_request_url
+      regex: 'access\.line\.me/oauth2/v([\d\.]+)/'
+      version: '$1'
+meta:
+  website: https://developers.line.biz/en/services/line-login/
+  description: LINE Login is an API that allows you to implement a login function into your services, regardless of whether they are web apps or native apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

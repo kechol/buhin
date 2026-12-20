@@ -1,0 +1,49 @@
+schema: buhin.rule/v1
+id: typesense
+name: Typesense
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/typesense@([\d\.]+)/dist/typesense\.min\.js'
+      version: '$1'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'typesense-api'
+    - id: dom-0
+      in: html.dom
+      select: 'section[data-version*=''typesense'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Typesense
+      exists: true
+    - id: js-1
+      in: js.global
+      path: typesenseBlogPostCollection
+      exists: true
+    - id: js-2
+      in: js.global
+      path: typesenseHost
+      exists: true
+    - id: js-3
+      in: js.global
+      path: typesenseSearchKey
+      exists: true
+    - id: js-4
+      in: js.global
+      path: typesenseSettings
+      exists: true
+meta:
+  website: https://typesense.org
+  oss: true
+  saas: true
+  pricing: [payg]
+  description: Typesense is an open-source, typo-tolerant search-engine optimized for speed and relevance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

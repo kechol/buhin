@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: barion
+name: Barion
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'pixel.barion.com/'
+    - id: js-0
+      in: js.global
+      path: BarionAnalyticsObject
+      exists: true
+    - id: js-1
+      in: js.global
+      path: barion_pixel_id
+      exists: true
+meta:
+  website: https://www.barion.com
+  saas: true
+  pricing: [poa]
+  description: Barion is a payment gateway and card acceptance system facilitating secure online transactions for businesses and consumers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

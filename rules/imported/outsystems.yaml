@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: outsystems
+name: OutSystems
+categories: [development]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'scripts/OutSystems(?:[\w]+)?\.js'
+    - id: js-0
+      in: js.global
+      path: OutSystemsDebugger
+      exists: true
+    - id: js-1
+      in: js.global
+      path: outsystems
+      exists: true
+relations:
+  implies:
+    - {id: windows-server}
+    - {id: iis}
+meta:
+  website: https://www.outsystems.com
+  cpe: 'cpe:2.3:a:outsystems:outsystems:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [high, recurring]
+  description: OutSystems is a low-code platform which provides tools for companies to develop, deploy and manage omnichannel enterprise applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

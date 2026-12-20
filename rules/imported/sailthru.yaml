@@ -1,0 +1,53 @@
+schema: buhin.rule/v1
+id: sailthru
+name: Sailthru
+categories: [marketing-automation, email, personalisation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: sailthru_pageviews
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: sailthru.image.full
+      exists: true
+    - id: meta-1
+      in: html.meta
+      name: sailthru.title
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ak.sail-horizon.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''ak.sail-horizon.com''],link[href*=''api.sail-personalize.com''],link[href*=''api.sail-track.com'']'
+      attr: href
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Sailthru
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sailthruIdentify
+      exists: true
+    - id: js-2
+      in: js.global
+      path: sailthruNewsletterRegistration
+      exists: true
+    - id: js-3
+      in: js.global
+      path: trackSailthruUser
+      exists: true
+meta:
+  website: https://www.sailthru.com
+  saas: true
+  pricing: [poa]
+  description: Sailthru is a marketing automation software and multi-channel personalisation tool that serves ecommerce and media brands.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: webyn
+name: Webyn
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'files.webyn.ai/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''files.webyn.ai'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: WebynInstance
+      exists: true
+meta:
+  website: https://www.webyn.ai
+  saas: true
+  pricing: [high, recurring]
+  description: Webyn is a SaaS platform employing AI to analyse website traffic and implement automated, personalised enhancements aimed at improving user experience and potentially increasing conversions for clients.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

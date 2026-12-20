@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: trafficguard
+name: TrafficGuard
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tgtag.io'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'trafficguard.ai'
+    - id: js-0
+      in: js.global
+      path: dataTrafficGuard
+      exists: true
+meta:
+  website: https://trafficguard.ai
+  saas: true
+  pricing: [freemium, poa]
+  description: TrafficGuard is a platform that protects digital marketing campaigns by detecting and preventing invalid traffic and ad fraud.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

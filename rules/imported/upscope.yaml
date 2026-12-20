@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: upscope
+name: Upscope
+categories: [remote-access]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.upscope.io/'
+    - id: js-0
+      in: js.global
+      path: Upscope
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Upscope._version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://upscope.com
+  saas: true
+  pricing: [low, recurring]
+  description: Upscope is a cobrowsing software enabling real-time website navigation with others, facilitating seamless teamwork and improved customer support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

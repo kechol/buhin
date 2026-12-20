@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: funraise
+name: Funraise
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.funraise.org/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: FR.IMAGE_BASE_URL
+      contains: '.funraise.io'
+meta:
+  website: https://funraise.org
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Funraise is a nonprofit fundraising platform that enables organisations to build fundraising websites as well as manage donations and campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

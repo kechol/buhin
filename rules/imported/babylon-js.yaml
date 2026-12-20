@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: babylon-js
+name: Babylon.js
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'canvas[data-engine*=''Babylon.js'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: BABYLON.AddressMode
+      exists: true
+meta:
+  website: https://www.babylonjs.com/
+  oss: true
+  description: Babylon.js is a real time 3D engine using a JavaScript library for displaying 3D graphics in a web browser via HTML5. The source code is available on GitHub and distributed under the Apache License 2.0.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

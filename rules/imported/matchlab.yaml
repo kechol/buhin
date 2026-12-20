@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: matchlab
+name: Matchlab
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'matchlabSections'
+meta:
+  website: https://match-lab.nl
+  saas: true
+  description: Matchlab is a recruitment platform that enables employers to attract top talent by directly identifying and engaging the best candidates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

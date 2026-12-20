@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: comm100
+name: Comm100
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Comm100API
+      exists: true
+    - id: js-1
+      in: js.global
+      path: comm100_chatButton
+      exists: true
+    - id: js-2
+      in: js.global
+      path: comm100_livechat_open_link
+      exists: true
+meta:
+  website: https://www.comm100.com
+  saas: true
+  pricing: [recurring, payg]
+  description: Comm100 is a provider of customer service and communication products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

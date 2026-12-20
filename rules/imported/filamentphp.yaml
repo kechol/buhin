@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: filamentphp
+name: Filamentphp
+categories: [development]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: FilamentNotification
+      exists: true
+    - id: js-1
+      in: js.global
+      path: filamentData
+      exists: true
+    - id: js-2
+      in: js.global
+      path: webpackChunkfilament
+      exists: true
+meta:
+  website: https://filamentphp.com
+  saas: true
+  description: Filamentphp is a set of full-stack components designed to serve as a foundational starting point for developing applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

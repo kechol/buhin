@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: v4guard-checkpoint
+name: v4Guard Checkpoint
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.v4guard.io/checkpoint'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.v4guard.io/checkpoint/'']'
+      exists: true
+meta:
+  website: https://v4guard.io
+  saas: true
+  pricing: [poa, recurring]
+  description: Checkpoint is a product of v4Guard that verifies website users and prevents fraudulent access to sensitive areas, by checking for any use of anonymisation services with a captcha-like widget.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

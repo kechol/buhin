@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: shoprunner
+name: Shoprunner
+categories: [fulfilment, returns]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/shoprunner/shoprunner_init.js'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''content.shoprunner.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _shoprunner_com
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _shoprunner_com.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.shoprunner.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: ShopRunner is a service offering consumers free two-day shipping and returns on online orders placed with certain retailers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

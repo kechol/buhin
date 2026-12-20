@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: svbtle
+name: Svbtle
+categories: [blogs]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Svbtle.com'
+    - id: url-0
+      in: page.url
+      regex: '^https?://[^/]+\.svbtle\.com'
+meta:
+  website: https://www.svbtle.com
+  description: Svbtle is a minimalist blogging platform that focuses on simplicity and a clean writing experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

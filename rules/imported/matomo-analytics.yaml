@@ -1,0 +1,56 @@
+schema: buhin.rule/v1
+id: matomo-analytics
+name: Matomo Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: PIWIK_SESSID
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: apple-itunes-app
+      contains: 'app-id=737216887'
+    - id: meta-1
+      in: html.meta
+      name: generator
+      regex: '(?:Matomo|Piwik) - Open Source Web Analytics'
+    - id: meta-2
+      in: html.meta
+      name: google-play-app
+      contains: 'app-id=org.piwik.mobile2'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'piwik\.js|piwik\.php'
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'matomo(?:\.min)?\.js'
+    - id: js-0
+      in: js.global
+      path: Matomo
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Piwik
+      exists: true
+    - id: js-2
+      in: js.global
+      path: matomoSitesIDS
+      exists: true
+    - id: js-3
+      in: js.global
+      path: matomoTrackPage
+      exists: true
+meta:
+  website: https://matomo.org
+  cpe: 'cpe:2.3:a:matomo:matomo:*:*:*:*:*:*:*:*'
+  oss: true
+  pricing: [freemium, payg]
+  description: Matomo Analytics is a free and open-source web analytics application, that runs on a PHP/MySQL web-server.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

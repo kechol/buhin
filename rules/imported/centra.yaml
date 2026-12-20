@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: centra
+name: Centra
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      regex: '\.centra(?:cdn)?\.(?:com|net)'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'centraCheckoutScript'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.centracdn.net/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: CENTRA_IMAGE_SIZES
+      exists: true
+relations:
+  excludes: [magento]
+meta:
+  website: https://centra.com
+  saas: true
+  pricing: [recurring, poa]
+  description: Centra is the headless ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

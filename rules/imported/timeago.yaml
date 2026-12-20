@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: timeago
+name: Timeago
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'jquery.timeago.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/)?(?:jquery\.)?[Tt]imeago(?:_mkdocs_material)?(?:\.full)?(?:\.locales)?(?:\.native)?(?:\.min)?\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: timeago
+      exists: true
+meta:
+  website: https://timeago.yarp.com
+  saas: true
+  description: Timeago is a jQuery plugin that automatically updates fuzzy timestamps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

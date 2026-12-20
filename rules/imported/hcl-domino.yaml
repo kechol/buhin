@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: hcl-domino
+name: HCL Domino
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'Lotus-Domino'
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.hcltechsw.com/domino
+  cpe: 'cpe:2.3:a:ibm:lotus_domino:*:*:*:*:*:*:*:*'
+  pricing: [payg, recurring]
+  description: HCL Domino, formerly called IBM Domino (1995) and Lotus Domino (1989), is an enterprise server application development platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

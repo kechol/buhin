@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: ventasxmayor
+name: VentasxMayor
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'bunny-cdn.ventasxmayor.com/'
+meta:
+  website: https://ventasxmayor.com
+  saas: true
+  pricing: [onetime, low, recurring]
+  description: VentasxMayor is an ecommerce platform designed for wholesalers, brands, distributors, and importers to streamline and increase wholesale sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

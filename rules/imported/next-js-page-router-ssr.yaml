@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: next-js-page-router-ssr
+name: Next.js Page Router SSR
+categories: [web-servers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: .__NEXT_DATA__.gip
+      contains: 'true'
+    - id: js-1
+      in: js.global
+      path: .__NEXT_DATA__.gssp
+      contains: 'true'
+relations:
+  implies:
+    - {id: next-js}
+meta:
+  website: https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering
+  description: Next.js Server-Side Rendering.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

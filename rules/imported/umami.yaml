@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: umami
+name: Umami
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'umami.js'
+    - id: js-0
+      in: js.global
+      path: umami
+      exists: true
+meta:
+  website: https://umami.is/
+  oss: true
+  description: Umami is a self-hosted web analytics solution. It's goal is to provide a friendlier, privacy-focused alternative to Google Analytics and a free, open-sourced alternative to paid solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: webtoffee-stripe-payment-plugin-for-woocommerce
+name: WebToffee Stripe Payment Plugin for WooCommerce
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/payment-gateway-stripe-and-woocommerce-integration/'']'
+      exists: true
+relations:
+  implies:
+    - {id: stripe}
+    - {id: woocommerce}
+  requires: [wordpress]
+meta:
+  website: https://www.webtoffee.com/product/woocommerce-stripe-payment-gateway/
+  saas: true
+  pricing: [recurring, low]
+  description: WebToffee Stripe Payment Plugin for WooCommerce is a software add-on that allows online retailers using the WooCommerce ecommerce platform to accept payments through the Stripe payment gateway.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

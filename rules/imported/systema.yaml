@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: systema
+name: Systema
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.systema.ai'
+meta:
+  website: https://systema.ai
+  saas: true
+  description: Systema is an anonymous personalization platform designed for retailers to deliver tailored experiences without using personal identifiers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

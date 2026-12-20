@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: naver-rua
+name: Naver RUA
+categories: [performance, rum]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'rua-api.ncloud.com/'
+meta:
+  website: https://analytics.naver.com
+  saas: true
+  pricing: [payg]
+  description: Naver RUA (Real User Analytics) collects performance data from real users to analyze the speed of your website by country, operating system, and browser.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

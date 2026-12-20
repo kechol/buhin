@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: ziber
+name: Ziber
+categories: [lms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'ZIBER'
+    - id: js-0
+      in: js.global
+      path: ZiberTracker.getTracker
+      exists: true
+meta:
+  website: https://ziber.eu
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Ziber is an education platform that connects professionals, educators, and organizations involved in childcare and primary education through a centralized digital ecosystem.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

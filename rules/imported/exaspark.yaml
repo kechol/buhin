@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: exaspark
+name: ExaSpark
+categories: [page-builders, artificial-intelligence]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'ExaSpark'
+    - id: url-0
+      in: page.url
+      regex: '^https?://[a-z0-9-]+\.exaspark\.app/'
+    - id: dom-0
+      in: html.dom
+      select: 'a#spk-badge[data-spk-badge][href^=''https://exaspark.ai/'']'
+      exists: true
+meta:
+  website: https://exaspark.ai
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: ExaSpark is an AI app builder that builds, publishes and hosts websites and Android apps from a text prompt.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

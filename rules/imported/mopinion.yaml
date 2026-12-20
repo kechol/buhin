@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: mopinion
+name: Mopinion
+categories: [issue-trackers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'deploy.mopinion.com/'
+    - id: js-0
+      in: js.global
+      path: Pastease
+      exists: true
+meta:
+  website: https://mopinion.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Mopinion is an all-in-one user feedback platform that helps digital enterprises listen, understand, and act across all digital touchpoints.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: pronote
+name: PRONOTE
+categories: [lms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^PRONOTE\s[\d]{4}\s-\s([\d\.]+)'
+      version: '$1'
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'PRONOTE'
+meta:
+  website: https://www.index-education.com/fr/logiciel-gestion-vie-scolaire.php
+  saas: true
+  pricing: [low, recurring]
+  description: PRONOTE is an information system created by Index Education, a French company, designed for deployment in approximately 7,400 schools to enable streamlined communication among administrative personnel, teachers, and families.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

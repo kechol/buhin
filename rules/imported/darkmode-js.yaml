@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: darkmode-js
+name: Darkmode.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'darkmode-js@([\d\.]+)/lib/darkmode-js\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Darkmode
+      exists: true
+meta:
+  website: https://github.com/sandoche/Darkmode.js
+  oss: true
+  description: Darkmode.js is a JavaScript library that enables an HTML element to switch between CSS themes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

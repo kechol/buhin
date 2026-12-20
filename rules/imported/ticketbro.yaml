@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: ticketbro
+name: Ticketbro
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'ticketbro\.(tools|io)(?:/widget)?/widget\.min\.js'
+meta:
+  website: https://www.ticketbro.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Ticketbro is a mobile ticket booking system that enables users to browse, select, and purchase event or travel tickets directly from a smartphone.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

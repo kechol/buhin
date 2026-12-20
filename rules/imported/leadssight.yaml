@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: leadssight
+name: LeadsSight
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.leadssight.com/'
+    - id: js-0
+      in: js.global
+      path: postURL
+      contains: 'app.leadssight.com/'
+meta:
+  website: https://leadssight.com
+  saas: true
+  pricing: [mid, recurring]
+  description: LeadsSight is a tool that converts lost visitors on your website into potential leads by tracking their behaviour.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

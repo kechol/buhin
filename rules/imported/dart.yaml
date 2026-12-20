@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: dart
+name: Dart
+categories: [programming-languages]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: DARTSESSID
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/(?:\.)?(?:dart)(?:\.js)?/'
+    - id: js-0
+      in: js.global
+      path: $__dart_deferred_initializers__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ___dart__$dart_dartObject_ZxYxX_0_
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ___dart_dispatch_record_ZxYxX_0_
+      exists: true
+meta:
+  website: https://dart.dev
+  oss: true
+  description: Dart is an open-source, general-purpose, object-oriented programming language developed by Google.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

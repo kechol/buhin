@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: worldz
+name: Worldz
+categories: [widgets, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.worldztool.com/'
+meta:
+  website: https://www.worldz-business.net
+  saas: true
+  pricing: [mid, recurring]
+  description: Worldz calculates the economic value of a user’s social popularity (qualitatively and quantitatively). In proportion to this value, it provides a personalised discount, which can be applied in exchange for a social sharing by the user on their Instagram or Facebook profile.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: queryly
+name: Queryly
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.queryly\.com/js/queryly\.v([\d\.]+)\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: queryly
+      exists: true
+meta:
+  website: https://queryly.com/
+  saas: true
+  pricing: [poa]
+  description: Queryly is a cloud-based API providing site search and content recommendation functionalities, utilizing advanced algorithms to deliver quick, relevant search results and personalized content suggestions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

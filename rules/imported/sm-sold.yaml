@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: sm-sold
+name: SM Sold
+categories: [crm]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'SMSold'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.smsold.com'
+meta:
+  website: https://smsold.com
+  saas: true
+  description: SM Sold is a platform providing integrated solutions for real estate agents and brokers to manage listings, client interactions, and transactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

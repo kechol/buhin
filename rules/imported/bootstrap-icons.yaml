@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: bootstrap-icons
+name: Bootstrap Icons
+categories: [font-scripts]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''bootstrap-icons'']'
+      attr: href
+      regex: 'bootstrap-icons(?:@|/)?([\d\.]+)?'
+      version: '$1'
+meta:
+  website: https://icons.getbootstrap.com
+  oss: true
+  description: Bootstrap Icons is a growing library of SVG icons that are designed by @mdo and maintained by the Bootstrap Team.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

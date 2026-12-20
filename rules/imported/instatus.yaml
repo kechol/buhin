@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: instatus
+name: Instatus
+categories: [issue-trackers]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a.footer__link'
+      contains: 'Powered by Instatus'
+    - id: dom-1
+      in: html.dom
+      select: 'a[href*=''instatus.com''][target=''_blank''], iframe[src*=''.instatus.com'']'
+      exists: true
+meta:
+  website: https://instatus.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Instatus is a status and incident communication tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: timesact
+name: Timesact
+categories: [shopify-apps]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div[class*=''timesact_powered_by'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: timesactScriptNew
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://timesact.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Timesact is a Shopify app that automates pre-order and back-in-stock notifications to streamline inventory and sales management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

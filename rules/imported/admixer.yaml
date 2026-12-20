@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: admixer
+name: Admixer
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.admixer.net/'
+    - id: js-0
+      in: js.global
+      path: admixerAds
+      exists: true
+    - id: js-1
+      in: js.global
+      path: admixerML
+      exists: true
+meta:
+  website: https://admixer.com
+  saas: true
+  pricing: [mid, recurring, onetime]
+  description: Admixer is an independent adtech company developing an ecosystem of full-stack programmatic solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

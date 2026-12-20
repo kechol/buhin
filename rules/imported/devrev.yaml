@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: devrev
+name: DevRev
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'plug-platform.devrev.ai/'
+meta:
+  website: https://devrev.ai/plug-observability
+  saas: true
+  pricing: [freemium, payg, poa]
+  description: DevRev PLuG is a customer support platform offering live chat, help documentation, search functionality, an observability engine, and product announcements, all integrated within a widget similar to a support chat widget for website assistance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

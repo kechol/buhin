@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: refix
+name: Refix
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'script.refix.ai'
+meta:
+  website: https://www.refix.ai
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Refix is a tracking tool that monitors clicks, views, scrolls, and other key user engagement metrics through a single script.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: skyflow
+name: Skyflow
+categories: [security]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Skyflow.ElementType.CARD_NUMBER
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Skyflow.ValidationRuleType
+      exists: true
+meta:
+  website: https://www.skyflow.com
+  saas: true
+  pricing: [high, recurring]
+  description: Skyflow is a company that provides a secure data privacy platform and API.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

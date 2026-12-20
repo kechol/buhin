@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: enigma
+name: Enigma
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/themes/enigma/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/themes/enigma
+  pricing: [freemium, onetime]
+  description: Enigma is the popular superfine multipurpose responsive WordPress theme from Infigo Software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

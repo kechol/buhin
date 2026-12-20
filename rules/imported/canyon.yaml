@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: canyon
+name: Canyon
+categories: [development]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: __coverage__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: canyonShowDecorations
+      exists: true
+meta:
+  website: https://docs.canyonjs.io
+  oss: true
+  description: Canyon is a tool that enables JavaScript coverage collection and real-time report generation through Babel configuration, addressing coverage-gathering challenges in end-to-end testing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

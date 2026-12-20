@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: helpvane
+name: Helpvane
+categories: [live-chat]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Helpvane'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'helpvane.com/widget/widget.js'
+    - id: dom-0
+      in: html.dom
+      select: 'div[data-helpvane-widget]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: HelpvaneWidget
+      exists: true
+meta:
+  website: https://helpvane.com
+  description: Helpvane is an AI customer support chat widget and shopper assistant for websites and online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

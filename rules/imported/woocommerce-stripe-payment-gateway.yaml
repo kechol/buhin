@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: woocommerce-stripe-payment-gateway
+name: WooCommerce Stripe Payment Gateway
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/woocommerce-gateway-stripe/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/woocommerce-gateway-stripe/'']'
+      exists: true
+relations:
+  implies:
+    - {id: stripe}
+  requires: [wordpress]
+meta:
+  website: https://woocommerce.com/products/stripe
+  pricing: [freemium]
+  description: WooCommerce Stripe Payment Gateway plugin extends WooCommerce allowing you to take payments directly on your store via Stripe’s API.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

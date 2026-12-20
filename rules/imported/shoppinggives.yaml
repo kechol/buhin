@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: shoppinggives
+name: ShoppingGives
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.shoppinggives.com/'
+    - id: js-0
+      in: js.global
+      path: sgObservables.getCharities
+      exists: true
+meta:
+  website: https://shoppinggives.com
+  saas: true
+  pricing: [payg, mid, recurring]
+  description: ShoppingGives is a B2B social ecommerce platform that allows companies of all sizes to make charitable donations through their customers' purchases.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

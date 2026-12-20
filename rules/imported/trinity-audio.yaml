@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: trinity-audio
+name: Trinity Audio
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//trinitymedia.ai/'
+    - id: js-0
+      in: js.global
+      path: TRINITY_DISPLAY
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TRINITY_PLAYER
+      exists: true
+meta:
+  website: https://www.trinityaudio.ai
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Trinity Audio's AI-driven solutions help publishers and content creators create a world of smart audio experiences for their audiences, covering every stage of the audio journey from creation to distribution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

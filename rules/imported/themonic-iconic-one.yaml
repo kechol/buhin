@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: themonic-iconic-one
+name: Themonic Iconic One
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/iconic-one(?:-[\w]+)?/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themonic.com/iconic-one
+  pricing: [freemium, low, recurring]
+  description: Themonic Iconic One is a premium quality WordPress theme with pixel perfect typography and responsiveness and is built for speed.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

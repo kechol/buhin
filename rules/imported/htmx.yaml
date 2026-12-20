@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: htmx
+name: Htmx
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/htmx\.org@([\d\.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-src*=''/dist/htmx.min.js'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: htmx
+      exists: true
+meta:
+  website: https://htmx.org
+  oss: true
+  description: Htmx is a JavaScript library for performing AJAX requests, triggering CSS transitions, and invoking WebSocket and server-sent events directly from HTML elements.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

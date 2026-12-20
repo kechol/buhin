@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: sweet-upsell
+name: Sweet Upsell
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.sweetupsell.com'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://sweetupsell.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Upsell is a tool that boosts Shopify store profits by automating product upsells.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

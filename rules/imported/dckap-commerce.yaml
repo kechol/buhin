@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: dckap-commerce
+name: DCKAP Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'assets.mydckapcommerce.com'
+meta:
+  website: https://www.dckap.com/commerce
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: DCKAP Commerce is a B2B ecommerce platform for distributors and manufacturers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

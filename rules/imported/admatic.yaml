@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: admatic
+name: Admatic
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.admatic.com.tr/'
+    - id: xhr-0
+      in: net.request
+      regex: '\.admatic\.(?:com\.tr|de|io)'
+meta:
+  website: https://www.admatic.com.tr
+  description: Admatic is a Turkish advertising and supply-side platform (SSP) that serves ads via header bidding and programmatic exchanges.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

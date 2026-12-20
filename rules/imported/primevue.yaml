@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: primevue
+name: PrimeVue
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'style[data-primevue-style-id]'
+      exists: true
+    - id: css-0
+      in: css.rule
+      regex: '\.p-(?:toast|calendar|dialog-mask|menuitem-text|sidebar)(?:-content)?\{'
+relations:
+  requires: [vue-js]
+meta:
+  website: https://primevue.org
+  oss: true
+  pricing: [onetime]
+  description: PrimeVue is a rich set of open-source UI Components for Vue.js.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

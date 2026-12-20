@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: hextom-free-shipping-bar
+name: Hextom Free Shipping Bar
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.hextom.com/js/freeshippingbar.js'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://hextom.com/case_study/free-shipping-bar
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Free Shipping Bar is a Shopify app built by Hextom. Free Shipping Bar help promote free shipping with progressive messages to motivate customers to buy more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

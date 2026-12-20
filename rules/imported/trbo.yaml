@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: trbo
+name: Trbo
+categories: [a-b-testing, personalisation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: trbo_session
+      regex: '^(?:[\d]+)$'
+    - id: cookies-1
+      in: http.cookie
+      name: trbo_usr
+      regex: '^(?:[\d\w]+)$'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.trbo.com'
+    - id: js-0
+      in: js.global
+      path: _trbo
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _trbo_start
+      exists: true
+    - id: js-2
+      in: js.global
+      path: _trboq
+      exists: true
+meta:
+  website: https://www.trbo.com
+  saas: true
+  pricing: [poa]
+  description: Trbo is a personalisation, recommendations, A/B testing platform from Germany.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

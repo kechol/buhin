@@ -1,0 +1,46 @@
+schema: buhin.rule/v1
+id: divi
+name: Divi
+categories: [page-builders, wordpress-themes, wordpress-plugins]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Divi(?:\sv\.([\d\.]+))?'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'Divi/js/custom\.(?:min|unified)\.js\?ver=([\d.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'style#divi-style-parent-inline-inline-css'
+      regex: 'Version\:\s([\d\.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: DIVI
+      exists: true
+    - id: js-1
+      in: js.global
+      path: DiviArea
+      exists: true
+    - id: js-2
+      in: js.global
+      path: DiviAreaConfig
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.elegantthemes.com/gallery/divi
+  cpe: 'cpe:2.3:a:elegantthemes:divi:*:*:*:*:*:wordpress:*:*'
+  saas: true
+  pricing: [low, recurring, onetime]
+  description: Divi is a WordPress Theme and standalone WordPress plugin from Elegant themes that allows users to build websites using the visual drag-and-drop Divi page builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

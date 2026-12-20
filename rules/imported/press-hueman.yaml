@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: press-hueman
+name: Press Hueman
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/hueman/.+scripts\.min\.js(?:\?ver=([\d\.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/hueman/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: HUParams
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://presscustomizr.com/hueman
+  pricing: [freemium]
+  description: Press Hueman is a mobile friendly WordPress theme for blogs, magazines and business websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

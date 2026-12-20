@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: progress-ws-ftp
+name: Progress WS_FTP
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/ThinClient/(?:WTM|WebResource)(?:\.axd|/public)'
+      weight: 0.6
+    - id: dom-0
+      in: html.dom
+      select: 'form[name=''formLogin''][action=''login.aspx'' i][id=''formLogin'']'
+      exists: true
+      weight: 0.4
+relations:
+  requires: [microsoft-asp-net]
+meta:
+  website: https://www.progress.com/ws_ftp
+  cpe: 'cpe:2.3:a:progress:ws_ftp_server:*:*:*:*:*:*:*:*'
+  description: Progress WS_FTP is a file transfer client software developed by Progress Software Corporation, supporting FTP, FTPS, SFTP, and HTTPS protocols with features like drag-and-drop support, file synchronization, and encrypted data transmission.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

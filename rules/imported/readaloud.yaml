@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: readaloud
+name: ReadAloud
+categories: [widgets]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div#ra-player, div[data-skin*=''assets\.sitespeaker\.link/embed/skins'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'assets.sitespeaker.link'
+meta:
+  website: https://www.readaloudwidget.com
+  description: The SiteSpeaker text-to-speech widget is embedded into your posts and give users an alternate way to consume your content as audio.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

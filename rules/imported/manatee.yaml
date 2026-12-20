@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: manatee
+name: Manatee
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.manatee.io/'
+    - id: js-0
+      in: js.global
+      path: adsbymanatee
+      exists: true
+meta:
+  website: https://www.manatee.io
+  saas: true
+  pricing: [poa]
+  description: Manatee is a tool designed to enhance online advertising revenue by optimising ad placements and targeting strategies, increasing click-through rates and overall ad performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

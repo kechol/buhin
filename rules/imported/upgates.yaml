@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: upgates
+name: Upgates
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: web_author
+      equals: 'UPgates'
+    - id: js-0
+      in: js.global
+      path: upgates
+      exists: true
+meta:
+  website: https://www.upgates.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Upgates is a subscription-based ecommerce software used to build eshops.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

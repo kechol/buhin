@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: morris-js
+name: Morris.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'morris(?:\/(?:area|bar|donut|grid|hover|line))?(?:\.min)?\.js(?:\?ver=((?:\d+\.)+\d+))?'
+      version: '$1'
+relations:
+  requires: [jquery, raphael]
+meta:
+  website: https://morrisjs.github.io/morris.js/
+  oss: true
+  description: A JavaScript library that simplifies the process of creating interactive and responsive data visualizations on the web.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

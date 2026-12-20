@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: mparticle
+name: mParticle
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.mparticle.com/'
+    - id: js-0
+      in: js.global
+      path: mParticle
+      exists: true
+    - id: js-1
+      in: js.global
+      path: mParticle.config.snippetVersion
+      regex: '(.+)'
+      version: '$1'
+meta:
+  website: https://www.mparticle.com
+  saas: true
+  pricing: [poa]
+  description: mParticle is a mobile-focused event tracking and data ingestion tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

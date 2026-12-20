@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: pepperjam
+name: Pepperjam
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.pepperjam.com/'
+    - id: js-0
+      in: js.global
+      path: Pepperjam
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PepperjamTracking
+      exists: true
+meta:
+  website: https://www.pepperjam.com
+  saas: true
+  pricing: [poa]
+  description: Pepperjam is an affiliate marketing solutions provider.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

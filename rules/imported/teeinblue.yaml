@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: teeinblue
+name: Teeinblue
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sdk.teeinblue.com'
+    - id: js-0
+      in: js.global
+      path: TEEINBLUE_LOADED
+      exists: true
+    - id: js-1
+      in: js.global
+      path: teeinblue
+      exists: true
+    - id: js-2
+      in: js.global
+      path: teeinblueShop
+      exists: true
+meta:
+  website: https://teeinblue.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Teeinblue is a personalization tool tailored for print-on-demand merchants using Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

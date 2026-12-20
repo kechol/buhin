@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: osterreichische-post
+name: Osterreichische Post
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: text-0
+      in: html.text
+      regex: '\bpost\.at\b'
+    - id: text-1
+      in: html.text
+      regex: '\bPost AG\b'
+    - id: text-2
+      in: html.text
+      regex: '\b[ÖO]sterreichische Post\b'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.post.at
+  description: Österreichische Post is an Austrian logistics and postal services provider.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

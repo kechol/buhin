@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: selly
+name: Selly
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'embed\.selly\.(?:gg|io)'
+meta:
+  website: https://selly.io/
+  saas: true
+  pricing: [low, poa, recurring]
+  description: Selly is an ecommerce platform for selling digital goods.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

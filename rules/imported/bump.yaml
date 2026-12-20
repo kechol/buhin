@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: bump
+name: Bump
+categories: [documentation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '.doc-navigation footer, footer.catalog-footer'
+      contains: 'Powered by Bump'
+meta:
+  website: https://bump.sh
+  saas: true
+  pricing: [recurring, freemium, low]
+  description: Bump is an API contract management platform that helps document and track APIs by identifying changes in API structure, and keeping developers informed through an elegant documentation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

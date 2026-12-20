@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: onepress-social-locker
+name: OnePress Social Locker
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/social-?locker(?:-next-premium)?/bizpanda/assets/'
+    - id: js-0
+      in: js.global
+      path: __pandalockers
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bizpanda
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/social-locker
+  pricing: [freemium, low]
+  description: Social Locker locks your most valuable site content behind a set of social buttons until the visitor likes, shares, +1s or tweets your page.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

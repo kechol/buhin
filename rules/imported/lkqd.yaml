@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: lkqd
+name: LKQD
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.lkqd.net'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.lkqd.net'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: lkqdCall
+      exists: true
+    - id: js-1
+      in: js.global
+      path: lkqdErrorCount
+      exists: true
+    - id: js-2
+      in: js.global
+      path: lkqdSettings
+      exists: true
+    - id: js-3
+      in: js.global
+      path: lkqd_http_response
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.lkqd.net'
+meta:
+  website: https://wiki.lkqd.com
+  description: LKQD is a video advertising platform that enables publishers to serve video ads across multiple devices and formats.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: openelement
+name: OpenElement
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'openElement\s\(([\d\.]+)\)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: OE.GETools
+      exists: true
+    - id: js-1
+      in: js.global
+      path: OEConfWEMenu
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://openelement.uk
+  oss: true
+  description: OpenElement is a free website building application with a WYSIWYG interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

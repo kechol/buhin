@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: ruffle
+name: Ruffle
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '[\/@]?ruffle(?:-rs)?/ruffle\.js'
+    - id: js-0
+      in: js.global
+      path: RufflePlayer.config
+      exists: true
+meta:
+  website: https://ruffle.rs
+  oss: true
+  description: Ruffle is an open-source Flash Player emulator that allows users to view and play Flash content on modern web browsers without requiring the original Adobe Flash Player.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

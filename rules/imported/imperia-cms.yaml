@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: imperia-cms
+name: imperia CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^IMPERIA\s([\d\.\_]+)'
+      version: '$1'
+    - id: meta-1
+      in: html.meta
+      name: x-imperia-live-info
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'source[srcset*=''.de/imperia/md/images/'']'
+      exists: true
+relations:
+  implies:
+    - {id: perl}
+meta:
+  website: https://www.pirobase-imperia.com/de/solutions/imperia-cms
+  saas: true
+  pricing: [poa]
+  description: imperia CMS is a headless content management for large editorial.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

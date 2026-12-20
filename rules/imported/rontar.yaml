@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: rontar
+name: Rontar
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.rontar.com/'
+    - id: js-0
+      in: js.global
+      path: RontarAddToCartFunction
+      exists: true
+meta:
+  website: https://www.rontar.com
+  saas: true
+  pricing: [freemium, payg]
+  description: Rontar is a provider of ad management solutions catering to businesses seeking effective advertising strategies and optimization tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

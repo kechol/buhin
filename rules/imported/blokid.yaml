@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: blokid
+name: BlokID
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'pixel.blokid.com/'
+meta:
+  website: https://www.blokid.com
+  saas: true
+  pricing: [high, recurring, poa]
+  description: BlokID is a real-time digital ad auditing tool, ensuring accurate tracking of all ad interactions with secure records.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

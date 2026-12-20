@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: ladipage
+name: Ladipage
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'w.ladicdn.com/'
+    - id: js-0
+      in: js.global
+      path: LadiPageApp
+      exists: true
+    - id: js-1
+      in: js.global
+      path: LadiPageCommand
+      exists: true
+    - id: js-2
+      in: js.global
+      path: LadiPageScript
+      exists: true
+meta:
+  website: https://ladipage.vn
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Ladipage is a landing page designing platform that helps businesses to promote sales by advertising their products and services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

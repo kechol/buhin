@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: appjustable
+name: Appjustable
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//appjustable.com/'
+relations:
+  requires: [weebly]
+meta:
+  website: https://appjustable.com
+  saas: true
+  description: Appjustable is a platform offering Weebly app solutions for creating websites, enabling users to design and manage their online presence through customizable tools and features tailored to individual or business needs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

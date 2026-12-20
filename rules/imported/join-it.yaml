@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: join-it
+name: Join It
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.joinit.com'
+meta:
+  website: https://joinit.com
+  saas: true
+  description: Join It is a membership management platform that helps nonprofits, clubs, and growing organizations manage members, track payments, and streamline administrative tasks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

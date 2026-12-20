@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: simplero
+name: Simplero
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.simplero.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.simplero.com/''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Simplero
+      exists: true
+meta:
+  website: https://simplero.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Simplero is an all-in-one marketing software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

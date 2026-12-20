@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: woocommerce-subscriptions
+name: WooCommerce Subscriptions
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      contains: '/plugins/woocommerce-subscriptions/vendor/woocommerce/subscriptions-core/build'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/woocommerce-subscriptions/'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*="/plugins/woocommerce-subscriptions/"]'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'script[src*="/plugins/woocommerce-subscriptions/"]'
+      exists: true
+relations:
+  implies:
+    - {id: woocommerce}
+  requires: [wordpress]
+meta:
+  website: https://woocommerce.com/products/woocommerce-subscriptions
+  pricing: [low, recurring]
+  description: WooCommerce Subscriptions primarily allows you to create and sell subscription products from your WooCommerce shop.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

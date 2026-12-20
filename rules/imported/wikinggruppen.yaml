@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: wikinggruppen
+name: Wikinggruppen
+categories: [ecommerce]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<!-- WIKINGGRUPPEN\s([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://wikinggruppen.se
+  saas: true
+  pricing: [mid, recurring]
+  description: Wikinggruppen is a Swedish company specializing in ecommerce solutions, offering custom platform development, CMS integration, and technical support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

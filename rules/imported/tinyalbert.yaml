@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: tinyalbert
+name: tinyAlbert
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.tinyeinstein.ai'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.tinyalbert.ai'
+meta:
+  website: https://www.tinyalbert.ai
+  saas: true
+  pricing: [mid, recurring]
+  description: tinyAlbert is an AI-powered email marketing manager that automates the creation, scheduling, and management of email campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

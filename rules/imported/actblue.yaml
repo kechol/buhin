@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: actblue
+name: ActBlue
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''//secure.actblue.com/donate/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: actblue.__configuration
+      exists: true
+meta:
+  website: https://secure.actblue.com
+  saas: true
+  pricing: [payg]
+  description: ActBlue is an online fundraising platform that facilitates secure donations to Democratic candidates and progressive causes, streamlining the process of processing and distributing campaign contributions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

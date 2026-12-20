@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: cloudify-store
+name: Cloudify.store
+categories: [ecommerce, reservations-delivery]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: cloudify_session
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: react}
+meta:
+  website: https://cloudify.store
+  saas: true
+  pricing: [payg]
+  description: Cloudify.store is a subscription-based platform that allows anyone to set up a hyperlocal quick commerce business.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

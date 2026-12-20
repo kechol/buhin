@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: makeswift
+name: Makeswift
+categories: [page-builders]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-origin
+      contains: 'app.makeswift.com'
+    - id: headers-1
+      in: http.header
+      name: content-security-policy
+      contains: 'app.makeswift.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.makeswift.com'
+meta:
+  website: https://www.makeswift.com
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: Makeswift is a no-code website builder with the power and detail of a design tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

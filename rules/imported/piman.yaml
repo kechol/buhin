@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: piman
+name: Piman
+categories: [accessibility]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'button.bpa-btn'
+      exists: true
+meta:
+  website: https://piman.cc
+  oss: true
+  description: Piman is an open-source accessibility UI framework create by Blueplanet Inc.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

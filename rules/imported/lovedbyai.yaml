@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: lovedbyai
+name: LovedByAI
+categories: [seo, wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#geoguru-llm-tracking-js-before'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'script#geoguru-llm-tracking-js-after'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'style#geoguru-llm-link-styles-inline-css'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: geoguru_llm_tracking.proxyUrl
+      contains: '/wp-json/geoguru/v1/llm-source-event'
+    - id: probe-0
+      in: probe.body
+      path: /wp-json/geoguru/v1/reachability
+      regex: '"plugin":"geoguru".*"plugin_version":"([\d.]+)"'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.lovedby.ai
+  saas: true
+  description: LovedByAI is a WordPress plugin for AI search optimisation (generative engine optimisation) that adds structured data and tracks referral traffic from AI assistants.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

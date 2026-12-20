@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: singenuity
+name: Singenuity
+categories: [ticket-booking]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: __CONFIG_URL
+      contains: 'book.singenuity.com'
+meta:
+  website: https://singenuity.com
+  saas: true
+  pricing: [payg, poa]
+  description: Singenuity is a software platform that enables customers to book tours and attractions online through a centralized digital system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

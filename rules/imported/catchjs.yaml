@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: catchjs
+name: CatchJS
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.catchjs.com'
+    - id: js-0
+      in: js.global
+      path: catchjs.log
+      exists: true
+    - id: js-1
+      in: js.global
+      path: catchjs_config.clicks
+      exists: true
+meta:
+  website: https://catchjs.com
+  saas: true
+  pricing: [mid, recurring]
+  description: CatchJS is a JavaScript error-logging tool that captures runtime errors and generates detailed reports for diagnostic analysis.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

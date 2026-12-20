@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: aispeed
+name: AiSpeed
+categories: [performance, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'aispeed.js'
+    - id: js-0
+      in: js.global
+      path: aispeed_init
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/aispeed
+  description: AiSpeed is a shopify app focused on improving site speed.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

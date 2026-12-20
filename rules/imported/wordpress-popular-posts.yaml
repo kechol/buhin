@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: wordpress-popular-posts
+name: WordPress Popular Posts
+categories: [wordpress-plugins, widgets]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: wordpresspopularposts
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/wordpress-popular-posts/.+wpp\.min\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/wordpress-popular-posts/
+  description: WordPress Popular Posts is a plugin for the WordPress content management system that allows users to display a widget or shortcode featuring a list of the most popular posts on their website based on criteria such as pageviews or comments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

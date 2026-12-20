@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: marker
+name: Marker
+categories: [issue-trackers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'edge.marker.io'
+    - id: js-0
+      in: js.global
+      path: markerConfig
+      exists: true
+meta:
+  website: https://marker.io
+  saas: true
+  pricing: [low, recurring]
+  description: Marker.io is an issue tracker solution for Project Managers, QA Testers and Agency Clients to report feedback & bugs to developers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

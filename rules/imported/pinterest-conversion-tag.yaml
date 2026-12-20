@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: pinterest-conversion-tag
+name: Pinterest Conversion Tag
+categories: [analytics]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''ct.pinterest.com/v3/?tid'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: pintrk
+      exists: true
+meta:
+  website: https://www.pinterest.com.au/business/
+  description: Pinterest Conversion Tag allows you to track actions people take on your website after viewing your Promoted Pin.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

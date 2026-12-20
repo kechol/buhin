@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: studio
+name: STUDIO
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'STUDIO'
+    - id: dom-0
+      in: html.dom
+      select: '.StudioCanvas, .publish-studio-style'
+      exists: true
+relations:
+  implies:
+    - {id: vue-js}
+    - {id: nuxt-js}
+    - {id: firebase}
+    - {id: google-tag-manager}
+meta:
+  website: https://studio.design
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: STUDIO is a Japan-based company and SaaS application for designing and hosting websites. The service includes a visual editor with built-in CMS and analytics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

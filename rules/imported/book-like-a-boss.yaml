@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: book-like-a-boss
+name: Book Like A Boss
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''bookme.name'']'
+      exists: true
+meta:
+  website: https://www.booklikeaboss.com/
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: smartsheet
+name: Smartsheet
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'smartsheet-site-validation='
+meta:
+  website: https://www.smartsheet.com
+  saas: true
+  description: Smartsheet is a work management and collaborative spreadsheet platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

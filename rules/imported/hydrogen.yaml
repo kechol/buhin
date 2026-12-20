@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: hydrogen
+name: Hydrogen
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: powered-by
+      equals: 'Shopify-Hydrogen'
+relations:
+  implies:
+    - {id: shopify}
+    - {id: react}
+    - {id: vite}
+meta:
+  website: https://hydrogen.shopify.dev
+  oss: true
+  description: Hydrogen is a front-end web development framework used for building Shopify custom storefronts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: boldgrid
+name: BoldGrid
+categories: [cms, blogs, wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/post-and-page-builder'
+    - id: html-0
+      in: html.raw
+      regex: '<link rel=["'']stylesheet["''] [^>]+boldgrid'
+    - id: html-1
+      in: html.raw
+      regex: '<link rel=["'']stylesheet["''] [^>]+post-and-page-builder'
+    - id: html-2
+      in: html.raw
+      regex: '<link[^>]+s\d+\.boldgrid\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[rel=''stylesheet''][href*=''boldgrid''], link[rel=''stylesheet''][href*=''post-and-page-builder''], link[href*=''.boldgrid.com'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://boldgrid.com
+  description: BoldGrid is a free website builder for WordPress websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

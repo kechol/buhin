@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: zenfolio
+name: Zenfolio
+categories: [photo-galleries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Zenfolio
+      exists: true
+meta:
+  website: https://zenfolio.com
+  description: Zenfolio is a photography website builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

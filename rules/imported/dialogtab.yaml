@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: dialogtab
+name: DialogTab
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.dialogtab.com/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.dialogtab.com/'
+meta:
+  website: https://dialogtab.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: DialogTab is a conversational commerce platform that automates order intake and product guidance for users through WhatsApp-based messaging interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

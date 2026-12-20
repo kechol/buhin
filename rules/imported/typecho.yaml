@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: typecho
+name: Typecho
+categories: [blogs]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Typecho( [\d.]+)?'
+      version: '$1'
+    - id: url-0
+      in: page.url
+      regex: '/admin/login\.php\?referer=https?%3A%2F%2F'
+    - id: js-0
+      in: js.global
+      path: TypechoComment
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://typecho.org/
+  cpe: 'cpe:2.3:a:typecho:typecho:*:*:*:*:*:*:*:*'
+  description: Typecho is a PHP Blogging Platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

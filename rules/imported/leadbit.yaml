@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: leadbit
+name: Leadbit
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.leadbit.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''wapi.leadbit.com/'']'
+      exists: true
+meta:
+  website: https://leadbit.com
+  saas: true
+  description: Leadbit is an offer-based ad system designed to target users with specific ads based on their engagement and preferences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

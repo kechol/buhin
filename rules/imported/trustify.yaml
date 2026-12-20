@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: trustify
+name: Trustify
+categories: [reviews]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.trustify.ch'
+    - id: js-0
+      in: js.global
+      path: badgeGetTrustifyBadgeData
+      exists: true
+    - id: js-1
+      in: js.global
+      path: initTrustifyBadge
+      exists: true
+meta:
+  website: https://trustify.ch
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Trustify is a platform that collects and generates customer reviews while offering marketing tools to support businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

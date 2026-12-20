@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: spip
+name: SPIP
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: composed-by
+      regex: 'SPIP ([\d.]+) @'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-spip-cache
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '(?:^|\s)SPIP(?:\s([\d.]+(?:\s\[\d+\])?))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'div.formulaire_spip'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.spip.net
+  cpe: 'cpe:2.3:a:spip:spip:*:*:*:*:*:*:*:*'
+  oss: true
+  description: SPIP is a content management system written in PHP that uses one or more databases like SQL, SQLite or PostgreSQL.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

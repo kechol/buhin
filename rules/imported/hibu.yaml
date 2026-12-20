@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: hibu
+name: Hibu
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.hibuwebsites.com'
+    - id: js-0
+      in: js.global
+      path: hibuWebsiteConfig
+      exists: true
+meta:
+  website: https://hibu.com
+  saas: true
+  pricing: [poa]
+  description: Hibu is an AI-enabled platform that helps generate, manage, respond to, and convert leads while supporting ongoing customer engagement through a single provider.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

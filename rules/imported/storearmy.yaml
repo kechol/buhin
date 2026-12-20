@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: storearmy
+name: Storearmy
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/storearmy.min.js'
+    - id: js-0
+      in: js.global
+      path: Storearmy
+      exists: true
+meta:
+  website: https://storearmy.com
+  saas: true
+  pricing: [poa]
+  description: Storearmy is a platform that allows you to sell products on your website and manage an online ecommerce store system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

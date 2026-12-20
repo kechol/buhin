@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: barilliance
+name: Barilliance
+categories: [personalisation, cart-abandonment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.barilliance.net/'
+meta:
+  website: https://www.barilliance.com
+  saas: true
+  pricing: [poa]
+  description: Barilliance is an ecommerce personalisation tools including cart abandonment emails, personalised product recommendations, onsite personalisation, and live notifications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: pushowl-web-push-notifications
+name: PushOwl Web Push Notifications
+categories: [cart-abandonment, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/sdks/pushowl-shopify.js'
+relations:
+  implies:
+    - {id: pushowl}
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/pushowl
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: PushOwl Web Push Notifications are a Shopify app which helps recover abandoned carts and market better with web push.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

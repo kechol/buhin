@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: my-agile-privacy
+name: My Agile Privacy
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'myagileprivacy_native'
+    - id: js-0
+      in: js.global
+      path: MyAgilePixel
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MyAgilePixelProxyBeacon
+      exists: true
+meta:
+  website: https://www.myagileprivacy.com/en/
+  saas: true
+  pricing: [low, recurring]
+  description: My Agile Privacy is a GDPR solution that ensures website compliance with data protection regulations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: gameball
+name: Gameball
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.gameball.co/'
+    - id: js-0
+      in: js.global
+      path: GbSdk.settings.shop
+      exists: true
+    - id: js-1
+      in: js.global
+      path: gbReferralCodeInput
+      exists: true
+meta:
+  website: https://www.gameball.co
+  saas: true
+  pricing: [freemium, low, recurring, payg, poa]
+  description: Gameball is a loyalty & retention platform that offers gamified customer engagement tools for customers such as rewards, points, and referrals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

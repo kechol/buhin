@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: imgix
+name: Imgix
+categories: [cdn, digital-asset-management]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''.imgix.net/''], img[data-src*=''.imgix.net/''], img[srcset*=''.imgix.net/''], source[src*=''.imgix.net/''], source[data-src*=''.imgix.net/'']'
+      exists: true
+meta:
+  website: https://imgix.com/
+  cpe: 'cpe:2.3:a:imgix:imgix:*:*:*:*:*:*:*:*'
+  pricing: [freemium, mid, recurring]
+  description: Imgix is a visual media platform for managing, processing, rendering, optimising and delivering your existing images.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

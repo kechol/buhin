@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: robarov
+name: Robarov
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ROBAROV_CSRF_TOKEN
+      exists: true
+meta:
+  website: https://robarov.be
+  saas: true
+  description: Robarov is an online marketing platform that delivers customized online strategies designed to attract and engage new customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

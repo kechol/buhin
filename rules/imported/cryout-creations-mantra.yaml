@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: cryout-creations-mantra
+name: Cryout Creations Mantra
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/mantra(?:-plus)?/.+frontend\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link#mantra-style-css, img[src*=''/wp-content/themes/mantra/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: mantra_mobilemenu_init
+      exists: true
+    - id: js-1
+      in: js.global
+      path: mantra_onload
+      exists: true
+    - id: js-2
+      in: js.global
+      path: mantra_options
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.cryoutcreations.eu/wordpress-themes/mantra
+  pricing: [freemium, low, recurring]
+  description: Mantra is a do-it-yourself WordPress theme, featuring a pack of over 100 customization option created by Cryout Creations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

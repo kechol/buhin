@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: twenty-twenty-two
+name: Twenty Twenty-Two
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link#twentytwentytwo-style-css'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'style#webfonts-inline-css'
+      contains: '/wp-content/themes/twentytwentytwo/assets/fonts/'
+    - id: dom-2
+      in: html.dom
+      select: 'style#wp-webfonts-inline-css'
+      contains: '/wp-content/themes/twentytwentytwo/assets/fonts/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/themes/twentytwentytwo
+  pricing: [freemium]
+  description: Twenty Twenty-Two is the default WordPress theme for 2022.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

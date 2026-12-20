@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: kaira-vogue
+name: Kaira Vogue
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/vogue(?:-child)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link#vogue-style-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://kairaweb.com/wordpress-theme/vogue
+  pricing: [freemium, onetime]
+  description: Vogue is a very easy to use multipurpose WordPress theme created by Kaira.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

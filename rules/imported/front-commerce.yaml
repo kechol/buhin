@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: front-commerce
+name: Front-Commerce
+categories: [ecommerce-frontends]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'Front-Commerce'
+    - id: dom-0
+      in: html.dom
+      select: 'link[data-chunk*=''front-commerce-src-web-theme-routes''], script[data-chunk*=''front-commerce-src-web-theme-routes'']'
+      exists: true
+relations:
+  implies:
+    - {id: react}
+    - {id: graphql}
+    - {id: webpack}
+    - {id: node-js}
+    - {id: pwa}
+    - {id: remix}
+    - {id: vite}
+meta:
+  website: https://front-commerce.com
+  description: Front-Commerce is a React-based ecommerce framework that provides a development environment and tools for building online stores, offering seamless integration with backend systems through GraphQL and supporting popular platforms like Adobe Commerce, BigCommerce, OpenMage, Contentful or Prismic.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

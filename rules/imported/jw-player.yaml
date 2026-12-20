@@ -1,0 +1,51 @@
+schema: buhin.rule/v1
+id: jw-player
+name: JW Player
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.jwplayer.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.jwpcdn.com'
+    - id: dom-0
+      in: html.dom
+      select: 'div[data-video-provider*=jwplayer]'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'div[class^=''jwplayer'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: jwDefaults
+      exists: true
+    - id: js-1
+      in: js.global
+      path: jwplayer
+      exists: true
+    - id: js-2
+      in: js.global
+      path: jwplayerApiUrl
+      exists: true
+    - id: js-3
+      in: js.global
+      path: webpackJsonpjwplayer
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.jwpsrv.com'
+meta:
+  website: https://www.jwplayer.com
+  oss: true
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: JW Player is a online video player with video engagement analytics, custom video player skins, and live video streaming capability.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

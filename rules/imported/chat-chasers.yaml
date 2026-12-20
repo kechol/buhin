@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: chat-chasers
+name: Chat Chasers
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.chatchasers.com/'
+    - id: js-0
+      in: js.global
+      path: _FetchChatChasersApp
+      exists: true
+meta:
+  website: https://www.chatchasers.com
+  saas: true
+  description: Chat Chasers is a chat system designed for car dealers to streamline communication with customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

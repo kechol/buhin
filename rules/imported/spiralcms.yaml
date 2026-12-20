@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: spiralcms
+name: SpiralCMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: x-powered-cms
+      equals: 'SpiralCMS'
+meta:
+  website: https://spiralcms.com
+  saas: true
+  pricing: [low, recurring]
+  description: SpiralCMS is a SEO-friendly headless content management system designed for modern web development workflows.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

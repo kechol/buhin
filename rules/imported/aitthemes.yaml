@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: aitthemes
+name: AitThemes
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'AitThemes.club'
+    - id: js-0
+      in: js.global
+      path: AitSettings
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ait
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.ait-themes.club
+  saas: true
+  pricing: [onetime, low, recurring]
+  description: AitThemes is a customisable theme suitable for business, ecommerce, content, and directory websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

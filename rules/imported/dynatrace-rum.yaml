@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: dynatrace-rum
+name: Dynatrace RUM
+categories: [rum]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/ruxitagentjs_(?:.+)_(?:.+)\.js'
+relations:
+  implies:
+    - {id: dynatrace}
+meta:
+  website: https://www.dynatrace.com/platform/real-user-monitoring
+  saas: true
+  pricing: [recurring, low]
+  description: Dynatrace RUM is an AI powered, full stack, automated real user monitoring platform built by Dynatrace.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

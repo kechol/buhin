@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: track123
+name: Track123
+categories: [shopify-apps, shipping-carriers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'track123.com/common/checkout-script-loader.js'
+    - id: js-0
+      in: js.global
+      path: track123
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.track123.com
+  saas: true
+  pricing: [freemium, payg]
+  description: Track123 is a product under Lingxing, founded in September 2021, with a focus on providing all-in-one tracking and management services for cross-border sellers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

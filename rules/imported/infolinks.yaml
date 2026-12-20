@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: infolinks
+name: Infolinks
+categories: [advertising]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: infolinks_pid
+      exists: true
+    - id: js-1
+      in: js.global
+      path: infolinks_wsid
+      exists: true
+meta:
+  website: https://www.infolinks.com
+  saas: true
+  pricing: [payg, freemium]
+  description: Infolinks is an online advertising platform for publishers and advertisers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: auxilia
+name: Auxilia
+categories: [payment-processors]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: messagesUtk
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.theauxilia.com'
+meta:
+  website: https://www.theauxilia.com/
+  saas: true
+  pricing: [poa]
+  description: Auxilia is a software solution designed to streamline donor management processes for nonprofits.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

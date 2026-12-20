@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: feednami
+name: Feednami
+categories: [development]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: feednami.load
+      exists: true
+    - id: js-1
+      in: js.global
+      path: feednami.promiseLoaded
+      exists: true
+meta:
+  website: https://toolkit.sekando.com/docs/en/feednami
+  saas: true
+  description: Feednami is a web service developed as a replacement for the discontinued Google Feed API, enabling applications to access and parse RSS and Atom feeds.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

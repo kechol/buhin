@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: ematic-solutions
+name: Ematic Solutions
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: EmaticsObject
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ematicApikey
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ematics
+      exists: true
+    - id: js-3
+      in: js.global
+      path: ematicsSubscribe
+      exists: true
+meta:
+  website: https://www.ematicsolutions.com
+  saas: true
+  pricing: [poa]
+  description: Ematic Solutions is part of Ematic Group and started to revolve around transforming email marketing into an ROI machine.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

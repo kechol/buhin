@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: attribution
+name: Attribution
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.attributionapp.com/'
+    - id: js-0
+      in: js.global
+      path: Attribution.VERSION
+      regex: '([\d\.]+)'
+      weight: 0.5
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: Attribution._options
+      exists: true
+      weight: 0.5
+meta:
+  website: https://www.attributionapp.com
+  saas: true
+  description: Attribution is a marketing analytics platform that provides marketers with insights to understand the cost, revenue and profit resulting from marketing programs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

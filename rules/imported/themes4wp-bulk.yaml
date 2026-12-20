@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: themes4wp-bulk
+name: Themes4Wp Bulk
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/bulk(?:-pro)?/.+customscript\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themes4wp.com/theme/bulk
+  pricing: [freemium, onetime]
+  description: Themes4Wp Bulk is a modern and responsive multipurpose WordPress theme.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

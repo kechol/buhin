@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: frontify
+name: Frontify
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'frontify'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.frontify.com/''], img[src*=''.frontify.com/''], link[href*=''.frontify.com/'']'
+      exists: true
+meta:
+  website: https://www.frontify.com
+  saas: true
+  pricing: [poa]
+  description: Frontify is a cloud-based brand management platform for creators and collaborators of brands.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

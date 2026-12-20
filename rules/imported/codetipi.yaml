@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: codetipi
+name: Codetipi
+categories: [wordpress-themes, wordpress-plugins]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'codetipi-'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://codetipi.com
+  saas: true
+  description: Codetipi is a provider of WordPress themes and plugins designed for premium users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

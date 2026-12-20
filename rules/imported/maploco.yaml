@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: maploco
+name: MapLoco
+categories: [maps]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''m.maploco.com''] > img[src*=''www.maploco.com'']'
+      exists: true
+meta:
+  website: https://maploco.com
+  saas: true
+  description: MapLoco is a tool that displays website visitor locations on an interactive map for analysis and tracking.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

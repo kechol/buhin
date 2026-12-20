@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ptengine
+name: Ptengine
+categories: [a-b-testing, personalisation, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'js\.ptengine\.(?:jp|cn|com)?/'''
+    - id: js-0
+      in: js.global
+      path: ptengine
+      exists: true
+meta:
+  website: https://www.ptengine.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Ptengine is a web analytics tool that offers heat mapping, session replays, and other insights to help businesses understand and optimize user behavior on their websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

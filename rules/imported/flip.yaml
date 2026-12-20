@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: flip
+name: Flip
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: flip_sentry_dsn
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: apple-mobile-web-app-title
+      equals: 'Flip'
+meta:
+  website: https://www.getflip.com
+  saas: true
+  description: Flip is an employee app combining top features from popular social media platforms. It enables communication between deskless workers and those with corporate devices, offering chat, newsfeed, shift planning, timesheets, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

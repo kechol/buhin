@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: readme
+name: ReadMe
+categories: [documentation, cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: readme-deploy
+      regex: '^[\d\.]+$'
+    - id: meta-1
+      in: html.meta
+      name: readme-version
+      regex: '^[\d\.]+$'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/cdn.readme.io/js/'
+meta:
+  website: https://readme.com
+  pricing: [freemium, mid, recurring]
+  description: ReadMe is a content management system that businesses use to create and manage technical or API documentation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

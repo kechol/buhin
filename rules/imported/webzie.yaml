@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: webzie
+name: Webzie
+categories: [cms, ecommerce, page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Webzie\.com\sWebsite\sBuilder$'
+meta:
+  website: https://www.webzie.com/
+  saas: true
+  pricing: [low, recurring]
+  description: Webzie is a website builder optimised for performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

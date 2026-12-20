@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: writefreely
+name: WriteFreely
+categories: [blogs]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'WriteFreely'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href=''https://writefreely.org'']'
+      exists: true
+meta:
+  website: https://writefreely.org
+  oss: true
+  description: WriteFreely is a free, open-source, minimalist blogging platform that federates over ActivityPub.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

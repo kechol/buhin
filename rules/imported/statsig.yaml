@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: statsig
+name: Statsig
+categories: [analytics, feature-management]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-statsig-region
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __STATSIG__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __STATSIG__.SDK_VERSION
+      regex: '([\d\.]+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: statsig
+      exists: true
+    - id: js-3
+      in: js.global
+      path: statsigInitialized
+      exists: true
+    - id: js-4
+      in: js.global
+      path: statsigWWW
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.statsigapi.net'
+meta:
+  website: https://statsig.com/
+  saas: true
+  description: Statsig is a modern product experimentation platform that helps product teams continuously measure impact of every single feature they launch.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

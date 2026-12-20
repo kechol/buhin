@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: moveo-ai
+name: Moveo.AI
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: MoveoAI
+      exists: true
+meta:
+  website: https://moveo.ai
+  saas: true
+  pricing: [poa]
+  description: Moveo.AI is a no-code platform that allows businesses to create, manage and deploy AI virtual agents (chatbots).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

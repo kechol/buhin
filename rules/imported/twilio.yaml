@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: twilio
+name: Twilio
+categories: [development]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'twilio-domain-verification='
+meta:
+  website: https://www.twilio.com
+  saas: true
+  description: Twilio is a cloud communications platform providing SMS, voice, email and messaging APIs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,45 @@
+schema: buhin.rule/v1
+id: svelte
+name: Svelte
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/svelte/'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'main[class^=''svelte-'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'a[data-svelte-h^=''svelte-'']'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'nav[data-svelte-h^=''svelte-'']'
+      exists: true
+    - id: dom-4
+      in: html.dom
+      select: 'section[data-svelte-h^=''svelte-'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __svelte
+      exists: true
+    - id: js-1
+      in: js.global
+      path: svelte_taxlistteaser
+      exists: true
+meta:
+  website: https://svelte.dev
+  cpe: 'cpe:2.3:a:svelte:svelte:*:*:*:*:*:node.js:*:*'
+  oss: true
+  description: Svelte is a free and open-source front end compiler created by Rich Harris and maintained by the Svelte core team members.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

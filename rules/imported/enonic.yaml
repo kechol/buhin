@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: enonic
+name: Enonic
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: com-enonic-app-ga_disabled
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'Enonic'
+meta:
+  website: https://www.enonic.com
+  saas: true
+  pricing: [freemium, poa]
+  description: Enonic is a platform that helps you to create digital experiences by structuring and composing content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

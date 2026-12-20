@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: moast
+name: Moast
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.moast.io'
+    - id: js-0
+      in: js.global
+      path: moast.mapUrl
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.moast.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Moast is a Shopify app that enables brands to leverage user-generated content for marketing and engagement purposes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

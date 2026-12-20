@@ -1,0 +1,45 @@
+schema: buhin.rule/v1
+id: fleeq
+name: Fleeq
+categories: [video-players]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: __FLEEQ
+      exists: true
+    - id: js-0
+      in: js.global
+      path: FleeqSDK
+      exists: true
+    - id: js-1
+      in: js.global
+      path: FleeqSDKLight
+      exists: true
+    - id: js-2
+      in: js.global
+      path: _fleeqBarSettings
+      exists: true
+    - id: js-3
+      in: js.global
+      path: _fleeqData
+      exists: true
+    - id: js-4
+      in: js.global
+      path: _fleeqWiki
+      exists: true
+    - id: js-5
+      in: js.global
+      path: fleeqBarConfig
+      exists: true
+meta:
+  website: https://www.fleeq.io
+  saas: true
+  pricing: [freemium, poa]
+  description: Fleeq is a platform facilitating the creation of training videos, followed by tracking, embedding, optimization, localization, and sharing capabilities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

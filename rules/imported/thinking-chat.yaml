@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: thinking-chat
+name: Thinking Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.thinkingchat.com/'
+meta:
+  website: https://thinkingchat.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Thinking Chat is an automated lead capture and chat solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

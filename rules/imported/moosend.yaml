@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: moosend
+name: Moosend
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.moosend.com'
+meta:
+  website: https://moosend.com
+  saas: true
+  pricing: [mid, recurring, payg]
+  description: Moosend is a platform that enables management, creation, and distribution of email marketing campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

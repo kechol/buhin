@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: automatic-members
+name: Automatic Members
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'app.automaticmembers.com'
+meta:
+  website: https://automaticmembers.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Automic Members is an all-in-one marketing platform for fitness businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: http-2
+name: HTTP/2
+categories: [miscellaneous]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: alt-svc
+      contains: 'h2'
+    - id: headers-1
+      in: http.header
+      name: x-firefox-spdy
+      contains: 'h2'
+relations:
+  excludes: [spdy]
+meta:
+  website: https://http2.github.io
+  description: HTTP/2 (originally named HTTP/2.0) is a major revision of the HTTP network protocol used by the World Wide Web.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

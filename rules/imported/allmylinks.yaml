@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: allmylinks
+name: AllMyLinks
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'AllMyLinks'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'allmylinks.com/'
+meta:
+  website: https://allmylinks.com
+  saas: true
+  description: AllMyLinks is a personal bio link page that consolidates multiple social media profiles, websites, and contact links into a single shareable online hub.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

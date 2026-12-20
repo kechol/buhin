@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: dotpe
+name: DotPe
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.dotpe.in'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.dotpe.in'
+meta:
+  website: https://dotpe.in
+  saas: true
+  description: DotPe is a platform for catalog and product discovery designed to support ecommerce operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: omniconvert
+name: Omniconvert
+categories: [a-b-testing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.omniconvert.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''app.omniconvert.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _omni
+      exists: true
+meta:
+  website: https://www.omniconvert.com
+  pricing: [mid, recurring]
+  description: Omniconvert is an award-winning conversion rate optimisation (CRO) software that can be used for A/B testing, online surveys, traffic segmentation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

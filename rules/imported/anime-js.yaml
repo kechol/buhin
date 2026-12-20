@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: anime-js
+name: anime.js
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-origin
+      contains: 'animejs.com'
+    - id: js-0
+      in: js.global
+      path: AnimeJS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: anime.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://animejs.com/
+  oss: true
+  description: Anime.js (/ˈæn.ə.meɪ/) is a lightweight JavaScript animation library with a simple, yet powerful API.It works with CSS properties, SVG, DOM attributes and JavaScript Objects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

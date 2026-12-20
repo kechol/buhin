@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: kiosked
+name: Kiosked
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'scripts.kiosked.com'
+meta:
+  website: https://www.kiosked.com
+  saas: true
+  pricing: [low, recurring]
+  description: Kiosked is a platform that converts online content, including images, videos, and applications, into interactive digital storefronts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

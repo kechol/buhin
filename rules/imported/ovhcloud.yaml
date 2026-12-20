@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: ovhcloud
+name: OVHcloud
+categories: [paas, hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-iplb-request-id
+      exists: true
+    - id: dns-0
+      in: dns.ns
+      regex: '\d+\.ovh\.net'
+meta:
+  website: https://www.ovhcloud.com
+  pricing: [payg]
+  description: OVHcloud is a global, cloud provider delivering hosted private cloud, public cloud, and dedicated server solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

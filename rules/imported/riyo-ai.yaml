@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: riyo-ai
+name: riyo.ai
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Traek
+      exists: true
+meta:
+  website: https://www.riyo.ai
+  saas: true
+  pricing: [payg, recurring]
+  description: riyo.ai (formerly known as Traek) is a website insights, analytics and lead generation tool.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

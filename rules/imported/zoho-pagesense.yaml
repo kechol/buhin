@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: zoho-pagesense
+name: Zoho PageSense
+categories: [a-b-testing, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.pagesense\.(?:cn|io)?'
+    - id: js-0
+      in: js.global
+      path: $pagesense
+      exists: true
+    - id: js-1
+      in: js.global
+      path: pagesense
+      exists: true
+relations:
+  implies:
+    - {id: zoho}
+meta:
+  website: https://www.zoho.com/pagesense/
+  saas: true
+  pricing: [recurring, payg]
+  description: Zoho PageSense is a conversion optimisation platform which combines the power of web analytics, A/B testing, and personalisation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

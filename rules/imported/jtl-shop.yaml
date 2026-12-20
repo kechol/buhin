@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: jtl-shop
+name: JTL Shop
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: JTLSHOP
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '(?:<input[^>]+name="JTLSHOP|<a href="jtl\.php)'
+    - id: dom-0
+      in: html.dom
+      select: 'input[name*=''JTLSHOP'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: JtlHelpers
+      exists: true
+meta:
+  website: https://www.jtl-software.de/online-shopsystem
+  description: JTL Shop is an ecommerce product created by JTL Software company.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

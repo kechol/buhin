@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: softtr
+name: SoftTr
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'SoftTr E-Ticaret Sitesi Yazılımı'
+meta:
+  website: https://www.softtr.com
+  description: SoftTr is a company that provides software solutions for ecommerce, web hosting, and domain registration services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

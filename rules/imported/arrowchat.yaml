@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: arrowchat
+name: ArrowChat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/arrowchat/.*/jquery\.js'
+meta:
+  website: https://www.arrowchat.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: ArrowChat is a communication tool that enables users to send text messages and engage in video chats with one another.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: popmenu
+name: Popmenu
+categories: [cms, reservations-delivery]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: Popmenu-Token
+      exists: true
+    - id: js-0
+      in: js.global
+      path: POPMENU_CLIENT
+      exists: true
+    - id: js-1
+      in: js.global
+      path: popmenuHydrated
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'popmenu.com'
+relations:
+  implies:
+    - {id: react}
+    - {id: apollo}
+meta:
+  website: https://get.popmenu.com
+  pricing: [recurring, mid]
+  description: Popmenu is a restaurant platform which offers CMS, online menus, ordering and delivery and marketing automation solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

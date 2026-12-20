@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: salesforce-experience-cloud
+name: Salesforce Experience Cloud
+categories: [crm]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: salesforce-community
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^/s/sfsites/auraFW/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/s/sfsites/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: lwcRuntimeFlags
+      exists: true
+meta:
+  website: https://www.salesforce.com/ca/products/community-cloud/solutions/
+  saas: true
+  pricing: [payg, recurring]
+  description: Salesforce Experience Cloud is a CRM-powered SaaS solution for creating external portals and communities connected to Salesforce data and workflows.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

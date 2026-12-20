@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: livezilla
+name: LiveZilla
+categories: [live-chat]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '#lz_overlay_chat'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: lz_chat_execute
+      exists: true
+    - id: js-1
+      in: js.global
+      path: lz_code_id
+      regex: '(?:[\w\d]+)'
+    - id: js-2
+      in: js.global
+      path: lz_tracking_set_widget_visibility
+      exists: true
+meta:
+  website: https://www.livezilla.net
+  cpe: 'cpe:2.3:a:livezilla:livezilla:*:*:*:*:*:*:*:*'
+  saas: false
+  pricing: [onetime, mid]
+  description: LiveZilla is a web-based live support platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

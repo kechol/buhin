@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: vercel-analytics
+name: Vercel Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/va/script.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '/_vercel/insights/script.js'
+    - id: js-0
+      in: js.global
+      path: va
+      exists: true
+relations:
+  requires: [vercel]
+meta:
+  website: https://vercel.com/analytics
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

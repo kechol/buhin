@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: myhkw-player
+name: Myhkw player
+categories: [widgets]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: myhk_player_songid
+      exists: true
+    - id: js-1
+      in: js.global
+      path: myhkplayerlist
+      exists: true
+meta:
+  website: https://myhkw.cn
+  description: Myhkw player is a website music player.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: craft-cms
+name: Craft CMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '\bCraft CMS\b'
+    - id: cookies-0
+      in: http.cookie
+      name: CRAFT_CSRF_TOKEN
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: CraftSessionId
+      exists: true
+relations:
+  implies:
+    - {id: yii}
+meta:
+  website: https://craftcms.com/
+  cpe: 'cpe:2.3:a:craftcms:craft_cms:*:*:*:*:*:*:*:*'
+  oss: true
+  pricing: [low, freemium, recurring, onetime]
+  description: Craft CMS is a content management system for building bespoke websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

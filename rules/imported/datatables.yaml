@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: datatables
+name: DataTables
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'dataTables.*\.js'
+    - id: js-0
+      in: js.global
+      path: $.fn.dataTable.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: jQuery.fn.dataTable.version
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://datatables.net
+  cpe: 'cpe:2.3:a:datatables:datatables.net:*:*:*:*:*:*:*:*'
+  oss: true
+  description: DataTables is a plug-in for the jQuery Javascript library adding advanced features like pagination, instant search, themes, and more to any HTML table.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

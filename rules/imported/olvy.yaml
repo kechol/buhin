@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: olvy
+name: Olvy
+categories: [feature-management]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.olvy.co'
+    - id: js-0
+      in: js.global
+      path: OlvyConfig
+      exists: true
+    - id: js-1
+      in: js.global
+      path: OlvyInstances
+      exists: true
+meta:
+  website: https://olvy.co
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: Olvy is a feedback management platform that enables user-centric teams to analyze insights, streamline product development, and keep stakeholders informed.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

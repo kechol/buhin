@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: hoiio
+name: Hoiio
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'hoiio.notifyEmpty'
+meta:
+  website: https://www.hoiio.com
+  saas: true
+  description: Hoiio is a cloud communications platform that simplifies the setup of messaging, voice, and other communication services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: fork-cms
+name: Fork CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Fork CMS'
+relations:
+  implies:
+    - {id: symfony}
+meta:
+  website: https://www.fork-cms.com
+  cpe: 'cpe:2.3:a:fork-cms:fork_cms:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Fork CMS is an open-source content management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

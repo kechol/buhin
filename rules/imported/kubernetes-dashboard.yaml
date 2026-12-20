@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: kubernetes-dashboard
+name: Kubernetes Dashboard
+categories: [development]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '[ng-app=''kubernetesDashboard'']'
+      exists: true
+meta:
+  website: https://kubernetes.io/
+  cpe: 'cpe:2.3:a:kubernetes:kubernetes:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: themebeez-orchid-store
+name: Themebeez Orchid Store
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/orchid-store(?:-child)?/.+bundle\.min\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: orchid_store_obj
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themebeez.com/themes/orchid-store
+  pricing: [freemium, onetime]
+  description: Orchid Store is a clean, flexible, stylish and dynamic ecommerce WordPress theme by Themebeez.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

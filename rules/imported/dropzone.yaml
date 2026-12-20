@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: dropzone
+name: Dropzone
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Dropzone
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Dropzone.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.dropzone.dev
+  oss: true
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Dropzone is a JavaScript library that turns any HTML element into a dropzone.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

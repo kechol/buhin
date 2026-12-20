@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: kqs-store
+name: KQS.store
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''kqsdesign.pl''][target=''_blank'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'a[href*=''kqs.pl''][target=''_blank'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: '#kqs-box,kqs-cookie'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: kqs_box
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: kqs_off
+      exists: true
+      weight: 0.5
+meta:
+  website: https://www.kqs.pl
+  saas: false
+  pricing: [onetime]
+  description: KQS.store is an ecommerce software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

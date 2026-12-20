@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: translatepress
+name: TranslatePress
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: trp_el
+      exists: true
+    - id: js-1
+      in: js.global
+      path: trp_ls_shortcode_width
+      exists: true
+    - id: js-2
+      in: js.global
+      path: trp_ls_shortcodes
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://translatepress.com
+  saas: true
+  pricing: [low, recurring]
+  description: TranslatePress is a WordPress plugin that simplifies website translation, enabling multilingual functionality to enhance global traffic.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

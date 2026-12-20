@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: google-call-conversion-tracking
+name: Google Call Conversion Tracking
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'gstatic\.com/call-tracking/.+\.js'
+    - id: js-0
+      in: js.global
+      path: _googCallTrackingImpl
+      exists: true
+    - id: js-1
+      in: js.global
+      path: google_wcc_status
+      exists: true
+meta:
+  website: https://support.google.com/google-ads/answer/6100664
+  saas: true
+  pricing: [freemium]
+  description: Google Call Conversion Tracking is conversion tracking that shows which search keywords are driving the most calls.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

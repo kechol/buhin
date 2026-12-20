@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: krt-cdn
+name: KRT CDN
+categories: [cdn]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.krajtilak.in'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.krajtilak.in'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''cdn.krajtilak.in'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'cdn.krajtilak.in'
+meta:
+  website: https://krajtilak.in
+  saas: true
+  description: KRT CDN is a Content Delivery Network used for delivering assets securely and quickly.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

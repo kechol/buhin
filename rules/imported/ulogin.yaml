@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: ulogin
+name: uLogin
+categories: [authentication]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: uLogin.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://ulogin.ru
+  saas: true
+  pricing: [freemium]
+  description: uLogin is a tool that enables its users to get unified access to various Internet services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

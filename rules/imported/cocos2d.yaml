@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: cocos2d
+name: Cocos2d
+categories: [miscellaneous]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: CocosEngine
+      regex: '([\d\.]{2,})'
+      version: '$1'
+meta:
+  website: https://www.cocos.com/en/cocos2dx
+  oss: true
+  description: Cocos2d is a mature open source cross-platform game development framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

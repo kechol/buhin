@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: webriti-busiprof
+name: Webriti Busiprof
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/busiprof(?:-pro)?/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://webriti.com/busiprof-premium-wordpress-theme-1
+  pricing: [freemium, onetime]
+  description: Busiprof is a fully responsive and translation-ready WordPress theme by Webriti.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

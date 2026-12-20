@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: pure-css
+name: Pure CSS
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]+(?:([\d.])+/)?pure(?:-min)?\.css'
+      version: '$1'
+    - id: html-1
+      in: html.raw
+      regex: '<div[^>]+class="[^"]*pure-u-(?:sm-|md-|lg-|xl-)?\d-\d'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''pure.css''], link[href*=''pure-min.css''], div[class*=''pure-u-'']'
+      exists: true
+meta:
+  website: https://purecss.io
+  description: Pure CSS is a set of small, responsive CSS modules that can be used in web projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

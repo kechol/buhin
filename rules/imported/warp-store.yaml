@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: warp-store
+name: Warp Store
+categories: [ecommerce-frontends]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.warpstore.app/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.warpstore.app/'']'
+      exists: true
+relations:
+  implies:
+    - {id: next-js}
+    - {id: react}
+    - {id: node-js}
+    - {id: cloudflare}
+    - {id: tailwind-css}
+meta:
+  website: https://warpstore.app
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Warp Store is a website creation platform, where you can create a website for any type of game and sell products automatically.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

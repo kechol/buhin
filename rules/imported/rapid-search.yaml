@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: rapid-search
+name: Rapid Search
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.rapidsearch.dev'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.rapidsearch.app
+  saas: true
+  pricing: [mid, recurring]
+  description: Rapid Search is an AI-powered Shopify search tool that enhances store conversions through an advanced search bar, product filters, and instant search functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

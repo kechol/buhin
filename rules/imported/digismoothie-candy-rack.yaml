@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: digismoothie-candy-rack
+name: Digismoothie Candy Rack
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: CANDYRACK_DOCUMENT_LISTENER
+      exists: true
+    - id: js-1
+      in: js.global
+      path: candyrackEnableDebug
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://www.digismoothie.com/apps/candy-rack
+  saas: true
+  pricing: [low, recurring]
+  description: Digismoothie Candy Rack is an upsell app for Shopify which allow merchants to offer custom services or bundle products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

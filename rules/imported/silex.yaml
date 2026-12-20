@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: silex
+name: Silex
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Silex v([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: silex.getCurrentPage
+      exists: true
+meta:
+  website: https://www.silex.me
+  oss: true
+  pricing: [freemium]
+  description: Silex is an open-source web-based website builder that allows users to create websites without writing code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

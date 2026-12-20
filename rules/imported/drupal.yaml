@@ -1,0 +1,59 @@
+schema: buhin.rule/v1
+id: drupal
+name: Drupal
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: expires
+      contains: '19 Nov 1978'
+    - id: headers-1
+      in: http.header
+      name: x-drupal-cache
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-generator
+      regex: '^Drupal(?:\s([\d.]+))?'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: SESS[a-f0-9]{32}
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Drupal(?:\s([\d.]+))?'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'drupal.js'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'drupal_internal__nid'
+    - id: html-0
+      in: html.raw
+      regex: '<(?:link|style)[^>]+"/sites/(?:default|all)/(?:themes|modules)/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/sites/default/themes/''], link[href*=''/sites/all/themes/''], link[href*=''/sites/default/modules/''], link[href*=''/sites/all/modules/''], style[href*=''/sites/default/themes/''], style[href*=''/sites/all/themes/''], style[href*=''/sites/default/modules/''], style[href*=''/sites/all/modules/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Drupal
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.drupal.org/
+  cpe: 'cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Drupal is a free and open-source web content management framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: subiz
+name: Subiz
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.subiz.com'
+    - id: js-0
+      in: js.global
+      path: subiz
+      exists: true
+meta:
+  website: https://subiz.com.vn
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Subiz is a live chat solution that consolidates all customer messages into a single screen for communication on websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

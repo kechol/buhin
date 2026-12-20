@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: vev
+name: Vev
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.vev.design/'
+    - id: js-0
+      in: js.global
+      path: vev.App.compare
+      exists: true
+    - id: js-1
+      in: js.global
+      path: vev.DEFAULT_APP_STATE
+      exists: true
+meta:
+  website: https://www.vev.design
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Vev is a cloud-based design and publishing platform that enables users to create interactive digital content without coding, using a drag-and-drop interface and built-in templates and integrations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

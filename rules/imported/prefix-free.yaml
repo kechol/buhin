@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: prefix-free
+name: Prefix-Free
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'prefixfree.js'
+    - id: js-0
+      in: js.global
+      path: PrefixFree
+      exists: true
+meta:
+  website: https://leaverou.github.io/prefixfree/
+  oss: true
+  description: Prefix-Free is a JavaScript library that automatically removes browser vendor prefixes from CSS properties, enabling developers to use standard CSS without worrying about cross-browser compatibility issues.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

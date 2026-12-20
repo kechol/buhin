@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: headless-ui
+name: Headless UI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'button'
+      attr: id
+      contains: 'headlessui-'
+    - id: dom-1
+      in: html.dom
+      select: 'div'
+      attr: id
+      contains: 'headlessui-'
+meta:
+  website: https://headlessui.dev
+  oss: true
+  description: Headless UI is an unstyled component library for either React.js or Vue.js from the same people that created Tailwind CSS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

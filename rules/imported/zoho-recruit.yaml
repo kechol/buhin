@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: zoho-recruit
+name: Zoho Recruit
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.zohocdn.com/recruit/'
+meta:
+  website: https://www.zoho.com/recruit/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Zoho Recruit is a recruitment platform that integrates an applicant tracking system (ATS) with customer relationship management (CRM) functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

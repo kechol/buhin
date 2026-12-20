@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: afosto
+name: Afosto
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Afosto SaaS BV'
+      version: '2.0'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.afosto.nl/'
+meta:
+  website: https://afosto.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

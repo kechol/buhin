@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: hireology
+name: Hireology
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: url-0
+      in: page.url
+      contains: 'sites.hireology.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''sites.hireology.com/'']'
+      exists: true
+meta:
+  website: https://hireology.com
+  saas: true
+  pricing: [poa, recurring]
+  description: Hireology is a staffing and hiring platform for the franchise and retail-automotive industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

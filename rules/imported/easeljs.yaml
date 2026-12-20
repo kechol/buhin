@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: easeljs
+name: EaselJS
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/easeljs.min.js'
+meta:
+  website: https://createjs.com/easeljs
+  oss: true
+  description: EaselJS is a JavaScript library designed to simplify working with the HTML5 Canvas element, making it useful for creating games, generative art, and other graphical applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

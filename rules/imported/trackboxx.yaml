@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: trackboxx
+name: Trackboxx
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.trackboxx.info'
+    - id: js-0
+      in: js.global
+      path: trackboxx
+      exists: true
+meta:
+  website: https://trackboxx.com
+  saas: true
+  pricing: [low, payg, freemium]
+  description: Trackboxx is a GDPR-compliant web analysis tool that operates without using cookies, providing data privacy while offering detailed website insights.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

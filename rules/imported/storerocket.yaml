@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: storerocket
+name: StoreRocket
+categories: [geolocation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.storerocket.io'
+    - id: js-0
+      in: js.global
+      path: StoreRocket
+      exists: true
+meta:
+  website: https://storerocket.io
+  saas: true
+  pricing: [low, recurring, poa]
+  description: StoreRocket is a fully customizable store locator for websites, requiring no coding skills.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: sitey
+name: Sitey
+categories: [page-builders]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'embed.sitey.com'
+meta:
+  website: https://app.sitey.com
+  saas: true
+  description: Sitey is a website builder that enables users to create and customize websites using drag-and-drop tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

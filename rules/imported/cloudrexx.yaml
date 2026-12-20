@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: cloudrexx
+name: Cloudrexx
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'cloudrexx'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.cloudrexx.com
+  saas: true
+  pricing: [poa, recurring]
+  description: Cloudrexx is a proprietary content management system that provides customisable templates and built-in modules for managing content, ecommerce, events, newsletters, and more, along with tools for SEO, social media integration, and multilingual support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

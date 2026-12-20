@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: omago
+name: Omago
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.omago.ai/widget.js'
+    - id: dom-0
+      in: html.dom
+      select: '#omago-widget-container'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: '#omago-widget-button'
+      exists: true
+meta:
+  website: https://omago.ai
+  saas: true
+  pricing: [freemium, recurring]
+  description: Omago is an AI customer-service assistant for business websites that answers visitor questions in the customer's own language, captures leads and hands conversations over to WhatsApp.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

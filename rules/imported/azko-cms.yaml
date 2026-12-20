@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: azko-cms
+name: Azko CMS
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//js.fw.azko.fr/'
+relations:
+  requires: [bootstrap, slick]
+meta:
+  website: https://www.azko.fr
+  saas: true
+  pricing: [poa]
+  description: Azko CMS is a content management system developed by Azko (Septeo Group) specifically launched for lawyers in France.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

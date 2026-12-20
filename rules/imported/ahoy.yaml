@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: ahoy
+name: Ahoy
+categories: [analytics]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ahoy_track
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: ahoy_visit
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: ahoy_visitor
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ahoy
+      exists: true
+relations:
+  implies:
+    - {id: ruby-on-rails}
+meta:
+  website: https://github.com/ankane/ahoy
+  oss: true
+  description: Ahoy is a Ruby gem that provides simple and powerful analytics for Ruby on Rails applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

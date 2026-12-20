@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: responsive-lightbox-gallery
+name: Responsive Lightbox & Gallery
+categories: [wordpress-plugins, photo-galleries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/responsive-lightbox/.+front\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: rlArgs.activeGalleries
+      exists: true
+    - id: js-1
+      in: js.global
+      path: rl_hide_image
+      exists: true
+    - id: js-2
+      in: js.global
+      path: rl_view_image
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://dfactory.eu/products/responsive-lightbox-gallery-extensions/
+  pricing: [freemium, onetime]
+  description: Responsive Lightbox & Gallery plugin is a lightweight WordPress gallery plugin by Digital Factory.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

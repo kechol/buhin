@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: e-com-plus
+name: E-Com Plus
+categories: [ecommerce-frontends]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^E-Com\sPlus\sStorefront$'
+    - id: js-0
+      in: js.global
+      path: ecomPassport.storageKey
+      contains: 'ecomPassportClient'
+relations:
+  implies:
+    - {id: vue-js}
+meta:
+  website: https://www.ecomplus.io
+  saas: true
+  pricing: [poa, recurring, payg]
+  description: E-Com Plus is an open fair-code ecommerce platform designed to be used with headless commerce APIs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: omnisend
+name: Omnisend
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: omnisendSessionID
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: omnisend-site-verification
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'omnisrc.com'
+    - id: js-0
+      in: js.global
+      path: _omnisend
+      exists: true
+meta:
+  website: https://www.omnisend.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Omnisend is an ecommerce marketing automation platform that provides an omnichannel marketing strategy for businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: verifypress
+name: VerifyPress
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.verifypress.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.verifypress.com'
+meta:
+  website: https://verifypress.com
+  saas: true
+  pricing: [mid, recurring]
+  description: VerifyPress is a social proof app that enables implementation of pop-up notifications, HelloBar alerts, and social proof elements using a single line of code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

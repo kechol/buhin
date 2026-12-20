@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: flockler
+name: Flockler
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.flockler.com/'
+    - id: js-0
+      in: js.global
+      path: FLOCKLER_EMBEDS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _flocklerOverride
+      exists: true
+meta:
+  website: https://flockler.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Flockler is a social hub content integration system that aggregates and displays social media content from multiple platforms onto websites or digital screens.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

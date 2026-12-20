@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: dalue
+name: Dalue
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.dalue.io'
+    - id: js-0
+      in: js.global
+      path: DalueSearch.Consts
+      exists: true
+meta:
+  website: https://dalue.io/dalue
+  saas: true
+  pricing: [mid, recurring]
+  description: Dalue is a cloud-based search engine developed in South Korea that enables information retrieval and indexing across online data sources.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

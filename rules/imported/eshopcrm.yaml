@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: eshopcrm
+name: eShopCRM
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'eshopcrm.com/'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://eshopcrm.com
+  saas: true
+  pricing: [poa]
+  description: eShopCRM is an ecommerce CRM for Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

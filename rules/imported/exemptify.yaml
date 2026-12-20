@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: exemptify
+name: Exemptify
+categories: [cross-border-ecommerce, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.modules4u.biz/shopify/exemptify'
+    - id: js-0
+      in: js.global
+      path: ExemptifyTriggerUpdate
+      exists: true
+    - id: js-1
+      in: js.global
+      path: m4u_ex_vat_postfix_txt
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://modules4u.biz/exemptify
+  saas: true
+  pricing: [low, recurring]
+  description: Exemptify allows you to conduct proper EU B2B transactions by validating EU VAT IDs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

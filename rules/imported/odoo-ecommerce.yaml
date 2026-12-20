@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: odoo-ecommerce
+name: Odoo eCommerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''/shop/cart''] .my_cart_quantity'
+      exists: true
+relations:
+  implies:
+    - {id: odoo}
+meta:
+  website: https://www.odoo.com/app/ecommerce
+  oss: true
+  description: Odoo eCommerce is the online store module of the Odoo business management software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

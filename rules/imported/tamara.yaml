@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: tamara
+name: Tamara
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.tamara.co'
+    - id: js-0
+      in: js.global
+      path: TamaraProductWidget
+      exists: true
+meta:
+  website: https://tamara.co/
+  saas: true
+  description: Tamara ia a BNPL (Buy now pay later) provider in Saudi Arabia.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: smart-l-gov
+name: SMART L-Gov
+categories: [cms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.smart-lgov.jp'
+meta:
+  website: https://www.smartvalue.ad.jp/business/smart_l-gov/
+  saas: true
+  description: SMART L-Gov is a platform and application that provides residents with information on daily government services and emergency alerts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

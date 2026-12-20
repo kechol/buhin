@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: belliza
+name: Belliza
+categories: [shopify-themes]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-theme-name*=''Belliza'']'
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://themes.templatescoder.com/belliza/shopify/demo/
+  pricing: [low, onetime]
+  description: Belliza is a Shopify theme built for modern brands, offering a performance-focused foundation for creating online storefronts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

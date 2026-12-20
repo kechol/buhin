@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: nidux
+name: Nidux
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.nidux.net/'
+meta:
+  website: https://nidux.com
+  saas: true
+  pricing: [low, recurring]
+  description: Nidux is an ecommerce platform catering to small and medium businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

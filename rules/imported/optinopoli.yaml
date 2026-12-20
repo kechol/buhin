@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: optinopoli
+name: Optinopoli
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.optinopoli.com'
+    - id: js-0
+      in: js.global
+      path: optinopoli
+      exists: true
+meta:
+  website: https://www.optinopoli.com
+  saas: true
+  description: Optinopoli is a next-generation lead capture and sales conversion technology designed to collect, manage, and convert prospective customer information across digital touchpoints.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

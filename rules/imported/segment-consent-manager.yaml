@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: segment-consent-manager
+name: Segment Consent Manager
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '@segment/consent-manager@([\d.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: consentManager.version
+      regex: '([\d.]+)'
+      version: '$1'
+meta:
+  website: https://segment.com/
+  saas: true
+  description: Segment Consent Manager is a tool that automates the process of requesting consent for data usage, stores data on user privacy preferences, and updates these preferences when users request changes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

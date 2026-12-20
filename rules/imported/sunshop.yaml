@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: sunshop
+name: Sunshop
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'www.sunshop.com'
+meta:
+  website: https://www.sunshop.com
+  saas: true
+  description: Sunshop is an ecommerce software that provides tools for online store setup and administration.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

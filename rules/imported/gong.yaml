@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: gong
+name: Gong
+categories: [analytics]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: 'app.gong.io'
+meta:
+  website: https://www.gong.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Gong is an AI-powered platform that captures and analyses customer interactions to provide insights for revenue teams, improving forecasting accuracy and sales performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

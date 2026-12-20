@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: h5ai
+name: h5ai
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/_h5ai/(?:public|client)/js/scripts\.js'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://github.com/lrsjng/h5ai
+  oss: true
+  description: h5ai is a modern HTTP web server index for Apache httpd, lighttpd, and nginx.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

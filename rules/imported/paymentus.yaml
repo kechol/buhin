@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: paymentus
+name: Paymentus
+categories: [payment-processors]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.paymentus.com'
+    - id: js-0
+      in: js.global
+      path: PaymentusFeedback
+      exists: true
+meta:
+  website: https://www.paymentus.com
+  saas: true
+  description: Paymentus is a platform that provides a complete electronic billing and payment solution for businesses and organizations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

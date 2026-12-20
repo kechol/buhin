@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: regiondo
+name: Regiondo
+categories: [widgets, appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.regiondo.net'
+meta:
+  website: https://www.regiondo.com
+  saas: true
+  pricing: [low, recurring]
+  description: Regiondo is a online booking system for tour and activity providers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: flipclock-js
+name: FlipClock.js
+categories: [javascript-graphics, javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'flipclock(?:\.min)?\.js(?:\?ver=((?:\d+\.)+\d+))?'
+      version: '$1'
+meta:
+  website: https://flipclock.readthedocs.io/en/dev-1.0.0/CHANGE%20LOG/
+  oss: true
+  description: FlipClock.js is a JavaScript library, offering a modern twist to displaying time and countdowns on web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

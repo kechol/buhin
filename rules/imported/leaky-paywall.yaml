@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: leaky-paywall
+name: Leaky Paywall
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: leaky_paywall_quick_register
+      exists: true
+    - id: js-1
+      in: js.global
+      path: leaky_paywall_recurring
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://leakypaywall.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Leaky Paywall is a metered paywall system for WordPress websites that limits user access to content based on predefined viewing thresholds and subscription rules.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: cheerpj
+name: CheerPJ
+categories: [development]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.cheerpj.com'
+    - id: js-0
+      in: js.global
+      path: CheerpJDataFolder
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CheerpJDevFolder
+      exists: true
+    - id: js-2
+      in: js.global
+      path: CheerpJWebFolder
+      exists: true
+meta:
+  website: https://cheerpj.com
+  oss: true
+  description: CheerpJ is a WebAssembly-based Java Virtual Machine and OpenJDK distribution designed to run Java applications in modern browsers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

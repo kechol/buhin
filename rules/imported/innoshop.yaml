@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: innoshop
+name: InnoShop
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: innoshop_session
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.innoshop.cn'
+    - id: js-0
+      in: js.global
+      path: inno.addCart
+      exists: true
+meta:
+  website: https://www.innoshop.com
+  oss: true
+  description: InnoShop is an open-source ecommerce platform providing flexible tools for building and managing online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

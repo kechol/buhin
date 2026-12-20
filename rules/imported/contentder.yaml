@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: contentder
+name: Contentder
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ArticleSetting.GetAdminHostURL
+      contains: 'easybuilder.contentder.com'
+    - id: js-1
+      in: js.global
+      path: BlogSetting.GetAdminHostURL
+      contains: 'easybuilder.contentder.com'
+meta:
+  website: https://www.contentder.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Contentder is a website development platform that integrates inbound marketing analytics to optimize site performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

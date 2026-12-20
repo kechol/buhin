@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: hollerbox
+name: HollerBox
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: HollerBox.active
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://hollerwp.com
+  saas: true
+  pricing: [low, recurring]
+  description: HollerBox is a lead generation popup tool for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

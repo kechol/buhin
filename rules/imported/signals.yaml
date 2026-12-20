@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: signals
+name: Signals
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.getsignals.ai'
+    - id: js-0
+      in: js.global
+      path: SignalsSDK
+      exists: true
+meta:
+  website: https://getsignals.ai
+  saas: true
+  description: Signals is a cloud-based platform for managing employee pipelines, handling tickets, training new hires, and scaling recruiting operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

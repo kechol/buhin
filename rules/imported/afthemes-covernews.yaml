@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: afthemes-covernews
+name: AFThemes CoverNews
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/covernews(?:-pro)?/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://afthemes.com/products/covernews
+  pricing: [freemium, onetime, recurring, low]
+  description: AFThemes CoverNews is a clean and elegant free WordPress theme that is perfect for online blog and magazine.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

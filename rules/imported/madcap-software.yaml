@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: madcap-software
+name: MadCap Software
+categories: [content-curation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: MadCap.Accessibility
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MadCap.DEBUG
+      exists: true
+meta:
+  website: https://www.madcapsoftware.com
+  saas: true
+  pricing: [poa, mid, recurring]
+  description: MadCap Software is a company that specialises in creating software tools for technical writers to author and publish various types of content, including user manuals, online help systems, and knowledge bases.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

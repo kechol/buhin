@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: t-soft
+name: T-Soft
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: copyright
+      equals: 'T-Soft E-Ticaret Sistemleri'
+    - id: html-0
+      in: html.raw
+      contains: '<a href="http://www.tsoft.com.tr" target="_blank" title="T-Soft E-ticaret Sistemleri">'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.tsoft.com.tr''][target=''_blank''][title=''T-Soft E-ticaret Sistemleri'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: TSOFT
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TSOFT_APPS
+      exists: true
+meta:
+  website: https://www.tsoft.com.tr
+  saas: true
+  pricing: [mid, recurring]
+  description: T-Soft is a SaaS-based ecommerce platform developed in Turkey, offering a modular architecture with support for B2B and B2C transactions, API integrations, and payment processing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: operatebeyond
+name: OperateBeyond
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//dealer-cdn.com/'
+meta:
+  website: https://operatebeyond.com/dealer-websites-marketing
+  pricing: [poa]
+  description: OperateBeyond is a software development company that offers website design, automated inventory management, CRM, dealer websites, and DMS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

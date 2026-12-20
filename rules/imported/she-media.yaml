@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: she-media
+name: SHE Media
+categories: [advertising]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: SheMedia
+      exists: true
+    - id: js-1
+      in: js.global
+      path: blogherads.adq
+      exists: true
+meta:
+  website: https://www.shemedia.com
+  saas: true
+  pricing: [payg]
+  description: SHE Media is an ad network, which means that they basically serve as a coordinator between advertisers and publishers (bloggers).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

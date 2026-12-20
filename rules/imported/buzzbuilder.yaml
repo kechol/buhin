@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: buzzbuilder
+name: BuzzBuilder
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.buzzbuilderpro.com/'
+    - id: js-0
+      in: js.global
+      path: buzzbuilder
+      exists: true
+meta:
+  website: https://buzzbuilderpro.com
+  saas: true
+  pricing: [mid, recurring]
+  description: BuzzBuilder is an automated sales platform that generates qualified leads through email campaigns, LinkedIn engagement, and follow-up calls.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

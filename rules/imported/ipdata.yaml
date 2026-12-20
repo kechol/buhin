@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: ipdata
+name: ipdata
+categories: [geolocation]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: 'api.ipdata.co'
+meta:
+  website: https://ipdata.co/
+  saas: true
+  pricing: [freemium, recurring, low]
+  description: ipdata is a JSON IP Address Geolocation API that allows to lookup the location of both IPv4 and IPv6.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

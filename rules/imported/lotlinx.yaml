@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: lotlinx
+name: LotLinx
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.lotlinx.com/'
+    - id: js-0
+      in: js.global
+      path: LXLoader
+      exists: true
+    - id: js-1
+      in: js.global
+      path: LotLinxID
+      exists: true
+meta:
+  website: https://lotlinx.com/
+  saas: true
+  pricing: [poa]
+  description: LotLinx is a provider of digital retailing and marketing technologies for the automotive industry.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

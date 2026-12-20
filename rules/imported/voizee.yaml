@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: voizee
+name: Voizee
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.voizee.com/'
+meta:
+  website: https://voizee.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Voizee is an AI-powered platform that enables businesses to manage automated and human-assisted text messaging and voice calling for customer communication and operational workflows.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

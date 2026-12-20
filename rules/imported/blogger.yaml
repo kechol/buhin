@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: blogger
+name: Blogger
+categories: [blogs]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Blogger'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'blogger.googleusercontent.com'
+    - id: url-0
+      in: page.url
+      regex: '^https?://[^/]+\.(?:blogspot|blogger)\.com'
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://www.blogger.com
+  description: Blogger is a blog-publishing service that allows multi-user blogs with time-stamped entries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

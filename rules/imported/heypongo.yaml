@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: heypongo
+name: HeyPongo
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.heypongo.com'
+meta:
+  website: https://www.heypongo.com
+  saas: true
+  pricing: [low, recurring]
+  description: HeyPongo is a platform that helps merchants convert visitors into loyal customers and boost revenue through customer engagement tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

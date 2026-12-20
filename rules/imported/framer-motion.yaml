@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: framer-motion
+name: Framer Motion
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: MotionIsMounted
+      exists: true
+meta:
+  website: https://motion.dev
+  oss: true
+  pricing: [freemium]
+  description: Framer Motion is a modern animation library for JavaScript, React, and Vue.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

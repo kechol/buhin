@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: richpanel
+name: Richpanel
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.richpanel.com/'
+    - id: js-0
+      in: js.global
+      path: Richpanel.PLUGIN_API_URL
+      exists: true
+    - id: js-1
+      in: js.global
+      path: RichpanelAppProxy
+      exists: true
+    - id: js-2
+      in: js.global
+      path: richpanel_messenger_url
+      exists: true
+meta:
+  website: https://www.richpanel.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Richpanel is a purpose-built CRM and customer support platform for ecommerce and DTC brands.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

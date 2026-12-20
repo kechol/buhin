@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: antibot-cloud
+name: AntiBot.Cloud
+categories: [security]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'AntiBot\.Cloud\sv\.\s([\d\.]+)'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/antibot8/static/peel.js'
+meta:
+  website: https://antibot.cloud
+  saas: true
+  pricing: [low, recurring]
+  description: AntiBot.Cloud is a PHP script and cloud service to protect websites from bots and junk traffic.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

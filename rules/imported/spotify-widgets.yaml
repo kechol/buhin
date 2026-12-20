@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: spotify-widgets
+name: Spotify Widgets
+categories: [widgets]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''open.spotify.com/'']'
+      exists: true
+meta:
+  website: https://developer.spotify.com/documentation/widgets
+  pricing: [freemium]
+  description: Spotify Widgets provide an embeddable view of a track, artist, album, user, playlist, podcast or episode for use within your web project.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

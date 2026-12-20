@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: baidu-maps
+name: Baidu Maps
+categories: [maps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BMAP_API_VERSION
+      regex: '(.+)'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: bmap.version
+      regex: '(.+)'
+      version: '$1'
+meta:
+  website: https://map.baidu.com
+  description: Baidu Maps is a desktop and mobile web mapping service application and technology provided by Baidu, offering satellite imagery, street maps, street view and indoor view perspectives, as well as functions such as a route planner for traveling by foot, car, or with public transportation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: avada-boost-sales
+name: Avada Boost Sales
+categories: [shopify-apps, widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'boostsales.apps.avada.io/'
+    - id: js-0
+      in: js.global
+      path: AVADA_BS_LAST_UPDATE
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/avada-boost-sales
+  saas: true
+  pricing: [freemium]
+  description: AVADA Boost Sales is a one-stop solution that is specially designed to increase your sales with countdown timer, trust badges, sales pop, sales boost and many more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

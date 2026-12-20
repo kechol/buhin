@@ -1,0 +1,87 @@
+schema: buhin.rule/v1
+id: magento
+name: Magento
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: X-Magento-Vary
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: frontend
+      exists: true
+      weight: 0.5
+    - id: cookies-2
+      in: http.cookie
+      name: mage-cache-storage
+      exists: true
+    - id: cookies-3
+      in: http.cookie
+      name: mage-cache-storage-section-invalidation
+      exists: true
+    - id: cookies-4
+      in: http.cookie
+      name: mage-translation-file-version
+      exists: true
+    - id: cookies-5
+      in: http.cookie
+      name: mage-translation-storage
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js/mage'
+    - id: scriptSrc-1-if
+      in: html.script.src
+      regex: 'skin/frontend/(enterprise)'
+      version: '1 (Enterprise)'
+    - id: scriptSrc-1-else
+      in: html.script.src
+      contains: 'skin/frontend/default'
+      version: '1 (Community)'
+    - id: scriptSrc-2
+      in: html.script.src
+      contains: 'skin/frontend/'
+      weight: 0.5
+      version: '$1'
+    - id: scriptSrc-3
+      in: html.script.src
+      contains: 'static/_requirejs'
+      weight: 0.5
+      version: '2'
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-requiremodule*=''mage/''], script[data-requiremodule*=''Magento_''], html[data-image-optimizing-origin]'
+      exists: true
+      version: '2'
+    - id: dom-1
+      in: html.dom
+      select: 'script[type=''text/x-magento-init'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Mage
+      exists: true
+    - id: js-1
+      in: js.global
+      path: VarienForm
+      exists: true
+    - id: probe-0
+      in: probe.body
+      path: /magento_version
+      contains: 'magento'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://magento.com
+  cpe: 'cpe:2.3:a:magento:magento:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Magento is an open-source ecommerce platform written in PHP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

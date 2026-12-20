@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: liveperson
+name: LivePerson
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.(?:liveperson|contactatonce)?\.(?:com|net|co\.uk)/'
+    - id: js-0
+      in: js.global
+      path: lpTag.Chronos
+      exists: true
+meta:
+  website: https://www.liveperson.com
+  saas: true
+  pricing: [mid, recurring, payg]
+  description: LivePerson is a tool for conversational chatbots and messaging.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

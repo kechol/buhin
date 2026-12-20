@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: imba
+name: Imba
+categories: [programming-languages]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Imba
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Imba.VERSION
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: imba
+      exists: true
+meta:
+  website: https://imba.io
+  oss: true
+  pricing: [freemium]
+  description: Imba is a Web programming language that compiles to performant JavaScript, providing language-level support for defining, extending, subclassing, and instantiating.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

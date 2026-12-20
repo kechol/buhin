@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: wootric
+name: Wootric
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.wootric.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.wootric.com'
+meta:
+  website: https://www.wootric.com
+  saas: true
+  pricing: [poa]
+  description: Wootric is a customer feedback platform designed to enhance customer experience management for digital applications and B2B SaaS.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

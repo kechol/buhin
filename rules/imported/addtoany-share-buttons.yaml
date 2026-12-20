@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: addtoany-share-buttons
+name: AddToAny Share Buttons
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/add-to-any/addtoany\.min\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: addtoany}
+  requires: [wordpress]
+meta:
+  website: https://github.com/projectestac/wordpress-add-to-any
+  oss: true
+  description: AddToAny Share Buttons plugin for WordPress increases traffic and engagement by helping people share your posts and pages to any service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

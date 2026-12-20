@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: merge
+name: Merge
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.merge.dev'
+meta:
+  website: https://www.merge.dev
+  saas: true
+  pricing: [poa]
+  description: Merge is a data infrastructure platform for AI products that enables connection to multiple customer data sources through a single API.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: localiq-live-chat
+name: LocaliQ Live Chat
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.reachlocallivechat.com'
+meta:
+  website: https://localiq.com
+  saas: true
+  description: LocaliQ Live Chat is a customer support tool that enables real-time responses to questions while capturing essential customer information.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

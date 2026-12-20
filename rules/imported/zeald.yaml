@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: zeald
+name: Zeald
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ZES_BACKEND
+      contains: 'zeald'
+relations:
+  requires: [cart-functionality]
+meta:
+  website: https://www.zeald.com
+  pricing: [poa]
+  description: Zeald is a full-service website design and digital marketing company.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

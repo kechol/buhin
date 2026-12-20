@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: digital-showroom
+name: Digital Showroom
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div.dd-showrom__layout'
+      exists: true
+meta:
+  website: https://digitalshowroom.in
+  saas: true
+  pricing: [freemium, payg]
+  description: Digital Showroom is an ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

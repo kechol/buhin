@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: corover
+name: CoRover
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.corover.mobi/'
+    - id: js-0
+      in: js.global
+      path: CoRover_tag
+      exists: true
+meta:
+  website: https://corover.ai
+  saas: true
+  pricing: [poa]
+  description: CoRover is a conversational AI chatbot platform with proprietary cognitive AI technology.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

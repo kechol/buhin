@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: zyratalk
+name: Zyratalk
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.zyratalk.com'
+meta:
+  website: https://www.zyratalk.com
+  saas: true
+  description: Zyratalk is a tool for handling customer conversations and managing reviews to support organized feedback tracking.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

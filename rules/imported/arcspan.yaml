@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: arcspan
+name: ArcSpan
+categories: [advertising]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: arcid
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: aspan_s
+      exists: true
+    - id: js-0
+      in: js.global
+      path: aspan
+      exists: true
+    - id: js-1
+      in: js.global
+      path: aspan_extern
+      exists: true
+meta:
+  website: https://www.arcspan.com
+  saas: true
+  pricing: [poa]
+  description: ArcSpan is an audience monetization DMP platform enabling direct sold and programmatic deal results for the world’s finest publishers and retail media networks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

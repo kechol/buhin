@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: linguana
+name: Linguana
+categories: [seo]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.linguana.io/'
+    - id: js-0
+      in: js.global
+      path: LINGUANA_MAIN_LANGUAGE_CODE
+      exists: true
+    - id: js-1
+      in: js.global
+      path: LINGUANA_SHOW_LANGUAGE_CODE
+      exists: true
+meta:
+  website: https://www.linguana.io/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Linguana is a tool that provides AI-driven multi-language support ensuring SEO performance with translations and translated slugs for seamless multilingual user experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

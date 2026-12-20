@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: alloyui
+name: AlloyUI
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^https?://cdn\.alloyui\.com/'
+    - id: js-0
+      in: js.global
+      path: AUI
+      exists: true
+relations:
+  implies:
+    - {id: bootstrap}
+    - {id: yui}
+meta:
+  website: https://www.alloyui.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

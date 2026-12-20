@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: windsurf
+name: Windsurf
+categories: [artificial-intelligence]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'windsurf-verification='
+meta:
+  website: https://windsurf.com
+  saas: true
+  pricing: [payg, freemium]
+  description: Windsurf (formerly Codeium) is an AI-powered code editor (IDE) that uses large language models for code generation, completion, and agentic workflows. The windsurf-verification TXT record confirms domain ownership for Windsurf services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

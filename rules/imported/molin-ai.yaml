@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: molin-ai
+name: Molin AI
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.molin.ai/'
+    - id: js-0
+      in: js.global
+      path: __INIT_MOLIN_SHOP_AI
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __INIT_MOLIN_SHOP_AI_OPTIONS
+      exists: true
+meta:
+  website: https://molin.ai
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Molin AI is a multilingual tool that reduces support volume by 70%, recommends relevant products to shoppers, and uses up-to-date information from client websites to enhance store revenue.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

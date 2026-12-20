@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: jquery-mobile
+name: jQuery Mobile
+categories: [mobile-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'jquery[.-]mobile(?:-([\d.]+))?(?:\.min)?\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'jquery[.-]mobile(?:-)?(?:\.min)?\.js(?:\?ver=([\d.]+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: jQuery.mobile.version
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://jquerymobile.com
+  description: jQuery Mobile is a HTML5-based user interface system designed to make responsive web sites and apps that are accessible on all smartphone, tablet and desktop devices.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

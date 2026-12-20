@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: valuecommerce
+name: ValueCommerce
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.valuecommerce.com'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''ap.valuecommerce.com'']'
+      attr: href
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''ap.valuecommerce.com''],img[data-src*=''ap.valuecommerce.com'']'
+      attr: src
+      exists: true
+meta:
+  website: https://www.valuecommerce.co.jp
+  description: ValueCommerce is a pay-per-performance advertising affiliate marketing network.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

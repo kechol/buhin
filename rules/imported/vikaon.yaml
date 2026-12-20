@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: vikaon
+name: VikaOn
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-vikaon-version
+      regex: '(.+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: _vikaLoaded
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _vikaLoadedRender
+      exists: true
+meta:
+  website: https://vikaon.com
+  saas: true
+  pricing: [low, recurring]
+  description: VikaOn is a Turkish ecommerce platform that enables businesses and consumers to buy and sell products online through a centralized digital marketplace.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

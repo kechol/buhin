@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: modulify
+name: Modulify
+categories: [page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'html[data-wf-domain^=''mdlfy-'']'
+      exists: true
+meta:
+  website: https://modulify.ai
+  saas: true
+  description: Modulify is a platform that enables the creation and deployment of scalable websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

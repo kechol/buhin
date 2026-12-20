@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: catch
+name: Catch
+categories: [payment-processors]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Catch
+      exists: true
+meta:
+  website: https://www.getcatch.com/
+  description: Catch is a payment solution which allows merchants to use payments via bank payments instead of credit/debit cards.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

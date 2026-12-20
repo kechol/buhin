@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: okendo
+name: Okendo
+categories: [reviews, shopify-apps]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div.okeReviews'
+      attr: data-oke-reviews-version
+      regex: '^([\d.]+)$'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: okeReviewsWidgetOnInit
+      exists: true
+    - id: js-1
+      in: js.global
+      path: okeWidgetControlInit
+      exists: true
+    - id: js-2
+      in: js.global
+      path: okendoReviews
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://www.okendo.io
+  saas: true
+  pricing: [low, recurring]
+  description: Okendo is a customer marketing platform with product ratings and reviews, customer photos and videos to help personalise experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

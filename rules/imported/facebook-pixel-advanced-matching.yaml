@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: facebook-pixel-advanced-matching
+name: Facebook Pixel Advanced Matching
+categories: [tag-managers]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'fbq\(\s*[''"]init[''"]\s*,\s*[''"]?\d+[''"]?\s*,\s*\{'
+relations:
+  implies:
+    - {id: facebook-pixel}
+meta:
+  website: https://www.facebook.com/business/help/611774685654668?id=1205376682832142
+  description: Facebook Pixel Advanced Matching is a feature that allows the optimization of Meta ads by sending hashed customer information with Meta Pixel events, aiding in improved conversion attribution and broader audience reach.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

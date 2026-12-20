@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: flowbox
+name: Flowbox
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getflowbox.com/'
+    - id: js-0
+      in: js.global
+      path: flowbox
+      exists: true
+    - id: js-1
+      in: js.global
+      path: flowboxWebpack
+      exists: true
+meta:
+  website: https://getflowbox.com
+  saas: true
+  pricing: [low, recurring]
+  description: Flowbox is a platform designed to enable brands to use social content to grow engagement, drive revenue and sell more across their marketing and commerce channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

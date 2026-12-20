@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: amocrm
+name: amoCRM
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.amocrm\.(?:ru|com)'
+    - id: js-0
+      in: js.global
+      path: AMOCRM
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AMO_PIXEL_CLIENT
+      exists: true
+    - id: js-2
+      in: js.global
+      path: amoFormsWidget
+      exists: true
+    - id: js-3
+      in: js.global
+      path: amoSocialButton
+      exists: true
+meta:
+  website: https://www.amocrm.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: amoCRM is a web-based customer relationship management software solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: clarity
+name: Clarity
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'clr-angular(?:\.umd)?(?:\.min)?\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''clr-ui''], clr-main-container'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ClarityIcons
+      exists: true
+relations:
+  implies:
+    - {id: angular}
+meta:
+  website: https://clarity.design
+  oss: true
+  description: Clarity is an open-source design system that brings together UX guidelines, an HTML/CSS framework, and Angular components.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,78 @@
+schema: buhin.rule/v1
+id: prestashop
+name: PrestaShop
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: powered-by
+      equals: 'Prestashop'
+    - id: cookies-0
+      in: http.cookie
+      name: PrestaShop
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'PrestaShop'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/modules/ps_[a-z]+/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'PrestaShop-'
+    - id: html-0
+      in: html.raw
+      regex: 'Powered by <a\s+[^>]+>PrestaShop'
+    - id: html-1
+      in: html.raw
+      regex: '<!-- /Block [a-z ]+ module (?:HEADER|TOP)?\s?-->'
+    - id: html-2
+      in: html.raw
+      regex: '<!-- /Module Block [a-z ]+ -->'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''/modules/prestablog/themes/''], img[data-src*=''/modules/prestablog/themes/'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''/modules/ps_'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: freeProductTranslation
+      exists: true
+      weight: 0.4
+    - id: js-1
+      in: js.global
+      path: prestashop
+      exists: true
+    - id: js-2
+      in: js.global
+      path: priceDisplayMethod
+      exists: true
+      weight: 0.4
+    - id: js-3
+      in: js.global
+      path: priceDisplayPrecision
+      exists: true
+      weight: 0.4
+    - id: js-4
+      in: js.global
+      path: rcAnalyticsEvents.eventPrestashopCheckout
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.prestashop.com
+  cpe: 'cpe:2.3:a:prestashop:prestashop:*:*:*:*:*:*:*:*'
+  oss: true
+  description: PrestaShop is a freemium, open-source ecommerce solution, written in the PHP programming language with support for the MySQL database management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: sno-flex
+name: SNO Flex
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: sno_infographics_ajax_object
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://snosites.com
+  pricing: [onetime, recurring]
+  description: SNO Flex is a WordPress theme developed by SNO Sites. SNO Sites is a company that specialises in providing website solutions for schools and educational institutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

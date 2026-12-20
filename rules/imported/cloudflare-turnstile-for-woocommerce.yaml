@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: cloudflare-turnstile-for-woocommerce
+name: Cloudflare Turnstile for WooCommerce
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/simple-cloudflare-turnstile/js/integrations/woocommerce\.js(?:\?ver=([\d.]+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/simple-cloudflare-turnstile/
+  description: Cloudflare Turnstile Integration Plugin for WooCommerce adds Cloudflare Turnstile support to WooCommerce forms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: alloka
+name: Alloka
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'analytics.alloka.ru'
+    - id: js-0
+      in: js.global
+      path: AllokaId
+      exists: true
+    - id: js-1
+      in: js.global
+      path: allokaAddEvent
+      exists: true
+meta:
+  website: https://alloka.ru
+  saas: true
+  pricing: [low, recurring]
+  description: Alloka is a platform that provides end-to-end analytics and dynamic call tracking.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

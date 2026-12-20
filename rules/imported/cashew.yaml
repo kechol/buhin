@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: cashew
+name: cashew
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.cashewpayments.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cashewpayments.com/'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.cashewpayments.com
+  saas: true
+  pricing: [payg]
+  description: Cashew is a buy now, pay later platform that allows its customers to shop now and pay later in equal monthly installments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

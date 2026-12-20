@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: ibm-carbon-design-system
+name: IBM Carbon Design System
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.s81c.com/common/'
+meta:
+  website: https://carbondesignsystem.com
+  pricing: [freemium]
+  description: IBM Carbon Design System is an open-source design system for building products and digital experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

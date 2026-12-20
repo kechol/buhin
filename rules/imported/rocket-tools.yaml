@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: rocket-tools
+name: Rocket Tools
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'script.rocket-tools.io'
+meta:
+  website: https://www.rocket-tools.io
+  saas: true
+  description: Rocket Tools is an AI platform that connects brands with customers, transforming mall data into actionable insights for marketing performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

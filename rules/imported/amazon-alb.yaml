@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: amazon-alb
+name: Amazon ALB
+categories: [load-balancers]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: AWSALB
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: AWSALBCORS
+      exists: true
+relations:
+  implies:
+    - {id: amazon-web-services}
+meta:
+  website: https://aws.amazon.com/elasticloadbalancing/
+  description: Amazon Application Load Balancer (ALB) distributes incoming application traffic to increase availability and support content-based routing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

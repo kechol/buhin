@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: zendesk-sunshine-conversations
+name: Zendesk Sunshine Conversations
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.smooch.io/'
+relations:
+  implies:
+    - {id: zendesk}
+meta:
+  website: https://www.zendesk.com/platform/conversations
+  saas: true
+  pricing: [low, recurring]
+  description: Zendesk Sunshine Conversations lets you share a single, continuous conversation with every team in your business. With a unified API and native connectors to popular business applications like Zendesk and Slack, everyone in your organization can get access to a single view of the customer conversation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

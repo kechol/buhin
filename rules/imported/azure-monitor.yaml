@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: azure-monitor
+name: Azure Monitor
+categories: [analytics, performance]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: 'js.monitor.azure.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.monitor.azure.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''js.monitor.azure.com'']'
+      exists: true
+relations:
+  implies:
+    - {id: azure}
+meta:
+  website: https://azure.microsoft.com/en-us/services/monitor
+  saas: true
+  pricing: [payg]
+  description: Azure Monitor collects monitoring telemetry from a variety of on-premises and Azure sources. Azure Monitor helps you maximise the availability and performance of your applications and services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

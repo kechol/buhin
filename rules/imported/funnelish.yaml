@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: funnelish
+name: Funnelish
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: funnelish
+      exists: true
+meta:
+  website: https://funnelish.com
+  saas: true
+  pricing: [low, recurring]
+  description: Funnelish is a software tool that helps businesses create and optimise sales funnels for their websites to increase their conversion rates and revenue. Funnelish page builder is a funnel builder focused on building ecommerce funnels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

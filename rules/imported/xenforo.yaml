@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: xenforo
+name: XenForo
+categories: [message-boards]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: xf_csrf
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: xf_session
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '(?:jQuery\.extend\(true, XenForo|<a[^>]+>Forum software by XenForo™|<!--XF:branding|<html[^>]+id="XenForo")'
+    - id: html-1
+      in: html.raw
+      contains: '<html id="XF" '
+    - id: dom-0
+      in: html.dom
+      select: 'html[id*=''XenForo''], html[id*=''XF'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: XF.GuestUsername
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://xenforo.com
+  cpe: 'cpe:2.3:a:xenforo:xenforo:*:*:*:*:*:*:*:*'
+  description: XenForo is a PHP-based forum hosting program for communities that is designed to be deployed on a remote web server.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

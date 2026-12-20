@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: nuvemshop
+name: Nuvemshop
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''www.nuvemshop.com.br''][title*=''Nuvemshop''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: LS.store.url
+      regex: '^.+nuvem.com.br$'
+    - id: js-1
+      in: js.global
+      path: nuvemShopIdProduct
+      exists: true
+meta:
+  website: https://www.nuvemshop.com.br
+  saas: true
+  pricing: [low, recurring]
+  description: Nuvemshop is a website builder with customizable layouts, product, shipping and payment management, marketing tools and a mobile app.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

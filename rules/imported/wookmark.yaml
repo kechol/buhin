@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: wookmark
+name: WookMark
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'wookmark\.min\.js(?:\?ver=([\d\.]+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Wookmark
+      exists: true
+relations:
+  requires: [jquery]
+meta:
+  website: https://wookmark.com
+  oss: true
+  description: WookMark is a plugin for laying out elements of varying heights in a column-based grid.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -12,7 +12,7 @@ enthec/webappanalyzer (https://github.com/enthec/webappanalyzer), licensed
 under GPL-3.0. The rules were converted to the buhin.rule/v1 format by
 `buhin rules import --from wappalyzer`; they are not the original files.
 
-  Source commit: (recorded by the import workflow)
+  Source commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611 (2026-12-18)
 
 Third-party dependencies
 ------------------------

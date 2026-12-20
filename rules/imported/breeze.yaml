@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: breeze
+name: Breeze
+categories: [ecommerce-frontends]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: breeze.getScopeId
+      exists: true
+relations:
+  requires: [magento]
+meta:
+  website: https://breezefront.com
+  oss: true
+  pricing: [freemium]
+  description: Breeze is an open-source frontend framework designed for Magento.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

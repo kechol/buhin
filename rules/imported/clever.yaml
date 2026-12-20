@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: clever
+name: Clever
+categories: [lms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'clever.com'
+meta:
+  website: https://www.clever.com
+  saas: true
+  pricing: [low, recurring]
+  description: Clever is an identity platform for education that helps schools and applications secure identities, manage data access, and support classroom learning.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

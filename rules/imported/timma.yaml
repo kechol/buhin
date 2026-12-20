@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: timma
+name: Timma
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      regex: '^Timma'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.timma.no'
+meta:
+  website: https://timma.no
+  saas: true
+  pricing: [low, recurring]
+  description: Timma is a hair and salon booking system that enables users to schedule appointments with salons and stylists through an online platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

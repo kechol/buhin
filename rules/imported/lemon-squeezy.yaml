@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: lemon-squeezy
+name: Lemon Squeezy
+categories: [payment-processors]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: LemonSqueezy
+      exists: true
+    - id: js-1
+      in: js.global
+      path: lemonSqueezyAffiliateConfig
+      exists: true
+meta:
+  website: https://www.lemonsqueezy.com
+  saas: true
+  pricing: [payg]
+  description: Lemon Squeezy is a platform designed for SaaS businesses, providing functionalities such as payment processing, subscription management, global tax compliance, fraud prevention, multi-currency support, failed payment recovery, and integration with PayPal, with the aim of facilitating the operational management of software businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: instabot
+name: Instabot
+categories: [widgets, analytics, marketing-automation, live-chat, user-onboarding]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/rokoInstabot.js'
+    - id: js-0
+      in: js.global
+      path: Instabot
+      exists: true
+meta:
+  website: https://instabot.io/
+  description: Instabot is a conversion chatbot that understands your users, and curates information, answers questions, captures contacts, and books meetings instantly.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

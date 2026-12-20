@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: squirrelmail
+name: SquirrelMail
+categories: [webmail]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<small>SquirrelMail version ([.\d]+)[^<]*<br '
+      version: '$1'
+    - id: url-0
+      in: page.url
+      regex: '/src/webmail\.php(?:$|\?)'
+    - id: js-0
+      in: js.global
+      path: squirrelmail_loginpage_onload
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://squirrelmail.org
+  cpe: 'cpe:2.3:a:squirrelmail:squirrelmail:*:*:*:*:*:*:*:*'
+  description: SquirrelMail is an open-source web-mail package that is based on PHP language. It provides a web-based-email client and a proxy server for IMAP protocol.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

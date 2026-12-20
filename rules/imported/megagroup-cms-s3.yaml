@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: megagroup-cms-s3
+name: Megagroup CMS.S3
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: megacounter_key
+      exists: true
+meta:
+  website: https://megagroup.ru/cms
+  saas: true
+  pricing: [low, recurring]
+  description: Megagroup CMS.S3 management system is provided not as a “boxed product”, but as a separate service, that is, it works using SaaS technology. This means that you manage your site directly through your browser using an intuitive interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

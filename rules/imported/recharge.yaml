@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: recharge
+name: Recharge
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'rechargeassets-bootstrapheroes-rechargeapps.netdna-ssl.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.rechargecdn.com/'
+    - id: js-0
+      in: js.global
+      path: ReChargeWidget
+      exists: true
+relations:
+  implies:
+    - {id: cart-functionality}
+meta:
+  website: https://rechargepayments.com
+  saas: true
+  pricing: [recurring, payg, mid]
+  description: Recharge is the a subscription payments platform designed for merchants to set up and manage dynamic recurring billing across web and mobile.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

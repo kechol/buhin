@@ -1,0 +1,45 @@
+schema: buhin.rule/v1
+id: yext
+name: Yext
+categories: [search-engines, miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form.yxt-SearchBar-form'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ANSWERS._analyticsReporterService._baseUrl
+      contains: '.yext-pixel.com'
+    - id: js-1
+      in: js.global
+      path: Yext.BaseUrl
+      exists: true
+    - id: js-2
+      in: js.global
+      path: YextAnalyticsObject
+      exists: true
+    - id: js-3
+      in: js.global
+      path: yext.analytics
+      exists: true
+    - id: js-4
+      in: js.global
+      path: yextAnalyticsEnabled
+      exists: true
+    - id: js-5
+      in: js.global
+      path: yext_analytics
+      exists: true
+meta:
+  website: https://www.yext.com
+  saas: true
+  pricing: [high, recurring]
+  description: Yext is a technology company that provides a cloud-based platform for managing digital knowledge and online reputation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

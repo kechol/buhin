@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: foreup
+name: ForeUP
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'foreupsoftware.com'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.foreupgolf.com
+  saas: true
+  description: ForeUP is a golf course management platform that provides integrated tools for operations in a single system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

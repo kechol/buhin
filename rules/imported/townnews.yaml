@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: townnews
+name: TownNews
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-tncms
+      exists: true
+    - id: js-0
+      in: js.global
+      path: TNCMS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TNStats_Tracker
+      exists: true
+    - id: js-2
+      in: js.global
+      path: TNTracker
+      exists: true
+meta:
+  website: https://townnews.com/
+  description: TownNews is a CMS platform built for local media organizations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

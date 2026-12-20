@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: convertflow
+name: ConvertFlow
+categories: [analytics, a-b-testing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:app|js)\.convertflow\.co'
+    - id: js-0
+      in: js.global
+      path: convertflow
+      exists: true
+meta:
+  website: https://www.convertflow.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: ConvertFlow is the all-in-one conversion marketing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

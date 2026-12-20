@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: voucherify
+name: Voucherify
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.voucherify.io/'
+meta:
+  website: https://www.voucherify.io
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Voucherify is an incentive optimization engine designed for high-frequency commerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

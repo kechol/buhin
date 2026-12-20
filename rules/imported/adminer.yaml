@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: adminer
+name: Adminer
+categories: [database-managers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: composed-by
+      regex: 'adminer\((\d\.)+\)'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: adminer_key
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: adminer_sid
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: 'Adminer</a> <span class="version">([\d.]+)</span>'
+      version: '$1'
+    - id: html-1
+      in: html.raw
+      regex: 'onclick="bodyClick\(event\);" onload="verifyVersion\(''([\d.]+)''\);">'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.adminer.org
+  cpe: 'cpe:2.3:a:adminer:adminer:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Adminer is a lightweight, web-based database management tool that supports multiple database systems and provides a simple interface for managing databases, tables, and running SQL queries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

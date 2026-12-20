@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: paradox
+name: Paradox
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _applybase
+      contains: '.paradox.ai'
+    - id: js-1
+      in: js.global
+      path: oliviaChatBaseUrl
+      contains: '.paradox.ai'
+meta:
+  website: https://www.paradox.ai
+  saas: true
+  pricing: [poa]
+  description: Paradox is an AI company that helps companies capture and screen candidates, improve conversions, and answer all candidate questions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

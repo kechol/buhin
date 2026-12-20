@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: luana
+name: Luana
+categories: [web-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Luana\sFramework\s([\d\.]+)$'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: luanaframework
+      exists: true
+relations:
+  implies:
+    - {id: pwa}
+meta:
+  website: https://luanaframework.github.io
+  oss: true
+  description: Luana is a web framework that uses web browser APIs and features to make a cross-platform web app look like a Native one and bring the same experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

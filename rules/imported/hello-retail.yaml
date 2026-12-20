@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: hello-retail
+name: Hello Retail
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//helloretailcdn.com/'
+    - id: js-0
+      in: js.global
+      path: HELLO_RETAIL
+      exists: true
+    - id: js-1
+      in: js.global
+      path: HelloRetailSwiper
+      exists: true
+meta:
+  website: https://helloretail.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Hello Retail is an AI-driven platform that delivers personalized product recommendations, intelligent search, and email solutions for ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

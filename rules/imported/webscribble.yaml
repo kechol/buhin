@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: webscribble
+name: Webscribble
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.webscribble.com'
+meta:
+  website: https://www.webscribble.com
+  saas: true
+  description: Webscribble is a career platform for associations that enhances member engagement and drives revenue growth through innovative solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

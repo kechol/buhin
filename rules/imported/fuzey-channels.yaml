@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: fuzey-channels
+name: Fuzey Channels
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.fuzey.io'
+meta:
+  website: https://www.getfuzey.com/features/channels
+  saas: true
+  pricing: [poa]
+  description: Fuzey Channels is an AI-powered communication platform designed specifically for the automotive industry to streamline customer interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

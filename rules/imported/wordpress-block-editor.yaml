@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: wordpress-block-editor
+name: WordPress Block Editor
+categories: [page-builders]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<div[^>]+class=["'']wp-block-*'
+meta:
+  website: https://wordpress.org/gutenberg/
+  description: Sites using the WordPress Block Editor, also known as Gutenberg.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

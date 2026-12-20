@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: quasar
+name: Quasar
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div#q-app'
+      attr: id
+      exists: true
+      weight: 0.5
+    - id: dom-1
+      in: html.dom
+      select: 'div.q-notifications'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'div.q-page-container'
+      attr: class
+      exists: true
+      weight: 0.5
+    - id: dom-3
+      in: html.dom
+      select: 'span.q-focus-helper'
+      exists: true
+relations:
+  implies:
+    - {id: vue-js}
+  requires: [vue-js]
+meta:
+  website: https://quasar.dev
+  oss: true
+  description: Quasar is an open-source Vue.js based framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

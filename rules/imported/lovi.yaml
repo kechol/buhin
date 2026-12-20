@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: lovi
+name: Lovi
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.lovi.ai/'
+    - id: js-0
+      in: js.global
+      path: __loviMsgHandler
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __loviWidgetClicksBound
+      exists: true
+meta:
+  website: https://lovi.ai
+  saas: true
+  description: Lovi is a tool that enables the creation of customized ChatGPT instances for customer support, delivering automated, and personalized customer service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

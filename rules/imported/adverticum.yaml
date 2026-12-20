@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: adverticum
+name: Adverticum
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.adverticum.net/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''ad.adverticum.net''], div.goAdverticum'
+      exists: true
+meta:
+  website: https://adverticum.net
+  saas: true
+  pricing: [poa]
+  description: Adverticum is the developer and operator of Hungary's market leading online ad serving solution, the Adverticum AdServer.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

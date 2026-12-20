@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: cliengo
+name: Cliengo
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 's.cliengo.com/'
+    - id: js-0
+      in: js.global
+      path: Cliengo.chatConfig
+      exists: true
+meta:
+  website: https://www.cliengo.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Cliengo is a platform that automates website conversations using Artificial Intelligence to enhance customer engagement and drive sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

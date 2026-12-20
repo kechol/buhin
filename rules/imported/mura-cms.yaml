@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: mura-cms
+name: Mura CMS
+categories: [cms, blogs]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Mura\sCMS\s([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: adobe-coldfusion}
+meta:
+  website: https://www.getmura.com
+  cpe: 'cpe:2.3:a:blueriver:muracms:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [poa]
+  description: Mura CMS is the cloud-based, API driven, content management platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

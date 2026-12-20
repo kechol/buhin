@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: paddle
+name: Paddle
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.paddle.com/paddle/paddle.js'
+    - id: js-0
+      in: js.global
+      path: Paddle.Checkout
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PaddleScriptLocation
+      exists: true
+meta:
+  website: https://paddle.com/
+  saas: true
+  pricing: [recurring, poa]
+  description: Paddle is a billing and payment gateway for B2B SaaS companies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

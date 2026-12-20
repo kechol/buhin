@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: catch-themes-catch-box
+name: Catch Themes Catch Box
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/catch-box(?:-pro)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/catch-box/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://catchthemes.com/themes/catch-box
+  pricing: [freemium, onetime]
+  description: Catch Box is a lightweight, box shaped, clean responsive WordPress theme by Catch Themes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

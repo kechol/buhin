@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: thinkstack
+name: Thinkstack
+categories: [development]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.thinkstack.ai/'
+meta:
+  website: https://www.thinkstack.ai
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Thinkstack is a platform that develops custom AI chatbots tailored to specific business requirements.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: icomm-notifications-hub
+name: icomm - Notifications Hub
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: wpnObject.origin
+      contains: '2'
+relations:
+  implies:
+    - {id: icomm}
+  excludes: [titanpush]
+meta:
+  website: https://icommkt.com
+  saas: true
+  pricing: [poa]
+  description: Notifications Hub is an omnichannel marketing automation platform powered by AI.0
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

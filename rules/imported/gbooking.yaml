@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: gbooking
+name: GBooking
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.gbooking.ru'
+meta:
+  website: https://gbooking.ru
+  saas: true
+  description: GBooking is an online platform that provides booking and business management services for scheduling, reservations, and operational organization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

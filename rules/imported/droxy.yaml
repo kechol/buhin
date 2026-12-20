@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: droxy
+name: Droxy
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.droxy.ai/chat'
+meta:
+  website: https://www.droxy.ai
+  saas: true
+  pricing: [mid, recurring]
+  description: Droxy is a tool that transforms content into interactive AI chatbots for educational and business use, enabling more engaging knowledge sharing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: frontpage
+name: FrontPage
+categories: [editors]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: progid
+      regex: '^FrontPage\.'
+    - id: meta-1
+      in: html.meta
+      name: generator
+      regex: 'Microsoft FrontPage(?:\s((?:Express )?[\d.]+))?'
+      version: '$1'
+meta:
+  website: https://office.microsoft.com/frontpage
+  cpe: 'cpe:2.3:a:microsoft:frontpage:*:*:*:*:*:*:*:*'
+  description: FrontPage is a program for developing and maintaining websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

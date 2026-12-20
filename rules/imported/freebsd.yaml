@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: freebsd
+name: FreeBSD
+categories: [operating-systems]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'FreeBSD(?: ([\d.]+))?'
+      version: '$1'
+meta:
+  website: https://freebsd.org
+  cpe: 'cpe:2.3:o:freebsd:freebsd:*:*:*:*:*:*:*:*'
+  description: FreeBSD is a free and open-source Unix-like operating system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

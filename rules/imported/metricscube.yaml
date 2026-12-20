@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: metricscube
+name: MetricsCube
+categories: [analytics]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: METRICSCUBE_ANALITYCS
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.metricscube.io'
+    - id: dom-0
+      in: html.dom
+      select: 'script#metricscubestats'
+      exists: true
+meta:
+  website: https://www.metricscube.io
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: MetricsCube is a WHMCS-integrated business analysis platform, offering real-time stats and reports.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

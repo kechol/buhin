@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: shopfactory
+name: ShopFactory
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^ShopFactory V([0-9.]+) www\.shopfactory\.com$'
+      version: '$1'
+meta:
+  website: https://www.shopfactory.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: ShopFactory is an all-in-one ecommerce platform that allows businesses to create and manage their online stores without the need for extensive technical expertise.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

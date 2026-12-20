@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: neon-crm
+name: Neon CRM
+categories: [crm, fundraising-donations]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.app.neoncrm.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _neoncrm_ga
+      exists: true
+    - id: js-1
+      in: js.global
+      path: neonPayCard
+      exists: true
+    - id: js-2
+      in: js.global
+      path: neoncrm_email_ajax_object
+      exists: true
+meta:
+  website: https://neonone.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Neon CRM, a Neon One company, is a cloud-based customer relationship management (CRM) software suite for nonprofits of all sizes. Applications include fundraising management, donor management, membership management, event registration and management, customised reporting, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: zeppelin
+name: Zeppelin
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cloud.zeppelin-group.com'
+meta:
+  website: https://www.zeppelin-group.com
+  saas: true
+  description: Zeppelin is an internet marketing provider platform designed to support digital advertising and online promotional strategies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: monocle
+name: Monocle
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.usemonocle.com/'
+    - id: js-0
+      in: js.global
+      path: monocle.config
+      exists: true
+    - id: js-1
+      in: js.global
+      path: monocle_popup_id_variants
+      exists: true
+meta:
+  website: https://www.usemonocle.com
+  saas: true
+  description: Monocle is an AI-powered platform that optimizes incentives to boost profits while maintaining brand equity and margins.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: appian
+name: Appian
+categories: [paas]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'tempo/ui/sail-client/embeddedBootstrap.nocache.js'
+    - id: js-0
+      in: js.global
+      path: APPIAN
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Appian
+      exists: true
+    - id: js-2
+      in: js.global
+      path: _APPIAN_PROXIES_INITIALIZED
+      exists: true
+    - id: js-3
+      in: js.global
+      path: webpackJsonpAppian
+      exists: true
+meta:
+  website: https://www.appian.com
+  saas: true
+  description: Appian is an enterprise low-code application platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: brevo
+name: Brevo
+categories: [live-chat]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''meet.brevo.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: BrevoConversations
+      exists: true
+meta:
+  website: https://www.brevo.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Brevo is a live chat system designed for customer support and engagement on websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

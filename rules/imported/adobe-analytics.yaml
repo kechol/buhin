@@ -1,0 +1,64 @@
+schema: buhin.rule/v1
+id: adobe-analytics
+name: Adobe Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: s_c_il.0._c
+      contains: 's_c'
+    - id: js-1
+      in: js.global
+      path: s_c_il.0.constructor.name
+      contains: 'AppMeasurement'
+    - id: js-2
+      in: js.global
+      path: s_c_il.1._c
+      contains: 's_c'
+    - id: js-3
+      in: js.global
+      path: s_c_il.1.constructor.name
+      contains: 'AppMeasurement'
+    - id: js-4
+      in: js.global
+      path: s_c_il.2._c
+      contains: 's_c'
+    - id: js-5
+      in: js.global
+      path: s_c_il.2.constructor.name
+      contains: 'AppMeasurement'
+    - id: js-6
+      in: js.global
+      path: s_c_il.3._c
+      contains: 's_c'
+    - id: js-7
+      in: js.global
+      path: s_c_il.3.constructor.name
+      contains: 'AppMeasurement'
+    - id: js-8
+      in: js.global
+      path: s_c_il.4._c
+      contains: 's_c'
+    - id: js-9
+      in: js.global
+      path: s_c_il.4.constructor.name
+      contains: 'AppMeasurement'
+    - id: js-10
+      in: js.global
+      path: s_c_il.5._c
+      contains: 's_c'
+    - id: js-11
+      in: js.global
+      path: s_c_il.5.constructor.name
+      contains: 'AppMeasurement'
+meta:
+  website: https://www.adobe.com/analytics/adobe-analytics.html
+  saas: true
+  description: Adobe Analytics is a web analytics, marketing and cross-channel analytics application.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

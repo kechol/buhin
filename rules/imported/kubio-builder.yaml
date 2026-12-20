@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: kubio-builder
+name: Kubio Builder
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: kubio.frontend
+      exists: true
+    - id: js-1
+      in: js.global
+      path: kubioFrontendData
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://kubiobuilder.com
+  saas: true
+  pricing: [onetime, low, recurring]
+  description: Kubio Builder is a WordPress site builder that enables editing of all site elements within a single interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

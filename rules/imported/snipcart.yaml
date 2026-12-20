@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: snipcart
+name: Snipcart
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: snipcart-cart
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.snipcart\.com/themes/v([\w.]+)/default/snipcart\.js'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id^=''snipcart'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''snipcart.css'']'
+      exists: true
+meta:
+  website: https://snipcart.com
+  saas: true
+  pricing: [payg]
+  description: Snipcart is a shopping cart platform that can be integrated into any website with simple HTML and JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

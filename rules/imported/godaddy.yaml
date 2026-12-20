@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: godaddy
+name: GoDaddy
+categories: [hosting]
+detect:
+  any:
+    - id: dns-0
+      in: dns.ns
+      contains: '.domaincontrol.com'
+meta:
+  website: https://www.godaddy.com
+  pricing: [low, recurring]
+  description: GoDaddy is used as a web host and domain registrar.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

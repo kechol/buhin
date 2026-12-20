@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: emotive
+name: Emotive
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'emotivecdn.io/'
+    - id: js-0
+      in: js.global
+      path: emotivePopupInitializing
+      exists: true
+meta:
+  website: https://emotive.io
+  saas: true
+  pricing: [mid, recurring, payg]
+  description: Emotive is a computer software company that provides SaaS, Mobile Marketing, NLP, machine learning, and B2B.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: tomtom-maps
+name: TomTom Maps
+categories: [maps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.tomtom.com'
+    - id: js-0
+      in: js.global
+      path: tomtom.Map
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'api.tomtom.com'
+meta:
+  website: https://www.tomtom.com
+  saas: true
+  description: TomTom Maps is a web mapping service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

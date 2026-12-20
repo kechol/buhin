@@ -1,0 +1,57 @@
+schema: buhin.rule/v1
+id: slider-revolution
+name: Slider Revolution
+categories: [widgets, photo-galleries]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Powered\sby\sSlider Revolution\s([\d\.]+)'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/revslider/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'jquery.themepunch.revolution.min.js'
+    - id: js-0
+      in: js.global
+      path: RS_MODULES.main.version
+      regex: '^Slider Revolution\s([\d\.]+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: revapi1
+      exists: true
+    - id: js-2
+      in: js.global
+      path: revapi2
+      exists: true
+    - id: js-3
+      in: js.global
+      path: revapi3
+      exists: true
+    - id: js-4
+      in: js.global
+      path: revapi4
+      exists: true
+    - id: js-5
+      in: js.global
+      path: revapi5
+      exists: true
+    - id: js-6
+      in: js.global
+      path: revslider_showDoubleJqueryError
+      exists: true
+meta:
+  website: https://www.sliderrevolution.com
+  saas: true
+  pricing: [low, recurring, onetime]
+  description: Slider Revolution is a flexible and highly customisable slider.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

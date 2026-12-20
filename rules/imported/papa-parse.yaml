@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: papa-parse
+name: Papa Parse
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Papa.Parser
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Papa.parse
+      exists: true
+meta:
+  website: https://www.papaparse.com
+  oss: true
+  pricing: [freemium]
+  description: Papa Parse is a JavaScript library that functions as an in-browser CSV parser, enabling parsing of CSV files within web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: wufoo
+name: Wufoo
+categories: [surveys]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.wufoo.com/forms/''][target=''_blank'']'
+      exists: true
+meta:
+  website: https://www.wufoo.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Wufoo is an online form builder that creates forms including contact forms, online payments, online surveys and event registrations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

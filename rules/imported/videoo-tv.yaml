@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: videoo-tv
+name: Videoo.tv
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.videoo.tv'
+    - id: js-0
+      in: js.global
+      path: videooTVCtrlLoaded
+      exists: true
+    - id: js-1
+      in: js.global
+      path: videootv
+      exists: true
+meta:
+  website: https://videoo.tv
+  saas: true
+  description: Videoo.tv is a platform that enhances website performance and user experience through innovative video and display formats, offering advanced tools to maximize revenue generation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

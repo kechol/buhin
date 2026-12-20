@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: jitsi
+name: Jitsi
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'lib-jitsi-meet.*\.js'
+meta:
+  website: https://jitsi.org
+  cpe: 'cpe:2.3:a:jitsi:jitsi:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Jitsi is a free and open-source multiplatform voice (VoIP), videoconferencing and instant messaging applications for the web platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

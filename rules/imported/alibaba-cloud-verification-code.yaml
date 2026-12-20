@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: alibaba-cloud-verification-code
+name: Alibaba Cloud Verification Code
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cf.aliyun.com/'
+meta:
+  website: https://help.aliyun.com/document_detail/193141.html
+  description: Alibaba Cloud Verification Code is a security feature provided by Alibaba Cloud to help protect user accounts from unauthorised access.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

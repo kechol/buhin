@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: zenrez
+name: Zenrez
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.zenrez.com/'
+meta:
+  website: https://zenrez.com
+  saas: true
+  description: Zenrez is a provider of sales and marketing software designed for boutique fitness studios, with a focus on revenue management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

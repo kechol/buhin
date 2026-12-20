@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: censhare
+name: Censhare
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[data-src*=''CENSHARE''], img[src*=''CENSHARE'']'
+      exists: true
+meta:
+  website: https://www.censhare.com
+  saas: true
+  pricing: [high, recurring]
+  description: Censhare is a commercial digital experience platform in the form of an enterprise content management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

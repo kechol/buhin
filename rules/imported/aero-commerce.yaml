@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: aero-commerce
+name: Aero Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: AeroComponents
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AeroEvents.on
+      exists: true
+    - id: js-2
+      in: js.global
+      path: iosAEROBook
+      exists: true
+    - id: js-3
+      in: js.global
+      path: iosAEROBookCalcTotal
+      exists: true
+    - id: js-4
+      in: js.global
+      path: iosAEROTrim
+      exists: true
+meta:
+  website: https://www.aerocommerce.com
+  saas: true
+  pricing: [poa]
+  description: Aero Commerce is a performance-based platform designed with the evolving needs of retailers in mind.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

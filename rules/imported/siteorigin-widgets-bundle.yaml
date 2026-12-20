@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: siteorigin-widgets-bundle
+name: SiteOrigin Widgets Bundle
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/so-widgets-bundle/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/so-widgets-bundle/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://siteorigin.com/widgets-bundle
+  pricing: [freemium]
+  description: SiteOrigin Widgets Bundle is a WordPress plugin that gives you all the elements you need to build modern, responsive, and engaging website pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

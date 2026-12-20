@@ -1,0 +1,55 @@
+schema: buhin.rule/v1
+id: wagtail
+name: Wagtail
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '[data-block-key]'
+      attr: data-block-key
+      regex: '^[a-z0-9]{5}$'
+    - id: dom-1
+      in: html.dom
+      select: '[style*=''images/'']'
+      attr: style
+      regex: '(?:\.[a-z]+|/media)(?:/[\w-]+)?/(?:original_images/[\w-]+|images/[\w\-.]+\.(?:(?:fill|max|min)-\d+x\d+(?:-c\d+)?|(?:width|height|scale)-\d+|original))\.'
+    - id: dom-2
+      in: html.dom
+      select: 'img[src*=''images/'']'
+      attr: src
+      regex: '(?:\.[a-z]+|/media)(?:/[\w-]+)?/(?:original_images/[\w-]+|images/[\w\-.]+\.(?:(?:fill|max|min)-\d+x\d+(?:-c\d+)?|(?:width|height|scale)-\d+|original))\.'
+    - id: dom-3
+      in: html.dom
+      select: 'img[srcset*=''images/''], source[srcset*=''images/'']'
+      attr: srcset
+      regex: '(?:\.[a-z]+|/media)(?:/[\w-]+)?/(?:original_images/[\w-]+|images/[\w\-.]+\.(?:(?:fill|max|min)-\d+x\d+(?:-c\d+)?|(?:width|height|scale)-\d+|original))\.'
+    - id: dom-4
+      in: html.dom
+      select: 'meta[content*=''images/'']'
+      attr: content
+      regex: '(?:\.[a-z]+|/media)(?:/[\w-]+)?/(?:original_images/[\w-]+|images/[\w\-.]+\.(?:(?:fill|max|min)-\d+x\d+(?:-c\d+)?|(?:width|height|scale)-\d+|original))\.'
+    - id: dom-5
+      in: html.dom
+      select: 'style, script'
+      regex: '(?:\.[a-z]+|/media)(?:/[\w-]+)?/(?:original_images/[\w-]+|images/[\w\-.]+\.(?:(?:fill|max|min)-\d+x\d+(?:-c\d+)?|(?:width|height|scale)-\d+|original))\.'
+    - id: dom-6
+      in: html.dom
+      select: 'video[poster*=''images/'']'
+      attr: poster
+      regex: '(?:\.[a-z]+|/media)(?:/[\w-]+)?/(?:original_images/[\w-]+|images/[\w\-.]+\.(?:(?:fill|max|min)-\d+x\d+(?:-c\d+)?|(?:width|height|scale)-\d+|original))\.'
+relations:
+  implies:
+    - {id: django}
+    - {id: python}
+meta:
+  website: https://wagtail.org
+  cpe: 'cpe:2.3:a:torchbox:wagtail:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Wagtail is a Django content management system (CMS) focused on flexibility and user experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

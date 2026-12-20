@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: nudgify
+name: Nudgify
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.nudgify.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'cdn.convertize.com/nudgify-shopify.js'
+    - id: js-0
+      in: js.global
+      path: nudgify.cart
+      exists: true
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.nudgify.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Nudgify is a Social Proof & Fomo App tool that integrates seamlessly with ecommerce platform such as Shopify, WooCommerce and Magento.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: acquia-cloud-platform
+name: Acquia Cloud Platform
+categories: [paas]
+detect:
+  any:
+    - id: headers-0-if
+      in: http.header
+      name: x-ah-environment
+      regex: '(?-ms:\A(next).*$)'
+      version: 'Next'
+    - id: headers-0-else
+      in: http.header
+      name: x-ah-environment
+      regex: '(?-ms:\A(?:).*$)'
+relations:
+  implies:
+    - {id: amazon-web-services}
+meta:
+  website: https://www.acquia.com/products/drupal-cloud/cloud-platform
+  saas: true
+  description: Acquia Cloud Platform is a Drupal-tuned application lifecycle management suite with an infrastructure to support Drupal deployment workflow processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

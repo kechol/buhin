@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: punchpass
+name: Punchpass
+categories: [lms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.punchpass.com'
+    - id: js-0
+      in: js.global
+      path: punchpassForm
+      exists: true
+meta:
+  website: https://punchpass.com
+  saas: true
+  pricing: [low, recurring]
+  description: Punchpass is a class management system designed to organize schedules, track attendance, and manage client information.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

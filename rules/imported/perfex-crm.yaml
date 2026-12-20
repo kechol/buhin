@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: perfex-crm
+name: Perfex CRM
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/assets/themes/perfex/js/global\.min\.js(?:\?v=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''perfexcrm.com/'']'
+      exists: true
+meta:
+  website: https://www.perfexcrm.com
+  saas: true
+  pricing: [onetime, low]
+  description: Perfex CRM is self hosted customer relationship management software that is a great fit for almost any company, freelancer or many other uses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

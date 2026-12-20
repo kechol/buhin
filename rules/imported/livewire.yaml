@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: livewire
+name: Livewire
+categories: [web-frameworks, miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'livewire(?:\.min)?\.js'
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]{1,512}\bwire:'
+    - id: js-0
+      in: js.global
+      path: livewire
+      exists: true
+    - id: js-1
+      in: js.global
+      path: livewireScriptConfig
+      exists: true
+relations:
+  implies:
+    - {id: laravel}
+meta:
+  website: https://laravel-livewire.com
+  oss: true
+  description: Livewire is a full-stack Laravel framework for building dynamic interfaces.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

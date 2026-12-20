@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: wpmu-dev-smush
+name: WPMU DEV Smush
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/wp-smushit(?:-pro)?/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wpmudev.com/project/wp-smush-pro
+  pricing: [freemium, low, recurring]
+  description: WPMU DEV Smush is a WordPress plugin that allows you to optimise images without losing quality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

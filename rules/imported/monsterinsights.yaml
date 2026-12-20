@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: monsterinsights
+name: MonsterInsights
+categories: [wordpress-plugins, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/google-analytics-for-wordpress/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: MonsterInsights
+      exists: true
+    - id: js-1
+      in: js.global
+      path: monsterinsights_frontend
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.monsterinsights.com
+  cpe: 'cpe:2.3:a:monsterinsights:monsterinsights:*:*:*:*:*:wordpress:*:*'
+  pricing: [freemium, low, recurring]
+  description: MonsterInsights is the most popular Google Analytics plugin for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: pixel-motion
+name: Pixel Motion
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/pm-motors-plugin/modules/datalayer//js/pixelmotion\.js\?ver=([\d.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'script#pixelmotion-js'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: pm_api
+      exists: true
+    - id: js-1
+      in: js.global
+      path: pm_datalayer_config
+      exists: true
+    - id: js-2
+      in: js.global
+      path: pm_datalayer_data
+      exists: true
+    - id: js-3
+      in: js.global
+      path: pm_datalayer_props
+      exists: true
+meta:
+  website: https://www.pixelmotion.com
+  saas: true
+  pricing: [poa]
+  description: Pixel Motion is a provider of automotive digital marketing solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: model-context-protocol
+name: Model Context Protocol
+categories: [artificial-intelligence]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-headers
+      regex: '\bmcp-(?:session-id|protocol-version)\b'
+    - id: headers-1
+      in: http.header
+      name: access-control-expose-headers
+      regex: '\bmcp-(?:session-id|protocol-version)\b'
+    - id: headers-2
+      in: http.header
+      name: mcp-session-id
+      exists: true
+    - id: headers-3
+      in: http.header
+      name: www-authenticate
+      regex: 'resource_metadata="https?://[^"]+/\.well-known/oauth-protected-resource/mcp/?"'
+    - id: text-0
+      in: html.text
+      equals: 'This URL can only be accessed with a MCP client.'
+meta:
+  website: https://modelcontextprotocol.io
+  oss: true
+  description: Model Context Protocol (MCP) is an open protocol that connects AI applications to external tools and data sources.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

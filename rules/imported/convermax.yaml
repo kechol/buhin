@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: convermax
+name: Convermax
+categories: [search-engines]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Convermax.addProductsHistory
+      exists: true
+meta:
+  website: https://convermax.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Convermax is a search solution that enhances the search experience for ecommerce website visitors by providing more accurate and relevant results.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

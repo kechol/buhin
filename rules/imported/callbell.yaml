@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: callbell
+name: Callbell
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.callbell.eu/'
+    - id: js-0
+      in: js.global
+      path: Callbell
+      exists: true
+    - id: js-1
+      in: js.global
+      path: callbellSettings
+      exists: true
+meta:
+  website: https://www.callbell.eu
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Callbell is a web-based live chat solution designed to help businesses manage team collaboration via multiple communication channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

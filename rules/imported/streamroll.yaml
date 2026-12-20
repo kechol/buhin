@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: streamroll
+name: Streamroll
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'analytics.streamroll.net'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'analytics.streamroll.net'
+    - id: js-0
+      in: js.global
+      path: Streamroll_corpSite
+      exists: true
+meta:
+  website: https://www.streamroll.net
+  saas: true
+  description: Streamroll is an internet-based platform designed to manage and display information related to apartment listings and affordable housing options.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

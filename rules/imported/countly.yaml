@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: countly
+name: Countly
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Countly
+      exists: true
+meta:
+  website: https://count.ly
+  oss: true
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Countly is an open-source analytics platform that provides real-time insights into mobile, web, and desktop applications, offering features such as user segmentation, performance monitoring, and crash analytics to help businesses optimize their digital experiences and user engagement strategies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

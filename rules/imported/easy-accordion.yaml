@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: easy-accordion
+name: Easy Accordion
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/easy-accordion-free/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/easy-accordion-free/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://easyaccordion.io
+  saas: true
+  pricing: [low, recurring]
+  description: Easy Accordion is a flexible and customisable accordion and FAQs builder plugin for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

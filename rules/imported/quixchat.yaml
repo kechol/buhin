@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: quixchat
+name: Quixchat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'api\.quixchat\.com/assets/js/quixchat\.js\?ver=(\d+\.\d+)(?:\.\d+)*'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: QuixChatClearChat
+      exists: true
+meta:
+  website: https://quixchat.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Quixchat is a chat support widget for websites, facilitating real-time communication with visitors via WhatsApp, Facebook Messenger, Telegram, Viber, or Line.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

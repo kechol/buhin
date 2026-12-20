@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: contentviews
+name: ContentViews
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'content-views(?:-pro)?(?:-query-and-display-post-page)?(?:\/public)?(?:\/assets)?(?:\/js)?(?:\/cv(?:pro)?)?(?:\.min)?\.js(?:\?v(?:er)?=((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/content-views-query-and-display-post-page/''], link[href*=''/wp-content/plugins/pt-content-views-pro/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/content-views-query-and-display-post-page/
+  oss: true
+  pricing: [low, recurring]
+  description: ContentViews is a lightweight and user-friendly WordPress Plugin, crafted specifically for efficient content management and display. This plugin offers seamless integration with Widgets and enables users to showcase their posts, pages, or custom post types in a highly responsive grid, list, or timeline layout.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

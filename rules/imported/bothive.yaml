@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: bothive
+name: Bothive
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Bothive.widget
+      exists: true
+meta:
+  website: https://bothive.be
+  saas: true
+  description: Bothive is a platform that automates repetitive tasks, enhances collaboration, reduces email reliance, and improves customer relationships by prioritizing meaningful interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

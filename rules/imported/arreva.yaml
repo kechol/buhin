@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: arreva
+name: Arreva
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/Arreva-OnlineDonations-Portlet/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''=ArrevaOnlineDonationsPortlet_WA'']'
+      exists: true
+meta:
+  website: https://www.arreva.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Arreva is a fundraising software that provides the ability to mobilise constituents using the donor tracking system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,46 @@
+schema: buhin.rule/v1
+id: bolt-payments
+name: Bolt Payments
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'connect.bolt.com/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'account.bolt.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'bolt-checkout-button'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: BoltCheckout
+      exists: true
+    - id: js-1
+      in: js.global
+      path: BoltPopup
+      exists: true
+    - id: js-2
+      in: js.global
+      path: BoltTrack
+      exists: true
+    - id: js-3
+      in: js.global
+      path: bolt_callbacks
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'connect.bolt.com'
+meta:
+  website: https://www.bolt.com/
+  saas: true
+  pricing: [poa]
+  description: Bolt powers a checkout experience designed to convert shoppers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

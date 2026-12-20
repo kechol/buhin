@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: azuriom
+name: Azuriom
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: azuriom_session
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'Azuriom'
+meta:
+  website: https://azuriom.com
+  oss: true
+  pricing: [freemium]
+  description: Azuriom is an open-source web solution for game servers, offering extensive customization through extensions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

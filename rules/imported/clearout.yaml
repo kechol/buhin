@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: clearout
+name: Clearout
+categories: [email]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.clearout.io'
+    - id: js-0
+      in: js.global
+      path: clearout.$
+      exists: true
+meta:
+  website: https://clearout.io
+  saas: true
+  pricing: [freemium, low, recurring, poa, payg]
+  description: Clearout is a bulk email validation service designed to clean email lists and improve deliverability.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

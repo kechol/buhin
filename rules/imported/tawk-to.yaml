@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: tawk-to
+name: Tawk.to
+categories: [live-chat]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: TawkConnectionTime
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//embed.tawk.to'
+meta:
+  website: https://tawk.to
+  saas: true
+  pricing: [freemium, payg]
+  description: Tawk.to is a free messaging app to monitor and chat with the visitors to a website, mobile app.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: dropify
+name: Dropify
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'Dropify'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Dropify'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '[/.]static-content-dropify\.com/'
+    - id: js-0
+      in: js.global
+      path: Dropify.store
+      exists: true
+relations:
+  implies:
+    - {id: next-js}
+meta:
+  website: https://dropify.shop
+  saas: true
+  pricing: [low, payg, recurring]
+  description: Dropify is a hosted ecommerce platform for cash-on-delivery stores, mainly in North Africa and the Middle East.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

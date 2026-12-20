@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: digitalriver
+name: DigitalRiver
+categories: [ecommerce, payment-processors]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: X-DR-SHOPPER-ets
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: X-DR-THEME
+      regex: '^\d+$'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.digitalriver.com/'
+    - id: js-0
+      in: js.global
+      path: DigitalRiver
+      exists: true
+meta:
+  website: https://www.digitalriver.com
+  saas: true
+  pricing: [poa]
+  description: Digital River provides global ecommerce, payments and marketing services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

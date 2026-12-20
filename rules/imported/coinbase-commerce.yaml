@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: coinbase-commerce
+name: Coinbase Commerce
+categories: [payment-processors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href^=''https://commerce.coinbase.com/checkout/'']'
+      exists: true
+meta:
+  website: https://commerce.coinbase.com/
+  description: Coinbase Commerce is a platform that enables merchants to accept cryptocurrency payments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

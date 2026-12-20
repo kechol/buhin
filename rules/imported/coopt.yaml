@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: coopt
+name: Coopt
+categories: [referral-marketing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.getcoopt.com/'
+    - id: js-0
+      in: js.global
+      path: cooptjQuery.Animation
+      exists: true
+relations:
+  requires: [jquery]
+meta:
+  website: https://www.getcoopt.com
+  saas: true
+  pricing: [low, recurring]
+  description: Coopt is a tool designed to boost sales by transforming customers into social media advertisers, leveraging their networks to promote products and services, thus enhancing brand visibility and engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

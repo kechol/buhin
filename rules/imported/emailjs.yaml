@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: emailjs
+name: EmailJS
+categories: [email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '([\d\.]+)?(?:/dist)?/email\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: emailjs.sendForm
+      exists: true
+meta:
+  website: https://www.emailjs.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: EmailJS is a cloud-based email delivery service that allows you to send emails directly from your client-side JavaScript code without the need for a server-side implementation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

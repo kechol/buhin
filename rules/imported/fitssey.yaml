@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: fitssey
+name: Fitssey
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.fitssey.com'
+    - id: js-0
+      in: js.global
+      path: FitsseyWidget
+      exists: true
+meta:
+  website: https://fitssey.com
+  saas: true
+  pricing: [low, recurring]
+  description: Fitssey is a booking software designed to manage studio appointments and scheduling.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

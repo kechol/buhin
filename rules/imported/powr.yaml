@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: powr
+name: POWR
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.powr.io/powr.js'
+    - id: js-0
+      in: js.global
+      path: POWR_RECEIVERS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: loadPowr
+      exists: true
+meta:
+  website: https://www.powr.io
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: POWR is a cloud-based system of plugins that work on almost any website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

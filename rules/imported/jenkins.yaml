@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: jenkins
+name: Jenkins
+categories: [ci]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-jenkins
+      regex: '([\d.]+)'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '<span class="jenkins_ver"><a href="https://jenkins\.io/">Jenkins ver\. ([\d.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'span.jenkins_ver > a[href=''https://jenkins.io/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: jenkinsCIGlobal
+      exists: true
+    - id: js-1
+      in: js.global
+      path: jenkinsRules
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://jenkins.io/
+  cpe: 'cpe:2.3:a:jenkins:jenkins:*:*:*:*:*:*:*:*'
+  description: Jenkins is an open-source automation tool written in Java with plugins built for Continuous Integration (CI) purposes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

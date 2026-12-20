@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: haptik
+name: Haptik
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.haptikapi.com/'
+    - id: js-0
+      in: js.global
+      path: HaptikSDK
+      exists: true
+    - id: js-1
+      in: js.global
+      path: haptik
+      exists: true
+    - id: js-2
+      in: js.global
+      path: haptikInitSettings
+      exists: true
+meta:
+  website: https://www.haptik.ai
+  saas: true
+  pricing: [high, recurring]
+  description: Haptik is an Indian enterprise conversational AI platform founded in August 2013, and acquired by Reliance Industries Limited in 2019.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

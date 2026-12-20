@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: launchrock
+name: Launchrock
+categories: [page-builders, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'builder.launchrock.com'
+    - id: js-0
+      in: js.global
+      path: lrIgnition
+      exists: true
+      weight: 0.25
+    - id: js-1
+      in: js.global
+      path: lrLoadedJs
+      exists: true
+      weight: 0.25
+    - id: js-2
+      in: js.global
+      path: lrSiteRenderingData.apiEndpoint
+      exists: true
+    - id: js-3
+      in: js.global
+      path: lrSiteSettingAsBoolean
+      exists: true
+      weight: 0.25
+    - id: js-4
+      in: js.global
+      path: lrignition
+      exists: true
+      weight: 0.25
+meta:
+  website: https://www.launchrock.com
+  saas: true
+  pricing: [low, recurring]
+  description: Launchrock is an online tool designed to help capture email addresses and create online product launching events.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

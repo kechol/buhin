@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: sellsite
+name: SellSite
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Sellsite'
+    - id: meta-1
+      in: html.meta
+      name: platform
+      contains: 'Sellsite E-commerce'
+    - id: js-0
+      in: js.global
+      path: Sellsite
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Sellsite.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://sellsite.net
+  saas: true
+  pricing: [low, recurring, payg]
+  description: SellSite is a subscription-based software platform that enables users to create and manage online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: yett
+name: Yett
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/yett@([\d\.]+)/dist/yett\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: YETT_BLACKLIST
+      exists: true
+meta:
+  website: https://github.com/elbywan/yett
+  oss: true
+  description: Yett is a small webpage library to control the execution of (third party) scripts like analytics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

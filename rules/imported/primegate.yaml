@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: primegate
+name: PrimeGate
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.primegate.io/'
+    - id: js-0
+      in: js.global
+      path: PrimeGate
+      exists: true
+meta:
+  website: https://www.primegate.io
+  pricing: [mid, recurring]
+  description: PrimeGate is an end-to-end Russian analytics system offering a unified platform for businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

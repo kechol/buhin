@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: banshee
+name: Banshee
+categories: [cms, web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: 'Banshee PHP framework v([\d\.]+)'
+      version: '$1'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Banshee PHP'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.banshee-php.org
+  description: Banshee is a PHP website framework with a main focus on security. Banshee is protected against common attacks like SQL injection, cross-site scripting, cross-site request forgery and session hijacking.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

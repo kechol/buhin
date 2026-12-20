@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: norse-env
+name: Norse Env
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Norse Env'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Norse Env'
+meta:
+  website: https://esim.pe
+  oss: true
+  description: Norse Env is a lightweight PHP CMS for content-driven websites, featuring a visual editor, media library, and custom admin URL.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

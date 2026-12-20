@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: pureclarity
+name: PureClarity
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'pcs.pureclarity.net'
+    - id: js-0
+      in: js.global
+      path: PureClarityObject
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PureClarityType
+      exists: true
+meta:
+  website: https://www.pureclarity.com
+  saas: true
+  pricing: [mid, recurring]
+  description: PureClarity is a platform that enables personalized upselling and delivers targeted content to increase customer engagement and sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

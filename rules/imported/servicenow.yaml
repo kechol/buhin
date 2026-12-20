@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: servicenow
+name: ServiceNow
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.service-now.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.service-now.com'']'
+      attr: href
+      regex: 'https://[^.]+\.service-now\.com/.+'
+    - id: js-0
+      in: js.global
+      path: s_giq
+      exists: true
+meta:
+  website: https://www.servicenow.com
+  pricing: [poa, high]
+  description: ServiceNow is a cloud computing platform to help companies manage digital workflows for enterprise operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

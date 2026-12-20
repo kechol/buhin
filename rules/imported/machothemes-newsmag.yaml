@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: machothemes-newsmag
+name: MachoThemes NewsMag
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/Newsmag(?:-child)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/Newsmag'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.machothemes.com/item/newsmag-lite
+  pricing: [freemium, onetime]
+  description: MachoThemes Newsmag is a clean and modern magazine, news or blog WordPress theme.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

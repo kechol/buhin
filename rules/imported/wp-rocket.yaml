@@ -1,0 +1,63 @@
+schema: buhin.rule/v1
+id: wp-rocket
+name: WP Rocket
+categories: [caching, wordpress-plugins]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: 'WP Rocket(?:/([\d.]+))?'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-rocket-nginx-bypass
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^WP Rocket ([\d.]+)'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/wp-rocket/'
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^>]+WP Rocket'
+    - id: dom-0
+      in: html.dom
+      select: 'style#wpr-usedcss'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: RocketBrowserCompatibilityChecker
+      exists: true
+    - id: js-1
+      in: js.global
+      path: RocketLazyLoadScripts
+      exists: true
+    - id: js-2
+      in: js.global
+      path: RocketPreloadLinksConfig
+      exists: true
+    - id: js-3
+      in: js.global
+      path: rocket_lazy
+      exists: true
+    - id: js-4
+      in: js.global
+      path: rocket_lazyload_css_data
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wp-rocket.me
+  saas: true
+  pricing: [low, recurring]
+  description: WP Rocket is a caching and performance optimisation plugin to improve the loading speed of WordPress websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

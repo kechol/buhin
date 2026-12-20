@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: mod-auth-pam
+name: mod_auth_pam
+categories: [web-server-extensions]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'mod_auth_pam(?:/([\d\.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: apache-http-server}
+meta:
+  website: https://pam.sourceforge.net/mod_auth_pam
+  description: Mod_auth_pam is used to configure ways for authenticating users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: zakeke-visual-customizer
+name: Zakeke Visual Customizer
+categories: [shopify-apps, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.zakeke.com/Scripts/integration/shopify/'
+relations:
+  implies:
+    - {id: zakeke}
+  requires: [shopify]
+meta:
+  website: https://www.zakeke.com
+  saas: true
+  pricing: [recurring, low]
+  description: Zakeke Visual Customizer is a cloud-connected visual ecommerce tool that allows brands and retailers to offer live, personalised, 2D, 3D, and augmented reality (AR) functionality for their products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

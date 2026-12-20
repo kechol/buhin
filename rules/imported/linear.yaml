@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: linear
+name: Linear
+categories: [crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: linearFrontend
+      exists: true
+    - id: dns-0
+      in: dns.txt
+      contains: 'linear-domain-verification='
+meta:
+  website: https://linear.fi/hinnasto
+  saas: true
+  pricing: [mid, recurring]
+  description: Linear is a platform for collecting payments and managing business operations, offering sales and marketing tools for real estate agents, extending beyond a traditional brokerage system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

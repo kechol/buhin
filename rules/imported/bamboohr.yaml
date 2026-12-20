@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: bamboohr
+name: BambooHR
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.bamboohr.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.bamboohr.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.bamboohr.com/''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: scrollToBambooHR
+      exists: true
+meta:
+  website: https://www.bamboohr.com
+  saas: true
+  pricing: [payg, recurring]
+  description: BambooHR is an American technology company that provides human resources software as a service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

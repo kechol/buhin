@@ -1,0 +1,47 @@
+schema: buhin.rule/v1
+id: swiper
+name: Swiper
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'swiper(?:\.min)?\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'div[data-swiper-slide-index]'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'swiper-container'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'swiper-slide'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'div.swiper-wrapper'
+      exists: true
+    - id: dom-4
+      in: html.dom
+      select: 'div.swiper-initialized'
+      exists: true
+    - id: dom-5
+      in: html.dom
+      select: 'div.swiper-vertical'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Swiper
+      exists: true
+meta:
+  website: https://swiperjs.com
+  oss: true
+  description: Swiper is a JavaScript library that creates modern touch sliders with hardware-accelerated transitions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

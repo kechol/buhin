@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: wpml
+name: WPML
+categories: [wordpress-plugins, translation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: wp-wpml_current_language
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^WPML\sver\:([\d\.]+)'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/sitepress-multilingual-cms/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wpml.org/
+  cpe: 'cpe:2.3:a:wpml:wpml:*:*:*:*:*:wordpress:*:*'
+  oss: true
+  pricing: [low, recurring]
+  description: WPML plugin makes it possible to build and run fully multilingual WordPress sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

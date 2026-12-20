@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: dominate-woocommerce
+name: Dominate WooCommerce
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/iwd-checkout-connector/'
+relations:
+  requires: [wordpress, woocommerce]
+meta:
+  website: https://www.dominate.co/woocommerce
+  saas: true
+  pricing: [freemium]
+  description: Dominate WooCommerce is a cloud-based checkout-page which supports PayPal Smart buttons for Venmo, PayPal Credit, and other payment methods.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

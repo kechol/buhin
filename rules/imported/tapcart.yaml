@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: tapcart
+name: Tapcart
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.tapcart.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''tapcart.app''][target=''_blank'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: tapcartwebBanner
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://tapcart.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Tapcart is a mobile commerce SaaS platform that integrates directly with Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

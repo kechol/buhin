@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: targetbay
+name: TargetBay
+categories: [ecommerce, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.targetbay.com'
+meta:
+  website: https://targetbay.com
+  saas: true
+  pricing: [freemium, mid, recurring, poa, payg]
+  description: TargetBay is an all-in-one ecommerce marketing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

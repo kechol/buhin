@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: digicdn
+name: DigiCDN
+categories: [cdn]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: 'digicloud'
+meta:
+  website: https://digicloud.ir
+  saas: true
+  pricing: [freemium, mid, poa]
+  description: DigiCDN by Digicloud is a content delivery network featuring multiple servers and Anycast architecture, safeguarding your website against cyber attacks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

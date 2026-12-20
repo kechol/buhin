@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: bedbooking
+name: BedBooking
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'panel.bed-booking.com/'
+    - id: js-0
+      in: js.global
+      path: bedbookingAsyncInit
+      exists: true
+meta:
+  website: https://bed-booking.com
+  saas: true
+  pricing: [poa]
+  description: BedBooking is an all-in-one software platform designed to manage short-term and vacation rental operations, including reservations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

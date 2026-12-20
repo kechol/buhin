@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: togetherjs
+name: TogetherJS
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: TogetherJS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TogetherJSConfig_cloneClicks
+      exists: true
+    - id: js-2
+      in: js.global
+      path: TogetherJSConfig_toolName
+      exists: true
+meta:
+  website: https://togetherjs.com
+  oss: true
+  description: TogetherJS is an open-source JavaScript library by Mozilla that integrates collaboration tools and features into websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

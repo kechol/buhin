@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: bitrix24
+name: Bitrix24
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.bitrix24.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '\.bitrix24\..+/bitrix/js/crm/form_loader\.js'
+    - id: js-0
+      in: js.global
+      path: Bitrix24FormLoader
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Bitrix24FormObject
+      exists: true
+    - id: js-2
+      in: js.global
+      path: b24Tracker
+      exists: true
+meta:
+  website: https://www.bitrix24.com
+  cpe: 'cpe:2.3:a:bitrix24:bitrix24:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Bitrix24 is a set of tools for the organization and management of business processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

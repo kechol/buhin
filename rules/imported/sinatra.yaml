@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: sinatra
+name: Sinatra
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/sinatra/.+sinatra\.min\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: sinatraSlideUp
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sinatra_vars.nonce
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://try.sinatrawp.com
+  pricing: [freemium]
+  description: Sinatra is a lightweight and highly customizable multi-purpose WordPress theme.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

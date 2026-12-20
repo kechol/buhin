@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: getyourguide
+name: GetYourGuide
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getyourguide.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.getyourguide.'']'
+      attr: href
+      regex: '\.getyourguide\.\w+/\?partner_id='
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''cdn.getyourguide.com/'']'
+      attr: src
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'link[href*=''cdn.getyourguide.com/'']'
+      attr: src
+      exists: true
+meta:
+  website: https://partner.getyourguide.com
+  saas: true
+  pricing: [payg]
+  description: GetYourGuide is a Berlin-based online travel agency and online marketplace for tour guides and excursions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

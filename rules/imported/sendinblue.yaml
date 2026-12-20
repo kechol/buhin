@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: sendinblue
+name: Sendinblue
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'sib(?:automation|forms)\.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''sibautomation.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: sendinblue
+      exists: true
+    - id: dns-0
+      in: dns.txt
+      contains: '.sendinblue.com'
+    - id: dns-1
+      in: dns.txt
+      contains: 'Sendinblue-code'
+meta:
+  website: https://www.sendinblue.com
+  saas: true
+  pricing: [freemium, payg]
+  description: Sendinblue is an email marketing solution for small and medium-sized businesses that want to send and automate email marketing campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

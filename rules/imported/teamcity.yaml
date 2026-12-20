@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: teamcity
+name: TeamCity
+categories: [ci]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      contains: 'TeamCity'
+    - id: html-0
+      in: html.raw
+      regex: '<span class="versionTag"><span class="vWord">Version</span> ([\d\.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'span[class*=''versionTag''], span[class*=''vWord'']'
+      exists: true
+relations:
+  implies:
+    - {id: apache-tomcat}
+    - {id: java}
+    - {id: jquery}
+    - {id: moment-js}
+    - {id: prototype}
+    - {id: react}
+    - {id: underscore-js}
+meta:
+  website: https://www.jetbrains.com/teamcity/
+  description: TeamCity is a build management and continuous integration server from JetBrains.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

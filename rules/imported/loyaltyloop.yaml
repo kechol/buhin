@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: loyaltyloop
+name: LoyaltyLoop
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.loyaltyloop.com/'
+    - id: js-0
+      in: js.global
+      path: LoyaltyLoopEventListenerInitialized
+      exists: true
+    - id: js-1
+      in: js.global
+      path: countOfLoyaltyLoopTestimonialWidgets
+      exists: true
+meta:
+  website: https://loyaltyloop.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: LoyaltyLoop is an online review management platform that leverages customer loyalty surveys and Net Promoter Score tracking to enhance business reputation and strengthen customer relationships.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

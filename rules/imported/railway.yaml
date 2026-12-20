@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: railway
+name: Railway
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'railway'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'railway.app'
+meta:
+  website: https://railway.app
+  saas: false
+  pricing: [low, recurring]
+  description: Railway is a cloud platform that simplifies building, deploying, and managing applications with easy setup and scalable infrastructure.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

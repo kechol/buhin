@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: youcan
+name: YouCan
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Youcan.Private.DC/'
+    - id: js-0
+      in: js.global
+      path: YCPay
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: laravel}
+    - {id: youcan-pay}
+meta:
+  website: https://youcan.shop
+  saas: true
+  pricing: [low, recurring]
+  description: YouCan is an integrated platform specialised in ecommerce, offering a wide range of services needed by merchants and entrepreneurs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

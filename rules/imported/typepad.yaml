@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: typepad
+name: TypePad
+categories: [blogs]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'typepad'
+    - id: url-0
+      in: page.url
+      contains: 'typepad.com'
+meta:
+  website: https://www.typepad.com
+  description: Typepad is a blog hosting service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

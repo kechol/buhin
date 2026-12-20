@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: syncee
+name: Syncee
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: syncee_globals_supplier
+      exists: true
+meta:
+  website: https://syncee.co
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Syncee is a global B2B dropshipping and wholesale platform where retailers can find millions of products from local suppliers, and can enjoy automated solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

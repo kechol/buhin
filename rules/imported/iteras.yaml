@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: iteras
+name: Iteras
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.iteras.dk'
+    - id: js-0
+      in: js.global
+      path: Iteras.cookieDomain
+      exists: true
+meta:
+  website: https://www.iteras.com
+  saas: true
+  description: Iteras is a subscriber management system that organizes user accounts, tracks subscription activity, and supports controlled access to digital services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: dorik-ai
+name: Dorik AI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''cdn.dorik.com''], section[class*=''dorik-section''] '
+      exists: true
+meta:
+  website: https://dorik.com
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: Dorik is an AI website-building platform that requires no design or coding experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

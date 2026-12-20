@@ -1,0 +1,56 @@
+schema: buhin.rule/v1
+id: tebex
+name: Tebex
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: tb-cache-country
+      regex: '^\w+$'
+      weight: 0.5
+    - id: headers-1
+      in: http.header
+      name: tb-cache-group
+      equals: 'webstore'
+      weight: 0.5
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.tebex.io/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.tebexLogin'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.tebex.io'']'
+      attr: target
+      contains: '_blank'
+    - id: dom-1
+      in: html.dom
+      select: 'a[href*=''.tebex.io'']'
+      attr: text
+      contains: 'Tebex'
+    - id: js-0
+      in: js.global
+      path: Tebex
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Tebex.version
+      regex: '([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: sass}
+    - {id: php}
+  requires: [cart-functionality]
+meta:
+  website: https://www.tebex.io
+  saas: true
+  description: Tebex specialises in providing gcommerce solutions for online games.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

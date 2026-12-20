@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: una-cms
+name: UNA CMS
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BxArtificerMenuMoreAuto
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bx_autocomplete_fields
+      exists: true
+    - id: js-2
+      in: js.global
+      path: bx_redirect_for_external_links
+      exists: true
+    - id: js-3
+      in: js.global
+      path: bx_search_extnded_sort
+      exists: true
+    - id: js-4
+      in: js.global
+      path: bx_site_search_complet
+      exists: true
+meta:
+  website: https://unacms.com
+  oss: true
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: UNA CMS is an open-source platform designed for building social networking sites and online communities with a modular architecture, responsive design, and robust privacy features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

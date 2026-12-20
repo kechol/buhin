@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: vufind
+name: VuFind
+categories: [search-engines]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^VuFind\s([\d\.]+)$'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: VuFind.defaultSearchBackend
+      exists: true
+meta:
+  website: https://vufind.org
+  oss: true
+  description: VuFind is a library resource portal designed and developed by Villanova University library.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

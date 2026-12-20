@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: commanders-act-tagcommander
+name: Commanders Act TagCommander
+categories: [tag-managers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tagcommander.com'
+    - id: js-0
+      in: js.global
+      path: tc_vars
+      exists: true
+meta:
+  website: https://www.commandersact.com/en/solutions/tagcommander/
+  saas: true
+  pricing: [poa]
+  description: Commanders Act TagCommander is a European company providing a tag management product designed to handle website tags.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

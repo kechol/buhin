@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: recaptcha-v2-for-contact-form-7
+name: ReCaptcha v2 for Contact Form 7
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/wpcf7-recaptcha/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: contact-form-7}
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/wpcf7-recaptcha/
+  pricing: [freemium]
+  description: Contact Form 7 v5.1 dropped support for reCaptcha v2 along with the [recaptcha] tag December 2018. This plugin brings that functionality back from Contact Form 7 5.0.5 and re-adds the [recaptcha] tag.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

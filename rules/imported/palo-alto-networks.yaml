@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: palo-alto-networks
+name: Palo Alto Networks
+categories: [security]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'paloaltonetworks-site-verification='
+meta:
+  website: https://www.paloaltonetworks.com
+  saas: true
+  description: Palo Alto Networks is a network and cloud security vendor.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: fera-product-reviews-app
+name: Fera Product Reviews App
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: feraJsUrl
+      regex: 'cdn\.fera\.ai/js/fera\.js.+\.myshopify\.com'
+relations:
+  implies:
+    - {id: shopify}
+    - {id: fera}
+meta:
+  website: https://apps.shopify.com/fera
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Fera Product Reviews App is a product review and social proof app for Shopify.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

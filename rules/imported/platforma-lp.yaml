@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: platforma-lp
+name: Platforma LP
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.lpcdn.site/'
+meta:
+  website: https://platformalp.ru
+  saas: true
+  pricing: [low, recurring]
+  description: Platforma LP is a web design and development platform that provides ready-to-use website templates for various industries and purposes. It is a collection of over 500 website templates that can be customised and edited according to user needs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

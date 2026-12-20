@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: znode
+name: Znode
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ZnodeAjaxify
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ZnodeBase
+      exists: true
+relations:
+  requires: [microsoft-asp-net]
+meta:
+  website: https://www.znode.com
+  saas: true
+  description: Znode is a provider of enterprise .NET-based shopping cart systems for building and managing online commerce platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

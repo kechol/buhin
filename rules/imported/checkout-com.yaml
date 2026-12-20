@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: checkout-com
+name: Checkout.com
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.checkout\.com/js/.+js(?:\?ver=)?([\d\.]+)?'
+      version: '$1'
+meta:
+  website: https://www.checkout.com
+  saas: true
+  pricing: [payg]
+  description: Checkout.com is an international payment platform that processes different payment methods across a variety of currencies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

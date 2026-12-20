@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: superlemon-app
+name: SuperLemon app
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/files/superlemon_.+\.js'
+relations:
+  implies:
+    - {id: whatsapp-business-chat}
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/whatsapp-chat-button
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: SuperLemon app is an all-in-one WhatsApp plugin for Shopify stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

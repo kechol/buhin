@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: x-cart
+name: X-Cart
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'X-Cart(?: (\d+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: xcart_web_dir
+      exists: true
+    - id: js-1
+      in: js.global
+      path: xliteConfig
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://kb.x-cart.com
+  oss: true
+  description: ' X-Cart is an open source PHP shopping cart ecommerce software platform.'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: wp-courseware
+name: WP Courseware
+categories: [wordpress-plugins, lms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/wp-courseware/.+frontend\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: wpcw_course_note_params.api_url
+      contains: '/wp-json/wpcw/'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://flyplugins.com/wp-courseware-wordpress-lms
+  saas: true
+  pricing: [low, recurring]
+  description: WP Courseware is an LMS plugin that allows novice and professional users to build online courses using its easy-to-use drag and drop course builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

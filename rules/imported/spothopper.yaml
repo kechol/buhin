@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: spothopper
+name: SpotHopper
+categories: [page-builders, marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.spotapps.co/'
+    - id: js-0
+      in: js.global
+      path: Spothopper
+      exists: true
+meta:
+  website: https://www.spothopperapp.com
+  saas: true
+  pricing: [mid, recurring]
+  description: SpotHopper is an all-in-one marketing and online revenue platform for restaurants.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: safebase
+name: SafeBase
+categories: [security]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.safebase.io'
+meta:
+  website: https://safebase.io
+  saas: true
+  pricing: [poa]
+  description: SafeBase is a platform that simplifies security reviews by enabling teams to share and automate access to essential security, compliance, and privacy information.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

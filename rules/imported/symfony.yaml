@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: symfony
+name: Symfony
+categories: [web-frameworks]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: sf_redirect
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      regex: '/@?symfony/'
+    - id: dom-0
+      in: html.dom
+      select: 'div.sf-toolbar-block, div.sf-toolbar'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Sfjs
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://symfony.com
+  cpe: 'cpe:2.3:a:sensiolabs:symfony:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Symfony is a PHP web application framework and a set of reusable PHP components/libraries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

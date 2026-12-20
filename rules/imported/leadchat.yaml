@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: leadchat
+name: LeadChat
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?://|\.)chatsystem\.io/'
+relations:
+  requires: [livechat]
+meta:
+  website: https://www.leadchat.com
+  pricing: [recurring, payg, poa]
+  description: LeadChat offers live-operators and CRM solutions that utilise LiveChat chat software to facilitate real-time engagement with website visitors for businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

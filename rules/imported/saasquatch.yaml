@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: saasquatch
+name: SaaSquatch
+categories: [referral-marketing, loyalty-rewards]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:\.cloudfront\.net/assets/javascripts/(?:v2/)?|/sas)squatch\.min\.js'
+    - id: js-0
+      in: js.global
+      path: SAASQUATCH_TENANT_ALIAS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: squatch.CtaWidget
+      exists: true
+    - id: js-2
+      in: js.global
+      path: squatchQuery
+      exists: true
+meta:
+  website: https://www.saasquatch.com
+  saas: true
+  pricing: [high, recurring]
+  description: SaaSquatch is a cloud-based loyalty, referral and rewards marketing platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

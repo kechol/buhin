@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: tally
+name: Tally
+categories: [surveys]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//tally.so/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[data-tally-src^=''https://tally.so/embed/'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'a[href*=''//tally.so/r/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Tally
+      exists: true
+meta:
+  website: https://tally.so/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Tally is the simplest way to create free forms & surveys. Create any type of form in seconds, without knowing how to code, and for free.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: fat-zebra
+name: Fat Zebra
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'paynow.pmnts.io'
+    - id: html-0
+      in: html.raw
+      regex: '<(?:iframe|img|form)[^>]+paynow\.pmnts\.io'
+    - id: html-1
+      in: html.raw
+      regex: '<(?:iframe)[^>]+FatZebraFrame'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''paynow.pmnts.io'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'form[action*=''paynow.pmnts.io'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'iframe[src*=''FatZebraFrame'']'
+      exists: true
+meta:
+  website: https://www.fatzebra.com/
+  description: Fat Zebra provides a process of accepting credit card payments online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

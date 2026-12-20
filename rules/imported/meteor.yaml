@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: meteor
+name: Meteor
+categories: [javascript-frameworks, web-frameworks]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]+__meteor-css__'
+    - id: dom-0
+      in: html.dom
+      select: 'link.__meteor-css__'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Meteor
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Meteor.release
+      regex: '^METEOR@([\d.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://www.meteor.com
+  oss: true
+  description: Meteor is a JavaScript-based platform used for developing web and mobile applications with a unified language across all layers of the application stack.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

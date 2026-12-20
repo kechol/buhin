@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: webwave
+name: WebWave
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: webwave.getAppVersion
+      exists: true
+    - id: js-1
+      in: js.global
+      path: webwaveFontsLoadedFlag
+      exists: true
+meta:
+  website: https://webwavecms.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: WebWave is a drag and drop website builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

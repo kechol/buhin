@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: google-ads-conversion-tracking
+name: Google Ads Conversion Tracking
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.googleadservices.com/pagead/conversion_async.js'
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'gtag\([^)]+''(AW-)'
+    - id: js-0
+      in: js.global
+      path: google_trackConversion
+      exists: true
+meta:
+  website: https://support.google.com/google-ads/answer/1722022
+  saas: true
+  pricing: [freemium]
+  description: Google Ads Conversion Tracking is a free tool that shows you what happens after a customer interacts with your ads.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: chili-piper
+name: Chili Piper
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.chilipiper.com/marketing.js'
+    - id: js-0
+      in: js.global
+      path: ChiliPiper
+      exists: true
+meta:
+  website: https://www.chilipiper.com/
+  saas: true
+  pricing: [low, freemium]
+  description: Chili Piper is a suite of automated scheduling tools that help revenue teams convert leads.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

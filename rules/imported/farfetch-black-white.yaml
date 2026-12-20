@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: farfetch-black-white
+name: FARFETCH Black & White
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn-static\.farfetch-contents.com\.js'
+meta:
+  website: https://www.farfetchplatformsolutions.com/
+  saas: true
+  pricing: [poa]
+  description: Farfetch Platform Solutions is a full service platform and agency providing end-to-end, multichannel e-commerce solutions for luxury fashion brands under the name Farfetch Black & White.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

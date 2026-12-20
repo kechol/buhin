@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: nextauth-js
+name: NextAuth.js
+categories: [authentication]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: __Host-next-auth.csrf-token
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: __Secure-next-auth.callback-url
+      exists: true
+relations:
+  requires: [next-js]
+meta:
+  website: https://next-auth.js.org
+  oss: true
+  description: NextAuth.js is a complete open-source authentication solution for Next.js applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: alibaba-cloud-object-storage-service
+name: Alibaba Cloud Object Storage Service
+categories: [iaas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-oss-object-type
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-oss-request-id
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-oss-storage-class
+      exists: true
+meta:
+  website: https://www.alibabacloud.com/product/object-storage-service
+  pricing: [freemium, payg]
+  description: Alibaba Cloud Object Storage Service (OSS) is a cloud-based object storage service provided by Alibaba Cloud, which allows users to store and access large amounts of data in the cloud.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

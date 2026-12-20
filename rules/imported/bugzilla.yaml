@@ -1,0 +1,53 @@
+schema: buhin.rule/v1
+id: bugzilla
+name: Bugzilla
+categories: [issue-trackers]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: Bugzilla_login_request_cookie
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Bugzilla ?([\d.]+)?'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      contains: 'href="enter_bug.cgi">'
+    - id: html-1
+      in: html.raw
+      contains: '<main id="bugzilla-body"'
+    - id: html-2
+      in: html.raw
+      regex: '<a href="https?://www\.bugzilla\.org/docs/([0-9.]+)/[^>]+>Help<'
+      version: '$1'
+    - id: html-3
+      in: html.raw
+      regex: '<span id="information" class="header_addl_info">version ([\d.]+)<'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'main[id*=''bugzilla-body'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'span[id*=''information''][class*=''header_addl_info'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: BUGZILLA
+      exists: true
+relations:
+  implies:
+    - {id: perl}
+meta:
+  website: https://www.bugzilla.org
+  cpe: 'cpe:2.3:a:mozilla:bugzilla:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: capsule-crm
+name: Capsule CRM
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''service.capsulecrm.com/'']'
+      exists: true
+meta:
+  website: https://capsulecrm.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Capsule CRM is an online customer relationship management system for managing contacts, sales opportunities, and basic business interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

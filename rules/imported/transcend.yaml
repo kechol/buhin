@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: transcend
+name: Transcend
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: transcend
+      exists: true
+meta:
+  website: https://www.transcend.io
+  saas: true
+  pricing: [poa]
+  description: Transcend is data privacy management compliance platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

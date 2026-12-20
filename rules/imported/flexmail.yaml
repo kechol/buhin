@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: flexmail
+name: Flexmail
+categories: [email, marketing-automation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      regex: '(?:^|[^a-z])flexmail\.eu'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.flexmail.eu/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*="flexmail.eu"]'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'form[action*="flexmail.eu"]'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.flexmail.eu'
+meta:
+  website: https://flexmail.be
+  description: Flexmail is a Belgian email marketing platform offering campaign management, embeddable forms and surveys.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: partnerstack
+name: PartnerStack
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.growsumo.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '.partnerstack.com'
+    - id: js-0
+      in: js.global
+      path: growsumo
+      exists: true
+meta:
+  website: https://partnerstack.com
+  saas: true
+  pricing: [poa]
+  description: PartnerStack is a platform facilitating SaaS brand growth through streamlined partner management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

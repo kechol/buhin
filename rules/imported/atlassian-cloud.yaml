@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: atlassian-cloud
+name: Atlassian Cloud
+categories: [development]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'atlassian-domain-verification='
+    - id: dns-1
+      in: dns.txt
+      contains: 'atlassian-sending-domain-verification='
+meta:
+  website: https://www.atlassian.com
+  saas: true
+  description: Atlassian Cloud is the hosted platform behind Atlassian products such as Jira, Confluence and Bitbucket.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

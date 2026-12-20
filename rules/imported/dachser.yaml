@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: dachser
+name: Dachser
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: text-0
+      in: html.text
+      regex: '\bDachser\b'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.dachser.com
+  description: Dachser is a German freight company.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

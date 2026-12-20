@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: growform
+name: Growform
+categories: [form-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: embedGrowform
+      exists: true
+    - id: js-1
+      in: js.global
+      path: growform.setHiddenField
+      exists: true
+meta:
+  website: https://www.growform.co
+  saas: true
+  pricing: [low, recurring]
+  description: Growform is a multi-step form builder that includes email alerts, Zapier integrations, and built-in templates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

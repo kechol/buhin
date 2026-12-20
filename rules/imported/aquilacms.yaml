@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: aquilacms
+name: AquilaCMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: powered-by
+      contains: 'AquilaCMS'
+relations:
+  implies:
+    - {id: next-js}
+    - {id: node-js}
+    - {id: react}
+    - {id: amazon-web-services}
+meta:
+  website: https://www.aquila-cms.com/
+  oss: true
+  description: AquilaCMS is a fullstack, headless CMS written in JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

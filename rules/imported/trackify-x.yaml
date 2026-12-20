@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: trackify-x
+name: Trackify X
+categories: [shopify-apps, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'trackifyx.redretarget.com/'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://trackifyapp.com
+  saas: true
+  pricing: [low, recurring]
+  description: Trackify X is a pixel engine that helps merchants backup their pixel data and manage multiple pixels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

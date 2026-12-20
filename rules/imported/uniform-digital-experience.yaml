@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: uniform-digital-experience
+name: Uniform Digital Experience
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: __UNIFORM_CONTEXTUAL_EDITING_CONTEXT__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __UNIFORM_DEVTOOLS_CONTEXT_INSTANCE__
+      exists: true
+    - id: js-2
+      in: js.global
+      path: isUniform
+      exists: true
+meta:
+  website: https://www.uniform.dev
+  saas: true
+  pricing: [poa]
+  description: Uniform Digital Experience is a digital experience platform (DXP) designed to manage, deliver, and optimize content and interactions across multiple digital channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

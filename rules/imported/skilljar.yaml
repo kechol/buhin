@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: skilljar
+name: Skilljar
+categories: [lms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: SKILLJAR_DASHBOARD_GLOBALS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: skilljarCatalogPage
+      exists: true
+    - id: js-2
+      in: js.global
+      path: skilljarThemeVersionMajor
+      exists: true
+    - id: js-3
+      in: js.global
+      path: skilljarTranslate
+      exists: true
+meta:
+  website: https://www.skilljar.com/
+  saas: true
+  pricing: [poa, recurring]
+  description: Skilljar is a B2B customer training platform and learning management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

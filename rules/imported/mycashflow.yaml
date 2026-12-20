@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: mycashflow
+name: MyCashFlow
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-mcf-id
+      exists: true
+meta:
+  website: https://www.mycashflow.fi
+  saas: true
+  pricing: [mid, recurring]
+  description: MyCashFlow is an ecommerce platform based in Finland that provides tools and services for businesses to create, manage, and optimize online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

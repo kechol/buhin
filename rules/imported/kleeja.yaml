@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: kleeja
+name: Kleeja
+categories: [cms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: update_kleeja_captcha
+      exists: true
+meta:
+  website: https://kleeja.net
+  oss: true
+  saas: true
+  pricing: [freemium]
+  description: Kleeja is a PHP-based solution for managing file upload services on websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

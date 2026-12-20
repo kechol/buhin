@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: chameleon
+name: Chameleon
+categories: [user-onboarding]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.trychameleon.com/'
+    - id: js-0
+      in: js.global
+      path: chmln.Snippet.urls.fast
+      contains: 'fast.trychameleon.com'
+    - id: js-1
+      in: js.global
+      path: chmlnData.organizationAttributes
+      exists: true
+meta:
+  website: https://www.trychameleon.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Chameleon is a sophisticated no-code platform for product success, empowering SaaS teams to build self-service user onboarding, feature adoption, and feedback collection.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

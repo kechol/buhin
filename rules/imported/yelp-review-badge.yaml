@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: yelp-review-badge
+name: Yelp Review Badge
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'yelp.com/biz_badge_js'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''dyn.yelpcdn.com'']'
+      attr: src
+      exists: true
+meta:
+  website: https://yelp.com
+  description: Yelp Review Badges showcase business reviews from Yelp on websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

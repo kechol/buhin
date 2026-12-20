@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: indexhibit
+name: Indexhibit
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Indexhibit'
+    - id: html-0
+      in: html.raw
+      regex: '<(?:link|a href) [^>]+ndxz-studio'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''ndxz-studio'']'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: apache-http-server}
+    - {id: exhibit}
+meta:
+  website: https://www.indexhibit.org
+  cpe: 'cpe:2.3:a:indexhibit:indexhibit:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

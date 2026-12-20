@@ -1,0 +1,51 @@
+schema: buhin.rule/v1
+id: microsoft-asp-net
+name: Microsoft ASP.NET
+categories: [web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-aspnet-version
+      regex: '(.+)'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      regex: '^ASP\.NET'
+    - id: headers-2
+      in: http.header
+      name: set-cookie
+      contains: '.AspNetCore'
+    - id: cookies-0
+      in: http.cookie
+      name: ASPSESSION
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: ASP\.NET_SessionId
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: \.ASPXAUTH
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '<input[^>]+name="__VIEWSTATE'
+    - id: url-0
+      in: page.url
+      regex: '\.aspx?(?:$|\?)'
+    - id: dom-0
+      in: html.dom
+      select: 'input[name*=''__VIEWSTATE'']'
+      exists: true
+meta:
+  website: https://www.asp.net
+  cpe: 'cpe:2.3:a:microsoft:asp.net:*:*:*:*:*:*:*:*'
+  description: ASP.NET is an open-source, server-side web-application framework designed for web development to produce dynamic web pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

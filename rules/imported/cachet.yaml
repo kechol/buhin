@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: cachet
+name: Cachet
+categories: [issue-trackers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Cachet.Notifier
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://cachethq.io
+  oss: true
+  description: Cachet is the free and open-source status page for your API, service or company.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

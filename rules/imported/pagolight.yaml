@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: pagolight
+name: Pagolight
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div#heidipay-container, div[data-heidipay], div#pagolight-pro-dialog, iframe#heidipay-iframe-product-description-pagolight'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: closePagodilModal
+      exists: true
+    - id: js-1
+      in: js.global
+      path: openPagodilModal
+      exists: true
+    - id: js-2
+      in: js.global
+      path: pagodilLang
+      exists: true
+    - id: js-3
+      in: js.global
+      path: pagodilSprintf
+      exists: true
+meta:
+  website: https://pagolight.it
+  saas: true
+  description: Pagolight is a BNPL system allowing instalment payments for online purchases.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

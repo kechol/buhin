@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: with-reach
+name: With Reach
+categories: [cross-border-ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.rch.io/'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'checkout.gointerpay.net'
+meta:
+  website: https://www.withreach.com
+  saas: true
+  pricing: [payg]
+  description: With Reach is a fintech/payments service provider that helps retailers connect with customers around the world.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

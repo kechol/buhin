@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: user-accessibility
+name: User Accessibility
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//system.user-a.co.il/'
+meta:
+  website: https://user-a.co.il
+  saas: true
+  pricing: [recurring]
+  description: User Accessibility is a solution incorporating automated site scanning and machine learning for future updates, while utilising JS to conform to WECAG standards for improved website and application accessibility.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

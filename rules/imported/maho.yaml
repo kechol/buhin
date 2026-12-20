@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: maho
+name: Maho
+categories: [ecommerce, cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: maho_session
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/mahominify/'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/js/maho-(?:autocomplete|captcha|dialog|load-on-intent|passkey-tools|social-login|tree)[.-]'
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-maho-script], script[data-maho-nodefer]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: mahoFetch
+      exists: true
+    - id: js-1
+      in: js.global
+      path: mahoOnReady
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://mahocommerce.com
+  description: Maho is a modern, open-source ecommerce platform forked from OpenMage, offering enhanced developer experience while maintaining Magento 1 compatibility.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

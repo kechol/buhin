@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: dynatrace
+name: Dynatrace
+categories: [analytics]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: dtCookie1
+      exists: true
+    - id: js-0
+      in: js.global
+      path: dtrum
+      exists: true
+    - id: dns-0
+      in: dns.txt
+      contains: 'Dynatrace-site-verification='
+meta:
+  website: https://www.dynatrace.com
+  saas: true
+  pricing: [recurring, low]
+  description: Dynatrace is a technology company that produces a software intelligence platform based on artificial intelligence to monitor and optimise application performance and development, IT infrastructure, and user experience for businesses and government agencies throughout the world.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

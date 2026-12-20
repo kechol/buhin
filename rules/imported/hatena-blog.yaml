@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: hatena-blog
+name: Hatena Blog
+categories: [cms, blogs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.blog.st-hatena.com/'
+meta:
+  website: https://hatenablog.com
+  pricing: [freemium, low, recurring]
+  description: Hatena Blog is one of the traditional blog platforms in Japan.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

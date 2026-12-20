@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: godaddy-online-store
+name: GoDaddy Online Store
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: via
+      equals: '1.1 mysimplestore.com'
+meta:
+  website: https://www.godaddy.com/en-uk/websites/online-store
+  saas: true
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

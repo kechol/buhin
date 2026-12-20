@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: zakeke-interactive-product-designer
+name: Zakeke Interactive Product Designer
+categories: [wordpress-plugins, personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/zakeke-interactive-product-designer/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: zakeke}
+  requires: [woocommerce]
+meta:
+  website: https://www.zakeke.com
+  saas: true
+  pricing: [recurring, low]
+  description: Zakeke Interactive Product Designer lets customers personalise any product and visualise how they’ll look before checking out.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: paloma
+name: Paloma
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getpaloma.com/'
+    - id: js-0
+      in: js.global
+      path: Paloma.createCookie
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.getpaloma.com
+  saas: true
+  pricing: [payg]
+  description: Paloma helps ecommerce businesses sell directly to customers in messaging channels, with automated personal shopping conversations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

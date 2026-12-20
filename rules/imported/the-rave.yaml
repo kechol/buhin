@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: the-rave
+name: The Rave
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'scripts.therave.co'
+    - id: js-0
+      in: js.global
+      path: raveStateManager
+      exists: true
+meta:
+  website: https://therave.co
+  saas: true
+  pricing: [mid, recurring]
+  description: The Rave is a platform offering affiliate, referral, and user-generated content tools to set up post-purchase incentives.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

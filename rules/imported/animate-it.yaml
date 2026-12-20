@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: animate-it
+name: Animate It
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'animate-it(?:\/assets)?(?:\/js)?(?:\/animo)?(?:\/edsanimate)?(?:\/jquery)?(?:\/viewportchecker)?(?:\.ba-throttle-debounce)?(?:\.min)?(?:\.site)?\.js(?:\?v(?:er)?=((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/animate-it/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/animate-it/
+  oss: true
+  description: Animate It! adds CSS3 animations to your content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

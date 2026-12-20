@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: prismic
+name: Prismic
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.prismic.io/'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''images.prismic.io'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'div[id*=''prismic-root'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.cdn.prismic.io'
+meta:
+  website: https://prismic.io
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Prismic is a headless CMS for Jamstack.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

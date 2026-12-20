@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: woltlab-community-framework
+name: Woltlab Community Framework
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'WCF\..*\.js'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.woltlab.com
+  description: WoltLab Community Framework is a modular and extensible software platform designed for building and managing online communities with features like forums, blogs, and galleries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

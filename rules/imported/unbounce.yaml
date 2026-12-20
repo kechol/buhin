@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: unbounce
+name: Unbounce
+categories: [editors, page-builders]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-unbounce-pageid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ubembed.com'
+meta:
+  website: https://unbounce.com
+  description: Unbounce is a tool to build landing pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

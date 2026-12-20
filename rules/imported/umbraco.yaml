@@ -1,0 +1,82 @@
+schema: buhin.rule/v1
+id: umbraco
+name: Umbraco
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-umbraco-version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: merchello
+      exists: true
+      version: '7'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'umbraco'
+    - id: scripts-0
+      in: html.script.inline
+      regex: '\.umbraco\.io|/Umbraco\/Api'
+    - id: url-0
+      in: page.url
+      regex: '/umbraco/login\.aspx(?:$|\?)'
+    - id: dom-0
+      in: html.dom
+      select: 'script[src*=''/UmbracoForms/'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'a[data-udi^=''umb://'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'form[action^=''/umbraco/Surface/'']'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'a[href^=''/umbraco/Surface/'']'
+      exists: true
+    - id: dom-4
+      in: html.dom
+      select: 'fieldset.umbraco-forms-fieldset'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ITEM_INFO_SERVICE
+      exists: true
+    - id: js-1
+      in: js.global
+      path: UC_IMAGE_SERVICE
+      exists: true
+    - id: js-2
+      in: js.global
+      path: UC_ITEM_INFO_SERVICE
+      exists: true
+    - id: js-3
+      in: js.global
+      path: UC_SETTINGS
+      exists: true
+    - id: js-4
+      in: js.global
+      path: Umbraco
+      exists: true
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://umbraco.com/
+  cpe: 'cpe:2.3:a:umbraco:umbraco:*:*:*:*:*:*:*:*'
+  oss: true
+  saas: true
+  pricing: [freemium, recurring, low]
+  description: Umbraco is an open-source Microsoft ASP.NET based content management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

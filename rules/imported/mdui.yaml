@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: mdui
+name: MDUI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.mdui.org'
+    - id: js-0
+      in: js.global
+      path: _mduiEventId
+      exists: true
+    - id: js-1
+      in: js.global
+      path: mdui.Drawer
+      exists: true
+meta:
+  website: https://www.mdui.org
+  oss: true
+  description: MDUI is a CSS Framework based on material design.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

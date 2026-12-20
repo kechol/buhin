@@ -1,0 +1,76 @@
+schema: buhin.rule/v1
+id: radix-ui
+name: Radix UI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[data-radix-collection-item], button[data-radix-collection-item]'
+      exists: true
+    - id: css-0
+      in: css.rule
+      contains: '--radix-accordion-content-height'
+    - id: css-1
+      in: css.rule
+      contains: '--radix-toast-swipe-end-x'
+    - id: css-2
+      in: css.rule
+      contains: '--radix-toast-swipe-move-x'
+    - id: css-3
+      in: css.rule
+      contains: '--radix-navigation-menu-viewport-width'
+    - id: css-4
+      in: css.rule
+      contains: '--radix-navigation-menu-viewport-height'
+    - id: css-5
+      in: css.rule
+      contains: '--radix-select-trigger-width'
+    - id: css-6
+      in: css.rule
+      contains: '--radix-select-trigger-height'
+    - id: css-7
+      in: css.rule
+      contains: '--radix-context-menu-content-transform-origin'
+    - id: css-8
+      in: css.rule
+      contains: '--radix-context-menu-content-available-height'
+    - id: css-9
+      in: css.rule
+      contains: '--radix-dropdown-menu-content-available-height'
+    - id: css-10
+      in: css.rule
+      contains: '--radix-dropdown-menu-content-transform-origin'
+    - id: css-11
+      in: css.rule
+      contains: '--radix-hover-card-content-transform-origin'
+    - id: css-12
+      in: css.rule
+      contains: '--radix-popover-trigger-width'
+    - id: css-13
+      in: css.rule
+      contains: '--radix-popover-content-transform-origin'
+    - id: css-14
+      in: css.rule
+      contains: '--radix-select-trigger-width'
+    - id: css-15
+      in: css.rule
+      contains: '--radix-select-content-available-height'
+    - id: css-16
+      in: css.rule
+      contains: '--radix-select-content-transform-origin'
+    - id: css-17
+      in: css.rule
+      contains: '--radix-tooltip-content-transform-origin'
+relations:
+  requires: [react]
+meta:
+  website: https://www.radix-ui.com
+  oss: true
+  description: Radix UI is a React-based user interface component library that offers accessible, responsive, and customisable components for building web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

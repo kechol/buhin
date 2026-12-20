@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: cartylabs
+name: Cartylabs
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'fast-checkout-api.cartylabs.com'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://cartylabs.com
+  saas: true
+  pricing: [low, recurring]
+  description: Cartylabs is a Shopify application that provides a fast checkout experience and enables merchants to implement upsell and cross-sell features directly within the shopping cart.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

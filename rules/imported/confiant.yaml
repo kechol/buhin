@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: confiant
+name: Confiant
+categories: [security]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: confiant
+      exists: true
+meta:
+  website: https://www.confiant.com
+  pricing: [high, recurring]
+  description: Confiant is a cybersecurity company specialising in ad security and ad quality assurance for digital publishers, programmatic platforms, and advertisers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

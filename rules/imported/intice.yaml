@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: intice
+name: Intice
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'tools.inticeinc.com'
+    - id: js-0
+      in: js.global
+      path: intice
+      exists: true
+    - id: js-1
+      in: js.global
+      path: inticeAllEvents
+      exists: true
+    - id: js-2
+      in: js.global
+      path: inticeIMP
+      exists: true
+    - id: js-3
+      in: js.global
+      path: inticeLeadmakerAnalytics
+      exists: true
+meta:
+  website: https://intice.com
+  saas: true
+  description: Intice is a lead conversion tool designed for the automotive industry, streamlining customer engagement and improving the conversion process from inquiries to sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

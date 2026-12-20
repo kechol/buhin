@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: forethought-solve
+name: Forethought Solve
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'solve-widget.forethought.ai/'
+meta:
+  website: https://forethought.ai/platform/solve/
+  saas: true
+  pricing: [poa]
+  description: Forethought Solve is a live-chat widget that uses generative AI to automate responses for common questions across all channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

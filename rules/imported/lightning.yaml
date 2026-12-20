@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: lightning
+name: Lightning
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/lightning(?:-pro)?/.+lightning\.min\.js(?:.+ver=([\d\.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/lightning/''], link[href*=''/wp-content/themes/lightning-pro/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: lightningOpt.header_scrool
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://lightning.vektor-inc.co.jp/en/
+  pricing: [freemium, mid, recurring]
+  description: Lightning is a very simple and easy to customize WordPress theme which is based on the Bootstrap.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

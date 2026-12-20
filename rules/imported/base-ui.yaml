@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: base-ui
+name: Base UI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'base-ui.com'
+    - id: dom-0
+      in: html.dom
+      select: 'div[data-base-ui-focusable]'
+      exists: true
+meta:
+  website: https://base-ui.com/react/overview/quick-start
+  saas: true
+  description: Base UI is an unstyled React component library that provides accessible, high-performance building blocks for creating user interfaces, emphasizing accessibility, performance, and developer experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

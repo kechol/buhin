@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: tradepending
+name: TradePending
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tradepending.com'
+    - id: js-0
+      in: js.global
+      path: TradePendingPlugin
+      exists: true
+meta:
+  website: https://tradepending.com
+  saas: true
+  pricing: [poa]
+  description: TradePending, formerly known as SnapCell, is a software platform for automotive digital retailing, offering car dealers tools to enhance rapport, increase sales, drive upsell, and improve customer satisfaction through reliable and straightforward video marketing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

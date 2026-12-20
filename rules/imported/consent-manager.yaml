@@ -1,0 +1,61 @@
+schema: buhin.rule/v1
+id: consent-manager
+name: Consent Manager
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: __cmpcccx274
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: __cmpconsentx274
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: __cmpiuid
+      exists: true
+    - id: js-0
+      in: js.global
+      path: cmpCCPA
+      exists: true
+    - id: js-1
+      in: js.global
+      path: cmpConsentPurposes
+      exists: true
+    - id: js-2
+      in: js.global
+      path: cmpConsentString
+      exists: true
+    - id: js-3
+      in: js.global
+      path: cmpCustomPurposeConsent
+      exists: true
+    - id: js-4
+      in: js.global
+      path: cmpGDPR
+      exists: true
+    - id: js-5
+      in: js.global
+      path: cmpGoogleVendorsConsent
+      exists: true
+    - id: js-6
+      in: js.global
+      path: cmp_closevendor
+      exists: true
+    - id: js-7
+      in: js.global
+      path: cmp_vendordelivery
+      exists: true
+meta:
+  website: https://www.consentmanager.net
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Consent Manager is a provider ensuring GDPR and CCPA compliance for websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

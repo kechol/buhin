@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: textline
+name: Textline
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.textline.com/'
+meta:
+  website: https://www.textline.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Textline is a business texting platform designed for customer support, sales, marketing, and logistics teams to streamline communication and improve workflow efficiency.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

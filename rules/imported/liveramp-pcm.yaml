@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: liveramp-pcm
+name: LiveRamp PCM
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'gdpr.privacymanager.io'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''gdpr-consent-tool\.privacymanager\.io'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: wpJsonpLiverampGdprCmp
+      exists: true
+meta:
+  website: https://liveramp.com/our-platform/preference-consent-management
+  description: LiveRamp PCM is a preference and consent management platform that enables comply with the ePrivacy Directive, GDPR, CCPA, and other data protection and privacy laws and regulations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

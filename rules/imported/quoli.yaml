@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: quoli
+name: Quoli
+categories: [shopify-apps, reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.quoli.io/'
+relations:
+  requires: [shopify]
+meta:
+  website: https://quoli.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Quoli is a Shopify app designed to help merchants collect and showcase social proof, incorporating product reviews, photos/videos, attributes, nuggets, questions, and user-generated content (UGC).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

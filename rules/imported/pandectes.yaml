@@ -1,0 +1,51 @@
+schema: buhin.rule/v1
+id: pandectes
+name: Pandectes
+categories: [cookie-compliance, shopify-apps]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _pandectes_gdpr
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'pandectes-core\.js|(?:s3\.us-west-2\.amazonaws\.com|gdpr-privacy-policy-assets\.s3-us-west-2\.amazonaws\.com)/gdpr-privacy-policy-assets/'
+    - id: js-0
+      in: js.global
+      path: Pandectes
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PandectesBlocker
+      exists: true
+    - id: js-2
+      in: js.global
+      path: PandectesCore
+      exists: true
+    - id: js-3
+      in: js.global
+      path: PandectesGeolocation
+      exists: true
+    - id: js-4
+      in: js.global
+      path: PandectesRules
+      exists: true
+    - id: js-5
+      in: js.global
+      path: PandectesSettings
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://pandectes.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Pandectes is a cloud-based data privacy compliance platform for Shopify stores, designed to support adherence to GDPR, CCPA/CPRA, VCDPA, APPI, PIPEDA, and PDPA regulations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

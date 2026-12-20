@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: simplo7
+name: Simplo7
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.simplo7\.\w+/'
+meta:
+  website: https://www.simplo7.com.br
+  saas: true
+  pricing: [low, recurring]
+  description: Simplo7 is an all-in-one ecommerce product.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

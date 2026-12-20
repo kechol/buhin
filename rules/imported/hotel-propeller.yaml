@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: hotel-propeller
+name: Hotel Propeller
+categories: [page-builders]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.hotelpropeller.com'
+meta:
+  website: https://hotelpropeller.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Hotel Propeller is a web design platform that creates responsive websites tailored for hotels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: lemmy
+name: Lemmy
+categories: [message-boards]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a.nav-link[href=''https://join-lemmy.org/donate'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: isoData.lemmy_external_host
+      exists: true
+    - id: js-1
+      in: js.global
+      path: isoData.site_res.version
+      regex: '^([\d.]+)'
+      version: '$1'
+meta:
+  website: https://join-lemmy.org
+  cpe: 'cpe:2.3:a:join-lemmy:lemmy:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Lemmy is a free, open-source link aggregator and discussion platform that federates with other servers over ActivityPub.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

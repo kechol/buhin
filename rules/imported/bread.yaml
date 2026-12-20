@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: bread
+name: Bread
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getbread.com'
+    - id: dom-0
+      in: html.dom
+      select: '#bread-mini-cart-btn'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: BreadCalc
+      exists: true
+    - id: js-1
+      in: js.global
+      path: BreadError
+      exists: true
+    - id: js-2
+      in: js.global
+      path: BreadLoaded
+      exists: true
+    - id: js-3
+      in: js.global
+      path: BreadShopify
+      exists: true
+    - id: js-4
+      in: js.global
+      path: bread.appHost
+      exists: true
+meta:
+  website: https://www.breadpayments.com
+  saas: true
+  pricing: [poa]
+  description: Bread is a buy now, pay later platform for ecommerce websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

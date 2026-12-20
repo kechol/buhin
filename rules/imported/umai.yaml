@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: umai
+name: UMAI
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: umaiWidget.config
+      exists: true
+meta:
+  website: https://www.umai.io
+  saas: true
+  description: UMAI is an analytics-based software using state-of-the-art technology to improve the experiences & performance for hospitality based businesses and their guests.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

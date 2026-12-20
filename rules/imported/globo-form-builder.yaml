@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: globo-form-builder
+name: Globo Form Builder
+categories: [shopify-apps, form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/assets/globo.formbuilder.init.js'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/form-builder-contact-form
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Form Builder is a Shopify form builder app for contact form built by Globo.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

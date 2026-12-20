@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: reelevant
+name: Reelevant
+categories: [personalisation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.reelevant.com'
+    - id: js-0
+      in: js.global
+      path: reel.companyId
+      exists: true
+meta:
+  website: https://try.reelevant.com
+  saas: true
+  pricing: [poa]
+  description: Reelevant is a visual content platform that helps businesses to create on-demand content for their viewers in order to increase conversion rates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

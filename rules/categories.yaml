@@ -1,0 +1,111 @@
+schema: buhin.categories/v1
+categories:
+  a-b-testing: {name: A/B Testing, wappalyzer: 74}
+  accessibility: {name: Accessibility, wappalyzer: 68}
+  accounting: {name: Accounting, wappalyzer: 55}
+  advertising: {name: Advertising, wappalyzer: 36}
+  affiliate-programs: {name: Affiliate programs, wappalyzer: 71}
+  analytics: {name: Analytics, wappalyzer: 10}
+  appointment-scheduling: {name: Appointment scheduling, wappalyzer: 72}
+  artificial-intelligence: {name: Artificial Intelligence, wappalyzer: 112}
+  augmented-reality: {name: Augmented reality, wappalyzer: 105}
+  authentication: {name: Authentication, wappalyzer: 69}
+  blogs: {name: Blogs, wappalyzer: 11}
+  browser-fingerprinting: {name: Browser fingerprinting, wappalyzer: 83}
+  buy-now-pay-later: {name: Buy now pay later, wappalyzer: 91}
+  caching: {name: Caching, wappalyzer: 23}
+  cart-abandonment: {name: Cart abandonment, wappalyzer: 98}
+  cdn: {name: CDN, wappalyzer: 31}
+  ci: {name: CI, wappalyzer: 44}
+  cms: {name: CMS, wappalyzer: 1}
+  comment-systems: {name: Comment systems, wappalyzer: 15}
+  containers: {name: Containers, wappalyzer: 60}
+  content-curation: {name: Content curation, wappalyzer: 96}
+  control-systems: {name: Control systems, wappalyzer: 45}
+  cookie-compliance: {name: Cookie compliance, wappalyzer: 67}
+  crm: {name: CRM, wappalyzer: 53}
+  cross-border-ecommerce: {name: Cross border ecommerce, wappalyzer: 106}
+  cryptominers: {name: Cryptominers, wappalyzer: 56}
+  customer-data-platform: {name: Customer data platform, wappalyzer: 97}
+  database-managers: {name: Database managers, wappalyzer: 3}
+  databases: {name: Databases, wappalyzer: 34}
+  development: {name: Development, wappalyzer: 47}
+  digital-asset-management: {name: Digital asset management, wappalyzer: 95}
+  dms: {name: DMS, wappalyzer: 50}
+  documentation: {name: Documentation, wappalyzer: 4}
+  domain-parking: {name: Domain parking, wappalyzer: 109}
+  drupal-themes: {name: Drupal themes, wappalyzer: 82}
+  ecommerce: {name: Ecommerce, wappalyzer: 6}
+  ecommerce-frontends: {name: Ecommerce frontends, wappalyzer: 108}
+  editors: {name: Editors, wappalyzer: 20}
+  email: {name: Email, wappalyzer: 75}
+  feature-management: {name: Feature management, wappalyzer: 85}
+  feed-readers: {name: Feed readers, wappalyzer: 49}
+  font-scripts: {name: Font scripts, wappalyzer: 17}
+  form-builders: {name: Form builders, wappalyzer: 110}
+  fulfilment: {name: Fulfilment, wappalyzer: 107}
+  fundraising-donations: {name: 'Fundraising & donations', wappalyzer: 111}
+  geolocation: {name: Geolocation, wappalyzer: 79}
+  hosting: {name: Hosting, wappalyzer: 88}
+  hosting-panels: {name: Hosting panels, wappalyzer: 9}
+  iaas: {name: IaaS, wappalyzer: 63}
+  issue-trackers: {name: Issue trackers, wappalyzer: 13}
+  javascript-frameworks: {name: JavaScript frameworks, wappalyzer: 12}
+  javascript-graphics: {name: JavaScript graphics, wappalyzer: 25}
+  javascript-libraries: {name: JavaScript libraries, wappalyzer: 59}
+  live-chat: {name: Live chat, wappalyzer: 52}
+  livestreaming: {name: Livestreaming, wappalyzer: 103}
+  lms: {name: LMS, wappalyzer: 21}
+  load-balancers: {name: Load balancers, wappalyzer: 65}
+  loyalty-rewards: {name: 'Loyalty & rewards', wappalyzer: 84}
+  maps: {name: Maps, wappalyzer: 35}
+  marketing-automation: {name: Marketing automation, wappalyzer: 32}
+  media-servers: {name: Media servers, wappalyzer: 38}
+  message-boards: {name: Message boards, wappalyzer: 2}
+  miscellaneous: {name: Miscellaneous, wappalyzer: 19}
+  mobile-frameworks: {name: Mobile frameworks, wappalyzer: 26}
+  network-devices: {name: Network devices, wappalyzer: 37}
+  network-storage: {name: Network storage, wappalyzer: 48}
+  operating-systems: {name: Operating systems, wappalyzer: 28}
+  paas: {name: PaaS, wappalyzer: 62}
+  page-builders: {name: Page builders, wappalyzer: 51}
+  payment-processors: {name: Payment processors, wappalyzer: 41}
+  performance: {name: Performance, wappalyzer: 92}
+  personalisation: {name: Personalisation, wappalyzer: 76}
+  photo-galleries: {name: Photo galleries, wappalyzer: 7}
+  programming-languages: {name: Programming languages, wappalyzer: 27}
+  recruitment-staffing: {name: 'Recruitment & staffing', wappalyzer: 101}
+  referral-marketing: {name: Referral marketing, wappalyzer: 94}
+  remote-access: {name: Remote access, wappalyzer: 46}
+  reservations-delivery: {name: 'Reservations & delivery', wappalyzer: 93}
+  retargeting: {name: Retargeting, wappalyzer: 77}
+  returns: {name: Returns, wappalyzer: 102}
+  reverse-proxies: {name: Reverse proxies, wappalyzer: 64}
+  reviews: {name: Reviews, wappalyzer: 90}
+  rich-text-editors: {name: Rich text editors, wappalyzer: 24}
+  rum: {name: RUM, wappalyzer: 78}
+  search-engines: {name: Search engines, wappalyzer: 29}
+  security: {name: Security, wappalyzer: 16}
+  segmentation: {name: Segmentation, wappalyzer: 86}
+  seo: {name: SEO, wappalyzer: 54}
+  shipping-carriers: {name: Shipping carriers, wappalyzer: 99}
+  shopify-apps: {name: Shopify apps, wappalyzer: 100}
+  shopify-themes: {name: Shopify themes, wappalyzer: 81}
+  ssl-tls-certificate-authorities: {name: SSL/TLS certificate authorities, wappalyzer: 70}
+  static-site-generator: {name: Static site generator, wappalyzer: 57}
+  surveys: {name: Surveys, wappalyzer: 73}
+  tag-managers: {name: Tag managers, wappalyzer: 42}
+  ticket-booking: {name: Ticket booking, wappalyzer: 104}
+  translation: {name: Translation, wappalyzer: 89}
+  ui-frameworks: {name: UI frameworks, wappalyzer: 66}
+  user-onboarding: {name: User onboarding, wappalyzer: 58}
+  video-players: {name: Video players, wappalyzer: 14}
+  web-frameworks: {name: Web frameworks, wappalyzer: 18}
+  web-server-extensions: {name: Web server extensions, wappalyzer: 33}
+  web-servers: {name: Web servers, wappalyzer: 22}
+  webcams: {name: Webcams, wappalyzer: 39}
+  webmail: {name: Webmail, wappalyzer: 30}
+  widgets: {name: Widgets, wappalyzer: 5}
+  wikis: {name: Wikis, wappalyzer: 8}
+  wordpress-plugins: {name: WordPress plugins, wappalyzer: 87}
+  wordpress-themes: {name: WordPress themes, wappalyzer: 80}

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: open-journal-systems
+name: Open Journal Systems
+categories: [dms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: OJSSID
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Open Journal Systems(?: ([\d.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://pkp.sfu.ca/ojs
+  cpe: 'cpe:2.3:a:public_knowledge_project:open_journal_systems:*:*:*:*:*:*:*:*'
+  description: Open Journal Systems (OJS) is an open-source software application for managing and publishing scholarly journals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

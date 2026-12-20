@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: unpkg
+name: Unpkg
+categories: [cdn]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'unpkg.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''unpkg.com'']'
+      exists: true
+meta:
+  website: https://unpkg.com
+  oss: true
+  description: Unpkg is a content delivery network for everything on npm.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

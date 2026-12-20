@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: bsport
+name: Bsport
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.bsport.io'
+    - id: js-0
+      in: js.global
+      path: BsportWidget.el_list_id
+      exists: true
+    - id: js-1
+      in: js.global
+      path: runtimeBsport
+      exists: true
+meta:
+  website: https://pro.bsport.io
+  saas: true
+  pricing: [poa]
+  description: Bsport is a fitness/boutique studio management software for scheduling, memberships, and client management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

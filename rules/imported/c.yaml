@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: c
+name: C
+categories: [programming-languages]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'C'
+meta:
+  website: https://www.open-std.org/jtc1/sc22/wg14/
+  description: C is a general-purpose, procedural computer programming language supporting structured programming, lexical variable scope, and recursion, with a static type system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

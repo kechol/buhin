@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: liveramp-dpm
+name: LiveRamp DPM
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'c.tvpixel.com/js/current/dpm_pixel_min.js'
+    - id: js-0
+      in: js.global
+      path: dpmComscoreVars
+      exists: true
+meta:
+  website: https://liveramp.com/data-plus-math
+  description: LiveRamp DPM is a TV advertising metrics and analytics platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

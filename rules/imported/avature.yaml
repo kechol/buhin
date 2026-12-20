@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: avature
+name: Avature
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: avature.portal.id
+      exists: true
+    - id: meta-1
+      in: html.meta
+      name: avature.portal.name
+      exists: true
+meta:
+  website: https://www.avature.net
+  saas: true
+  pricing: [poa, recurring]
+  description: Avature is a talent acquisition and talent management platform that provides solutions for recruitment, onboarding, and employee engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

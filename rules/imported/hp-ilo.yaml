@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: hp-ilo
+name: HP iLO
+categories: [web-servers, remote-access]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'HP-iLO-Server(?:/([\d.]+))?'
+      version: '$1'
+meta:
+  website: https://hp.com
+  cpe: 'cpe:2.3:h:hp:integrated_lights-out:*:*:*:*:*:*:*:*'
+  description: HP iLO is a tool that provides multiple ways to configure, update, monitor, and run servers remotely.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

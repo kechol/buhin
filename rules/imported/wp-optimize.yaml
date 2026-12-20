@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: wp-optimize
+name: WP-Optimize
+categories: [wordpress-plugins, performance]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^>]+Cached by WP-Optimize'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://getwpo.com
+  pricing: [freemium, low, recurring]
+  description: WP-Optimize is an all-in-one WordPress plugin that cleans your database, compresses your large images and caches your site.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

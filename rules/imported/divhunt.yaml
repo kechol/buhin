@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: divhunt
+name: Divhunt
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'divhunt-site\.\w-cdn\.net/'
+    - id: js-0
+      in: js.global
+      path: Divhunt
+      exists: true
+meta:
+  website: https://www.divhunt.com
+  saas: true
+  pricing: [onetime, recurring]
+  description: Divhunt is an SPA builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

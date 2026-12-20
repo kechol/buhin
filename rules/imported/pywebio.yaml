@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: pywebio
+name: PyWebIO
+categories: [web-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/js/pywebio.min.js'
+meta:
+  website: https://pywebio.readthedocs.io/en/latest/
+  oss: true
+  description: PyWebIO is a browser-based framework that transforms the browser into a rich text terminal, allowing developers to create simple web or GUI applications using input and print functions without needing HTML or JavaScript knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

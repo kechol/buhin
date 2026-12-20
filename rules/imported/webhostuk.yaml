@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: webhostuk
+name: WebHostUK
+categories: [hosting]
+detect:
+  any:
+    - id: dns-0
+      in: dns.ns
+      regex: 'ns2\d\.dnshostcentral\.com'
+meta:
+  website: https://www.webhostuk.co.uk
+  pricing: [recurring, low]
+  description: WebHostUK is a UK based web hosting company offering cheap yet reliable and secure web hosting solutions on both Linux and Windows servers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

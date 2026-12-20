@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: react-native-for-web
+name: React Native for Web
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'style#react-native-stylesheet'
+      exists: true
+relations:
+  implies:
+    - {id: react}
+meta:
+  website: https://necolas.github.io/react-native-web/
+  oss: true
+  description: React Native for Web is a library that allows developers to use React Native components and patterns to build cross-platform web applications alongside native mobile applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

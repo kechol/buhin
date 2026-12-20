@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: bigcommerce-b2b-edition
+name: BigCommerce B2B Edition
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.bundleb2b.net/'
+    - id: js-0
+      in: js.global
+      path: bundleB2BFeatureFlags
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bundleb2b.text.tpa
+      exists: true
+relations:
+  requires: [bigcommerce]
+  excludes: [bigcommerce]
+meta:
+  website: https://www.bundleb2b.com
+  saas: true
+  pricing: [mid, recurring]
+  description: BigCommerce B2B Edition is a specialised version of the BigCommerce ecommerce platform tailored for B2B companies, offering features such as custom pricing, catalogues, bulk ordering, quote requests, multi-user accounts, PO processing, and advanced reporting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

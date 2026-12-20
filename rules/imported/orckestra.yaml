@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: orckestra
+name: Orckestra
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-orckestra-commerce
+      regex: '.NET Client'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      contains: 'Orckestra'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^C1 CMS Foundation - Free Open Source from Orckestra and https://github.com/Orckestra/C1-CMS-Foundation$'
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://www.orckestra.com
+  oss: true
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Orckestra is a provider of cloud-based digital unified and omnichannel commerce solutions for retail and manufacturing industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: dotdigital-chat
+name: Dotdigital Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _ddgChatConfig.urlBase
+      contains: '.dotdigital.com'
+relations:
+  implies:
+    - {id: dotdigital}
+meta:
+  website: https://dotdigital.com
+  saas: true
+  pricing: [poa]
+  description: Dotdigital Chat is a smart, customisable widget that makes it easy for shoppers to communicate in real-time with members of your team.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

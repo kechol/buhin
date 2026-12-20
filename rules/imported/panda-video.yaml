@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: panda-video
+name: Panda Video
+categories: [video-players]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.tv.pandavideo.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''tv.pandavideo.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: pandaLoad
+      exists: true
+    - id: js-1
+      in: js.global
+      path: pandatag
+      exists: true
+meta:
+  website: https://pandavideo.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Panda Video is a video hosting platform that provide streaming, engages viewers, and supports sales growth.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

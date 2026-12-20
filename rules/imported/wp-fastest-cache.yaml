@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: wp-fastest-cache
+name: WP Fastest Cache
+categories: [wordpress-plugins, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/cache/wpfc-minified/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/cache/wpfc-minified/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Wpfcll
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.wpfastestcache.com
+  pricing: [freemium, onetime]
+  description: WP Fastest Cache is one of a number of plugins for WordPress designed to accelerate the performance of your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

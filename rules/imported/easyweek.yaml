@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: easyweek
+name: EasyWeek
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.easyweek.io/'
+    - id: js-0
+      in: js.global
+      path: EasyWeekWidget
+      exists: true
+meta:
+  website: https://easyweek.io
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: EasyWeek is a software platform that enables appointment scheduling for businesses across various industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

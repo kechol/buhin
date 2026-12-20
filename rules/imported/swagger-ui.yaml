@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: swagger-ui
+name: Swagger UI
+categories: [documentation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:/([\d.]+))?/swagger-ui-bundle\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: SwaggerUIBundle
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SwaggerUIStandalonePreset
+      exists: true
+    - id: js-2
+      in: js.global
+      path: versions.swaggerUi.version
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: css-0
+      in: css.rule
+      contains: 'swagger-ui'
+meta:
+  website: https://swagger.io/tools/swagger-ui
+  oss: true
+  description: Swagger UI is a collection of HTML, JavaScript, and CSS assets that dynamically generate documentation from a Swagger-compliant API.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

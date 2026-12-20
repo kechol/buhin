@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: html2canvas
+name: html2canvas
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'html2canvas(?:\.min)?(?:[_\w]{0,8})?\.js(?:\?v(?:er)?=((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/)?html2canvas(?:\.min)?(?:[_\w]{0,8})?\.js'
+      version: '$1'
+meta:
+  website: https://html2canvas.hertzen.com/
+  oss: true
+  description: Screenshots with JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: pushnami
+name: Pushnami
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.pushnami.com'
+meta:
+  website: https://pushnami.com
+  description: Pushnami is an AI-powered messaging platform that uses intelligent analytics to deliver superior push, social, and email performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: fleksa
+name: Fleksa
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''play.google.com/store/apps/details?id=com.fleksa.''][target=''_blank'']'
+      exists: true
+relations:
+  implies:
+    - {id: node-js}
+    - {id: next-js}
+meta:
+  website: https://fleksa.com
+  saas: true
+  pricing: [payg, mid, recurring]
+  description: Fleksa is an online ordering system for restaurants and delivery.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

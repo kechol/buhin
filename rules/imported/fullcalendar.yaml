@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: fullcalendar
+name: FullCalendar
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/fullcalendar.min.js'
+    - id: js-0
+      in: js.global
+      path: FullCalendar.version
+      regex: '^([\d\.\-\w]+)$'
+      version: '$1'
+meta:
+  website: https://fullcalendar.io
+  oss: true
+  pricing: [freemium, mid, poa]
+  description: FullCalendar is a full-sized drag and drop JavaScript event calendar.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

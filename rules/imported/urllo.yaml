@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: urllo
+name: Urllo
+categories: [reverse-proxies]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''www.urllo-cdn.com'']'
+      exists: true
+meta:
+  website: https://www.urllo.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Urllo is a URL redirection service designed for businesses to manage and streamline link forwarding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: easy-orders
+name: Easy Orders
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''easyorders.fra1.digitaloceanspaces.com/''], link[href*=''easyorders.fra1.digitaloceanspaces.com/'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'api.easy-orders.net'
+relations:
+  implies:
+    - {id: node-js}
+  requires: [next-js]
+meta:
+  website: https://www.easy-orders.net
+  saas: true
+  pricing: [payg]
+  description: Easy Orders is an ecommerce platform that offers a pricing plan where users can create their online store and pay a fee of 0.5 EGP per order.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

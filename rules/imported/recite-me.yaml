@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: recite-me
+name: Recite Me
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.reciteme.com/asset/js'
+meta:
+  website: https://reciteme.com/
+  description: Recite Me is a web accessibility overlay that claims to allow website visitors to customize a site in a way that works for them.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

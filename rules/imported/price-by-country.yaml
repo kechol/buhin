@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: price-by-country
+name: Price By Country
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: wc_price_based_country_ajax_geo_params
+      exists: true
+    - id: js-1
+      in: js.global
+      path: wc_price_based_country_pro_frontend_params
+      exists: true
+relations:
+  requires: [woocommerce]
+meta:
+  website: https://woocommerce.com/products/price-by-country
+  saas: true
+  pricing: [low, recurring]
+  description: Price By Country is a WooCommerce plugin that enables store owners to set different product prices based on the customer's country.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

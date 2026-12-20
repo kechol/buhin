@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: kadence-wp-blocks
+name: Kadence WP Blocks
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/kadence-blocks/dist/.+/kb-form-block\.min\.js(?:\?ver=([\d\.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/kadence-blocks/'']'
+      exists: true
+relations:
+  implies:
+    - {id: gutenberg}
+  requires: [wordpress]
+meta:
+  website: https://www.kadencewp.com/kadence-blocks/
+  pricing: [freemium, low, recurring]
+  description: Kadence WP Blocks is a plugin for WordPress that provides a collection of custom blocks for the Gutenberg editor, allowing users to create custom layouts and designs for their website without needing to know how to code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

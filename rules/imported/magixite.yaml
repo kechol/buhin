@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: magixite
+name: Magixite
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'acc.magixite.com/'
+meta:
+  website: https://acc.magixite.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Magixite offers the Web Content Accessibility Guidelines (WCAG), a set of guidelines and requirements designed to help designers and developers improve the accessibility of web content, ensuring it can be effectively used by individuals with disabilities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

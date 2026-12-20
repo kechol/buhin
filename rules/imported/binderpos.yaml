@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: binderpos
+name: BinderPOS
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.binderpos.com/'
+    - id: js-0
+      in: js.global
+      path: binderPOSBuylist
+      exists: true
+meta:
+  website: https://www.binderpos.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Binder POS is an ecommerce platform designed for local game stores to manage inventories, automate pricing, and integrate with online marketplaces.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: salesfire
+name: SalesFire
+categories: [personalisation, search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.salesfire.co.uk/'
+    - id: js-0
+      in: js.global
+      path: loadSalesfire
+      exists: true
+meta:
+  website: https://www.salesfire.co.uk
+  saas: true
+  pricing: [payg, recurring]
+  description: SalesFire is a SaaS company specialising in conversion rate optimisation, intelligent personalisation and on-site search solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

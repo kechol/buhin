@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: vitrin-me
+name: Vitrin.me
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.vitrin.me/'
+relations:
+  implies:
+    - {id: python}
+    - {id: django}
+    - {id: react}
+    - {id: next-js}
+meta:
+  website: https://vitrin.me
+  saas: true
+  pricing: [low, recurring]
+  description: Vitrin.me is a no-code platform that lets anyone build web apps without writing any code.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

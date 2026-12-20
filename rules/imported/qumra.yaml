@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: qumra
+name: Qumra
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Qumra.cart
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __qumra__
+      exists: true
+meta:
+  website: https://www.qumra.cloud
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Qumra is a platform that enables users to create ecommerce websites without requiring any programming knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

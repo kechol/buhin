@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: keycloak
+name: Keycloak
+categories: [authentication]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: KC_AUTH_SESSION_HASH
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: KC_RESTART
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/resources/[a-z0-9]+/(?:account|admin|login)/keycloak(?:\.v\d)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'form#kc-form-login'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''/common/keycloak/'']'
+      exists: true
+meta:
+  website: https://www.keycloak.org
+  cpe: 'cpe:2.3:a:redhat:keycloak:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Keycloak is an open-source identity and access management server that provides single sign-on over OpenID Connect and SAML.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

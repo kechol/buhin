@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: call-cap
+name: Call Cap
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Callcap.data
+      exists: true
+    - id: js-1
+      in: js.global
+      path: callcap
+      exists: true
+    - id: js-2
+      in: js.global
+      path: callcap_webmatch_callback
+      exists: true
+meta:
+  website: https://www.marchex.com/callcap
+  saas: true
+  description: Call Cap is a tool used for tracking and monitoring phone calls.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

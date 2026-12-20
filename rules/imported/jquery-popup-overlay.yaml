@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: jquery-popup-overlay
+name: jQuery Popup Overlay
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(\d+\.\d+\.\d+)/jquery\.popupoverlay\.js'
+      version: '$1'
+meta:
+  website: https://www.npmjs.com/package/jquery-popup-overlay
+  description: jQuery Popup Overlay is a responsive overlay which lets you create modal windows, tooltips, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

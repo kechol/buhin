@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: assertive-yield
+name: Assertive Yield
+categories: [advertising]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: assertive.predict
+      exists: true
+meta:
+  website: https://www.assertiveyield.com
+  saas: true
+  pricing: [payg, poa]
+  description: Assertive Yield is a SaaS company that specialises in helping SSPs (Supply-Side Platforms), publishers, and ad networks optimise their advertising revenue through real-time attribution and yield optimisation strategies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: richrelevance
+name: RichRelevance
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.richrelevance.com/'
+    - id: js-0
+      in: js.global
+      path: RR.U
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: rr_v
+      regex: '([\d.]+)'
+      weight: 0.5
+      version: '$1'
+meta:
+  website: https://richrelevance.com
+  saas: true
+  pricing: [poa]
+  description: RichRelevance is a cloud-based omnichannel personalisation platform built to help Retailers, B2B, financial services, travel and hospitality, and branded manufacturers personalise their customer experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

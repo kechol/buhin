@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: moengage
+name: MoEngage
+categories: [marketing-automation, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.moengage\.\w+'
+    - id: js-0
+      in: js.global
+      path: MOENGAGE_API_KEY
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Moengage
+      exists: true
+    - id: js-2
+      in: js.global
+      path: downloadMoengage
+      exists: true
+    - id: js-3
+      in: js.global
+      path: moengage_object
+      exists: true
+meta:
+  website: https://www.moengage.com
+  saas: true
+  pricing: [poa]
+  description: MoEngage is an intelligent customer engagement platform for the customer-obsessed marketer.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: taggbox
+name: Taggbox
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.taggbox.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'taggbox\.com/app/js/embed\.min\.js(?:\?ver=([\d.]+))?'
+      version: '$1'
+    - id: url-0
+      in: page.url
+      contains: '.taggbox.com'
+    - id: js-0
+      in: js.global
+      path: taggboxAjaxurl
+      exists: true
+meta:
+  website: https://taggbox.com/
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: Taggbox is an UGC platform to collect, curate, manage rights, and publish user-generated content marketing campaigns across multiple channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: siteorigin-vantage
+name: SiteOrigin Vantage
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/themes/vantage/'
+    - id: dom-0
+      in: html.dom
+      select: 'style#vantage-style-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://siteorigin.com/theme/vantage
+  pricing: [freemium]
+  description: SiteOrigin Vantage is a response, multi-purpose theme carefully developed with seamless integration into an array of amazing third-party plugins.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: akocommerce
+name: AkoCommerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.akocommerce.com'
+relations:
+  requires: [shopify]
+meta:
+  website: https://akocommerce.com
+  saas: true
+  description: AkoCommerce is a Shopify partner based in Taiwan that provides website planning and construction, as well as ecommerce store opening consultation services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

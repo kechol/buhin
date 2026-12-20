@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: appointo
+name: Appointo
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/appointo-14/assets/appointo_bundle.js'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.appointo.me'
+    - id: js-0
+      in: js.global
+      path: onRefreshAppointoWidget
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.sidepanda.com/appointo
+  saas: true
+  pricing: [poa]
+  description: Appointo is a Shopify based booking engine from Sidepanda.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

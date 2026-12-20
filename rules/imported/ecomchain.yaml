@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: ecomchain
+name: eComchain
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.ecomchain.com'
+meta:
+  website: https://ecomchain.com
+  saas: true
+  description: eComchain is a cloud-based ecommerce platform offering B2B and B2C solutions with integrated enterprise resource planning (ERP).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

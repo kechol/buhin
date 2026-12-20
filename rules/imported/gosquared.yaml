@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: gosquared
+name: GoSquared
+categories: [analytics]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'gosquared.js'
+    - id: js-0
+      in: js.global
+      path: GoSquared
+      exists: true
+meta:
+  website: https://www.gosquared.com
+  saas: true
+  pricing: [low, recurring]
+  description: GoSquared is a web analytics platform positioned as an alternative to Google Analytics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

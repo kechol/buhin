@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: orbit-commerce
+name: Orbit Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'Orbit Commerce'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Orbit Commerce'
+    - id: js-0
+      in: js.global
+      path: OrbitCommerce.platform
+      equals: 'Orbit Commerce'
+relations:
+  implies:
+    - {id: next-js}
+meta:
+  website: https://orbitcommerce.net
+  saas: true
+  pricing: [low, recurring]
+  description: Orbit Commerce is a hosted ecommerce platform from the UK with a drag-and-drop page builder, themes, payments, B2B selling and marketing tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

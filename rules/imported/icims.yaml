@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: icims
+name: iCIMS
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'icims.com'
+meta:
+  website: https://www.icims.com
+  saas: true
+  description: iCIMS is a talent acquisition and internal mobility platform that delivers solutions to build, retain, and scale your workforce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

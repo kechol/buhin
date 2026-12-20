@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: oxid-eshop-professional-edition
+name: OXID eShop Professional Edition
+categories: [ecommerce]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^-]*OXID eShop Professional Edition, Version (\d+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+  excludes: [oxid-eshop]
+meta:
+  website: https://exchange.oxid-esales.com/OXID-Products/OXID-eShop/OXID-eShop-Professional-Edition-6-Professional-Edition-6-Stable-PE-6-0-x.html
+  pricing: [high, onetime]
+  description: OXID eShop Professional Edition is an e-ommerce platform for both small start-up companies and experience online retailers with a wide range of functions, software maintenance and support.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

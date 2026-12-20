@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: viart-shop
+name: ViArt Shop
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''www.viart.com''] > img[title*=''ViArt - PHP Shopping Cart'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: viartData.init_ts
+      exists: true
+    - id: js-1
+      in: js.global
+      path: viartDataAppend
+      exists: true
+meta:
+  website: https://www.viart.com
+  saas: true
+  description: ViArt Shop is a PHP-based shopping cart solution that includes a content management system (CMS) and integrated helpdesk functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

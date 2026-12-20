@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: vfinder
+name: Vfinder
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^(https?:)?//vfinder\.io/js/viewfinder\.js'
+    - id: js-0
+      in: js.global
+      path: VfinderGetCookie
+      exists: true
+meta:
+  website: https://vfinder.io
+  saas: true
+  pricing: [low, recurring]
+  description: Vfinder is a platform where users can sell and display coordinated items and recommended items simultaneously.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

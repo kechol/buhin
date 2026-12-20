@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: fastmind
+name: Fastmind
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.fastmind.ai/'
+meta:
+  website: https://fastmind.ai
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Fastmind is an AI-powered chatbot builder that enables customer engagement using live data retrieved directly from a search engine.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

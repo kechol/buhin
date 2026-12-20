@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: tangled-network
+name: Tangled Network
+categories: [hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-hosting-provider
+      contains: 'Tangled Network'
+    - id: dns-0
+      in: dns.ns
+      contains: '.tanglednetwork.com'
+meta:
+  website: https://tanglednetwork.com
+  pricing: [low, recurring]
+  description: Tangled Network provides a managed services in website devleopment, web and database hosting and domain registration, with a focus on everything managed for small and medium sized businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

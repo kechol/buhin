@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: salesnauts
+name: Salesnauts
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''//image.salesnauts.com/'']'
+      exists: true
+meta:
+  website: https://salesnauts.com
+  saas: true
+  pricing: [payg]
+  description: Salesnauts is a fashion ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

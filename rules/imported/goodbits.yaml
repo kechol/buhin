@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: goodbits
+name: Goodbits
+categories: [email]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _goodbits_session
+      exists: true
+meta:
+  website: https://goodbits.io
+  saas: true
+  pricing: [low, recurring]
+  description: Goodbits is email newsletter creation software designed to help collect and curate content for sending newsletters.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

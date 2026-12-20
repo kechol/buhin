@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: overwolf
+name: Overwolf
+categories: [development]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'download.overwolf.com'
+meta:
+  website: https://www.overwolf.com
+  saas: true
+  description: Overwolf is a platform that enables the creation, sharing, and monetization of in-game apps and mods.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

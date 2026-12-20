@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: convertbox
+name: ConvertBox
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.convertbox.com/'
+meta:
+  website: https://convertbox.com
+  saas: true
+  pricing: [onetime]
+  description: ConvertBox is a tool that delivers targeted on-site messages based on visitor behavior to generate more leads, sales, and customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

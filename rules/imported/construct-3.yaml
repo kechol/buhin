@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: construct-3
+name: Construct 3
+categories: [development]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Construct 3'
+meta:
+  website: https://www.construct.net/
+  pricing: [low, recurring]
+  description: Construct 3 is a browser-based game development platform that enables the creation of 2D games using a visual, drag-and-drop interface without requiring programming knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

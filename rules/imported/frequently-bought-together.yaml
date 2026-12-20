@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: frequently-bought-together
+name: Frequently Bought Together
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.codeblackbelt.com/js/modules/frequently-bought-together/'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.codeblackbelt.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Frequently Bought Together is a Shopify app which add Amazon-like 'Customers Who Bought This Item Also Bought' product recommendations to your store.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

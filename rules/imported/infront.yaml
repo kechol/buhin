@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: infront
+name: Infront
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: '#corebine-app'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: corebine
+      exists: true
+meta:
+  website: https://www.infront.sport
+  pricing: [poa]
+  description: Infront is a sports marketing company that specializes in the management, marketing, and distribution of sports media rights and events, providing services to sports federations, leagues, clubs, and media partners worldwide.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

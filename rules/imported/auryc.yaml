@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: auryc
+name: Auryc
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.auryc.com/'
+    - id: js-0
+      in: js.global
+      path: aurycJsLibConfig.base.code_version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.auryc.com
+  saas: true
+  pricing: [poa]
+  description: Auryc is a client-side journey intelligence platform that surfaces real-time insights.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: id5
+name: ID5
+categories: [advertising]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: id5
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^https://(?:cdn\.)?id5-sync\.com/'
+    - id: js-0
+      in: js.global
+      path: ID5._version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: __id5_instances
+      exists: true
+    - id: xhr-0
+      in: net.request
+      regex: '.*id5-sync\.com'
+meta:
+  website: https://id5.io/
+  saas: true
+  description: ID5 is a company that offers an identity solution for digital advertising, providing a Universal ID that enables privacy-compliant user recognition and tracking across websites without relying on personal information or third-party cookies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

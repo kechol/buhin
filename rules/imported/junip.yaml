@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: junip
+name: Junip
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.juniphq.com/'
+    - id: js-0
+      in: js.global
+      path: junipLoaded
+      exists: true
+      weight: 0.5
+    - id: js-1
+      in: js.global
+      path: webpackChunkjunip_scripts
+      exists: true
+      weight: 0.5
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://junip.co
+  saas: true
+  pricing: [freemium, recurring, payg]
+  description: Junip provider of a ecommerce brand review platform designed to share customers' story, send review requests and display review content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

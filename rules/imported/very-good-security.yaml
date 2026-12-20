@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: very-good-security
+name: Very Good Security
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.verygoodvault.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.verygoodvault.com/'
+    - id: js-0
+      in: js.global
+      path: VGSCollect
+      exists: true
+meta:
+  website: https://www.verygoodsecurity.com
+  saas: true
+  pricing: [payg, recurring]
+  description: Very Good Security (VGS) is a data security and compliance platform that enables developers to securely handle sensitive data by encrypting, tokenising, and transmitting it through an intermediary service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: yunohost
+name: YunoHost
+categories: [operating-systems]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/ynh_portal.js'
+relations:
+  implies:
+    - {id: debian}
+meta:
+  website: https://yunohost.org
+  cpe: 'cpe:2.3:o:yunohost:yunohost:*:*:*:*:*:*:*:*'
+  oss: true
+  description: YunoHost is a server operating system that is free and open-source, allowing users to host their own web applications, email services, and other online tools. It is based on Debian GNU/Linux.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

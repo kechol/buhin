@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: header-bidding-ai
+name: Header Bidding Ai
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.headerbidding.ai/'
+meta:
+  website: https://headerbidding.ai
+  saas: true
+  pricing: [poa, recurring]
+  description: Header Bidding Ai is a provider of an automated and managed header bidding solution. Header bidding cutting-edge technique where publishers offer their ad inventory to many ad exchanges.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

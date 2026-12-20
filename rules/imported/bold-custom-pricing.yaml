@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: bold-custom-pricing
+name: Bold Custom Pricing
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cp.\.boldapps\.net/'
+    - id: js-0
+      in: js.global
+      path: BOLD.csp.version
+      regex: '([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: shopify}
+    - {id: bold-commerce}
+meta:
+  website: https://boldcommerce.com/custom-pricing
+  saas: true
+  pricing: [low, recurring]
+  description: Bold Custom Pricing is an app that makes it easy to create a tiered pricing structure for your customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

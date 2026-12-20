@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: apple-sign-in
+name: Apple Sign-in
+categories: [authentication]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: appleid-signin-client-id
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'appleid.auth.js'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''appleid.apple.com/auth/authorize'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'button'
+      regex: '(Sign (in|up)|Log in|Continue) with Apple'
+    - id: js-0
+      in: js.global
+      path: AppleID
+      exists: true
+meta:
+  website: https://developer.apple.com/sign-in-with-apple/
+  description: Apple Sign-in is based on OAuth 2.0 and OpenID Connect, and provides a privacy-friendly way for users to sign in to websites and apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

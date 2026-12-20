@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: eztix
+name: EzTix
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'kiosk.eztix.co/'
+    - id: dom-0
+      in: html.dom
+      select: 'script#eztixKioskLinkId'
+      exists: true
+meta:
+  website: https://www.eztix.com
+  saas: true
+  pricing: [poa]
+  description: EzTix is an event ticketing system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

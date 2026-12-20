@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: contextual-related-posts
+name: Contextual Related Posts
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/contextual-related-posts/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/plugins/contextual-related-posts/
+  oss: true
+  description: Add related posts to your WordPress site with inbuilt caching.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

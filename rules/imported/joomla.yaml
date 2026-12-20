@@ -1,0 +1,56 @@
+schema: buhin.rule/v1
+id: joomla
+name: Joomla
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-content-encoded-by
+      regex: 'Joomla! ([\d.]+)'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: joomla_[a-z0-9]+
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Joomla!(?: ([\d.]+))?'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:^|/)(feed/com_|components/com_)'
+    - id: html-0
+      in: html.raw
+      regex: '(?:<div[^>]+id="wrapper_r"|<(?:link|script)[^>]+(?:feed|components)/com_|<table[^>]+class="pill)'
+      weight: 0.5
+    - id: url-0
+      in: page.url
+      contains: 'option=com_'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id*=''wrapper_r''], link[href*=''feed/com_''], link[href*=''components/com_''], table[class*=''pill'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Joomla
+      exists: true
+    - id: js-1
+      in: js.global
+      path: jcomments
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.joomla.org/
+  cpe: 'cpe:2.3:a:joomla:joomla\!:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Joomla is a free and open-source content management system for publishing web content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

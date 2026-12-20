@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: starhost
+name: Starhost
+categories: [page-builders, paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: cache-control
+      contains: 'Starhost'
+    - id: headers-1
+      in: http.header
+      name: x-starhost
+      exists: true
+meta:
+  website: https://starhost.verbosec.com
+  saas: true
+  pricing: [low, recurring]
+  description: Starhost provides a Platform-as-a-Service (PaaS) for website building, web hosting, and domain registration.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: growave
+name: Growave
+categories: [marketing-automation, authentication]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.socialshopwave.com/'
+relations:
+  requires: [shopify]
+meta:
+  website: https://growave.io
+  saas: true
+  pricing: [low, recurring]
+  description: 'Growave is the all-in-one app: social login and sharing, reviews, wishlists, instagram feed, automated emails and more.'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: microsoft-dynamics-365-commerce
+name: Microsoft Dynamics 365 Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.dynamics365commerce.ms/'
+relations:
+  requires: [react, azure]
+meta:
+  website: https://dynamics.microsoft.com/commerce/overview
+  saas: true
+  pricing: [high, recurring]
+  description: Microsoft Dynamics 365 Commerce, an omnichannel ecommerce solution that allows you to build a website, connect physical and digital stores, track customer behaviours and requirements, deliver personalised experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

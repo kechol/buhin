@@ -1,0 +1,47 @@
+schema: buhin.rule/v1
+id: concrete-cms
+name: Concrete CMS
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: CONCRETE5
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^concrete5(?: - ([\d.]+)$)?'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/concrete/js/'
+    - id: js-0
+      in: js.global
+      path: CCM_IMAGE_PATH
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Concrete
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ConcreteAlert
+      exists: true
+    - id: js-3
+      in: js.global
+      path: ConcreteEvent
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.concretecms.com/
+  cpe: 'cpe:2.3:a:concrete5:concrete5:*:*:*:*:*:*:*:*'
+  oss: true
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

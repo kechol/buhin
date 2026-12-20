@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: beehiiv-rss-feed
+name: Beehiiv RSS feed
+categories: [feed-readers]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''embeds.beehiiv.com/'']'
+      exists: true
+meta:
+  website: https://www.beehiiv.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Beehiiv RSS feed is a feature of the Beehiiv. Beehiiv is a relatively young, hosted newsletter platform built for businesses and creators.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

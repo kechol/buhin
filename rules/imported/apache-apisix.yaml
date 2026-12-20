@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: apache-apisix
+name: Apache APISIX
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-apisix-upstream-status
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: server
+      regex: '^APISIX(?:/([\d\.]+))?$'
+      version: '$1'
+meta:
+  website: https://apisix.apache.org
+  cpe: 'cpe:2.3:a:apache:apisix:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Apache APISIX is an open-source, cloud-native API gateway developed by the Apache Software Foundation. It provides a scalable and high-performance solution for managing and securing API traffic.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

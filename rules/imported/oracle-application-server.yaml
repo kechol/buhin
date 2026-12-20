@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: oracle-application-server
+name: Oracle Application Server
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'Oracle[- ]Application[- ]Server(?: Containers for J2EE)?(?:[- ](\d[\da-z./]+))?'
+      version: '$1'
+meta:
+  website: https://www.oracle.com/technetwork/middleware/ias/overview/index.html
+  cpe: 'cpe:2.3:a:oracle:application_server:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

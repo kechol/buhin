@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: index-exchange
+name: Index Exchange
+categories: [advertising]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: '.casalemedia.com'
+meta:
+  website: https://www.indexexchange.com
+  description: Index Exchange is a customizable exchange technology that enables sell side media firms to monetize ad inventories programmatically and in real time.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

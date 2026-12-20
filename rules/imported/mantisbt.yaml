@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: mantisbt
+name: MantisBT
+categories: [issue-trackers]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[rel=''stylesheet''][href*=''/css/ace-mantis.css'']'
+      exists: true
+relations:
+  requires: [php]
+meta:
+  website: https://www.mantisbt.org
+  cpe: 'cpe:2.3:a:mantisbt:mantisbt:*:*:*:*:*:*:*:*'
+  oss: true
+  description: MantisBT is an open-source, web-based issue tracking system written in PHP with a MySQL database backend, designed to facilitate bug tracking and project management for software development teams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: momence
+name: Momence
+categories: [appointment-scheduling, ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//momence.com/plugin/'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id*=''momence-plugin-lead-form'']'
+      exists: true
+meta:
+  website: https://momence.com
+  saas: true
+  pricing: [poa]
+  description: Momence is an all-in-one toolbox for gyms and studios, enabling scheduling of online and in-person classes, events, appointments, and experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

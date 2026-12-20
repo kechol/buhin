@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: webim
+name: Webim
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.webim.ru/'
+    - id: js-0
+      in: js.global
+      path: webim
+      exists: true
+    - id: js-1
+      in: js.global
+      path: webim.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://webim.ru
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Webim is a platform offering live chat service for website visitors, facilitating real-time communication between businesses and their online audience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

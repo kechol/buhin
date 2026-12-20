@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: ushahidi
+name: Ushahidi
+categories: [cms, maps]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ushahidi
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/js/ushahidi\.js$'
+    - id: js-0
+      in: js.global
+      path: Ushahidi
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: openlayers}
+meta:
+  website: https://www.ushahidi.com
+  description: Ushahidi is a tool that collects crowdsourced data and targeted survey responses from multiple data sources.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

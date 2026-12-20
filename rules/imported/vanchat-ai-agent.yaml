@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: vanchat-ai-agent
+name: VanChat AI Agent
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'vanchat'
+    - id: dom-0
+      in: html.dom
+      select: '#vanchat-root'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: vanchat_api_url
+      exists: true
+    - id: js-1
+      in: js.global
+      path: vanchat_app_config
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.vanchat.app'
+meta:
+  website: https://vanchat.io
+  description: VanChat is an AI shopping chatbot for Shopify; stores embed its widget from vanchat.app and expose vanchat_* globals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,42 @@
+schema: buhin.rule/v1
+id: xtime
+name: Xtime
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-origin
+      contains: '.xtime.net'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.xtime.com/scheduling'
+    - id: dom-0
+      in: html.dom
+      select: 'a[data-modified-by=''xtime'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'iframe[src*=''xtime.net.au'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'iframe[src*=''x-time'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: xtime
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'xtime.net.au'
+meta:
+  website: https://xtime.com
+  pricing: [poa]
+  description: Xtime is a company that provides automotive service scheduling and management solutions primarily for car dealerships and automotive service centers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

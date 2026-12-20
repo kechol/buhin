@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: backerkit
+name: BackerKit
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _backerkit_sessionv2
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.backerkit.com/'
+    - id: js-0
+      in: js.global
+      path: BackerKitPreorders
+      exists: true
+meta:
+  website: https://www.backerkit.com
+  saas: true
+  description: Backerkit is a crowdfunding shipping fulfillment software solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

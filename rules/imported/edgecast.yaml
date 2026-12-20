@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: edgecast
+name: EdgeCast
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^ECD\s\(\S+\)'
+    - id: url-0
+      in: page.url
+      regex: 'https?://(?:[^/]+\.)?edgecastcdn\.net/'
+meta:
+  website: https://www.edgecast.com
+  description: EdgeCast is a content delivery network (CDN) that accelerated and delivers static content to users around the world.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

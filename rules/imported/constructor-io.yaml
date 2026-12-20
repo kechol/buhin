@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: constructor-io
+name: Constructor.io
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cnstrc.com/'
+    - id: js-0
+      in: js.global
+      path: ConstructorioClient
+      exists: true
+    - id: js-1
+      in: js.global
+      path: constructorio
+      exists: true
+meta:
+  website: https://constructor.io/
+  description: Constructor.io is a site search and merchandising platform designed to help ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

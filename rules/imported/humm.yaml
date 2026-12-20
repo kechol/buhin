@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: humm
+name: Humm
+categories: [buy-now-pay-later]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widgets.shophumm.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '/wp-content/plugins/oxipay-payment-gateway/'
+    - id: js-0
+      in: js.global
+      path: checkout.enabledpayments.humm
+      equals: 'true'
+meta:
+  website: https://www.shophumm.com
+  saas: true
+  pricing: [payg]
+  description: Humm (formerly Flexigroup) is a buy now pay later service operating in Australia.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

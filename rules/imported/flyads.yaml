@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: flyads
+name: Flyads
+categories: [advertising]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: flyid
+      exists: true
+    - id: xhr-0
+      in: net.request
+      regex: '(?:\.fly\.codes|\.displayfly\.com)'
+meta:
+  website: https://displayfly.com
+  description: Flyads is an ad network serving from fly.codes and displayfly.com hosts and setting the flyid cookie.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

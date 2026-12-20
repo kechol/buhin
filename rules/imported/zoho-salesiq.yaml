@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: zoho-salesiq
+name: Zoho SalesIQ
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'salesiq.zohopublic.com'
+    - id: js-0
+      in: js.global
+      path: $zoho.salesiq
+      exists: true
+meta:
+  website: https://www.zoho.com/salesiq
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Zoho SalesIQ is a digital customer engagement platform that provides marketing, sales, and support teams with tools to interact with site visitors at every stage of the customer lifecycle.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

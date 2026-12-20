@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: tiptap
+name: Tiptap
+categories: [editors]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.tiptap.dev'
+meta:
+  website: https://tiptap.dev/
+  oss: true
+  saas: true
+  pricing: [mid, recurring, freemium]
+  description: Tiptap is a headless, open-source editor framework designed for flexible and customizable text editing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

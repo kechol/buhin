@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: zen-planner
+name: Zen Planner
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.zenplanner.com/'
+    - id: js-0
+      in: js.global
+      path: zenplanner
+      exists: true
+meta:
+  website: https://zenplanner.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Zen Planner is a software platform designed for fitness and wellness businesses, offering features such as membership management, class scheduling, and billing automation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

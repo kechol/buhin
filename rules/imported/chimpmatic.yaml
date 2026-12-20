@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: chimpmatic
+name: Chimpmatic
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form[class*=''chimpmatic'']'
+      attr: class
+      regex: 'chimpmatic-([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: contact-form-7}
+    - {id: mailchimp}
+  requires: [wordpress]
+meta:
+  website: https://chimpmatic.com
+  saas: true
+  pricing: [low, recurring]
+  description: Chimpmatic is a premium Contact Form 7 and Mailchimp integration plugin.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

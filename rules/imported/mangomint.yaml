@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: mangomint
+name: Mangomint
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'booking.mangomint.com'
+    - id: js-0
+      in: js.global
+      path: Mangomint.CompanyId
+      exists: true
+meta:
+  website: https://www.mangomint.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Mangomint is a salon and spa management platform that centralizes scheduling, client records, payments, and operational tools for service-based businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

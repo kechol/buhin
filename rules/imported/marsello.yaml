@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: marsello
+name: Marsello
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: marselloExitPopup
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.marsello.com'
+meta:
+  website: https://www.marsello.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Marsello is an omnichannel loyalty platform that integrates with sales channels, enhancing customer engagement and retention by providing a unified experience across various points of sale.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

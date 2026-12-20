@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: gov-uk-toolkit
+name: GOV.UK Toolkit
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: GOVUK.details
+      exists: true
+    - id: js-1
+      in: js.global
+      path: GOVUK.modules
+      exists: true
+    - id: js-2
+      in: js.global
+      path: GOVUK.primaryLinks
+      exists: true
+meta:
+  website: https://github.com/alphagov/govuk_frontend_toolkit
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

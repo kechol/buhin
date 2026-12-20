@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: yogatrail
+name: YogaTrail
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.yogatrail.com'
+meta:
+  website: https://www.buzzwoo.de/projekte-kunden/yogatrail
+  saas: true
+  description: YogaTrail is a software platform for managing yoga businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

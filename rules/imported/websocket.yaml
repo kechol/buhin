@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: websocket
+name: WebSocket
+categories: [miscellaneous]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: upgrade
+      contains: 'websocket'
+    - id: html-0
+      in: html.raw
+      regex: '<(?:link|a)[^>]+href=["'']wss?://'
+    - id: dom-0
+      in: html.dom
+      select: 'link[rel=''web-socket'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'link[href^=''ws://'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'link[href^=''wss://'']'
+      exists: true
+    - id: html-1
+      in: html.raw
+      regex: '<link[^>]+rel=["'']web-socket["'']'
+    - id: html-2
+      in: html.raw
+      regex: '<(?:link|a)[^>]+href=["'']wss?://'
+meta:
+  website: https://en.wikipedia.org/wiki/WebSocket
+  oss: true
+  description: WebSocket is a communication protocol that provides full-duplex communication channels over a single, long-lived connection, enabling interactive communication between web browsers and servers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: burst
+name: Burst
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets/js/build/burst'
+    - id: js-0
+      in: js.global
+      path: burst.url
+      exists: true
+meta:
+  website: https://burst-statistics.com
+  description: Burst Statistics keeps all data on your server, making it fully compliant with privacy laws. Our dashboards offer clear and concise insights, allowing you to make informed decisions without feeling overwhelmed by abundant data. Choose Burst Statistics for seamless and reliable analytics trusted by over 100,000 users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

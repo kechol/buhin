@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: substack
+name: Substack
+categories: [blogs]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-cluster
+      contains: 'substack'
+    - id: headers-1
+      in: http.header
+      name: x-served-by
+      contains: 'Substack'
+meta:
+  website: https://substack.com/
+  pricing: [payg]
+  description: Substack is an American online platform that provides publishing, payment, analytics, and design infrastructure to support subscription newsletters.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

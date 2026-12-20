@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: asciinema
+name: Asciinema
+categories: [video-players]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'asciinema.org/'
+    - id: html-0
+      in: html.raw
+      contains: '<asciinema-player'
+    - id: dom-0
+      in: html.dom
+      select: 'div.asciinema-player-wrapper'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'div.asciinema-player'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: AsciinemaPlayer
+      exists: true
+    - id: js-1
+      in: js.global
+      path: asciinema
+      exists: true
+meta:
+  website: https://asciinema.org/
+  description: Asciinema is a free and open-source solution for recording terminal sessions and sharing them on the web.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

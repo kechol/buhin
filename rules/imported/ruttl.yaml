@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: ruttl
+name: Ruttl
+categories: [issue-trackers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.ruttl.com'
+    - id: js-0
+      in: js.global
+      path: __RUTTL_PRODUCT__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: webpackChunkruttl
+      exists: true
+meta:
+  website: https://ruttl.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Ruttl is a platform that enables visual and design feedback by allowing users to review layouts, content, and bugs across websites, applications, PDFs, and images.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

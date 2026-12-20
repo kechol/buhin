@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: sublime
+name: Sublime
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.ayads.co/'
+    - id: js-0
+      in: js.global
+      path: loadSublimeSkinz
+      exists: true
+meta:
+  website: https://www.sublime.xyz
+  saas: true
+  pricing: [payg]
+  description: Sublime (formerly Sublime Skinz) operator of an advertising agency intended to offer skin-based advertising services to clients.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

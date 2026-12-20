@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: lightmon-engine
+name: LightMon Engine
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: lm_online
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'LightMon Engine'
+    - id: html-0
+      in: html.raw
+      contains: '<!-- Lightmon Engine Copyright Lightmon'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://lightmon.ru
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: cool-popup
+name: Cool Popup
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'dash.coolpopup.com/'
+meta:
+  website: https://www.coolpopup.com
+  saas: true
+  description: Cool Popup is a tool that helps convert website visitors into customers, subscribers, or leads by displaying visually designed popups that require no coding to set up.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

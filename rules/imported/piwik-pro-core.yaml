@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: piwik-pro-core
+name: Piwik PRO Core
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.piwik.pro/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'piwik'
+relations:
+  excludes: [matomo-analytics]
+meta:
+  website: https://piwik.pro
+  saas: true
+  pricing: [freemium, poa]
+  description: Piwik PRO Core is a free alternative to Google Analytics that is privacy & compliance focused.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

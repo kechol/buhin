@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: splutter-ai
+name: Splutter AI
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: embeddedChatbotConfig.domain
+      contains: '//splutter.ai'
+meta:
+  website: https://www.splutter.ai
+  saas: true
+  pricing: [freemium, high, recurring, payg]
+  description: Splutter AI is a platform that enables the creation of AI chatbots for websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

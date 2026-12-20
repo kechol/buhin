@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: buildertrend
+name: Buildertrend
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''buildertrend.net''], script[src*=''buildertrend.net'']'
+      exists: true
+meta:
+  website: https://buildertrend.com
+  saas: true
+  pricing: [mid, recurring]
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

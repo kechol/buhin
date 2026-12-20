@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: veracore
+name: VeraCore
+categories: [fulfilment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.veracore.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.veracore.com'
+    - id: js-0
+      in: js.global
+      path: VeraCore.API
+      exists: true
+meta:
+  website: https://www.advantive.com/products/veracore
+  saas: true
+  description: VeraCore is an order fulfillment software platform that supports inventory management, warehousing, order processing, and shipping operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

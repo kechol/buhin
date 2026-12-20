@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: sitelock
+name: SiteLock
+categories: [security]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''#''] > img[src*=''.sitelock.com/'']'
+      exists: true
+meta:
+  website: https://www.sitelock.com
+  saas: true
+  pricing: [low, recurring]
+  description: SiteLock is a security service that protects websites from hackers, malware, and other threats.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

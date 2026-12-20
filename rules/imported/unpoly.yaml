@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: unpoly
+name: Unpoly
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _unpoly_demo_layers_session
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/unpoly@([\d\.]+)/unpoly\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: up.CompilerPass
+      exists: true
+      weight: 0.25
+    - id: js-1
+      in: js.global
+      path: up.framework
+      exists: true
+      weight: 0.26
+    - id: js-2
+      in: js.global
+      path: up.version
+      regex: '([\d\.]+)'
+      weight: 0
+      version: '$1'
+meta:
+  website: https://unpoly.com
+  oss: true
+  description: Unpoly is an unobtrusive Javascript framework for applications that render on the server.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

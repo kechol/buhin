@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: kotisivukone
+name: Kotisivukone
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'kotisivukone(?:\.min)?\.js'
+meta:
+  website: https://www.kotisivukone.fi
+  saas: true
+  pricing: [low, recurring]
+  description: Kotisivukone is a Finnish website builder platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

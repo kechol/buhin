@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: linkedin-sign-in
+name: Linkedin Sign-in
+categories: [authentication]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'platform\.linkedin\.com/(?:.*)?(?:in\.js(?:\?version)?([\d.]+)?|litms/utag/[^?]+\.js(?:\?cb=[\d]+)?)'
+    - id: js-0
+      in: js.global
+      path: OnLinkedInAuth
+      exists: true
+    - id: js-1
+      in: js.global
+      path: onLinkedInLoad
+      exists: true
+meta:
+  website: https://www.linkedin.com/developers
+  description: Linkedin Sign-In is an authentication system that reduces the burden of login for users, by enabling them to sign in with their Linkedin account.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

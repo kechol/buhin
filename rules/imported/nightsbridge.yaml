@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: nightsbridge
+name: NightsBridge
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[target=''_blank''][href*=''.nightsbridge.co'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: webpackChunkNightsbridgeBookingForm
+      exists: true
+meta:
+  website: https://site.nightsbridge.com
+  saas: true
+  pricing: [payg, recurring]
+  description: NightsBridge is a SaaS platform that provides booking and channel management tools for accommodation providers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

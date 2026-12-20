@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: shapo
+name: Shapo
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.shapo.io/'
+    - id: js-0
+      in: js.global
+      path: _shapoLoaded
+      exists: true
+meta:
+  website: https://shapo.io/
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Shapo is a platform that simplifies the collection, management, and visualization of customer testimonials.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

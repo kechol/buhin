@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: livefyre
+name: Livefyre
+categories: [comment-systems]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'livefyre_init.js'
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]+(?:id|class)="livefyre'
+    - id: js-0
+      in: js.global
+      path: FyreLoader
+      exists: true
+    - id: js-1
+      in: js.global
+      path: L.version
+      regex: '^(.+)$'
+      weight: 0
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: LF.CommentCount
+      exists: true
+    - id: js-3
+      in: js.global
+      path: fyre
+      exists: true
+meta:
+  website: https://livefyre.com
+  description: Livefyre is a platform that integrates with the social web to boost social interaction.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

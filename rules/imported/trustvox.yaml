@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: trustvox
+name: Trustvox
+categories: [reviews]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: TrustvoxCertificateWidget
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TrustvoxRatesWidget
+      exists: true
+    - id: js-2
+      in: js.global
+      path: _trustvox
+      exists: true
+    - id: js-3
+      in: js.global
+      path: _trustvox_colt
+      exists: true
+    - id: js-4
+      in: js.global
+      path: _trustvox_shelf_rate
+      exists: true
+    - id: js-5
+      in: js.global
+      path: trustvox_id
+      exists: true
+meta:
+  website: https://site.trustvox.com.br
+  saas: true
+  pricing: [poa]
+  description: Trustvox collects reviews from customers who purchased ecommerce products and publishes them on product pages with Sincerity Seals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

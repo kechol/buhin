@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: cordial
+name: Cordial
+categories: [personalisation, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cordial.io/'
+    - id: js-0
+      in: js.global
+      path: CordialJS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CordialObject
+      exists: true
+    - id: js-2
+      in: js.global
+      path: Cordial_trackUrl
+      exists: true
+meta:
+  website: https://cordial.com
+  saas: true
+  pricing: [poa]
+  description: Cordial is a cross-channel marketing and customer engagement platform for enterprise brands to send personalized email, SMS, mobile push notifications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

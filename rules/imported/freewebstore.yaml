@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: freewebstore
+name: freewebstore
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.freewebstore.com'
+    - id: headers-1
+      in: http.header
+      name: x-fws-platform
+      equals: 'freewebstore'
+meta:
+  website: https://freewebstore.com
+  saas: true
+  description: freewebstore is a platform that allows users to create and manage a free ecommerce store, including product listings, a shopping cart, and basic payment and order management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

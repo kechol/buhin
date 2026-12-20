@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: saly
+name: Saly
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      regex: '^Saly\sB2B\sPlatform$'
+relations:
+  implies:
+    - {id: php}
+    - {id: svelte}
+meta:
+  website: https://saly.pl
+  saas: true
+  pricing: [mid, recurring]
+  description: Saly is an enterprise-class B2B ecommerce platform. Dedicated to solving problems faced by manufacturers, wholesalers and distributors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

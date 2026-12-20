@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: sonarqubes
+name: SonarQubes
+categories: [development]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'SonarQubes'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^/js/bundles/sonar\.js?v=([\d.]+)$'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/css/sonar.css'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: SonarMeasures
+      exists: true
+    - id: js-1
+      in: js.global
+      path: SonarRequest
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.sonarqube.org/
+  description: SonarQube is an open-source platform for the continuous inspection of code quality to perform automatic reviews with static analysis of code to detect bugs, code smells, and security vulnerabilities on 20+ programming languages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: trove-recommerce
+name: Trove Recommerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-trove-app-name
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-trove-country-code
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-trove-order-uuid
+      exists: true
+    - id: headers-3
+      in: http.header
+      name: x-yerdle-app-name
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''res.cloudinary.com/yerdle'']'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'reware-production.yerdlesite.com'
+meta:
+  website: https://trove.co
+  saas: true
+  description: Trove (formerly Yerdle) builds white-label technology and end-to-end operations for ecommerce platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

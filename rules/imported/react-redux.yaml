@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: react-redux
+name: React Redux
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/react-redux(@|/)([\d.]+)(?:/[a-z]+)?/react-redux(?:.min)?\.js'
+      version: '$2'
+relations:
+  implies:
+    - {id: react}
+    - {id: redux}
+meta:
+  website: https://react-redux.js.org/
+  description: React Redux is the official React binding for Redux.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,43 @@
+schema: buhin.rule/v1
+id: datadome
+name: DataDome
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'DataDome'
+    - id: headers-1
+      in: http.header
+      name: x-datadome
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-datadome-cid
+      exists: true
+    - id: cookies-0
+      in: http.cookie
+      name: datadome
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: datadome-_zldp
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: datadome-_zldt
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^https://ct\.datadome\.co/[a-z]\.js$'
+meta:
+  website: https://datadome.co
+  pricing: [high, recurring]
+  description: DataDome is a cybersecurity platform that specialises in bot protection and mitigation, offering advanced solutions to safeguard websites and mobile applications against malicious bot traffic, credential stuffing, scraping, and other automated threats.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

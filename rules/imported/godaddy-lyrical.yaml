@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: godaddy-lyrical
+name: GoDaddy Lyrical
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/lyrical/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+  excludes: [godaddy-primer]
+meta:
+  website: https://github.com/godaddy-wordpress/primer-child-lyrical
+  description: GoDaddy Lyrical is a GoDaddy Primer child theme with a focus on photography and beautiful fonts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: simplexnoise-js
+name: SimplexNoise.js
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/simplex-noise/([\d\.]+)/simplex-noise.min.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: SimplexNoise
+      exists: true
+meta:
+  website: https://github.com/jwagner/simplex-noise.js
+  oss: true
+  description: SimplexNoise.js is a library that generates pseudorandom noise functions, designed for use in video games, graphical applications, and demoscene production.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

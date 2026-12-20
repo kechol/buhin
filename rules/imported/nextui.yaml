@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: nextui
+name: NextUI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''nextui.org''][rel=''canonical'']'
+      exists: true
+    - id: css-0
+      in: css.rule
+      regex: '--nextui-(?:colors-accents1|colors-text|space-0|fonts-sans|fonts-mono)'
+relations:
+  implies:
+    - {id: react}
+    - {id: stitches}
+meta:
+  website: https://nextui.org/
+  oss: true
+  description: NextUI allows you to make beautiful, modern, and fast websites/applications regardless of your design experience, created with React.js and Stitches, based on React Aria and inspired by Vuesax.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

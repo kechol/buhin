@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: nordcraft
+name: Nordcraft
+categories: [web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      equals: 'Nordcraft'
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'Nordcraft'
+meta:
+  website: https://nordcraft.com
+  saas: true
+  pricing: [mid, recurring, freemium]
+  description: Nordcraft is a platform that integrates a visual design tool with a web framework, enabling the creation of web applications and websites in a unified environment.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

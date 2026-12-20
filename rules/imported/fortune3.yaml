@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: fortune3
+name: Fortune3
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cartjs\.php\?(?:.*&)?s=[^&]*myfortune3cart\.com'
+    - id: html-0
+      in: html.raw
+      regex: '(?:<link [^>]*href="[^\/]*\/\/www\.fortune3\.com\/[^"]*siterate\/rate\.css|Powered by <a [^>]*href="[^"]+fortune3\.com)'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''//www.fortune3.com/''],link[href*=''siterate/rate.css'']'
+      exists: true
+meta:
+  website: https://fortune3.com
+  saas: true
+  description: Fortune3 is a platform that offers ecommerce software and services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

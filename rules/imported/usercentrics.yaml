@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: usercentrics
+name: Usercentrics
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.usercentrics\.eu/.+\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''app.usercentrics.eu''], script[data-usercentrics]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: usercentrics.appVersion
+      regex: '([\d.]+)'
+      version: '$1'
+meta:
+  website: https://usercentrics.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Usercentrics is a SaaS enterprise solution for Consent Management (CMP) that helps enterprise customers to obtain, manage and document the user consent.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: gallery
+name: Gallery
+categories: [photo-galleries]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      contains: '<div id="gsNavBar" class="gcBorder1">'
+    - id: html-1
+      in: html.raw
+      regex: '<a href="http://gallery\.sourceforge\.net"><img[^>]+Powered by Gallery\s*(?:(?:v|Version)\s*([0-9.]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'div[id*=''gsNavBar'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'div[class*=''gcBorder1'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: $.fn.gallery_valign
+      exists: true
+    - id: js-1
+      in: js.global
+      path: galleryAuthToken
+      exists: true
+meta:
+  website: https://galleryproject.org/
+  description: Gallery is an open-source web based photo album organiser.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

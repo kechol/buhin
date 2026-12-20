@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: 4-tell
+name: 4-Tell
+categories: [personalisation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: 4Tell
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: 4TellCart
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: 4TellSession
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '4tellcdn.azureedge.net'
+    - id: js-0
+      in: js.global
+      path: _4TellBoost
+      exists: true
+meta:
+  website: https://4-tell.com
+  saas: true
+  pricing: [poa]
+  description: 4-Tell is an ecommerce software company for retailers with AI-powered personalisation and recommendations products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

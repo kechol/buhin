@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: read-the-docs
+name: Read the Docs
+categories: [documentation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.readthedocs.io'
+    - id: js-0
+      in: js.global
+      path: ReadTheDocsEventData._data
+      exists: true
+meta:
+  website: https://about.readthedocs.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Read the Docs is a documentation platform that uses a Docs-as-Code workflow to provide versioned content, integrated previews, and secure authentication directly within standard Git development processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

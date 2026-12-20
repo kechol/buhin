@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: zenbooker
+name: Zenbooker
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Zenbooker.BadgeWidget
+      exists: true
+meta:
+  website: https://zenbooker.com
+  saas: true
+  pricing: [low, recurring]
+  description: Zenbooker is a system that enables users to book appointments or reservations online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

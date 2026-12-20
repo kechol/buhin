@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: azure-ad-b2c
+name: Azure AD B2C
+categories: [authentication]
+detect:
+  any:
+    - id: url-0
+      in: page.url
+      regex: 'https.+\.b2clogin\.com'
+relations:
+  implies:
+    - {id: azure}
+meta:
+  website: https://azure.microsoft.com/en-us/services/active-directory/external-identities/b2c/
+  description: Azure Active Directory B2C is a customer identity access management (CIAM) solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

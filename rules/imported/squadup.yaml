@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: squadup
+name: SquadUP
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.squadup.com/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.squadup.com/'
+    - id: js-0
+      in: js.global
+      path: SquadupConfig.configValues
+      exists: true
+meta:
+  website: https://www.squadup.com
+  saas: true
+  description: SquadUP is a white-label event ticketing platform that enables organizers to create, manage, and sell event tickets under their own branding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

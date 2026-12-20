@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: aurelia
+name: Aurelia
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/aurelia[\d\w\-\.]+\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'div[aurelia-app], body[aurelia-app], a[au-target-id]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: _aureliaConfigureModuleLoader
+      exists: true
+    - id: js-1
+      in: js.global
+      path: localAurelia
+      exists: true
+meta:
+  website: https://aurelia.io
+  oss: true
+  description: Aurelia is an open-source UI JavaScript framework designed to create single page applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

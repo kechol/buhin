@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: formtoro
+name: Formtoro
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sdk.formtoro.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'sdk.formtoro.com'
+meta:
+  website: https://www.formtoro.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Formtoro is a platform that converts popup signups into marketing insights by collecting zero-party data through popups, quizzes, and post-purchase surveys.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

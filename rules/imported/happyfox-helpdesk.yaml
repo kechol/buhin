@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: happyfox-helpdesk
+name: HappyFox Helpdesk
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.happyfox.com/media/'
+meta:
+  website: https://www.happyfox.com/customer-service-software/
+  saas: true
+  pricing: [poa]
+  description: HappyFox is a help desk ticketing system that is hosted on cloud, supporting multiple customer support channels like email, voice and live chat.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

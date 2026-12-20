@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: recaptcha
+name: reCAPTCHA
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api-secure.recaptcha.net'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'recaptcha_ajax.js'
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: '/recaptcha/(?:api|enterprise)\.js'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '/recaptcha/api.js'
+    - id: dom-0
+      in: html.dom
+      select: '#recaptcha_image, iframe[src*=''.google.com/recaptcha/''], div.g-recaptcha'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Recaptcha
+      exists: true
+    - id: js-1
+      in: js.global
+      path: recaptcha
+      exists: true
+meta:
+  website: https://www.google.com/recaptcha/
+  saas: true
+  pricing: [freemium, payg, poa]
+  description: reCAPTCHA is a free service from Google that helps protect websites from spam and abuse.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

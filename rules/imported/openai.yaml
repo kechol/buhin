@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: openai
+name: OpenAI
+categories: [artificial-intelligence]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'openai-domain-verification='
+meta:
+  website: https://openai.com
+  saas: true
+  description: OpenAI provides the GPT family of models and the ChatGPT product line.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: acquia-cloud-ide
+name: Acquia Cloud IDE
+categories: [development]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'https?:\/\/.+\.web\.ahdev\.cloud'
+    - id: url-0
+      in: page.url
+      regex: 'https:?\/\/.+\.web\.ahdev\.cloud'
+relations:
+  implies:
+    - {id: acquia-cloud-platform}
+meta:
+  website: https://www.acquia.com/products/drupal-cloud/cloud-ide
+  saas: true
+  description: Acquia Cloud IDE is a browser-based source code editor and a Drupal development stack running on the Acquia Cloud Platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

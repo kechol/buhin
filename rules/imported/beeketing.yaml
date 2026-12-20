@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: beeketing
+name: Beeketing
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sdk.beeketing.com/'
+    - id: js-0
+      in: js.global
+      path: beeketingAnalyticsParams
+      exists: true
+    - id: js-1
+      in: js.global
+      path: beeketingSDKLoaded
+      exists: true
+meta:
+  website: https://beeketing.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Beeketing is a suite of marketing apps for ecommerce shop owners.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

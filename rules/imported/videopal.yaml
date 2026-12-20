@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: videopal
+name: VideoPal
+categories: [widgets]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: VideoPalEmbed
+      exists: true
+    - id: js-1
+      in: js.global
+      path: VpPlayer
+      exists: true
+meta:
+  website: https://www.videopal.io/go/
+  saas: true
+  pricing: [onetime, low, recurring]
+  description: VideoPal is an avatar widget that functions as a help system, providing interactive assistance directly within the user interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

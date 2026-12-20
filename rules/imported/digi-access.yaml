@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: digi-access
+name: digi·access
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'download.digiaccess.org'
+meta:
+  website: https://www.digiaccess.org
+  saas: true
+  pricing: [low, recurring]
+  description: digi·access is a solution designed to improve web accessibility by helping organizations align digital content with WCAG 2.1 standards.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

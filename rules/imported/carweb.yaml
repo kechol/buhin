@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: carweb
+name: CarWeb
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: carWeb.imageBaseUrl
+      exists: true
+meta:
+  website: https://carweb.no
+  saas: true
+  pricing: [poa]
+  description: CarWeb is a tailored software solution designed to support the full used car lifecycle, developed by industry professionals to address operational, management, and transactional needs within the automotive resale process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

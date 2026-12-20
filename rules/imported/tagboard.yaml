@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: tagboard
+name: Tagboard
+categories: [content-curation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tagboard.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.tagboard.com/'']'
+      exists: true
+meta:
+  website: https://tagboard.com
+  saas: true
+  pricing: [high, recurring]
+  description: Tagboard is a platform which allows users to aggregate data from major social networking websites and embed, repost and redisplay it on various media.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

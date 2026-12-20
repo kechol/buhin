@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: lootly
+name: Lootly
+categories: [loyalty-rewards, referral-marketing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'lootly.io/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''lootly.io/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Lootly.config
+      exists: true
+    - id: js-1
+      in: js.global
+      path: lootlyWidgetInit
+      exists: true
+meta:
+  website: https://lootly.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Lootly is a loyalty and referral marketing automation software suite for ecommerce businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,45 @@
+schema: buhin.rule/v1
+id: gnuboard
+name: Gnuboard
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''board.php'']'
+      attr: href
+      regex: '(?:gnuboard/)?bbs/(?:gnu)?board\.php'
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''/gnuboard/style.css'']'
+      attr: href
+      exists: true
+    - id: js-0
+      in: js.global
+      path: g4_bbs_img
+      exists: true
+    - id: js-1
+      in: js.global
+      path: g4_is_admin
+      exists: true
+    - id: js-2
+      in: js.global
+      path: g5_is_admin
+      exists: true
+    - id: js-3
+      in: js.global
+      path: g5_js_ver
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://github.com/gnuboard
+  oss: true
+  description: Gnuboard is an open-source bulletin board system or CMS from South Korea.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

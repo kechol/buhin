@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: cisco
+name: Cisco
+categories: [network-devices]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'cisco-ci-domain-verification='
+    - id: dns-1
+      in: dns.txt
+      contains: 'ciscocidomainverification='
+meta:
+  website: https://www.cisco.com
+  saas: true
+  description: Cisco networking, collaboration and security services domain verification.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: jettabs
+name: JetTabs
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: JetTabs.accordionInit
+      exists: true
+    - id: js-1
+      in: js.global
+      path: JetTabsSettings
+      exists: true
+relations:
+  implies:
+    - {id: elementor}
+meta:
+  website: https://crocoblock.com/plugins/jettabs
+  saas: true
+  pricing: [low, recurring]
+  description: JetTabs is a plugin for Elementor that enables the creation of customizable tabs and accordion widgets for organizing content within web pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

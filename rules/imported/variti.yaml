@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: variti
+name: Variti
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-variti-ccr
+      exists: true
+meta:
+  website: https://variti.io
+  pricing: [poa]
+  description: Variti is a network security solutions firm that blocks bad bots, protects users from various automated abuse, attacks and fraud techniques.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

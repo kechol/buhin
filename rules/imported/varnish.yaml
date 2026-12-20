@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: varnish
+name: Varnish
+categories: [caching]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: via
+      regex: 'varnish(?: \(Varnish/([\d.]+)\))?'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-varnish
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-varnish-action
+      exists: true
+    - id: headers-3
+      in: http.header
+      name: x-varnish-age
+      exists: true
+    - id: headers-4
+      in: http.header
+      name: x-varnish-cache
+      exists: true
+    - id: headers-5
+      in: http.header
+      name: x-varnish-hostname
+      exists: true
+meta:
+  website: https://www.varnish-cache.org
+  cpe: 'cpe:2.3:a:varnish-software:varnish_cache:*:*:*:*:*:*:*:*'
+  description: Varnish is a reverse caching proxy.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

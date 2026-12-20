@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: blade
+name: Blade
+categories: [web-frameworks, web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: 'blade-([\w.]+)?'
+      version: '$1'
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://lets-blade.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

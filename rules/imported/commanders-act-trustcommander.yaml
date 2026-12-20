@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: commanders-act-trustcommander
+name: Commanders Act TrustCommander
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '\.trustcommander\.net/privacy/.+_v([\d]+)_([\d]+)\.js'
+      version: '$1.$2'
+meta:
+  website: https://www.commandersact.com/en/solutions/trustcommander/
+  saas: true
+  pricing: [poa]
+  description: Commanders Act TrustCommander is a consent management platform (CMP) which allows you to comply with the general data protection regulation (GDPR) regulation in terms of collecting consent.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

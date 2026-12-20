@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: jsviews
+name: JsViews
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '([\d\.]+)?/jsviews(?:\.min)?\.js'
+      version: '$1'
+relations:
+  implies:
+    - {id: jsrender}
+meta:
+  website: https://www.jsviews.com/#jsviews
+  oss: true
+  description: JsViews is the MVVM library which provides two-way data binding for the template. The library is developed and maintained by Microsoft employee Boris Moore and is used in projects such as Outlook.com and Windows Azure.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: patient-prism
+name: Patient Prism
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'next-api.patientprism.com'
+meta:
+  website: https://www.patientprism.com
+  saas: true
+  pricing: [poa]
+  description: Patient Prism is a call tracking and AI-powered coaching platform for dentists, designed to improve practice operations, patient engagement, and overall performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

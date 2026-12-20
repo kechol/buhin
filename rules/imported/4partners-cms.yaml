@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: 4partners-cms
+name: 4Partners CMS
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: '4CMS'
+relations:
+  implies:
+    - {id: php}
+    - {id: nginx}
+meta:
+  website: https://4partners.io/en/4p-cms
+  pricing: [poa]
+  description: 4Partners CMS is a cloud-based solution designed for ecommerce shops.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

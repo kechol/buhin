@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: apollo
+name: Apollo
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-headers
+      regex: '^x-apollo-tracing'
+    - id: dom-0
+      in: html.dom
+      select: 'script#__APOLLO_STATE__'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __APOLLO_CLIENT__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __APOLLO_CLIENT__.version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: __NEXT_DATA__.props.pageProps.__APOLLO_STATE__
+      exists: true
+relations:
+  implies:
+    - {id: graphql}
+meta:
+  website: https://www.apollographql.com
+  description: Apollo is a fully-featured caching GraphQL client with integrations for React, Angular, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: raptor
+name: Raptor
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.raptorsmartadvisor.com'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'msecnd\.net/script/raptor-([\d.]+)\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Raptor
+      exists: true
+    - id: js-1
+      in: js.global
+      path: onRaptorLoaded
+      exists: true
+    - id: js-2
+      in: js.global
+      path: raptorBase64
+      exists: true
+meta:
+  website: https://raptorsmartadvisor.com
+  saas: true
+  pricing: [poa]
+  description: Raptor is a personalisation engine based on machine learning that analyses and learns about the user's behavior and unique browser history.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

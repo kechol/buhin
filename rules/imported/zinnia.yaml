@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: zinnia
+name: Zinnia
+categories: [blogs]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Zinnia'
+relations:
+  implies:
+    - {id: django}
+meta:
+  website: https://django-blog-zinnia.com
+  description: Zimbra is a is a collaborative software suite that includes an email server and a web client.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

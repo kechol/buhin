@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: amex-express-checkout
+name: Amex Express Checkout
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'aexp-static.com'
+    - id: dom-0
+      in: html.dom
+      select: 'img[alt*=''We accept Amex'']'
+      exists: true
+meta:
+  website: https://www.americanexpress.com/us/express-checkout/
+  description: Amex Express Checkout is a service that simplifies the checkout experience by auto-filling necessary cardholder payment data into merchant checkout fields.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

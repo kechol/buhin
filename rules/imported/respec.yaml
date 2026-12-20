@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: respec
+name: ReSpec
+categories: [documentation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'ReSpec ([\d.]+)?'
+      version: '$1'
+    - id: meta-1
+      in: html.meta
+      name: monetization
+      contains: 'respec.org'
+    - id: js-0
+      in: js.global
+      path: respecConfig
+      exists: true
+    - id: js-1
+      in: js.global
+      path: respecVersion
+      regex: '([\d.]+)?'
+      version: '$1'
+meta:
+  website: https://respec.org
+  saas: true
+  description: ReSpec is a technical documentation generator that simplifies the creation and maintenance of structured technical specifications and standards documents.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

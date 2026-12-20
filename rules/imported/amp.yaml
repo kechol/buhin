@@ -1,0 +1,53 @@
+schema: buhin.rule/v1
+id: amp
+name: AMP
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<html[^>]* (?:amp|⚡)[^-]'
+    - id: html-1
+      in: html.raw
+      contains: '<link rel="amphtml"'
+    - id: js-0
+      in: js.global
+      path: AMP_CONFIG
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AMP_EXP
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __AMP_BASE_CE_CLASS
+      exists: true
+    - id: js-3
+      in: js.global
+      path: __AMP_EXTENDED_ELEMENTS
+      exists: true
+    - id: js-4
+      in: js.global
+      path: __AMP_TAG
+      exists: true
+    - id: js-5
+      in: js.global
+      path: ampInaboxIframes
+      exists: true
+    - id: js-6
+      in: js.global
+      path: ampInaboxPendingMessages
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'cdn.ampproject.org'
+meta:
+  website: https://www.amp.dev
+  oss: true
+  description: AMP, originally created by Google, is an open-source HTML framework developed by the AMP open-source Project. AMP is designed to help webpages load faster.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

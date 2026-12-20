@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: zinrelo
+name: Zinrelo
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: zrl_mi
+      exists: true
+meta:
+  website: https://www.zinrelo.com
+  pricing: [poa]
+  description: Zinrelo is an enterprise-grade, loyalty rewards platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

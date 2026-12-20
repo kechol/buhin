@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: pressable
+name: Pressable
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: host-header
+      regex: '^Pressable'
+relations:
+  implies:
+    - {id: wordpress}
+meta:
+  website: https://pressable.com
+  description: Pressable is a managed hoting platform for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

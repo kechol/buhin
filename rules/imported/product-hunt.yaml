@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: product-hunt
+name: Product Hunt
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.producthunt.com/'']'
+      attr: href
+      regex: '\.producthunt\.com/(?:post|tech|products)'
+meta:
+  website: https://www.producthunt.com
+  pricing: [freemium, mid, recurring]
+  description: Product Hunt is a community-based website that allows makers and marketers to launch their products or services and get in touch with their first real users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: digitalocean-spaces
+name: DigitalOcean Spaces
+categories: [cdn, iaas]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[data-src*=''.digitaloceanspaces.com''], img[src*=''.digitaloceanspaces.com'']'
+      exists: true
+meta:
+  website: https://www.digitalocean.com/products/spaces
+  pricing: [payg, recurring]
+  description: DigitalOcean Spaces is a cloud-based object storage service provided by DigitalOcean, a cloud infrastructure provider. It allows users to store and retrieve large amounts of data, such as images, videos, audio files, backups, and logs, using a simple RESTful API or a web-based graphical user interface (GUI).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

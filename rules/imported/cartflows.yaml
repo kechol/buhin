@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: cartflows
+name: CartFlows
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: cartflows.active_checkout_cookie
+      exists: true
+    - id: js-1
+      in: js.global
+      path: cartflows_checkout_optimized_fields
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://cartflows.com
+  saas: true
+  pricing: [low, recurring]
+  description: CartFlows is a sales funnel builder for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

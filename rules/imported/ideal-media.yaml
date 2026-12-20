@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: ideal-media
+name: Ideal Media
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'jsc.idealmedia.io/'
+    - id: xhr-0
+      in: net.request
+      contains: '.idealmedia.io'
+meta:
+  website: https://idealmedia.io
+  description: Ideal Media is a content-recommendation advertising network (MGID family); publishers embed a site loader script from jsc.idealmedia.io.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

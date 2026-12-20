@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: channel-io
+name: Channel.io
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ChannelIO
+      exists: true
+meta:
+  website: https://channel.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Channel.io is an all-in-one business communication platform that helps businesses connect with customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: complianz
+name: Complianz
+categories: [a-b-testing, cookie-compliance, wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'wp-content/plugins/complianz-gdpr-premium'
+    - id: js-0
+      in: js.global
+      path: complianz.version
+      regex: '([\d.]+)'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://complianz.io
+  saas: true
+  pricing: [onetime]
+  description: Complianz is a GDPR/CCPA Cookie Consent plugin that supports GDPR, DSGVO, CCPA and PIPEDA with a conditional Cookie Notice and customized Cookie Policy based on the results of the built-in Cookie Scan.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

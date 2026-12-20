@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: personizely
+name: Personizely
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.personizely.net/'
+    - id: js-0
+      in: js.global
+      path: Personizely
+      exists: true
+meta:
+  website: https://www.personizely.net
+  saas: true
+  pricing: [low, recurring]
+  description: Personizely is a conversion marketing toolkit which helps websites and ecommerce stores better engage with visitors using website widgets and personalisation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

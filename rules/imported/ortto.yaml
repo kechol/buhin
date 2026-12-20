@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: ortto
+name: Ortto
+categories: [marketing-automation, customer-data-platform]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: AP3_WIDGETS_PREFIX
+      exists: true
+meta:
+  website: https://ortto.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Ortto is a marketing automation and customer data platform that integrates your data, messaging, and analytics into one unified system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

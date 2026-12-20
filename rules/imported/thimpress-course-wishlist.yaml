@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: thimpress-course-wishlist
+name: ThimPress Course Wishlist
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/learnpress-wishlist/'']'
+      exists: true
+relations:
+  requires: [wordpress, thimpress-learnpress]
+meta:
+  website: https://wordpress.org/plugins/learnpress-wishlist
+  pricing: [freemium]
+  description: Course Wishlist is a WordPress plugin by ThimPress. Course Wishlist bring wishlist feature for LearnPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: scannet-webshop
+name: ScanNet Webshop
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'ScanNet Webshop'
+meta:
+  website: https://www.scannet.dk
+  saas: true
+  description: ScanNet Webshop is an ecommerce solution from Denmark designed to support online retail operations with core web shop functionality.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

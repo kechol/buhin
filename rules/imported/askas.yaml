@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: askas
+name: Askas
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div[class*=''askas''] > a[href*=''www.askas.se'']'
+      exists: true
+meta:
+  website: https://www.askas.com/
+  saas: true
+  pricing: [poa]
+  description: Askas is an ecommerce design and shop system from Sweden, providing tools for online store creation and management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

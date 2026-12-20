@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: vfairs
+name: vFairs
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'vfairs.com'
+    - id: dom-0
+      in: html.dom
+      select: 'scripts[data-domain*=''vfairscombined.com'']'
+      exists: true
+meta:
+  website: https://www.vfairs.com
+  saas: true
+  pricing: [poa]
+  description: vFairs is an event management platform for organizing customizable in-person and virtual events.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

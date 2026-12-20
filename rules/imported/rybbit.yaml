@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: rybbit
+name: Rybbit
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.rybbit.io/'
+    - id: js-0
+      in: js.global
+      path: rybbit
+      exists: true
+meta:
+  website: https://www.rybbit.io
+  oss: true
+  saas: true
+  pricing: [freemium, payg, recurring]
+  description: Rybbit is a privacy-focused, open-source web analytics platform that provides real-time tracking without cookies using a modular architecture and ClickHouse backend.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

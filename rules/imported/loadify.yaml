@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: loadify
+name: Loadify
+categories: [performance, shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.loadifyapp.ninety9.dev'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/loadify
+  description: Loadify is a shopify app which helps merchants deploy performance techniques like loading screen, transitions & lazy Load.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: datadog
+name: Datadog
+categories: [rum, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.datadoghq-browser-agent.com'
+    - id: js-0
+      in: js.global
+      path: DD_LOGS
+      exists: true
+      weight: 0.01
+    - id: js-1
+      in: js.global
+      path: DD_RUM
+      exists: true
+      weight: 0.99
+meta:
+  website: https://www.datadoghq.com
+  saas: true
+  pricing: [low, payg, recurring, freemium]
+  description: Datadog is a SaaS-based monitoring and analytics platform for large-scale applications and infrastructure.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

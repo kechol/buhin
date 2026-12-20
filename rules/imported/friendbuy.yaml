@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: friendbuy
+name: Friendbuy
+categories: [referral-marketing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.cloudfront.net/js/friendbuy.min.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'static.fbot.me/friendbuy.js'
+    - id: js-0
+      in: js.global
+      path: friendbuy
+      exists: true
+    - id: js-1
+      in: js.global
+      path: friendbuyAPI.merchantId
+      exists: true
+meta:
+  website: https://www.friendbuy.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Friendbuy is a cloud-based referral marketing solution designed to help ecommerce businesses of all sizes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: travpro
+name: TravPRO
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'data.travpromobile.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'data.travpromobile.com'
+meta:
+  website: https://travpromobile.com
+  saas: true
+  pricing: [low, recurring]
+  description: TravPRO is a mobile sales solution designed to support travel agents in managing bookings and client interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

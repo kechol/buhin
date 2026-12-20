@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: piano-analytics
+name: Piano Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: pianoAnalytics
+      exists: true
+meta:
+  website: https://piano.io/product/analytics/
+  saas: true
+  pricing: [poa]
+  description: Piano Analytics is a data integration platform that consolidates marketing analytics, product analytics, content analytics, transaction data, and first-party data to offer a centralised source for reporting and segmentation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: blackbaud-crm
+name: Blackbaud CRM
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js/convio/modules.js'
+    - id: url-0
+      in: page.url
+      regex: '/site/Donation2?.*df_id='
+    - id: js-0
+      in: js.global
+      path: BLACKBAUD
+      exists: true
+    - id: js-1
+      in: js.global
+      path: don_premium_map
+      exists: true
+meta:
+  website: https://www.blackbaud.com
+  saas: true
+  pricing: [low, recurring]
+  description: Blackbaud CRM gathers fundraising, online applications, actionable prospect research and analytics, and multichannel direct marketing into one platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

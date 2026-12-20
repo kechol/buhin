@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: guildquality
+name: GuildQuality
+categories: [surveys]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-origin
+      contains: 'www.guildquality.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''guildquality.com'']'
+      exists: true
+meta:
+  website: https://www.guildquality.com
+  saas: true
+  description: GuildQuality is a customer satisfaction surveying and performance reporting platform that collects feedback, measures service quality, and provides structured insights for operational improvement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

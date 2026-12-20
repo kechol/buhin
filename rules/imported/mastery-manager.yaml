@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: mastery-manager
+name: Mastery Manager
+categories: [lms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.masterymanager.com'
+meta:
+  website: https://masterymanager.com
+  saas: true
+  description: Mastery Manager is a student learning system designed to track academic progress, evaluate performance, and support data-driven instructional planning.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

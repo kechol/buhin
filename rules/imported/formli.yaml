@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: formli
+name: Formli
+categories: [form-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:app|cdn)\.(?:formli|humanagency)\.(?:com|org)/'
+meta:
+  website: https://formli.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Formli is a web-based form builder service that permits users to produce and personalise online forms for different purposes, including surveys, feedback forms, event registrations, and others.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

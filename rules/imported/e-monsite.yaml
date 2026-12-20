@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: e-monsite
+name: E-monsite
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^e-monsite\s\(e-monsite\.com\)$'
+relations:
+  implies:
+    - {id: symfony}
+meta:
+  website: https://www.e-monsite.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: E-monsite is a web-based platform that allows users to create and customise their own websites using a range of templates and features, without requiring coding or technical skills.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: plate
+name: Plate
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'Plate'
+meta:
+  website: https://www.getplate.com
+  saas: true
+  description: Plate is a multisite content management system designed to manage and publish digital content across multiple websites from a centralized platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

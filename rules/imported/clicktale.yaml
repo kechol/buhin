@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: clicktale
+name: ClickTale
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.clicktale.net'
+    - id: js-0
+      in: js.global
+      path: ClickTale
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ClickTaleEvent
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ClickTaleGlobal
+      exists: true
+    - id: js-3
+      in: js.global
+      path: clickTaleStartEventSignal
+      exists: true
+meta:
+  website: https://www.clicktale.com
+  saas: true
+  pricing: [mid, recurring]
+  description: ClickTale is a SaaS solution enabling organisations to gain visual in-page analytics.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

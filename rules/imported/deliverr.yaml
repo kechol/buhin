@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: deliverr
+name: Deliverr
+categories: [fulfilment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'fast-tags.deliverr.com'
+    - id: js-0
+      in: js.global
+      path: deliverrScript
+      exists: true
+relations:
+  implies:
+    - {id: cart-functionality}
+meta:
+  website: https://deliverr.com
+  pricing: [payg, recurring]
+  description: Deliverr is a fulfilment service that facilitates shipping services for ecommerce businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

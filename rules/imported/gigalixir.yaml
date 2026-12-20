@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: gigalixir
+name: Gigalixir
+categories: [paas]
+detect:
+  any:
+    - id: url-0
+      in: page.url
+      contains: '.gigalixirapp.com'
+meta:
+  website: https://gigalixir.com/
+  pricing: [low, recurring, freemium]
+  description: Gigalixir is a PaaS focused on deployments of Elixir and Phoenix web apps
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: fueled
+name: Fueled
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'mb-cdn.fueled.io'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'mb-cdn.fueled.io'
+meta:
+  website: https://fueled.io
+  saas: true
+  pricing: [mid, recurring]
+  description: Fueled is a platform that manages and analyzes first-party data for ecommerce businesses to support insights and decision making.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: pocket
+name: Pocket
+categories: [widgets]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: pocket-site-verification'
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widgets.getpocket.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''widgets.getpocket.com/'']'
+      exists: true
+meta:
+  website: https://getpocket.com
+  pricing: [freemium, low, recurring]
+  description: Pocket is a social bookmarking service that can be integrated into a website with the use of a web widget.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

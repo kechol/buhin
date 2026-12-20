@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: godaddy-coblocks
+name: GoDaddy CoBlocks
+categories: [wordpress-plugins, page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/coblocks/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/coblocks/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://github.com/godaddy-wordpress/coblocks
+  oss: true
+  description: GoDaddy CoBlocks is a suite of professional page building content blocks for the WordPress Gutenberg block editor.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

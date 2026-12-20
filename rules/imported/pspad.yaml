@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: pspad
+name: PSPad
+categories: [rich-text-editors]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^PSPad editor, www.pspad.com$'
+meta:
+  website: https://www.pspad.com
+  saas: true
+  pricing: [freemium]
+  description: PSPad is a feature-rich text editor designed for developers and professionals working with text, offering tools for coding, syntax highlighting, and project management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: droplabs
+name: Droplabs
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.droplabs.pl/'
+    - id: js-0
+      in: js.global
+      path: webpackChunkdroplabs_widget
+      exists: true
+meta:
+  website: https://droplabs.pl
+  saas: true
+  pricing: [poa]
+  description: Droplabs is a Poland-based ticketing system, reservation system, and channel management tool designed to manage bookings and distribution across multiple sales channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

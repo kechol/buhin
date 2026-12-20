@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: convert
+name: Convert
+categories: [a-b-testing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.convertexperiments.com/js'
+    - id: js-0
+      in: js.global
+      path: convert
+      exists: true
+      weight: 0.34
+    - id: js-1
+      in: js.global
+      path: convertData
+      exists: true
+      weight: 0.33
+    - id: js-2
+      in: js.global
+      path: convert_temp
+      exists: true
+      weight: 0.33
+meta:
+  website: https://www.convert.com
+  saas: true
+  pricing: [high, recurring]
+  description: Convert Experiences is an enterprise A/B testing and personalisation solution for conversion optimisation and data-driven decisions in high-traffic websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

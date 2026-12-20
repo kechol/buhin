@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: jobadder
+name: JobAdder
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.jobadder.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''clientapps.jobadder.com/''], link[href*=''jobadder.com'']'
+      exists: true
+meta:
+  website: https://jobadder.com
+  saas: true
+  pricing: [payg, recurring]
+  description: JobAdder is a cloud-based recruitment management platform for staffing agencies and in-house corporate hiring teams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: leadific
+name: Leadific
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.leadific.io'
+meta:
+  website: https://leadific.co
+  saas: true
+  description: Leadific is a customer relationship management platform designed to help digital agencies manage clients, track communications, and streamline workflows in a single system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

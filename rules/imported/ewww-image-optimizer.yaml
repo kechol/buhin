@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: ewww-image-optimizer
+name: EWWW Image Optimizer
+categories: [wordpress-plugins, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/plugins/ewww-image-optimizer/'
+    - id: js-0
+      in: js.global
+      path: ewww_webp_supported
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://github.com/nosilver4u/ewww-image-optimizer
+  oss: true
+  description: EWWW Image Optimizer is an image optimisation WordPress plugin designed to improve the performance of your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

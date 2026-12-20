@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: starlet
+name: Starlet
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^Plack::Handler::Starlet'
+relations:
+  implies:
+    - {id: perl}
+meta:
+  website: https://metacpan.org/pod/Starlet
+  description: Starlet is a high-performance, lightweight web server for Perl applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

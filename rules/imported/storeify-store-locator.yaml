@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: storeify-store-locator
+name: Storeify Store Locator
+categories: [maps]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.storeify.app'
+    - id: js-0
+      in: js.global
+      path: storeify_storelocator_form
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://storeify.app
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Storeify Store Locator is an app for Shopify that enables businesses to add a store locator feature to their online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

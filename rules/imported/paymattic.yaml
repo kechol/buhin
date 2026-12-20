@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: paymattic
+name: Paymattic
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.paymattic.com'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://demo.paymattic.com
+  saas: true
+  pricing: [low, recurring, onetime]
+  description: Paymattic is a WordPress payment plugin that offers built-in donation capabilities and a no-code setup for handling online payments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

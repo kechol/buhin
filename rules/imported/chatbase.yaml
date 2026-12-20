@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: chatbase
+name: Chatbase
+categories: [live-chat]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: chatbase_anon_id
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.chatbase.co'
+    - id: js-0
+      in: js.global
+      path: chatbaseConfig.chatbotId
+      exists: true
+    - id: js-1
+      in: js.global
+      path: embedChatbaseChatbot
+      exists: true
+meta:
+  website: https://www.chatbase.co
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Chatbase is an AI chatbot builder, it trains ChatGPT on your data and lets you add a chat widget to your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

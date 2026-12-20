@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: goodsearch
+name: Goodsearch
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.goodsearch.com'
+meta:
+  website: https://www.goodsearch.com
+  saas: true
+  description: Goodsearch is a search engine that donates 50 percent of its sponsored search revenue to charities and schools designated by users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

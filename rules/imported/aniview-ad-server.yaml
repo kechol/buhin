@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: aniview-ad-server
+name: Aniview Ad Server
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '^(?!.*player).*aniview\.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''aniview.com'']'
+      attr: href
+      regex: '^(?!.*player).*aniview\.com/'
+meta:
+  website: https://aniview.com/video-ad-servers/
+  saas: true
+  pricing: [poa]
+  description: Aniview Ad Server is a technology developed by Aniview, a company that specialises in providing video advertising solutions. The Aniview Ad Server is a platform designed to manage and serve video ads to publishers, advertisers, and agencies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

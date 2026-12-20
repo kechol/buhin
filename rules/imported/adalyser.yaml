@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: adalyser
+name: Adalyser
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'c5.adalyser.com'
+    - id: js-0
+      in: js.global
+      path: adalyserModules
+      exists: true
+meta:
+  website: https://adalyser.com/
+  description: Adalyser is an online platform offering the tools needed to get up and running with TV advertising.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

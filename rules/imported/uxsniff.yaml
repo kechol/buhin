@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: uxsniff
+name: UXSniff
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.uxsniff.com'
+    - id: js-0
+      in: js.global
+      path: __UXS_BEACON_COOLDOWN_MS
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __uxs_beaconInCooldown
+      exists: true
+meta:
+  website: https://uxsniff.com
+  saas: true
+  pricing: [low, recurring]
+  description: UXSniff is a UX analysis tool that automatically detects usability issues by analyzing user behavior, including layout shifts and rage clicks, to identify potential conversion problems early.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: scientific-linux
+name: Scientific Linux
+categories: [operating-systems]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'Scientific Linux'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      contains: 'Scientific Linux'
+meta:
+  website: https://scientificlinux.org
+  description: Scientific Linux (SL) is a free open-source operating system based on Red Hat Enterprise Linux.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

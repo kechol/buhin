@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: akamai-bot-manager
+name: Akamai Bot Manager
+categories: [security]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ak_bmsc
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: bm_sv
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: bm_sz
+      exists: true
+relations:
+  implies:
+    - {id: akamai}
+meta:
+  website: https://www.akamai.com/us/en/products/security/bot-manager.jsp
+  saas: true
+  pricing: [poa]
+  description: Akamai Bot Manager detect bots using device fingerprinting bot signatures.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

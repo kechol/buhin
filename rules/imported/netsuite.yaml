@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: netsuite
+name: NetSuite
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: NS_VER
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://netsuite.com
+  saas: true
+  pricing: [onetime, high]
+  description: NetSuite is a cloud-based enterprise resource planning (ERP) software suite that provides a comprehensive set of business management applications, including financial management, CRM, ecommerce, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

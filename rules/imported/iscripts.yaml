@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: iscripts
+name: iScripts
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: copyright
+      regex: '^Copyright \(C\) www\.iScripts\.com,? \d{4}\. All rights reserved\.$'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.iscripts.com
+  saas: true
+  pricing: [poa]
+  description: iScripts is a multi product CMS system based on PHP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

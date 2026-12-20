@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: alpine-linux
+name: Alpine Linux
+categories: [operating-systems]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'Alpine'
+meta:
+  website: https://www.alpinelinux.org
+  cpe: 'cpe:2.3:o:alpinelinux:alpine_linux:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Alpine Linux is a security-oriented, lightweight Linux distribution based on musl libc and busybox.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

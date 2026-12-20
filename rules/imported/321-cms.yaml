@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: 321-cms
+name: 321 CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      regex: '^321 CREATIVE CREW'
+meta:
+  website: https://www.321web.cz
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: 321 CMS is a content management system that enables users to create and manage websites without requiring coding knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

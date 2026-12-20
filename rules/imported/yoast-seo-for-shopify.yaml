@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: yoast-seo-for-shopify
+name: Yoast SEO for Shopify
+categories: [seo, shopify-apps]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      contains: '<!-- This site is optimized with Yoast SEO for Shopify -->'
+    - id: dom-0
+      in: html.dom
+      select: 'script#yoast-schema-graph'
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://yoast.com/shopify/apps/yoast-seo/
+  saas: true
+  pricing: [low, recurring]
+  description: Yoast SEO for Shopify optimizes Shopify shops.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

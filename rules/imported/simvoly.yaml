@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: simvoly
+name: Simvoly
+categories: [page-builders]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Simvoly
+      exists: true
+meta:
+  website: https://simvoly.com
+  saas: true
+  pricing: [low, recurring]
+  description: Simvoly is a drag-and-drop website builder for small and medium-sized businesses, agencies, and freelancers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

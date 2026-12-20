@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: noibu
+name: Noibu
+categories: [issue-trackers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: NOIBUJS_CONFIG
+      exists: true
+meta:
+  website: https://noibu.com
+  saas: true
+  pricing: [poa]
+  description: Noibu helps ecommerce websites detect revenue-impacting errors on their websites and provides them with the information needed to resolve them.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

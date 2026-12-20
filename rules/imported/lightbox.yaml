@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: lightbox
+name: Lightbox
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'lightbox(?:-plus-jquery)?.{0,32}\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''lightbox'']'
+      attr: href
+      regex: '/lightbox(?:\.min)?\.css'
+    - id: js-0
+      in: js.global
+      path: Lightbox.activeImage
+      exists: true
+    - id: js-1
+      in: js.global
+      path: lightbox.$lightbox
+      exists: true
+meta:
+  website: https://lokeshdhakar.com/projects/lightbox2/
+  cpe: 'cpe:2.3:a:lightbox_photo_gallery_project:lightbox_photo_gallery:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Lightbox is small javascript library used to overlay images on top of the current page.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: provely
+name: Provely
+categories: [personalisation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: provely.bindFields
+      exists: true
+    - id: js-1
+      in: js.global
+      path: provelys
+      exists: true
+meta:
+  website: https://provely.io
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Provely is a conversion software that displays verified social proof on webpages to help online businesses increase leads, signups, and sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

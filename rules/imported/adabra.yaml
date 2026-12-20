@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: adabra
+name: Adabra
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'track.adabra.com'
+    - id: js-0
+      in: js.global
+      path: adabraPreview
+      exists: true
+    - id: js-1
+      in: js.global
+      path: adabra_version_panel
+      regex: '(^.+$)'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: adabra_version_track
+      regex: '(^.+$)'
+      version: '$1'
+    - id: xhr-0
+      in: net.request
+      contains: 'my.adabra.com'
+meta:
+  website: https://www.adabra.com
+  saas: true
+  pricing: [poa, recurring]
+  description: Adabra is a SaaS omnichannel marketing automation platform to help boost sales. Adabra allows you to manage user segmentation, create workflow and campaigns through email, social, SMS and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

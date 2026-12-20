@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: mageworx-search-autocomplete
+name: MageWorx Search Autocomplete
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'MageWorx_SearchSuiteAutocomplete'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''MageWorx_SearchSuiteAutocomplete'']'
+      exists: true
+relations:
+  requires: [magento]
+meta:
+  website: https://github.com/mageworx/search-suite-autocomplete
+  oss: true
+  description: MageWorx Search Autocomplete extension offers an AJAX-based popup window that displays and updates relevant search results while a customer forms his or her query.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

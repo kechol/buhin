@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: mywebsite-creator
+name: MyWebsite Creator
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'website-editor.net'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'mywebsite-editor.com'
+relations:
+  implies:
+    - {id: duda}
+meta:
+  website: https://www.ionos.com
+  saas: true
+  pricing: [low, recurring]
+  description: MyWebsite Creator is website builder designed for easy editing and fast results.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

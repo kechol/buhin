@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: less
+name: Less
+categories: [miscellaneous]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<link[^>]+ rel="stylesheet/less"'
+    - id: dom-0
+      in: html.dom
+      select: 'link[rel=''stylesheet/less'']'
+      exists: true
+meta:
+  website: https://lesscss.org
+  oss: true
+  description: Less is a CSS preprocessor, providing a set of extensions and features to traditional Cascading Style Sheets (CSS) for improved maintainability and ease of styling in web development.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: opigno-lms
+name: Opigno LMS
+categories: [lms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'opigno_(?:commerce|wtp_app|scorm|learning_path)'
+relations:
+  requires: [drupal]
+meta:
+  website: https://www.opigno.org
+  oss: true
+  description: Opigno LMS is an open-source Learning Management System (LMS) based on Drupal, designed for creating and delivering online courses and educational content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

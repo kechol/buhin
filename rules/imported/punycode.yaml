@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: punycode
+name: punycode
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'punycode(?:\.min)?\.js(?:\?v(?:er)?=((?:\d+\.){1,2}\d+))?'
+      version: '$1'
+meta:
+  website: https://github.com/mathiasbynens/punycode.js
+  oss: true
+  description: A robust Punycode converter that fully complies to RFC 3492 and RFC 5891, and works on nearly all JavaScript platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

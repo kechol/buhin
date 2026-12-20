@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: globo-pre-order
+name: Globo Pre-Order
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: GloboPreorderParams
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://apps.shopify.com/pre-order-pro
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Globo Pre-Order is a Shopify app for building pre-order functionality on Shopify stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

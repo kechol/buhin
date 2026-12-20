@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: milonic
+name: Milonic
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: milonic.C
+      exists: true
+meta:
+  website: https://milonic.com
+  saas: true
+  pricing: [low, recurring]
+  description: Milonic is a platform for developing Dynamic Hypertext Markup Language (DHTML) JavaScript and building dynamic, DHTML-based websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

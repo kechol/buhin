@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: rtb-house
+name: RTB House
+categories: [retargeting]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      contains: '.creativecdn.com'
+meta:
+  website: https://www.rtbhouse.com
+  saas: true
+  pricing: [payg]
+  description: RTB House is a company that provides learning-powered retargeting solutions for brands and agencies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

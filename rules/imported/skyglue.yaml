@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: skyglue
+name: SkyGlue
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'dc.skyglue.com/'
+meta:
+  website: https://www.skyglue.com
+  saas: true
+  pricing: [low, recurring]
+  description: SkyGlue is a tool that automatically tracks every user action on a website, providing insights into user behavior, their needs, and the reasons for drop-off.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

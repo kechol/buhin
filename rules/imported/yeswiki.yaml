@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: yeswiki
+name: YesWiki
+categories: [wikis]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'javascripts/yeswiki-base.js'
+    - id: dom-0
+      in: html.dom
+      select: '#yw-container'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://yeswiki.net
+  oss: true
+  description: YesWiki is a collaborative website creation and management Free Software under the AGPL license, enabling any web user to create, delete, edit, or comment on site pages with unlimited editors or pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

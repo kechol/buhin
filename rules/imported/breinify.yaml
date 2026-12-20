@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: breinify
+name: Breinify
+categories: [personalisation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Breinify.version
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://home.breinify.ai
+  saas: true
+  pricing: [poa]
+  description: Breinify is a powerful personalisation engine that enables brands to create personalised digital experiences at an individual level across web, e-mail, SMS and app channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

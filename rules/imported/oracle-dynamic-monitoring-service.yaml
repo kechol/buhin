@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: oracle-dynamic-monitoring-service
+name: Oracle Dynamic Monitoring Service
+categories: [miscellaneous]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-oracle-dms-ecid
+      exists: true
+relations:
+  implies:
+    - {id: weblogic-server}
+meta:
+  website: https://oracle.com
+  description: Oracle Dynamic Monitoring Service is a feature of Oracle WebLogic Server that provides real-time monitoring and diagnostic capabilities for Java applications running on the WebLogic Server.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: hypelab
+name: HypeLab
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.hypelab.com'
+    - id: js-0
+      in: js.global
+      path: HypeLab.Environment
+      exists: true
+meta:
+  website: https://www.hypelab.com
+  saas: true
+  description: HypeLab is a platform that supports audience development by enhancing visibility, fostering recognition, and helping establish a loyal community.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

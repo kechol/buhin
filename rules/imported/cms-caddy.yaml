@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: cms-caddy
+name: CMS Caddy
+categories: [cms]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.cmscaddy.com'
+meta:
+  website: https://cmscaddy.com
+  saas: true
+  description: CMS Caddy is a headless content management system that provides a flexible structure for publishing and managing content across projects and devices in a single platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

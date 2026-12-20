@@ -1,0 +1,47 @@
+schema: buhin.rule/v1
+id: microsoft-sharepoint
+name: Microsoft SharePoint
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: microsoftsharepointteamservices
+      regex: '^(.+)$'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: sprequestguid
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: sharepointhealthscore
+      exists: true
+    - id: headers-3
+      in: http.header
+      name: x-sharepointhealthscore
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Microsoft SharePoint'
+    - id: js-0
+      in: js.global
+      path: SPDesignerProgID
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _spBodyOnLoadCalled
+      exists: true
+meta:
+  website: https://sharepoint.microsoft.com
+  cpe: 'cpe:2.3:a:microsoft:sharepoint_server:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [low]
+  description: SharePoint is a cloud-based collaborative platform to manage and share content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

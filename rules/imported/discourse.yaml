@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: discourse
+name: Discourse
+categories: [message-boards]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Discourse(?: ?/?([\d.]+\d))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Discourse
+      exists: true
+relations:
+  implies:
+    - {id: ruby-on-rails}
+meta:
+  website: https://discourse.org
+  cpe: 'cpe:2.3:a:discourse:discourse:*:*:*:*:*:*:*:*'
+  description: Discourse is an open-source internet forum and mailing list management software application.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

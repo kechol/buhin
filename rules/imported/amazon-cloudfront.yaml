@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: amazon-cloudfront
+name: Amazon CloudFront
+categories: [cdn]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: via
+      regex: '\(CloudFront\)$'
+    - id: headers-1
+      in: http.header
+      name: x-amz-cf-id
+      exists: true
+    - id: dns-0
+      in: dns.cname
+      regex: '^[a-z0-9]+\.cloudfront.net\.?$'
+relations:
+  implies:
+    - {id: amazon-web-services}
+meta:
+  website: https://aws.amazon.com/cloudfront/
+  saas: true
+  description: Amazon CloudFront is a fast content delivery network (CDN) service that securely delivers data, videos, applications, and APIs to customers globally with low latency, high transfer speeds.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

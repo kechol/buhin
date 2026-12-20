@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: funding-choices
+name: Funding Choices
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'fundingchoicesmessages.google.com'
+    - id: dom-0
+      in: html.dom
+      select: '.fc-consent-root, iframe[name=''googlefcLoaded''], iframe[name=''googlefcPresent''], .fc-dialog, .fc-choice-dialog'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __googlefc
+      exists: true
+meta:
+  website: https://developers.google.com/funding-choices
+  description: Funding Choices is a messaging tool that can help you comply with the EU General Data Protection Regulation (GDPR), and recover lost revenue from ad blocking users.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

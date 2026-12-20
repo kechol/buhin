@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: newspack
+name: Newspack
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a.imprint[href*=''newspack.pub'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://github.com/Automattic/newspack-plugin
+  oss: true
+  description: Newspack is an open-source publishing platform built on WordPress for small to medium sized news organizations. It is an “opinionated” platform that stakes out clear, best-practice positions on technology, design, and business practice for news publishers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

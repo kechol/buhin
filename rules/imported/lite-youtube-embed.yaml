@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: lite-youtube-embed
+name: lite-youtube-embed
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'lite-youtube'
+      exists: true
+relations:
+  implies:
+    - {id: youtube}
+meta:
+  website: https://github.com/paulirish/lite-youtube-embed
+  oss: true
+  description: The lite-youtube-embed technique renders the YouTube video inside the IFRAME tag only when the play button in clicked thus improving the core web vitals score of your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

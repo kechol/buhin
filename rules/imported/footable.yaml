@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: footable
+name: FooTable
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: $FOOTABLE.init
+      exists: true
+    - id: js-1
+      in: js.global
+      path: footable.plugins
+      exists: true
+relations:
+  requires: [jquery]
+meta:
+  website: https://fooplugins.github.io/FooTable/index.html
+  oss: true
+  description: FooTable is a jQuery plugin that converts HTML tables into expandable responsive tables.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

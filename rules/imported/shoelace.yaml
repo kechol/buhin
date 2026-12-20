@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: shoelace
+name: Shoelace
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/npm/@shoelace-style/shoelace@([\d.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'html[data-shoelace-version]'
+      attr: data-shoelace-version
+      regex: '^([\d.]+)$'
+      version: '$1'
+meta:
+  website: https://shoelace.style
+  oss: true
+  description: Shoelace is an open-source, framework-agnostic component for building accessible web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

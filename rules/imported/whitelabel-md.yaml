@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: whitelabel-md
+name: Whitelabel MD
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.whitelabelmd.com'
+meta:
+  website: https://whitelabelmd.com
+  saas: true
+  pricing: [low, recurring]
+  description: White Label MD is a platform for creating ecommerce telemedicine websites with on-demand prescription fulfillment capabilities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

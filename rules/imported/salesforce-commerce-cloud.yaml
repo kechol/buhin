@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: salesforce-commerce-cloud
+name: Salesforce Commerce Cloud
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'Demandware eCommerce Server'
+    - id: cookies-0
+      in: http.cookie
+      name: dw_dnt
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: dwsid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/demandware.static/'
+    - id: js-0
+      in: js.global
+      path: dwAnalytics
+      exists: true
+relations:
+  implies:
+    - {id: salesforce}
+meta:
+  website: https://demandware.com
+  saas: true
+  pricing: [poa]
+  description: Salesforce Commerce Cloud is a cloud-based software-as-a-service (SaaS) ecommerce solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

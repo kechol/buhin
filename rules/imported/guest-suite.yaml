@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: guest-suite
+name: Guest Suite
+categories: [surveys]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'js.guestapp.me'
+    - id: js-0
+      in: js.global
+      path: guestsuite
+      exists: true
+meta:
+  website: https://guestapp.me
+  saas: true
+  description: Guest Suite is a tool that collects customer opinions during their stay, directly from the reception of the establishment.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

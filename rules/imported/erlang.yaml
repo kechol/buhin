@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: erlang
+name: Erlang
+categories: [programming-languages]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'Erlang(?: OTP/([\d.ABR-]+))?'
+      version: '$1'
+meta:
+  website: https://www.erlang.org
+  cpe: 'cpe:2.3:a:erlang:erlang\/otp:*:*:*:*:*:*:*:*'
+  description: Erlang is a general-purpose, concurrent, functional programming language, and a garbage-collected runtime system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

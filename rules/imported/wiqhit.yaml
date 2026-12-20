@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: wiqhit
+name: Wiqhit
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.wiqhit.com/'
+meta:
+  website: https://www.wiqhit.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Wiqhit is an online personalization tool that customizes website content to engage visitors and increase conversions through tailored user experiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

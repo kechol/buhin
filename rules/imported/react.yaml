@@ -1,0 +1,74 @@
+schema: buhin.rule/v1
+id: react
+name: React
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: description
+      equals: 'Web site created using create-react-app'
+    - id: meta-1
+      in: html.meta
+      name: og:image
+      contains: '%REACT_APP_SEO_IMAGE_URL%'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'react(?:-with-addons)?[.-](\d+(?:\.\d+)+)[^/]*\.js'
+      version: '$1'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: '/([\d\.]+)/react(?:\.min)?\.js'
+      version: '$1'
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: '^react\b.*\.js'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'react.js'
+    - id: html-0
+      in: html.raw
+      regex: '<[^<>]+data-react'
+    - id: dom-1
+      in: html.dom
+      select: 'div[id*=''appReactRoot'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'div[id*=''react-root'']'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'span[id*=''react-'']'
+      exists: true
+    - id: dom-4
+      in: html.dom
+      select: 'style[id*=''react-tooltip-core-styles'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: React.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: ReactOnRails
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __REACT_ON_RAILS_EVENT_HANDLERS_RAN_ONCE__
+      exists: true
+    - id: js-3
+      in: js.global
+      path: __isReactFizzContext
+      exists: true
+meta:
+  website: https://reactjs.org
+  cpe: 'cpe:2.3:a:facebook:react:*:*:*:*:*:*:*:*'
+  description: React is an open-source JavaScript library for building user interfaces or UI components.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: poppins
+name: Poppins
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//poppins.so/'
+meta:
+  website: https://poppins.so
+  saas: true
+  pricing: [low, recurring, onetime]
+  description: Poppins is a tool that enables notifications on websites, ranging from video alerts to informational popups.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

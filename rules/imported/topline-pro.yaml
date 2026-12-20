@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: topline-pro
+name: Topline Pro
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.toplinepro.com'
+meta:
+  website: https://www.toplinepro.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Topline Pro is an all-in-one platform designed to support marketing operations for home service businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: photoswipe
+name: PhotoSwipe
+categories: [photo-galleries, javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'photoswipe/([\d\.]+)/photoswipe\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: PhotoSwipe
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PhotoSwipeUI_Default
+      exists: true
+    - id: js-2
+      in: js.global
+      path: photoswipeParseHash
+      exists: true
+meta:
+  website: https://photoswipe.com
+  oss: true
+  description: PhotoSwipe is an open-source gallery to support JavaScript-based image zooming.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

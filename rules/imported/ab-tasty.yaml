@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: ab-tasty
+name: AB Tasty
+categories: [a-b-testing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'try.abtasty.com'
+    - id: js-0
+      in: js.global
+      path: ABTasty
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _abtasty
+      exists: true
+    - id: js-2
+      in: js.global
+      path: loadABTasty
+      exists: true
+meta:
+  website: https://www.abtasty.com
+  saas: true
+  pricing: [poa]
+  description: AB Tasty is a customer experience optimisation company. AB Tasty offers AI-driven experimentation, personalisation, and product optimisation platforms for user testing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

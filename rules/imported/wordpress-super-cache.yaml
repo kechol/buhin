@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: wordpress-super-cache
+name: WordPress Super Cache
+categories: [caching, wordpress-plugins]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: wp-super-cache
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^>]+WP-Super-Cache'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://z9.io/wp-super-cache/
+  description: WordPress Super Cache is a static caching plugin for WordPress.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

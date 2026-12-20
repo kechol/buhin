@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: dx1
+name: DX1
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.dx1app.com/'
+    - id: js-0
+      in: js.global
+      path: Dx1.Dnn
+      exists: true
+relations:
+  requires: [dnn]
+meta:
+  website: https://www.dx1app.com
+  saas: true
+  pricing: [high, recurring]
+  description: DX1 is an entirely cloud-based dealership management system for the motorcycle and powersports industry. Offering DMS, website, CRM and marketing tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

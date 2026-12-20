@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: featherpanel
+name: FeatherPanel
+categories: [hosting-panels]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'FeatherPanel'
+    - id: js-0
+      in: js.global
+      path: FeatherPanel.api
+      exists: true
+meta:
+  website: https://featherpanel.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: FeatherPanel is an open-source game server management panel built with PHP, Vue, and Go.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

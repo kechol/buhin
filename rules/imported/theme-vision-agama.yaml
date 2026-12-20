@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: theme-vision-agama
+name: Theme Vision Agama
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/agama(?:-pro)?/.+functions\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: agama
+      exists: true
+    - id: js-1
+      in: js.global
+      path: agama_pro
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://theme-vision.com/agama
+  pricing: [freemium, onetime]
+  description: Agama is a free multi-purpose WordPress theme by Theme Vision.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,37 @@
+schema: buhin.rule/v1
+id: optimizely
+name: Optimizely
+categories: [a-b-testing, personalisation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: optimizelyEndUserId
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'optimizely\.com.*\.js'
+    - id: js-0
+      in: js.global
+      path: optimizely
+      exists: true
+    - id: js-1
+      in: js.global
+      path: optimizelyClient.clientVersion
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: optimizelySdk
+      exists: true
+meta:
+  website: https://www.optimizely.com
+  saas: true
+  pricing: [poa, high]
+  description: Optimizely is an experimentation platform that helps developers build and run A/B tests on websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

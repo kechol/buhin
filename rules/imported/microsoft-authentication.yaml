@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: microsoft-authentication
+name: Microsoft Authentication
+categories: [authentication, javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Msal.Authority
+      exists: true
+    - id: js-1
+      in: js.global
+      path: msal.authorityInstance
+      exists: true
+    - id: js-2
+      in: js.global
+      path: msalConfig.auth
+      exists: true
+meta:
+  website: https://github.com/AzureAD/microsoft-authentication-library-for-js
+  oss: true
+  description: The Microsoft Authentication Library for JavaScript enables both client-side and server-side JavaScript applications to authenticate users using Azure AD for work and school accounts (AAD), Microsoft personal accounts (MSA), and social identity providers like Facebook, Google, LinkedIn, Microsoft accounts, etc. through Azure AD B2C service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

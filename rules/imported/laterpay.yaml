@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: laterpay
+name: Laterpay
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: laterpay:connector:callbacks:on_user_has_access
+      contains: 'deobfuscateText'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'https?://connectormwi\.laterpay\.net/([0-9.]+)[a-zA-z-]*/live/[\w-]+\.js'
+      version: '$1'
+meta:
+  website: https://www.laterpay.net/
+  description: Laterpay is a service that simplifies payments on the Internet. In addition to the classic immediate purchase option, Laterpay also allows you to buy digital content such as articles or videos now and pay later.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

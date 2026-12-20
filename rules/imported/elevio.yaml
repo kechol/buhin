@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: elevio
+name: Elevio
+categories: [user-onboarding]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.elev.io/'
+    - id: js-0
+      in: js.global
+      path: _elev
+      exists: true
+meta:
+  website: https://elev.io
+  saas: true
+  pricing: [low, recurring]
+  description: Elevio is a self-service support platform for SaaS that delivers contextual knowledge to customers, support agents, and internal teams.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

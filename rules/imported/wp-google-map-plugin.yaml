@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: wp-google-map-plugin
+name: WP Google Map Plugin
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/wp-google-map-plugin/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: wpgmp_local
+      exists: true
+relations:
+  implies:
+    - {id: google-maps}
+  requires: [wordpress]
+meta:
+  website: https://www.wpmapspro.com
+  pricing: [freemium, onetime]
+  description: WP Google Map Plugin allows you to create google maps shortcodes to display responsive google maps on pages, widgets and custom templates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

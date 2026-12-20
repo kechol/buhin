@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pebblepost
+name: PebblePost
+categories: [retargeting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.pbbl.co/'
+meta:
+  website: https://www.pebblepost.com
+  saas: true
+  pricing: [payg]
+  description: PebblePost provides marketers a way to transform recent online data into intelligent direct mail programs that perform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

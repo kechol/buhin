@@ -1,0 +1,1558 @@
+[
+  {
+    "technology": "34SP.com",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "34SP.com",
+    "field": "dns",
+    "pattern": "SOA: ns(?:\\d+)?\\.34sp\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "4Partners",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "4Partners CMS",
+    "field": "implies",
+    "pattern": "4Partners",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "ALL-INKL",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "ALL-INKL",
+    "field": "dns",
+    "pattern": "SOA: \\.kasserver\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "ANS",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "ANS",
+    "field": "dns",
+    "pattern": "SOA: \\.ukfast\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "AbhiCMS",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Adwos CMS",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Adwos CMS",
+    "field": "implies",
+    "pattern": "PostgreSQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Adwos CMS",
+    "field": "implies",
+    "pattern": "Redis",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Akamai Connected Cloud",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Aksara CMS",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "AlvandCMS",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Amazon Aurora",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Amazon EFS",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Amazon Route 53",
+    "field": "dns",
+    "pattern": "SOA: \\.awsdns-\\d+\\.",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Amiro.CMS",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Angular",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Apollo",
+    "field": "implies",
+    "pattern": "TypeScript\\;confidence:50",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "AquilaCMS",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Aruba.it",
+    "field": "dns",
+    "pattern": "SOA: \\.technorail\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Autoketing",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Autoketing Product Reviews",
+    "field": "implies",
+    "pattern": "Autoketing",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Azure",
+    "field": "dns",
+    "pattern": "SOA: azuredns-cloud\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Batflat",
+    "field": "implies",
+    "pattern": "SQLite",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "BigTree CMS",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Bluehost",
+    "field": "dns",
+    "pattern": "SOA: \\.bluehost\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "BookStack",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Brownie",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "CRM+",
+    "field": "implies",
+    "pattern": "MariaDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Caddy",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Ckan",
+    "field": "implies",
+    "pattern": "PostgreSQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Ckan",
+    "field": "implies",
+    "pattern": "Solr",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Cloudflare",
+    "field": "dns",
+    "pattern": "SOA: \\.cloudflare\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Cloudflare DNS",
+    "field": "dns",
+    "pattern": "SOA: \\.ns\\.cloudflare\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Cloudify.store",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Cloudrexx",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Contabo",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Contabo",
+    "field": "dns",
+    "pattern": "SOA: \\.contabo\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Convertr",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Crealive",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "DanDomain hosting",
+    "field": "dns",
+    "pattern": "SOA: \\.dandomain\\.dk",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Danneo CMS",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Deno",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Deno Deploy",
+    "field": "implies",
+    "pattern": "Deno",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Django CMS",
+    "field": "implies",
+    "pattern": "PostgreSQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "DomainFactory",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "DomainFactory",
+    "field": "dns",
+    "pattern": "SOA: ns(?:\\d+)?\\.namespace4you\\.de",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Doteasy",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Doteasy Website Builder",
+    "field": "implies",
+    "pattern": "Doteasy",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Dotser",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "DreamHost",
+    "field": "dns",
+    "pattern": "SOA: ns\\d+\\.dreamhost\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Drubbit",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Duel",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "DutchIS",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Dyte",
+    "field": "implies",
+    "pattern": "WebRTC",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "E-Com Plus",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "E-monsite",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Easy Orders",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Easy Orders",
+    "field": "implies",
+    "pattern": "PostgreSQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Ebasnet",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Elixir",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "ElkArte",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Eticex",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Facebook Ads",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "FastComet",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "FastComet",
+    "field": "dns",
+    "pattern": "SOA: \\.fcomet\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Flarum",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Forgejo",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Frappe",
+    "field": "implies",
+    "pattern": "MariaDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Fresh",
+    "field": "implies",
+    "pattern": "Deno",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Fresh",
+    "field": "implies",
+    "pattern": "Preact",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "FullCalendar",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Funding Choices",
+    "field": "dns",
+    "pattern": "SOA: fundingchoicesmessages",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Genoo",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Gitea",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Gnuboard",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Go",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "GoDaddy",
+    "field": "dns",
+    "pattern": "SOA: \\.domaincontrol\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Gogs",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Gogs",
+    "field": "implies",
+    "pattern": "Macaron",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Google Ads",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Google Ads Conversion Tracking",
+    "field": "implies",
+    "pattern": "Google Ads",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Google App Engine",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Google Cloud",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Google Cloud CDN",
+    "field": "implies",
+    "pattern": "Google Cloud",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Google Cloud DNS",
+    "field": "dns",
+    "pattern": "SOA: ns-cloud-[a-z]\\d\\.googledomains\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Google Cloud Load Balancing",
+    "field": "implies",
+    "pattern": "Google Cloud",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Google Cloud Storage",
+    "field": "implies",
+    "pattern": "Google Cloud",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Google Cloud Trace",
+    "field": "implies",
+    "pattern": "Google Cloud",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Grafana",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Grafana",
+    "field": "implies",
+    "pattern": "Macaron",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "GraphCMS",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "GraphCMS",
+    "field": "implies",
+    "pattern": "PostgreSQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "GraphCMS",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Harbor",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Haskell",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Helhost",
+    "field": "dns",
+    "pattern": "SOA: \\.helhost\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Hetzner",
+    "field": "dns",
+    "pattern": "SOA: \\.hetzner\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "HostEurope",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "HostEurope",
+    "field": "dns",
+    "pattern": "SOA: \\.hosteurope\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Hostens",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Hostens",
+    "field": "dns",
+    "pattern": "SOA: \\.hostens\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Hostgator",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Hostgator",
+    "field": "dns",
+    "pattern": "SOA: \\.hostgator\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Hosting Ukraine",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Hosting Ukraine",
+    "field": "dns",
+    "pattern": "SOA: ns\\d+\\.ukraine\\.com\\.ua",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Hostinger",
+    "field": "dns",
+    "pattern": "SOA: \\.(?:dns-parking|hostinger)\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Hostiq",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Hostiq",
+    "field": "dns",
+    "pattern": "SOA: \\.hostiq\\.ua",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Hostpoint",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Hostpoint",
+    "field": "dns",
+    "pattern": "SOA: \\.hostpoint\\.ch",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Hosttech Website Creator",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Huberway",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "IONOS",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "IONOS",
+    "field": "dns",
+    "pattern": "SOA: ns1\\d+\\.ui-dns\\.(?:de|org|biz|com)",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "IPB",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Ikas",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Imgix",
+    "field": "dns",
+    "pattern": "SOA: \\.imgix\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Infomaniak",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Infomaniak",
+    "field": "dns",
+    "pattern": "SOA: \\.infomaniak\\.ch",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Invision Power Board",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "JsObservable",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "JsViews",
+    "field": "implies",
+    "pattern": "JsObservable",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "KMK",
+    "field": "dns",
+    "pattern": "SOA: ns\\d\\.kmkhosting\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Kapix Studio",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Keyvos",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Koishi.js",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Koken",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Kooomo",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Kotlin",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Ktor",
+    "field": "implies",
+    "pattern": "Kotlin",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Leaseweb",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Leaseweb",
+    "field": "dns",
+    "pattern": "SOA: \\.leaseweb\\.nl",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Leptos",
+    "field": "implies",
+    "pattern": "Rust",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Lift",
+    "field": "implies",
+    "pattern": "Scala",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Linen",
+    "field": "implies",
+    "pattern": "Elixir",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Linen",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Liquid Web",
+    "field": "dns",
+    "pattern": "SOA: \\.liquidweb\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "LocalGov Drupal",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "LocomotiveCMS",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Lucene",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Lume",
+    "field": "implies",
+    "pattern": "Deno",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "MGPanel",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Macaron",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Magento",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "MailerLite Website Builder",
+    "field": "requires",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Mantine",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "MantisBT",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "MariaDB",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Mattermost",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "MaxenceDEVCMS",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Melis Platform",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Meteor",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "MiniServ",
+    "field": "implies",
+    "pattern": "Webmin",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Mittwald",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Mittwald",
+    "field": "dns",
+    "pattern": "SOA: ns\\d+\\.agenturserver\\.(?:de|co|it)",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Modified eCommerce",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "MongoDB",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "MySQL",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Naive UI",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "NamelessMC",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "NexusPHP",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "NexusPHP",
+    "field": "implies",
+    "pattern": "Redis",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Niagahoster",
+    "field": "implies",
+    "pattern": "Niagahoster",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "OVHcloud",
+    "field": "dns",
+    "pattern": "SOA: \\d+\\.ovh\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Odoo",
+    "field": "implies",
+    "pattern": "PostgreSQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Omurga Sistemi",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "One.com",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "One.com",
+    "field": "dns",
+    "pattern": "SOA: ns\\d+\\.one\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "OpenCart",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "PHP-Nuke",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "PHPFusion",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Pantheon",
+    "field": "implies",
+    "pattern": "MariaDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Paymenter",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Percona",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Philomena",
+    "field": "implies",
+    "pattern": "Elixir",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Phoenix Framework",
+    "field": "implies",
+    "pattern": "Elixir",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "PhotoShelter",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Piwigo",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Play",
+    "field": "implies",
+    "pattern": "Scala",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "PostgreSQL",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Preact",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Preact",
+    "field": "dom",
+    "pattern": "#app, .app, #root, .root, body, body \u003e *, body \u003e * \u003e *, body \u003e * \u003e * \u003e * properties",
+    "reason": "dom properties need a browser and are not supported"
+  },
+  {
+    "technology": "PrestaShop",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Pterodactyl Panel",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "QUIC.cloud",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "QUIC.cloud",
+    "field": "dns",
+    "pattern": "SOA: \\.quicns\\.(?:net|com)",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "REG.RU",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "REG.RU",
+    "field": "dns",
+    "pattern": "SOA: (?:\\.hosting)?\\.reg\\.ru",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "React",
+    "field": "dom",
+    "pattern": "body \u003e div properties",
+    "reason": "dom properties need a browser and are not supported"
+  },
+  {
+    "technology": "Red Hat Gluster",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "RedShop",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Redis",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Redis Object Cache",
+    "field": "implies",
+    "pattern": "Redis",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "RedwoodJS",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Revel",
+    "field": "implies",
+    "pattern": "Go",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "RiteCMS",
+    "field": "implies",
+    "pattern": "SQLite\\;confidence:80",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Rspack",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Rspress",
+    "field": "implies",
+    "pattern": "Rspack",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Rubedo",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Rust",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "S-COREpion",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "SQLite",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "STUDIO",
+    "field": "implies",
+    "pattern": "Google Cloud",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "SWC",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Saba.Host",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Saba.Host",
+    "field": "dns",
+    "pattern": "SOA: \\.saba\\.host",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Sakura Internet",
+    "field": "dns",
+    "pattern": "SOA: tech\\.sakura\\.ad\\.jp",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Sapren",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Scala",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Scalar",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Seko OmniReturns",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Shopware",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "SiteGround",
+    "field": "dns",
+    "pattern": "SOA: \\.siteground\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Sitecore Experience Edge",
+    "field": "implies",
+    "pattern": "Sitecore Experience Platform",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Sitecore Experience Platform",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Sitepark IES",
+    "field": "implies",
+    "pattern": "Lucene",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Sitepark IES",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Skilldo",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Skolengo",
+    "field": "implies",
+    "pattern": "MariaDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Snap",
+    "field": "implies",
+    "pattern": "Haskell",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Solr",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "SpiritShop",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Storeino",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Strato",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Strato",
+    "field": "dns",
+    "pattern": "SOA: \\.strato-rz\\.de",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Supabase",
+    "field": "implies",
+    "pattern": "PostgreSQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "SuperHosting.BG",
+    "field": "dns",
+    "pattern": "SOA: bgdns\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "SuperHosting.BG",
+    "field": "dns",
+    "pattern": "SOA: superdnsserver\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "SuperHosting.BG",
+    "field": "dns",
+    "pattern": "SOA: superhosting\\.bg",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "T1 Paginas",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Tangled Network",
+    "field": "dns",
+    "pattern": "SOA: \\.tanglednetwork\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Tebex",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Textpattern CMS",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "TypeDoc",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "TypeScript",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "UKFast",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "UKFast",
+    "field": "dns",
+    "pattern": "SOA: \\.ukfast\\.net",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Ushahidi",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Uvodo",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Vant",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "VentraIP",
+    "field": "dns",
+    "pattern": "SOA: \\.(?:nameserver|hostingplatform)\\.net\\.au",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Vercel",
+    "field": "dns",
+    "pattern": "SOA: \\.vercel-dns\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Vigil",
+    "field": "implies",
+    "pattern": "Rust",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Vike",
+    "field": "implies",
+    "pattern": "TypeScript",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Warp",
+    "field": "implies",
+    "pattern": "Haskell",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "WebHostUK",
+    "field": "dns",
+    "pattern": "SOA: ns2\\d\\.dnshostcentral\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "WebRTC",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Webasyst Shop-Script",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Webempresa",
+    "field": "dns",
+    "pattern": "SOA: ns\\d+\\.webempresa\\.eu",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Webmin",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Website Creator",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "WebsiteBaker",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Weebly",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "WordPress",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Workarea",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "World4You",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "World4You",
+    "field": "dns",
+    "pattern": "SOA: ns\\d+\\.world4you\\.at",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "XAMPP",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "XenForo",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Xserver",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Xserver",
+    "field": "dns",
+    "pattern": "SOA: \\.xserver\\.jp",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "YalinHost",
+    "field": "dns",
+    "pattern": "SOA: \\.yalinhost\\.com",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "Yandex.Cloud",
+    "reason": "no importable detection pattern"
+  },
+  {
+    "technology": "Yandex.Cloud CDN",
+    "field": "implies",
+    "pattern": "Yandex.Cloud",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Yoori",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "YouCan",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "YouCan",
+    "field": "implies",
+    "pattern": "Redis",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Zoey",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "Zozo",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "eDokan",
+    "field": "implies",
+    "pattern": "MongoDB",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "idCloudHost",
+    "field": "dns",
+    "pattern": "SOA: ns\\d+\\.cloudhost\\.id",
+    "reason": "record type SOA is not collected"
+  },
+  {
+    "technology": "osCommerce",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "osTicket",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "parcel",
+    "field": "implies",
+    "pattern": "SWC",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "phpMyAdmin",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "phpSQLiteCMS",
+    "field": "implies",
+    "pattern": "SQLite",
+    "reason": "technology not imported"
+  },
+  {
+    "technology": "wap.store",
+    "field": "implies",
+    "pattern": "MySQL",
+    "reason": "technology not imported"
+  }
+]

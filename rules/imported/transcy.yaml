@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: transcy
+name: Transcy
+categories: [translation, shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _transcy
+      exists: true
+    - id: js-1
+      in: js.global
+      path: transcy_apiURI
+      exists: true
+    - id: js-2
+      in: js.global
+      path: transcy_shopifyLocales
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://transcy.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Transcy is a Shopify translation app. Transcy allows you to translate your whole store content into target languages to reach different nation shoppers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

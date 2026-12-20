@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: colibri-wp
+name: Colibri WP
+categories: [wordpress-themes, page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/colibri-page-builder.+\.js(?:.+ver=([\d\.\-\w]+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/colibri-page-builder'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Colibri
+      exists: true
+    - id: js-1
+      in: js.global
+      path: colibriData
+      exists: true
+    - id: js-2
+      in: js.global
+      path: colibriFrontendData
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://colibriwp.com
+  pricing: [freemium, low, recurring, onetime]
+  description: Colibri WP is a drag-and-drop WordPress website builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

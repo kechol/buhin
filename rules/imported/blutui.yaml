@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: blutui
+name: Blutui
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.blutui.com'
+meta:
+  website: https://blutui.com
+  saas: true
+  pricing: [low, recurring]
+  description: Blutui is a web platform designed for creative agencies to build, manage, and deploy client websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

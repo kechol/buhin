@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: wordfence
+name: Wordfence
+categories: [wordpress-plugins, security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/wordfence/.+admin\.ajaxWatcher\.\d+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: wordfenceAJAXWatcher
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.wordfence.com
+  cpe: 'cpe:2.3:a:wordfence:wordfence:*:*:*:*:*:wordpress:*:*'
+  pricing: [freemium, low, recurring]
+  description: Wordfence is a security plugin for sites that use WordPress. Wordfence includes an endpoint firewall and malware scanner.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

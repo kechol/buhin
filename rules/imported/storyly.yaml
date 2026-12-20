@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: storyly
+name: Storyly
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'web-story\.storyly\.io/v(\d+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: StorylyWeb
+      exists: true
+meta:
+  website: https://www.storyly.io
+  saas: true
+  pricing: [poa]
+  description: Storyly is a platform that enables the creation of personalized, shoppable experiences for apps and websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

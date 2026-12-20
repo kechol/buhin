@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: claspo
+name: Claspo
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'scripts.claspo.io/'
+    - id: js-0
+      in: js.global
+      path: claspo
+      exists: true
+meta:
+  website: https://claspo.io
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Claspo is a pop-up builder designed to generate and capture leads, increase sales, and grow subscriber lists.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

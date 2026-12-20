@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: reviewdoku
+name: Reviewdoku
+categories: [reviews]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.reviewdoku.com'
+meta:
+  website: https://reviewdoku.com
+  saas: true
+  description: Reviewdoku is a review management platform that integrates with eCommerce stores to analyze customer feedback and optimize conversion rates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

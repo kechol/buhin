@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: beyond
+name: Beyond
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.getbeyond.io'
+meta:
+  website: https://www.getbeyond.io
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Beyond is a slide-out panels system designed to expand or retract sections within a structure for flexible space management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

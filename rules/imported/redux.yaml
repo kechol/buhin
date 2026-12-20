@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: redux
+name: Redux
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/redux(@|/)([\d.]+)(?:/[a-z]+)?/redux(?:.min)?\.js'
+      version: '$2'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''//redux.js.org'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ReactRedux
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Redux.applyMiddleware
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __REDUX_DEVTOOLS_EXTENSION__
+      exists: true
+meta:
+  website: https://redux.js.org
+  oss: true
+  description: Redux is a predictable state container for JavaScript applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

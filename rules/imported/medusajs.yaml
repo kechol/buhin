@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: medusajs
+name: Medusajs
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: medusa.sid
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'div.content-container > a[href*=''www.medusajs.com''], a[href*=''mailto:hello@medusajs.com'']'
+      exists: true
+meta:
+  website: https://medusajs.com
+  oss: true
+  description: Medusa is an open-source ecommerce platform that enables users to create online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: wp-seo-ai
+name: WP SEO AI
+categories: [seo]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script[id*=''seoaic_front_main_js-js'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wpseoai.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: WP SEO AI is a tool that optimizes brand visibility by positioning companies as expert answers across search engines and AI platforms like Google and GPT.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

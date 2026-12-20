@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: shelf
+name: Shelf
+categories: [web-server-extensions]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'dart:io with Shelf'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      contains: 'Dart with package:shelf'
+relations:
+  implies:
+    - {id: dart}
+meta:
+  website: https://pub.dev/packages/shelf
+  oss: true
+  description: Shelf is a server framework for Dart.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

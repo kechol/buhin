@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: admitad
+name: Admitad
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'artfut\.com/static/(?:tracking|crossdevice)\.min\.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'cdn.admitad.com'
+    - id: js-0
+      in: js.global
+      path: ADMITAD
+      exists: true
+    - id: js-1
+      in: js.global
+      path: admitad
+      exists: true
+meta:
+  website: https://www.admitad.com
+  pricing: [payg]
+  description: Admitad is an affiliate network that acts as an intermediary between advertisers and publishers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

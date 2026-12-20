@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: bookstack
+name: BookStack
+categories: [documentation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: bookstack_session
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: laravel}
+meta:
+  website: https://www.bookstackapp.com
+  cpe: 'cpe:2.3:a:bookstackapp:bookstack:*:*:*:*:*:*:*:*'
+  oss: true
+  description: BookStack is a simple, open-source, self-hosted, easy-to-use platform for organising and storing information.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

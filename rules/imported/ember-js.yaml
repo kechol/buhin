@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: ember-js
+name: Ember.js
+categories: [javascript-frameworks]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: '@overview\s+Ember -[\s\S]+@version\s+(.+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: Ember
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Ember.VERSION
+      regex: '^(.+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: EmberENV
+      exists: true
+meta:
+  website: https://emberjs.com
+  cpe: 'cpe:2.3:a:emberjs:ember.js:*:*:*:*:*:*:*:*'
+  description: Ember.js is a comprehensive JavaScript framework that simplifies the development of modern web applications by providing a powerful CLI, a built-in router, and a fast rendering engine.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

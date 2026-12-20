@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: publishpress-blocks
+name: PublishPress Blocks
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<div[^>]+class=["'']wp-block-advgb-*'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/advanced-gutenberg/'']'
+      attr: href
+      regex: '/wp-content/plugins/advanced-gutenberg/(?:.+\?ver=([\d.]+))?'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://publishpress.com/blocks/
+  description: PublishPress Blocks is a Gutenberg Blocks page builder plugin that adds extra functionality to the WordPress Block Editor.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

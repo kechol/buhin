@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: chatwing
+name: ChatWING
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.chatwing.com'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''chatwing.com/chatbox/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: chatwing.browser
+      exists: true
+meta:
+  website: https://chatwing.com
+  saas: true
+  pricing: [low, recurring]
+  description: ChatWING is a live website chat system designed to facilitate real-time communication between businesses and website visitors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

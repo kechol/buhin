@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: famethemes-onepress
+name: FameThemes OnePress
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: OnePress_Plus
+      exists: true
+    - id: js-1
+      in: js.global
+      path: onepressIsMobile
+      exists: true
+    - id: js-2
+      in: js.global
+      path: onepress_js_settings
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.famethemes.com/themes/onepress
+  pricing: [freemium]
+  description: FameThemes OnePress is a free portfolio one page WordPress theme suited for an individual or digital agency.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

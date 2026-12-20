@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: superpwa
+name: SuperPWA
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: superpwa_sw
+      exists: true
+relations:
+  implies:
+    - {id: wordpress}
+    - {id: pwa}
+meta:
+  website: https://superpwa.com
+  pricing: [onetime, recurring]
+  description: SuperPWA helps to easily convert your WordPress website into Progressive Web Apps instantly through our widely used PWA software without in coding.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: datadojo
+name: DataDojo
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'pixel.datadojocdp.com'
+meta:
+  website: https://datadojo.ai
+  saas: true
+  description: DataDojo is an AI platform that converts high-intent and anonymous website visitors into marketable leads, helping businesses increase sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

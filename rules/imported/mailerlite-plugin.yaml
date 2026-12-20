@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: mailerlite-plugin
+name: MailerLite plugin
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/woo-mailerlite/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: mailerlite}
+  requires: [wordpress]
+meta:
+  website: https://ru.wordpress.org/plugins/official-mailerlite-sign-up-forms/
+  description: The official MailerLite signup forms plugin makes it easy to grow your newsletter subscriber list from your WordPress blog or website. The plugin automatically integrates your WordPress form with your MailerLite email marketing account.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

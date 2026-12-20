@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: public-cms
+name: Public CMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-publiccms
+      regex: '^(.+)$'
+      version: '$1'
+    - id: cookies-0
+      in: http.cookie
+      name: PUBLICCMS_USER
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.publiccms.com
+  description: Public CMS is a content management system (CMS) designed to help users create, manage, and maintain websites with features for content editing, template customization, and user management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

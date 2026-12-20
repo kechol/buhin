@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: patreon
+name: Patreon
+categories: [widgets, payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'patreon-connect/assets/.+ver=([\d.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''www.patreon.com/'']'
+      attr: href
+      regex: 'patreon\.com/.+'
+meta:
+  website: https://www.patreon.com
+  saas: true
+  pricing: [payg]
+  description: Patreon is an American membership platform that provides business tools for content creators to run a subscription service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

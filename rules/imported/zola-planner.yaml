@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: zola-planner
+name: Zola Planner
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.zola.com'
+    - id: js-0
+      in: js.global
+      path: ZolaWidget
+      exists: true
+    - id: js-1
+      in: js.global
+      path: zola.env
+      exists: true
+meta:
+  website: https://www.zola.com/wedding-registry
+  saas: true
+  description: Zola Planner is a wedding registry system that allows couples to manage gift selections, track contributions, and coordinate registry details in one centralized platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

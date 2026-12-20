@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: naviga
+name: Naviga
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.infomaker.io/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.infomaker.io/'']'
+      exists: true
+meta:
+  website: https://www.navigaglobal.com/
+  saas: true
+  description: Naviga is a content creation and management tool, formerly known as Infomaker, designed for media and publishing companies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

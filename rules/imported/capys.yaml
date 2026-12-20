@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: capys
+name: CAPYS
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'crmapi.capys.com.br'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''crmapi.capys.com.br'']'
+      exists: true
+meta:
+  website: https://capys.com.br
+  saas: true
+  description: CAPYS is a CRM system designed to support builders in Brazil by managing client relationships, projects, and operational data.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

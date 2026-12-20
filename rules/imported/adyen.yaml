@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: adyen
+name: Adyen
+categories: [payment-processors]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: adyen.encrypt.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://www.adyen.com
+  description: Adyen allows businesses to accept ecommerce, mobile, and point-of-sale payments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

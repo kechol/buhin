@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: linkfire
+name: Linkfire
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: linkfire.linkfireUrl
+      exists: true
+meta:
+  website: https://www.linkfire.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Linkfire is a smart links tool designed for music marketing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

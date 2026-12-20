@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: mod-wsgi
+name: mod_wsgi
+categories: [web-server-extensions]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'mod_wsgi(?:/([\d.]+))?'
+      version: '$1'
+    - id: headers-1
+      in: http.header
+      name: x-powered-by
+      regex: 'mod_wsgi(?:/([\d.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: python, weight: 0.5}
+    - {id: apache-http-server}
+meta:
+  website: https://code.google.com/p/modwsgi
+  cpe: 'cpe:2.3:a:modwsgi:mod_wsgi:*:*:*:*:*:*:*:*'
+  description: mod_wsgi is an Apache HTTP Server module that provides a WSGI compliant interface for hosting Python based web applications under Apache.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

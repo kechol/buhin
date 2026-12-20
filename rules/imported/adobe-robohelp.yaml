@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: adobe-robohelp
+name: Adobe RoboHelp
+categories: [documentation]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Adobe RoboHelp(?: ([\d]+))?'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:wh(?:utils|ver|proxy|lang|topic|msg)|ehlpdhtm)\.js'
+    - id: js-0
+      in: js.global
+      path: gbWhLang
+      exists: true
+    - id: js-1
+      in: js.global
+      path: gbWhMsg
+      exists: true
+    - id: js-2
+      in: js.global
+      path: gbWhProxy
+      exists: true
+    - id: js-3
+      in: js.global
+      path: gbWhUtil
+      exists: true
+    - id: js-4
+      in: js.global
+      path: gbWhVer
+      exists: true
+meta:
+  website: https://adobe.com/products/robohelp.html
+  cpe: 'cpe:2.3:a:adobe:robohelp:*:*:*:*:*:*:*:*'
+  description: Adobe RoboHelp is a Help Authoring Tool (HAT) that allows you to create help systems, e-learning content and knowledge bases.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

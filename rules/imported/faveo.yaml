@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: faveo
+name: Faveo
+categories: [issue-trackers]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/lb-faveo/js/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/lb-faveo/'']'
+      exists: true
+relations:
+  requires: [jquery]
+meta:
+  website: https://faveohelpdesk.com
+  oss: true
+  saas: true
+  pricing: [freemium, onetime, mid, recurring, poa]
+  description: Faveo is an open source help desk system and ticket management tool that enables tracking, assignment, and resolution of support tickets.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

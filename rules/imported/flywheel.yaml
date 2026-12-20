@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: flywheel
+name: Flywheel
+categories: [paas, hosting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-fw-hash
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-fw-serve
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-fw-server
+      regex: '^Flywheel(?:/([\d.]+))?'
+      version: '$1'
+    - id: headers-3
+      in: http.header
+      name: x-fw-static
+      exists: true
+    - id: headers-4
+      in: http.header
+      name: x-fw-type
+      exists: true
+relations:
+  implies:
+    - {id: wordpress}
+meta:
+  website: https://getflywheel.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

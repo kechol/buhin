@@ -1,0 +1,49 @@
+schema: buhin.rule/v1
+id: webeo
+name: Webeo
+categories: [personalisation]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#__webeoCoreScript'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __webeoEventQueue
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __webeoGlobals
+      exists: true
+    - id: js-2
+      in: js.global
+      path: __webeoRunPersonalisation
+      exists: true
+    - id: js-3
+      in: js.global
+      path: __webeoScriptStart
+      exists: true
+    - id: js-4
+      in: js.global
+      path: __webeoStarted
+      exists: true
+    - id: js-5
+      in: js.global
+      path: __webeoUnmask
+      exists: true
+    - id: js-6
+      in: js.global
+      path: __webeoVisitData
+      exists: true
+meta:
+  website: https://www.webeo.com
+  saas: true
+  pricing: [poa]
+  description: Webeo is a platform that enables website owners to customize the content on their website for each individual visitor, creating a unique experience for them.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

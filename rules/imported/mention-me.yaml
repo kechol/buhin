@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: mention-me
+name: Mention Me
+categories: [referral-marketing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.mention-me.com/'
+    - id: js-0
+      in: js.global
+      path: MentionMe
+      exists: true
+meta:
+  website: https://www.mention-me.com
+  saas: true
+  pricing: [poa]
+  description: Mention Me is a referral marketing platform for conversion-obsessed ecommerce brands.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

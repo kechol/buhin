@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: summercart
+name: SummerCart
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link'
+      attr: href
+      contains: 'com.summercart.'
+      weight: 1
+    - id: js-0
+      in: js.global
+      path: SCEvents
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.summercart.com
+  saas: true
+  pricing: [mid, recurring]
+  description: SummerCart is an ecommerce platform written in PHP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

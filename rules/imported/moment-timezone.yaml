@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: moment-timezone
+name: Moment Timezone
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'moment-timezone(?:-data)?(?:\.min)?\.js'
+relations:
+  implies:
+    - {id: moment-js}
+meta:
+  website: https://momentjs.com/timezone/
+  description: Moment Timezone is a library built upon Moment.js, extending its capabilities to handle time zones in JavaScript. It allows developers to parse, manipulate, and display dates and times in various time zones, providing comprehensive support for time zone conversions and adjustments in web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

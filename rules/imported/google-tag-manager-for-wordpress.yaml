@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: google-tag-manager-for-wordpress
+name: Google Tag Manager for WordPress
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/plugins/duracelltomi-google-tag-manager/.+\.js(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/duracelltomi-google-tag-manager/'']'
+      exists: true
+relations:
+  implies:
+    - {id: google-tag-manager}
+  requires: [wordpress]
+meta:
+  website: https://gtm4wp.com
+  oss: true
+  description: Google Tag Manager for WordPress plugin places the GTM container code snippets onto your wordpress website so that you do not need to add this manually.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

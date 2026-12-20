@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: adasitecompliance
+name: AdaSiteCompliance
+categories: [accessibility]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ADASTOOLBOXAPPSTATE
+      exists: true
+    - id: js-1
+      in: js.global
+      path: adascHelper
+      exists: true
+meta:
+  website: https://adasitecompliance.com
+  pricing: [onetime, high]
+  description: AdaSiteCompliance is a web accessibility solution, making websites compliant and accessible to WCAG 2.1 and section 508 compliance standards.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

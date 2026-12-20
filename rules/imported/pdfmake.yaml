@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pdfmake
+name: pdfmake
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'pdfmake(?:[\/-]((?:\d+\.)+\d+)\/(?:build\/)?)?(?:pdfmake)?(?:vfs_fonts)?(?:\.min)?\.js'
+      version: '$1'
+meta:
+  website: https://bpampuch.github.io/pdfmake
+  oss: true
+  description: Client/server side PDF printing in pure JavaScript.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

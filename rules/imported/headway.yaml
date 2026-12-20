@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: headway
+name: Headway
+categories: [widgets]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-hello
+      equals: 'headway'
+meta:
+  website: https://headwayapp.co
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Headway is a product widget that keeps customers informed about updates and changes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

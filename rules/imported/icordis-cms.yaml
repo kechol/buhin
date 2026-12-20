@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: icordis-cms
+name: Icordis CMS
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Icordis CMS by LCP'
+meta:
+  website: https://www.lcp.be
+  pricing: [poa]
+  description: Icordis CMS is a proprietary content management system developed by LCP nv for managing custom business and institutional websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: openpanel
+name: OpenPanel
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//openpanel.dev/'
+    - id: js-0
+      in: js.global
+      path: openpanel.api
+      exists: true
+meta:
+  website: https://openpanel.dev
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: OpenPanel is an open-source analytics library that enables developers to track and analyze user behavior, providing real-time insights and data visualization for improved decision-making across various platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

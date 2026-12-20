@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: housecall-pro
+name: Housecall Pro
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.housecallpro.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'housecallpro.com/'
+meta:
+  website: https://www.housecallpro.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Housecall Pro is a platform that enables businesses to schedule, dispatch, invoice, and receive online bookings from customers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

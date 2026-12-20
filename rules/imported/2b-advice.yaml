@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: 2b-advice
+name: 2B Advice
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '2badvice-cdn.azureedge.net'
+    - id: js-0
+      in: js.global
+      path: BBCookieControler
+      exists: true
+meta:
+  website: https://www.2b-advice.com/en/data-privacy-software/cookie-consent-plugin/
+  saas: true
+  description: 2B Advice provides a plug-in to manage GDPR cookie consent.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

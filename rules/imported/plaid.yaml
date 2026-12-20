@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: plaid
+name: Plaid
+categories: [payment-processors, miscellaneous]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: 'cdn.plaid.com/'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.plaid.com/'
+    - id: js-0
+      in: js.global
+      path: Plaid.version
+      regex: '([\.\d]+)'
+      version: '$1'
+meta:
+  website: https://plaid.com
+  pricing: [payg, recurring]
+  description: Plaid is a fintech company that facilitates communication between financial services apps and users' banks and credit card providers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

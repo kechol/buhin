@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: kudobuzz
+name: Kudobuzz
+categories: [reviews]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Kudos.apiServer
+      contains: 'api.kudobuzz.com'
+relations:
+  implies:
+    - {id: svelte}
+meta:
+  website: https://kudobuzz.com/
+  description: Kudobuzz is a tool for collecting and managing customer reviews.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

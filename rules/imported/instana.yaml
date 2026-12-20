@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: instana
+name: Instana
+categories: [analytics, issue-trackers, rum]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'eum.instana.io'
+    - id: js-0
+      in: js.global
+      path: ineum
+      exists: true
+meta:
+  website: https://www.instana.com
+  saas: true
+  pricing: [low, recurring]
+  description: Instana is a Kubernetes-native APM tool which is built for new-stack including Microservices and lately Serverless but also supports the existing VM based stacks  including several supported technologies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

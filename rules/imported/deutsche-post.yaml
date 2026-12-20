@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: deutsche-post
+name: Deutsche Post
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: text-0
+      in: html.text
+      regex: '\bDeutsche Post\b'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.deutschepost.de
+  description: Deutsche Post is a German multinational package delivery and supply chain management company in Germany.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

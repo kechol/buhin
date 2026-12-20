@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: everwondr
+name: EverWondr
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.everwondr.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.everwondr.com'
+meta:
+  website: https://everwondr.com
+  saas: true
+  description: EverWondr is a network providing a collection of plug-ins, including a calendar, directory, blog, guestbook, gallery, and survey.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

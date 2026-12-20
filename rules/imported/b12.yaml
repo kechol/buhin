@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: b12
+name: B12
+categories: [page-builders]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.b12.io'
+    - id: js-0
+      in: js.global
+      path: b12.banner
+      exists: true
+meta:
+  website: https://www.b12.io
+  saas: true
+  pricing: [mid, recurring]
+  description: B12 is an AI-powered website builder that automatically generates and customizes websites using machine learning to streamline design, content creation, and deployment.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

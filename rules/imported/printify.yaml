@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: printify
+name: Printify
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'printify.com'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*="printify.com"]'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*="images-api.printify.com"]'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'printify.com'
+meta:
+  website: https://printify.com
+  description: Printify is a print-on-demand and dropshipping platform integrated into e-commerce stores that serves product assets from Printify domains.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

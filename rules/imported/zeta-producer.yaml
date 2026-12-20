@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: zeta-producer
+name: Zeta Producer
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Zeta Producer ([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.zeta-producer.com
+  cpe: 'cpe:2.3:a:zeta-producer:zeta_producer:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [freemium, onetime]
+  description: Zeta Producer is a professional homepage builder for Windows that enables users to create websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

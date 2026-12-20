@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: periodic
+name: Periodic
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/integrations/embed/periodic-embed-resize.js'
+    - id: dom-0
+      in: html.dom
+      select: '#periodic-embedded-calendar-script, .periodic-embedded-calendar-window, .bookingmain__maincontent'
+      exists: true
+meta:
+  website: https://periodic.is
+  saas: true
+  pricing: [low, recurring]
+  description: Periodic is a white-label scheduling system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

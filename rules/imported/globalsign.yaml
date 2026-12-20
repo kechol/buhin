@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: globalsign
+name: GlobalSign
+categories: [ssl-tls-certificate-authorities]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      regex: '_?globalsign-domain-verification='
+meta:
+  website: https://www.globalsign.com
+  saas: true
+  description: GlobalSign is a certificate authority providing TLS, code signing and identity certificates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

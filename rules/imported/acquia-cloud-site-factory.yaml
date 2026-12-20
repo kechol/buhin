@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: acquia-cloud-site-factory
+name: Acquia Cloud Site Factory
+categories: [hosting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sites/g/files'
+    - id: dom-0
+      in: html.dom
+      select: 'script[src*=''sites/g/files'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''sites/g/files'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'img[data-src*=''sites/g/files'']'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'link[href*=''sites/g/files'']'
+      exists: true
+relations:
+  implies:
+    - {id: acquia-cloud-platform}
+    - {id: drupal-multisite}
+meta:
+  website: https://www.acquia.com/products/drupal-cloud/site-factory
+  saas: true
+  description: Acquia Site Factory is a multisite platform for Drupal.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

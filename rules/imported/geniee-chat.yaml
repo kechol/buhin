@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: geniee-chat
+name: Geniee Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.chamo-chat.com/'
+    - id: js-0
+      in: js.global
+      path: GenooCSS.add
+      exists: true
+meta:
+  website: https://chamo-chat.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Geniee Chat is a chat-based web customer service platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

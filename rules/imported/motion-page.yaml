@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: motion-page
+name: Motion.page
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: MOTIONPAGE_FRONT.version
+      regex: '^([0-9\.]+)$'
+      version: '$1'
+meta:
+  website: https://motion.page
+  saas: true
+  pricing: [low, recurring]
+  description: Motion.page is a visual animation builder available as a WordPress plugin and as a desktop app.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

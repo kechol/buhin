@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: nextcloud
+name: Nextcloud
+categories: [digital-asset-management, miscellaneous]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: __Host-nc_sameSiteCookielax
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: __Host-nc_sameSiteCookiestrict
+      exists: true
+    - id: js-0
+      in: js.global
+      path: oc_config.version
+      regex: '^([\.\d]+)$'
+      weight: 0
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://nextcloud.com
+  cpe: 'cpe:2.3:a:nextcloud:nextcloud:*:*:*:*:*:*:*:*'
+  oss: true
+  pricing: [payg, recurring]
+  description: Nextcloud is a suite of client-server software for creating and using file hosting services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

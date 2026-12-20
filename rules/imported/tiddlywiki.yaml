@@ -1,0 +1,44 @@
+schema: buhin.rule/v1
+id: tiddlywiki
+name: TiddlyWiki
+categories: [cms, message-boards, documentation, wikis]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: application-name
+      equals: 'TiddlyWiki'
+    - id: meta-1
+      in: html.meta
+      name: copyright
+      regex: '^TiddlyWiki created by Jeremy Ruston'
+    - id: meta-2
+      in: html.meta
+      name: generator
+      equals: 'TiddlyWiki'
+    - id: meta-3
+      in: html.meta
+      name: tiddlywiki-version
+      regex: '^(.+)$'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]*type=[^>]text\/vnd\.tiddlywiki'
+    - id: js-0
+      in: js.global
+      path: __tiddlywiki_cpl__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: tiddler
+      exists: true
+meta:
+  website: https://tiddlywiki.com
+  oss: true
+  description: TiddlyWiki is an open-source notebook for capturing, organising and sharing complex information.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

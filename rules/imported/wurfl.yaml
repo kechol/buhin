@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: wurfl
+name: Wurfl
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.wurfl.io'
+    - id: js-0
+      in: js.global
+      path: WURFL
+      exists: true
+meta:
+  website: https://web.wurfl.io/
+  description: WURFL.js is JavaScript that detects device models of smartphones, tablets, smart TVs and game consoles accessing your website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

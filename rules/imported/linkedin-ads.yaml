@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: linkedin-ads
+name: Linkedin Ads
+categories: [advertising]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: 'px.ads.linkedin.com'
+    - id: html-0
+      in: html.raw
+      regex: '<img [^>]*src="[^/]*//[^/]*px\.ads\.linkedin\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''dc.ads.linkedin.com'']'
+      attr: src
+      contains: 'dc.ads.linkedin.com'
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''px.ads.linkedin.com'']'
+      attr: href
+      contains: 'px.ads.linkedin.com'
+meta:
+  website: https://business.linkedin.com/marketing-solutions/ads
+  description: Linkedin Ads is a paid marketing tool that offers access to Linkedin social networks through various sponsored posts and other methods.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: dable
+name: Dable
+categories: [advertising]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'static.dable.io'
+    - id: js-0
+      in: js.global
+      path: dable.q
+      exists: true
+meta:
+  website: https://dable.io
+  saas: true
+  description: Dable is a content discovery platform for the open web that uses AI to deliver engaging content through native advertising.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

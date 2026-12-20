@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: caisy
+name: Caisy
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''assets.caisy.io/'']'
+      exists: true
+meta:
+  website: https://caisy.io
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Caisy is a headless CMS platform providing flexible content management, seamless integration with various devices and channels, and API access for structured content delivery.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

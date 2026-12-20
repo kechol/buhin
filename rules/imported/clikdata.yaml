@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: clikdata
+name: CLIKdata
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'pixel.clikdata.com'
+meta:
+  website: https://clikdata.com
+  saas: true
+  description: CLIKdata is a provider of digital marketing and data services that support business growth by enhancing engagement and lead generation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: fohr
+name: Fohr
+categories: [marketing-automation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.fohr.co'
+    - id: meta-0
+      in: html.meta
+      name: name
+      equals: 'Fohr'
+    - id: meta-1
+      in: html.meta
+      name: title
+      equals: 'Fohr'
+meta:
+  website: https://www.fohr.co
+  saas: true
+  description: Fohr is a platform that improves collaboration between brands and influencers, focusing on building brands through influencer marketing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

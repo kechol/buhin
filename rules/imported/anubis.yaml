@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: anubis
+name: Anubis
+categories: [security]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: techaro.lol-anubis-auth
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: techaro.lol-anubis-cookie-verification
+      exists: true
+meta:
+  website: https://anubis.techaro.lol
+  oss: true
+  description: Anubis is a system that evaluates the characteristics of incoming HTTP requests to determine their legitimacy and enhance website protection.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

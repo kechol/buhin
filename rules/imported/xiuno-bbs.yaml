@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: xiuno-bbs
+name: Xiuno BBS
+categories: [cms, message-boards]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      regex: 'XiunoBBS\s([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://xiunobbs.cn
+  cpe: 'cpe:2.3:a:xiuno:xiunobbs:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Xiunobbs is an open-source, lightweight forum software designed for easy community management and customization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

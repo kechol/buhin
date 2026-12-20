@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: stackable
+name: Stackable
+categories: [wordpress-plugins, page-builders]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/plugins/stackable-ultimate-gutenberg-blocks'']'
+      attr: href
+      regex: '/wp-content/plugins/stackable-ultimate-gutenberg-blocks(?:-premium)?/.+\.css(?:\?ver=(\d+(?:\.\d+)+))?'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: stackable.restUrl
+      exists: true
+    - id: js-1
+      in: js.global
+      path: stackableAnimations
+      exists: true
+relations:
+  implies:
+    - {id: gutenberg}
+  requires: [wordpress]
+meta:
+  website: https://wpstackable.com
+  saas: true
+  pricing: [freemium, low, recurring, onetime]
+  description: Stackable is a plugin for WordPress that offers a collection of blocks, templates, and other design tools to help users create custom, professional-looking websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

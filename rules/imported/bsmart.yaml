@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: bsmart
+name: BSmart
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: bsmartstate
+      exists: true
+    - id: js-0
+      in: js.global
+      path: BSmartConfirmWindow
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bsGetBSmartStock
+      exists: true
+    - id: js-2
+      in: js.global
+      path: bsmartPriceList
+      exists: true
+meta:
+  website: https://www.bsmart.co.il/
+  saas: true
+  pricing: [poa]
+  description: BSmart is an ecommerce platform, programmed by Microline.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

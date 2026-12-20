@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: prodpad
+name: ProdPad
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.prodpad.com/'
+meta:
+  website: https://www.prodpad.com
+  saas: true
+  pricing: [low, recurring]
+  description: ProdPad is a product management software platform enabling teams to gather ideas, set priorities, and create adaptable product roadmaps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

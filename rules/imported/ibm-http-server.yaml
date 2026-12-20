@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: ibm-http-server
+name: IBM HTTP Server
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'IBM_HTTP_Server(?:/([\d.]+))?'
+      version: '$1'
+meta:
+  website: https://ibm.com/software/webservers/httpservers
+  cpe: 'cpe:2.3:a:ibm:http_server:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

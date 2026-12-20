@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: uportal
+name: uPortal
+categories: [lms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: description
+      contains: ' uPortal '
+    - id: js-0
+      in: js.global
+      path: uportal
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.apereo.org/projects/uportal
+  oss: true
+  description: uPortal is an open source enterprise portal framework built by and for higher education institutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

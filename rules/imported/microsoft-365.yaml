@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: microsoft-365
+name: Microsoft 365
+categories: [webmail, email]
+detect:
+  any:
+    - id: dns-0
+      in: dns.mx
+      contains: 'outlook.com'
+    - id: dns-1
+      in: dns.txt
+      regex: '^MS=(?:ms[\w-]+|[0-9A-Fa-f]{40})$'
+meta:
+  website: https://www.microsoft.com/microsoft-365
+  description: Microsoft 365 is a line of subscription services offered by Microsoft as part of the Microsoft Office product line.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

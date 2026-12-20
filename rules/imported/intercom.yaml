@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: intercom
+name: Intercom
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:api\.intercom\.io/api|static\.intercomcdn\.com/intercom\.v1)'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href^=''https://widget.intercom.io'']'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'div.live-chat-loader-placeholder'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'iframe#intercom-frame'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Intercom
+      exists: true
+meta:
+  website: https://www.intercom.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Intercom is an American software company that produces a messaging platform which allows businesses to communicate with prospective and existing customers within their app, on their website, through social media, or via email.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

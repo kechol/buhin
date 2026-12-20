@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: anthology-encompass
+name: Anthology Encompass
+categories: [crm]
+detect:
+  any:
+    - id: url-0
+      in: page.url
+      regex: 'https.+\.imodules\.com/s/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.imodules.com/s/'']'
+      exists: true
+meta:
+  website: https://www.anthology.com/products/lifecycle-engagement/alumni-and-advancement/anthology-encompass
+  saas: true
+  pricing: [poa]
+  description: Anthology Encompass is a constituent engagement management provider or educational institutions that provides modules to help you manage events, websites and content, data, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

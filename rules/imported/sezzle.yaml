@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: sezzle
+name: Sezzle
+categories: [payment-processors, buy-now-pay-later]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: sezzle_cid
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'widget\.sezzle\.(?:in|com)'
+    - id: js-0
+      in: js.global
+      path: AwesomeSezzle
+      exists: true
+    - id: js-1
+      in: js.global
+      path: renderSezzleIframe
+      exists: true
+    - id: js-2
+      in: js.global
+      path: sezzle_footer_images
+      exists: true
+meta:
+  website: https://sezzle.com/
+  saas: true
+  description: Sezzle offers a buy-now-pay-later solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

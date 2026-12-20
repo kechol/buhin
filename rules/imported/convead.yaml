@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: convead
+name: Convead
+categories: [marketing-automation, crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ConveadSettings.app_key
+      exists: true
+    - id: js-1
+      in: js.global
+      path: convead
+      exists: true
+meta:
+  website: https://convead.io
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Convead is a CRM marketing platform for ecommerce stores that helps collect data, segment customers, and automate marketing efforts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

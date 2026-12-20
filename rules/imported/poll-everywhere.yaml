@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: poll-everywhere
+name: Poll Everywhere
+categories: [surveys]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.polleverywhere.com'
+meta:
+  website: https://www.polleverywhere.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Poll Everywhere is a tool that transforms presentations, meetings, and classes into immersive, interactive experiences, enabling audience engagement through real-time participation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

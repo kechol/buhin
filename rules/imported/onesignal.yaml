@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: onesignal
+name: OneSignal
+categories: [marketing-automation, a-b-testing]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.onesignal.com'
+    - id: js-0
+      in: js.global
+      path: OneSignal
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __oneSignalSdkLoadCount
+      exists: true
+meta:
+  website: https://onesignal.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: OneSignal is a customer engagement messaging solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

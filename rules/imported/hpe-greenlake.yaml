@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: hpe-greenlake
+name: HPE GreenLake
+categories: [iaas]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'hpe-greenlake-domain-verification='
+meta:
+  website: https://www.hpe.com/us/en/greenlake.html
+  saas: true
+  description: HPE GreenLake is Hewlett Packard Enterprise's hybrid cloud platform delivering infrastructure as a service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

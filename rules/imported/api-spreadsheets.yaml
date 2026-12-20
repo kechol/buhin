@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: api-spreadsheets
+name: API Spreadsheets
+categories: [development]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.apispreadsheets.com'
+meta:
+  website: https://apispreadsheets.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: API Spreadsheets is a developer tool for integrating spreadsheet features into applications, enabling data management, automation, and real-time updates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: limit-login-attempts-reloaded
+name: Limit Login Attempts Reloaded
+categories: [wordpress-plugins, security]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link#llar-login-page-styles-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.limitloginattempts.com
+  pricing: [freemium, low, recurring]
+  description: Limit Login Attempts Reloaded stops brute-force attacks and optimizes your site performance by limiting the number of login attempts that are possible through the normal login as well as XMLRPC, Woocommerce and custom login pages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

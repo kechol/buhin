@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: practo
+name: Practo
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.practo.com/'
+meta:
+  website: https://www.practo.com
+  saas: true
+  pricing: [low, recurring]
+  description: Practo is an appointment system designed for health practitioners to manage and schedule patient appointments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

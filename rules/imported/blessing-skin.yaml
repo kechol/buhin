@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: blessing-skin
+name: Blessing Skin
+categories: [photo-galleries]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: blessing.version
+      regex: '^(.+)$'
+      version: '$1'
+relations:
+  implies:
+    - {id: laravel}
+meta:
+  website: https://github.com/bs-community/blessing-skin-server
+  description: Blessing Skin is a plubin that brings your custom skins back in offline Minecraft servers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

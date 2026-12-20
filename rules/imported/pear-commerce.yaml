@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: pear-commerce
+name: Pear Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: PEAR_WIDGET_CONFIG
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PEAR_WIDGET_CONFIG.version
+      regex: '^([\d\.]+)$'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: PEAR_WIDGET_CONFIGS.default
+      exists: true
+meta:
+  website: https://www.pearcommerce.com
+  saas: true
+  description: Pear Commerce is a next-gen retail ecommerce platform connecting CPGs to retailers by transforming shoppable tools into actionable marketing insights.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

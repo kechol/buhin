@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: posify
+name: Posify
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.posify.me/'
+    - id: js-0
+      in: js.global
+      path: posifyFormatDate
+      exists: true
+meta:
+  website: https://www.posify.me
+  saas: true
+  pricing: [low, recurring]
+  description: Posify is an integrated platform providing ecommerce and electronic point-of-sale (ePOS) solutions for managing online and in-store sales.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

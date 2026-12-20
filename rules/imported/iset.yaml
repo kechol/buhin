@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: iset
+name: iSET
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.iset.io/'
+meta:
+  website: https://www.iset.com.br
+  saas: true
+  pricing: [low, recurring]
+  description: iSET is an ecommerce platform providing tools to start, grow, and scale online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

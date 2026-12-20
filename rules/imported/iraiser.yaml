@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: iraiser
+name: iRaiser
+categories: [fundraising-donations]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.iraiser.eu'
+    - id: js-0
+      in: js.global
+      path: iRaiser.PaymentStartDate
+      exists: true
+    - id: js-1
+      in: js.global
+      path: iraiser_counter
+      exists: true
+meta:
+  website: https://www.iraiser.com
+  saas: true
+  pricing: [low, recurring]
+  description: iRaiser is a platform that provides charities with tailored solutions to optimize and manage fundraising activities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

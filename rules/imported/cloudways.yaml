@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: cloudways
+name: Cloudways
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: cache-provider
+      contains: 'CLOUDWAYS-CACHE-DE'
+meta:
+  website: https://www.cloudways.com
+  pricing: [payg]
+  description: Cloudways offers managed cloud-hosting services for WordPress sites on a cloud server where multiple copies of your content will be replicated throughout your chosen data center.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

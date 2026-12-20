@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: accessibly
+name: Accessibly
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'accessibly.onthemapmarketing.com'
+    - id: js-0
+      in: js.global
+      path: accessibilityWidget.name
+      contains: 'bound'
+meta:
+  website: https://www.onthemapmarketing.com/accessibly/
+  saas: true
+  pricing: [low, recurring]
+  description: Accessibly is an app which is designed to assist with meeting certain requirements of WCAG 2.1 using an overlay solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

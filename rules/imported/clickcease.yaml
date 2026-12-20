@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: clickcease
+name: ClickCease
+categories: [security]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.clickcease.com/monitor/'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.clickcease.com'
+meta:
+  website: https://www.clickcease.com
+  saas: true
+  pricing: [payg, recurring]
+  description: ClickCease is an ad fraud and click-fraud detection and protection service software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

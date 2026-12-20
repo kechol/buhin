@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: loop-web
+name: Loop Web
+categories: [development]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: id
+      contains: 'LoopWeb'
+    - id: meta-1
+      in: html.meta
+      name: loopweb
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.loopweb.net'']'
+      exists: true
+meta:
+  website: https://www.loopweb.net
+  pricing: [low, recurring]
+  description: Loop Web is a provider in web, internet, network, and design services. Their offerings encompass website design, SMS, VoIP&IVR, Type, hosting, VPS, and more.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: drop-a-hint
+name: Drop A Hint
+categories: [shopify-apps]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: DropAHint.BaseURL
+      contains: 'dropahint.love/'
+    - id: js-1
+      in: js.global
+      path: dropAHintTypeProduct
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/drop-a-hint-v2
+  saas: true
+  pricing: [payg, low, recurring]
+  description: Drop A Hint is an Shopify app which help share hints via email, SMS, WhatsApp and messengers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

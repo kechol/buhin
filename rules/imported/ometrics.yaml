@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: ometrics
+name: Ometrics
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.ometrics.com'
+    - id: js-0
+      in: js.global
+      path: Ometrics.Animation
+      exists: true
+    - id: js-1
+      in: js.global
+      path: OmetricsBody
+      exists: true
+meta:
+  website: https://www.ometrics.com
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Ometrics is an AI chatbot solution that engages website visitors by understanding queries and delivering helpful responses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

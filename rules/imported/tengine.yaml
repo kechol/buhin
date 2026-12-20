@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: tengine
+name: Tengine
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'Tengine'
+meta:
+  website: https://tengine.taobao.org
+  description: Tengine is a web server which is based on the Nginx HTTP server.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

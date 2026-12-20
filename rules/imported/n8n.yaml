@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: n8n
+name: n8n
+categories: [development]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: n8n-auth
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: n8n:config:rest-endpoint
+      exists: true
+    - id: meta-1
+      in: html.meta
+      name: n8n:config:sentry
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'N8N_DEBOUNCE_MULTIPLIER'
+    - id: scripts-1
+      in: html.script.inline
+      contains: 'N8N_PASSWORD_MIN_LENGTH'
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://n8n.io
+  oss: true
+  saas: true
+  pricing: [freemium, recurring]
+  description: n8n is a source-available workflow automation tool that allows you to connect various services and build automated workflows with a visual node-based editor.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

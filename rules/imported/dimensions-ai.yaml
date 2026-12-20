@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: dimensions-ai
+name: Dimensions AI
+categories: [databases]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.dimensions.ai'
+    - id: js-0
+      in: js.global
+      path: __dimensions_badge_config_loaded__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __dimensions_badge_server
+      exists: true
+meta:
+  website: https://www.dimensions.ai
+  saas: true
+  pricing: [low, recurring]
+  description: Dimensions AI is an advanced research database linking grants, publications, datasets, clinical trials, patents, and policy documents to support efficient translation from idea to impact.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

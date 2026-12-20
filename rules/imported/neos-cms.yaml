@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: neos-cms
+name: Neos CMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-flow-powered
+      regex: 'Neos/?(.+)?$'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/Neos.Neos/'
+    - id: url-0
+      in: page.url
+      contains: '/neos/'
+relations:
+  implies:
+    - {id: neos-flow}
+  excludes: [typo3-cms]
+meta:
+  website: https://neos.io
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

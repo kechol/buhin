@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: keyvos
+name: Keyvos
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Keyvos CMS'
+relations:
+  implies:
+    - {id: laravel}
+    - {id: elasticsearch}
+meta:
+  website: https://www.keyvos.gr
+  saas: true
+  pricing: [poa]
+  description: Keyvos is a Greek ecommerce platform with functionality for storefront customization, product and order management, SEO, marketplace integration, and reporting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

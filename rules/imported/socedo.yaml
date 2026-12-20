@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: socedo
+name: Socedo
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.socedo.com'
+    - id: js-0
+      in: js.global
+      path: _socedo.init
+      exists: true
+meta:
+  website: https://socedoagency.com
+  saas: true
+  pricing: [low, recurring]
+  description: Socedo is a B2B demand generation system designed for social media, helping businesses identify, engage, and convert potential leads through targeted social interactions and automated workflows.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

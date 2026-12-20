@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: avidai
+name: AvidAI
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.getavid.ai'
+meta:
+  website: https://www.getavid.ai
+  saas: true
+  description: AvidAI is a marketing platform that uses artificial intelligence to convert digital window-shoppers through automated campaigns, A/B testing, and personalized content optimization.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

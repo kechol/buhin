@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: klaviyo-data-platform
+name: Klaviyo Data Platform
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static-tracking.klaviyo.com/onsite/js/web_personalization'
+meta:
+  website: https://www.klaviyo.com/solutions/customer-data-platform
+  description: Klaviyo Data Platform is Klaviyo's CDP offering.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

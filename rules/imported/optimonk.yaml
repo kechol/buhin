@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: optimonk
+name: OptiMonk
+categories: [cart-abandonment, retargeting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.optimonk.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.optimonk.com'']'
+      exists: true
+meta:
+  website: https://www.optimonk.com
+  saas: true
+  pricing: [low, recurring, freemium]
+  description: OptiMonk is an on-site message toolkit used to improve conversions using action-based popups ad bars.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

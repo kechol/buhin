@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: rokt
+name: Rokt
+categories: [personalisation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.rokt.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.rokt.com/'
+meta:
+  website: https://www.rokt.com
+  saas: true
+  pricing: [poa]
+  description: Rokt is an ecommerce marketing technology that gives customers a personalised and relevant experience while buying online.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: lagoon
+name: Lagoon
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-lagoon
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-lagoon
+      exists: true
+meta:
+  website: https://lagoon.sh/
+  oss: true
+  description: The Open Source Application Delivery Platform for Kubernetes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

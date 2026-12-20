@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: captain-up
+name: Captain Up
+categories: [loyalty-rewards]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: captain
+      exists: true
+meta:
+  website: https://captainup.com
+  saas: true
+  description: Captain Up is a service that enhances user engagement and retention by utilising gamification, social, and communication tools to maximise user engagement and lifetime value.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

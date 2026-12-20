@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: crm
+name: CRM+
+categories: [crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div.footer > div.floatRight '
+      contains: 'Powered by Brainformatik GmbH'
+relations:
+  implies:
+    - {id: amcharts}
+    - {id: sentry}
+    - {id: vtiger}
+  requires: [apache-http-server, php]
+meta:
+  website: https://www.brainformatik.com
+  pricing: [mid, recurring, poa, freemium]
+  description: CRM+ is a German CRM software product building on Vtiger with GDPR-compliant extensions and improvements.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

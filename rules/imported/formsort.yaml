@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: formsort
+name: Formsort
+categories: [form-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: powered-by
+      equals: 'formsort'
+    - id: js-0
+      in: js.global
+      path: webpackChunk_formsort_flow
+      exists: true
+meta:
+  website: https://formsort.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Formsort is a system that enables form design and data conversion within applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

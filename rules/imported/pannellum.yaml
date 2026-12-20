@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pannellum
+name: Pannellum
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/(?:build\/)?)?pannellum(?:-plugin)?\.js'
+      version: '$1'
+meta:
+  website: https://pannellum.org/
+  oss: true
+  description: Pannellum is a lightweight, free, and open source panorama viewer for the web.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

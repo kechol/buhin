@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: nocodelytics
+name: Nocodelytics
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'tracker.nocodelytics.com/'
+    - id: js-0
+      in: js.global
+      path: __NOCODELYTICS_SITE_ID__
+      exists: true
+relations:
+  requires: [webflow]
+meta:
+  website: https://www.nocodelytics.com
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Nocodelytics is a tool for tracking clicks, searches, CMS items, and more on your Webflow site. It allows you to monitor user activity and important metrics without any coding required.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

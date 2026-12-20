@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: bold-subscriptions
+name: Bold Subscriptions
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sub.boldapps.net/'
+    - id: js-0
+      in: js.global
+      path: BOLD.subscriptions
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+    - {id: bold-commerce}
+meta:
+  website: https://boldcommerce.com/shopify-subscription-app
+  saas: true
+  pricing: [recurring, low, payg, poa]
+  description: Bold Subscriptions provides powerful, API-driven customisation options to build and scale a subscription service that fits your business.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

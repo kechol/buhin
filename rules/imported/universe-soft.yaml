@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: universe-soft
+name: Universe Soft
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.universe-soft.ru/'
+meta:
+  website: https://universe-soft.ru
+  saas: true
+  pricing: [low, recurring]
+  description: Universe-Soft is a business automation platform for salons, clinics, and fitness centers in Russia.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

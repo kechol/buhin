@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: impresscms
+name: ImpressCMS
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ICMSSession
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: ImpressCMS
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'ImpressCMS'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'include/linkexternal.js'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.impresscms.org
+  cpe: 'cpe:2.3:a:impresscms:impresscms:*:*:*:*:*:*:*:*'
+  oss: true
+  description: ImpressCMS is an open-source content management system (CMS) designed for creating and managing dynamic websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

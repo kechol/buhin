@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: collect-chat
+name: Collect.chat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'collectorcdn.com/launcher.js'
+    - id: js-0
+      in: js.global
+      path: CollectAlwaysOpen
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CollectChatLauncher
+      exists: true
+meta:
+  website: https://collect.chat
+  saas: true
+  pricing: [low, recurring]
+  description: Collect.chat is an interactive chatbot that collects data from website visitors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: eyefitu
+name: EyeFitU
+categories: [returns]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'web-sdk.eyefitu.com'
+    - id: js-0
+      in: js.global
+      path: eyefitu.version
+      exists: true
+    - id: js-1
+      in: js.global
+      path: eyefituCalls
+      exists: true
+meta:
+  website: https://www.eyefitu.com
+  saas: true
+  pricing: [poa]
+  description: EyeFitU is a Size-as-a-Service AI platform for ecommerce that provides automated sizing intelligence to improve fit accuracy and reduce returns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: appnexus
+name: AppNexus
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'adnxs\.(?:net|com)'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.adnxs.com''], img[src*=''.adnxs.com''], link[href*=''.adnxs.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: appnexus
+      exists: true
+    - id: js-1
+      in: js.global
+      path: appnexusVideo
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'prebid.adnxs.com'
+meta:
+  website: https://appnexus.com
+  saas: true
+  pricing: [poa]
+  description: AppNexus is a cloud-based software platform that enables and optimizes programmatic online advertising.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: drupal-commerce
+name: Drupal Commerce
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/modules/(?:contrib/)?commerce/js/conditions\.js'
+      weight: 0.5
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '/profiles/commerce_kickstart/modules/contrib/commerce/modules/checkout/commerce_checkout.js'
+      weight: 0.5
+    - id: scriptSrc-2
+      in: html.script.src
+      regex: '/sites/(?:all|default)/modules/(?:contrib/)?commerce/modules/checkout/commerce_checkout\.js'
+      weight: 0.5
+    - id: html-0
+      in: html.raw
+      regex: '<[^>]+(?:id="block[_-]commerce[_-]cart[_-]cart|class="commerce[_-]product[_-]field)'
+    - id: dom-0
+      in: html.dom
+      select: 'aside#cart-offcanvas, form.commerce-order-item-add-to-cart-form,form.commerce-add-to-cart'
+      exists: true
+relations:
+  implies:
+    - {id: drupal}
+meta:
+  website: https://drupalcommerce.org
+  cpe: 'cpe:2.3:a:commerceguys:commerce:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Drupal Commerce is open-source ecommerce software that augments the content management system Drupal.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

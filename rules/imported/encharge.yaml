@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: encharge
+name: Encharge
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: encheventsnippet
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'resources-app\.encharge\.io/(?:encharge-tracking|embed-production)'
+    - id: js-0
+      in: js.global
+      path: EncTracking
+      exists: true
+    - id: js-1
+      in: js.global
+      path: EnchargeTracking
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.encharge.io'
+meta:
+  website: https://encharge.io
+  description: Encharge is a marketing automation platform that sends behavior-based emails and tracks website visitor activity.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

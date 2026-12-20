@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: fast-esp
+name: FAST ESP
+categories: [search-engines]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<form[^>]+id="fastsearch"'
+    - id: dom-0
+      in: html.dom
+      select: 'form[id^=''fastsearch'']'
+      exists: true
+meta:
+  website: https://microsoft.com/enterprisesearch
+  description: FAST ESP is a service-oriented architecture development platform which is geared towards production searchable indexes. It provided a flexible framework for creating ETL applications for efficient indexing of searchable content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: bsecure
+name: bSecure
+categories: [payment-processors]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: bsecure_js_object
+      exists: true
+meta:
+  website: https://www.bsecure.pk
+  saas: true
+  pricing: [payg]
+  description: bSecure is a one-click checkout solution for selling your products all across the globe instantly.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: superpluralanalytics
+name: SuperPluralAnalytics
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.superplural.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.superplural.com'
+meta:
+  website: https://superplural.com/analytics/
+  saas: true
+  description: SuperPluralAnalytics is a web analytics platform that collects, measures, and reports website traffic data to help understand user behavior and site performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

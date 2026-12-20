@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: websphere
+name: WebSphere
+categories: [web-servers]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: (?i)ltpatoken
+      exists: true
+meta:
+  website: https://www.ibm.com/products/websphere-application-server
+  cpe: 'cpe:2.3:a:ibm:websphere_application_server:-:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

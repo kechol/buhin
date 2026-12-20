@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: sharetribe
+name: Sharetribe
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.sharetribe.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'img[srcset*=''sharetribe.imgix.net/''], img[src*=''user-assets.sharetribe.com/'']'
+      exists: true
+meta:
+  website: https://www.sharetribe.com
+  cpe: 'cpe:2.3:a:sharetribe:sharetribe:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [mid, recurring]
+  description: Sharetribe is cloud-based platform for small to medium businesses, which helps businesses to create and manage custom online marketplaces.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

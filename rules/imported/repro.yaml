@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: repro
+name: Repro
+categories: [analytics, marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'cdn\.reproio\.com/web/v([\d\.]+)/repro-sdk\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: reproio
+      exists: true
+meta:
+  website: https://repro.io
+  saas: true
+  pricing: [poa]
+  description: Repro is a growth platform for mobile apps offering flexible analytics, user studies with play-by-play action videos, and marketing strategies like push notifications and in-app messages.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

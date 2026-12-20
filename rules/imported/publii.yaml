@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: publii
+name: Publii
+categories: [static-site-generator]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'meta[content*=''Publii Open-Source CMS for Static Site'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: publiiDetectLoadedImages
+      exists: true
+    - id: js-1
+      in: js.global
+      path: publiiThemeMenuConfig
+      exists: true
+meta:
+  website: https://getpublii.com
+  oss: true
+  description: Publii is a SEO- and privacy-focused website generator designed for creating static websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

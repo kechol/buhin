@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: taxdome
+name: Taxdome
+categories: [accounting]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.taxdome.com/'
+meta:
+  website: https://taxdome.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Taxdome is a practice management software designed for tax and accounting firms to streamline workflows, manage clients, and organize documents.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

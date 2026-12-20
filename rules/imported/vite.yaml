@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: vite
+name: Vite
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#vite-legacy-polyfill'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'script#vite-legacy-entry'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'link[href*=''vite.svg''][rel=''icon'']'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'script[id^=''vite-plugin-'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __vite_is_modern_browser
+      exists: true
+meta:
+  website: https://vitejs.dev
+  oss: true
+  description: Vite is a rapid development tool for modern web projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

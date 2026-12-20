@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: tatari
+name: Tatari
+categories: [advertising]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: tatari
+      exists: true
+meta:
+  website: https://www.tatari.tv
+  description: Tatari is a data and analytics company focused on buying and measuring ads across TV and streaming platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: getmeashop
+name: GetMeAShop
+categories: [ecommerce]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.getmeashop.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: gmas_base_url
+      contains: '''.getmeashop.com'
+    - id: js-1
+      in: js.global
+      path: search_api_base_uri
+      contains: 'search.getmeashop.com'
+meta:
+  website: https://www.getmeashop.com
+  saas: true
+  pricing: [low, recurring]
+  description: GetMeAShop is a cloud-based ecommerce solution for small and midsize businesses across industries such as retail and manufacturing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

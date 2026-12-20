@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: toneden
+name: ToneDen
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.toneden.io'
+meta:
+  website: https://www.toneden.io
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: ToneDen is a social marketing platform designed to help businesses reach and sell to targeted audiences.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

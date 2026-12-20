@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: have-i-been-pwned
+name: Have I Been Pwned
+categories: [security]
+detect:
+  any:
+    - id: dns-0
+      in: dns.txt
+      contains: 'have-i-been-pwned-verification='
+    - id: dns-1
+      in: dns.txt
+      contains: 'hibp-verify='
+meta:
+  website: https://haveibeenpwned.com
+  saas: true
+  description: Have I Been Pwned is a data breach notification service that lets organisations monitor breached email addresses on domains they have verified.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

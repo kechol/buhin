@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: freshop
+name: Freshop
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'Freshop, Inc.'
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'asset(?:cdn)?\.freshop\.com/'
+    - id: js-0
+      in: js.global
+      path: freshop
+      exists: true
+    - id: js-1
+      in: js.global
+      path: freshopInitialized
+      exists: true
+meta:
+  website: https://www.freshop.com
+  saas: true
+  pricing: [payg]
+  description: Freshop is an online platform for grocers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

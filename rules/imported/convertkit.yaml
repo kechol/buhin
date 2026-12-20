@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: convertkit
+name: ConvertKit
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.convertkit.com'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''.convertkit.com''], link[href*=''.convertkit.com'']'
+      exists: true
+meta:
+  website: https://convertkit.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: ConvertKit is an email marketing tool built for content creators.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

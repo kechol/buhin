@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: vue-storefront
+name: Vue Storefront
+categories: [ecommerce-frontends]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Vue Storefront ([0-9.]+)?$'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'vsf-layout'
+      version: '1'
+relations:
+  implies:
+    - {id: vue-js}
+meta:
+  website: https://www.vuestorefront.io/
+  description: Vue Storefront is a frontend platform for headless ecommerce.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

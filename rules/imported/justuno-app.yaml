@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: justuno-app
+name: Justuno App
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//scripttags.justuno.com/shopify_justuno'
+relations:
+  implies:
+    - {id: justuno}
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/justuno-pop-ups-email-conversion
+  saas: true
+  pricing: [freemium, recurring, low]
+  description: Justuno is a premium conversion marketing and analytics platform that provides retailers with powerful tools to increase conversions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

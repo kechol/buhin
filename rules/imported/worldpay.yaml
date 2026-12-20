@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: worldpay
+name: WorldPay
+categories: [payment-processors]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''secure.worldpay.com''], img[alt=''Powered by WorldPay''], a[href*=''worldpay.com''][target=''_blank'']'
+      exists: true
+meta:
+  website: https://online.worldpay.com
+  saas: true
+  pricing: [payg]
+  description: WorldPay is a merchant services and payment processing provider offering a payment gateway for online transactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

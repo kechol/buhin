@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: clinic-sites
+name: Clinic Sites
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''clinicsites.co''] > img[alt*=''Site Powered By Clinic Sites'']'
+      exists: true
+meta:
+  website: https://clinicsites.co
+  saas: true
+  pricing: [low, recurring]
+  description: Clinic Sites is a content management system that enables health clinic owners to manage clinic information and patient records.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

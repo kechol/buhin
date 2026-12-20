@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: cloudflare-stream
+name: Cloudflare Stream
+categories: [video-players, livestreaming]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''.cloudflarestream\.com''], iframe[src*=''iframe\.videodelivery\.net/'']'
+      exists: true
+meta:
+  website: https://www.cloudflare.com/products/cloudflare-stream
+  pricing: [recurring, mid]
+  description: Cloudflare Stream is a serverless live and on-demand video streaming platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

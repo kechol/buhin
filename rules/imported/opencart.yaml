@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: opencart
+name: OpenCart
+categories: [ecommerce]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: OCSESSID
+      exists: true
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''catalog/view/theme/rgen-opencart/''], footer#footer > a[href*=''shop.opencart-russia.ru'']'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.opencart.com
+  cpe: 'cpe:2.3:a:opencart:opencart:*:*:*:*:*:*:*:*'
+  oss: true
+  description: OpenCart is a free and open-source ecommerce platform used for creating and managing online stores. It is written in PHP and uses a MySQL database to store information.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

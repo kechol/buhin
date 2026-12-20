@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: twenty-eleven
+name: Twenty Eleven
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/themes/twentyeleven/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/themes/twentyeleven
+  pricing: [freemium]
+  description: Twenty Eleven is the default WordPress theme for 2011.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

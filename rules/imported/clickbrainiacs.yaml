@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: clickbrainiacs
+name: Clickbrainiacs
+categories: [advertising]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'www.clickbrainiacs.com'
+meta:
+  website: https://www.clickbrainiacs.com
+  saas: true
+  pricing: [low, recurring]
+  description: Clickbrainiacs is a click fraud monitoring software for AdWords PPC campaigns that detects and helps prevent invalid or malicious ad clicks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

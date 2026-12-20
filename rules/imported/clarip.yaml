@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: clarip
+name: Clarip
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//cdn.clarip.com/'
+    - id: js-0
+      in: js.global
+      path: claripCdnHost
+      exists: true
+    - id: js-1
+      in: js.global
+      path: claripHost
+      exists: true
+    - id: js-2
+      in: js.global
+      path: pageData.claripConsentJSUrl
+      exists: true
+meta:
+  website: https://www.clarip.com
+  saas: true
+  pricing: [poa]
+  description: Clarip is an enterprise data privacy and risk management platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

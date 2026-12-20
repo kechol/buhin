@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: duda
+name: Duda
+categories: [cms, page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'dd-cdn.multiscreensite.com/'
+    - id: js-0
+      in: js.global
+      path: SystemID
+      regex: '^.*DIRECT.*$'
+    - id: js-1
+      in: js.global
+      path: d_version
+      regex: '^(.*)$'
+      weight: 0
+      version: '$1'
+meta:
+  website: https://www.duda.co
+  saas: true
+  pricing: [low, recurring]
+  description: Duda is a user-friendly website builder and CMS platform that enables businesses and individuals to create responsive, mobile-friendly websites without extensive coding knowledge.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: refersion
+name: Refersion
+categories: [affiliate-programs, advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.refersion.com'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href*=''.refersion.com'']'
+      attr: href
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''cdn.refersion.com''],img[src*=''s3.amazonaws.com/refersion_client/'']'
+      attr: src
+      exists: true
+meta:
+  website: https://refersion.com
+  saas: true
+  pricing: [low, recurring]
+  description: Refersion is an affiliate management app.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

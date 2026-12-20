@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: floranext
+name: Floranext
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.floranext.com'
+meta:
+  website: https://floranext.com
+  saas: true
+  pricing: [poa]
+  description: Floristnext is an all-in-one platform offering a florist website, point-of-sale system, and software tailored for managing floral business operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

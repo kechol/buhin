@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: weltpixel-pearl-theme
+name: WeltPixel Pearl Theme
+categories: [miscellaneous]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'body.theme-pearl'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Pearl
+      exists: true
+relations:
+  implies:
+    - {id: magento}
+meta:
+  website: https://www.weltpixel.com/magento-2-theme-pearl
+  pricing: [high, onetime]
+  description: Pearl Theme for Magento 2 by WeltPixel. Pearl Theme is following the Magento architecture, layouts and best practice in order to assure highest compatibility with 3rd party extensions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: partytown
+name: Partytown
+categories: [performance]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script[type*=''text/partytown'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: partytown
+      exists: true
+meta:
+  website: https://partytown.builder.io/
+  oss: true
+  description: Partytown is a lazy-loaded library to help relocate resource intensive scripts into a web worker, and off of the main thread.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

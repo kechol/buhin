@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: level-access
+name: Level Access
+categories: [accessibility]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: ' a[href*=''.essentialaccessibility.com''] > img, a[href*=''.levelaccess.com''] > img'
+      exists: true
+meta:
+  website: https://www.levelaccess.com
+  saas: true
+  pricing: [poa]
+  description: 'Level Access, formerly eSSENTIAL Accessibility, is a leading digital accessibility solutions provider offering tools and services to ensure compliance with standards such as ADA, Section 508, and WCAG​ '
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

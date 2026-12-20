@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: aftership
+name: AfterShip
+categories: [fulfilment]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: aftership.__VERSION__
+      regex: '([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.aftership.com
+  saas: true
+  pricing: [freemium, payg]
+  description: AfterShip provides automated shipment tracking as a service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

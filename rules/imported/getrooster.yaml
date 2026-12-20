@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: getrooster
+name: GetRooster
+categories: [cart-abandonment]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//app.getrooster.com/'
+    - id: js-0
+      in: js.global
+      path: _GT_config.gt_host
+      contains: '//app.getrooster.com/'
+meta:
+  website: https://www.getrooster.com
+  saas: true
+  pricing: [mid, recurring]
+  description: GetRooster is a system designed to optimise the conversion of abandoning visitors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: fullpath
+name: Fullpath
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.autoleadstar.com'
+meta:
+  website: https://www.fullpath.com
+  saas: true
+  description: Fullpath is a Customer Data and Experience Platform (CDXP) for the automotive retail industry, formerly known as AutoLeadStar.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

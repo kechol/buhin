@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: go-instore
+name: Go Instore
+categories: [livestreaming]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.goinstore.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//gis.goinstore.com/'
+    - id: js-0
+      in: js.global
+      path: GISAPP.videoJsCtrl
+      exists: true
+    - id: js-1
+      in: js.global
+      path: gisAppLib.postRobot
+      exists: true
+meta:
+  website: https://goinstore.com
+  saas: true
+  pricing: [poa]
+  description: Go Instore uses high-definition live video to connect online customers with in-store product experts.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

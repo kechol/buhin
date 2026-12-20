@@ -1,0 +1,38 @@
+schema: buhin.rule/v1
+id: streamlit
+name: Streamlit
+categories: [web-frameworks]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: _streamlit_csrf
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: _streamlit_xsrf
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: streamlit_session
+      exists: true
+    - id: js-0
+      in: js.global
+      path: streamlitDebug
+      exists: true
+    - id: js-1
+      in: js.global
+      path: webpackChunk_streamlit_app
+      exists: true
+meta:
+  website: https://streamlit.io
+  oss: true
+  saas: true
+  pricing: [freemium]
+  description: Streamlit is an open-source Python framework enabling data scientists and AI/ML engineers to create data applications with minimal coding requirements.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

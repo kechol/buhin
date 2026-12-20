@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: enjin-cms
+name: Enjin CMS
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.enjin.com/'
+    - id: js-0
+      in: js.global
+      path: Enjin_Core_Storage_Cache
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Enjin_UI
+      exists: true
+meta:
+  website: https://www.enjin.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Enjin CMS is a content management system which focused creation of websites for gaming guilds, clans, Minecraft servers, or fan communities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

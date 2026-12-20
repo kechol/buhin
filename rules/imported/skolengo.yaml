@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: skolengo
+name: Skolengo
+categories: [cms, lms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Skolengo'
+    - id: meta-1
+      in: html.meta
+      name: version
+      regex: '^([\d\.]+)$'
+      weight: 0
+      version: '$1'
+relations:
+  implies:
+    - {id: java}
+    - {id: apache-tomcat}
+meta:
+  website: https://www.skolengo.com
+  oss: false
+  saas: true
+  pricing: [mid, recurring]
+  description: Skolengo is an Education Management Software developed by Kosmos Education.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: vant
+name: Vant
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/npm/vant'']'
+      attr: href
+      regex: 'cdn\.jsdelivr\.net/npm/vant@([\d\.]+)/'
+      version: '$1'
+    - id: dom-1
+      in: html.dom
+      select: 'link[href*=''/vant-'']'
+      attr: href
+      regex: '/vant-[\w\d]{8}\.js'
+    - id: js-0
+      in: js.global
+      path: vant.version
+      regex: '([\d\.]+)'
+      version: '$1'
+relations:
+  requires: [vue-js]
+meta:
+  website: https://github.com/youzan/vant
+  oss: true
+  description: Vant is a lightweight, customisable Vue UI library for mobile web apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

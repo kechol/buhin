@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: quicklink
+name: Quicklink
+categories: [javascript-libraries, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'quicklink@([\d.]+)/dist/quicklink.*\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: drupalSettings.quicklink
+      exists: true
+    - id: js-1
+      in: js.global
+      path: quicklink
+      exists: true
+meta:
+  website: https://getquick.link/
+  description: Quicklink is a JS library which aims to be a drop-in solution for sites to prefetch links based on what is in the user's viewport.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

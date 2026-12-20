@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: fireapps-ali-reviews
+name: FireApps Ali Reviews
+categories: [shopify-apps, reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//alireviews.fireapps.io/'
+relations:
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/ali-reviews
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: FireApps Ali Reviews is an all-in-one solution that helps to collect, showcase, and manage impactful reviews.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

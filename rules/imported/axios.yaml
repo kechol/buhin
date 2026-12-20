@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: axios
+name: Axios
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/axios(@|/)([\d.]+)(?:/[a-z]+)?/axios(?:.min)?\.js'
+      version: '$2'
+    - id: js-0
+      in: js.global
+      path: axios.get
+      exists: true
+meta:
+  website: https://github.com/axios/axios
+  cpe: 'cpe:2.3:a:axios:axios:*:*:*:*:*:node.js:*:*'
+  description: Promise based HTTP client for the browser and node.js
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

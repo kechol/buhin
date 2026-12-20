@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: tistory
+name: Tistory
+categories: [cms, blogs]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: TistoryBlog
+      exists: true
+meta:
+  website: https://tistory.com
+  description: Tistory is a South Korean blog-publishing service that allows private or multi-user blogs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

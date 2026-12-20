@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: magnolia-cms
+name: Magnolia CMS
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-magnolia-registration
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.magnolia-cms.com
+  cpe: 'cpe:2.3:a:magnolia-cms:magnolia_cms:*:*:*:*:*:*:*:*'
+  oss: true
+  pricing: [freemium, high, recurring, poa]
+  description: Magnolia CMS is a Java-based, open-source content management system that employs a modular architecture and JCR (Java Content Repository) standards, facilitating the creation, storage, and retrieval of digital content within a customisable framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

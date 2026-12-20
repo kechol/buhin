@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: select2
+name: Select2
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'select2(?:\.min|\.full)?\.js'
+    - id: js-0
+      in: js.global
+      path: jQuery.fn.select2
+      exists: true
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://select2.org/
+  cpe: 'cpe:2.3:a:select2:select2:*:*:*:*:*:*:*:*'
+  description: Select2 is a jQuery based replacement for select boxes. It supports searching, remote data sets, and infinite scrolling of results.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

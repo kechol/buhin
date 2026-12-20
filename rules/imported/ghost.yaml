@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: ghost
+name: Ghost
+categories: [cms, blogs]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-ghost-cache-status
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Ghost(?:\s([\d.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: node-js}
+meta:
+  website: https://ghost.org
+  cpe: 'cpe:2.3:a:ghost:ghost:*:*:*:*:*:node.js:*:*'
+  description: Ghost is a powerful app for new-media creators to publish, share, and grow a business around their content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

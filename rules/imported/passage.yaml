@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: passage
+name: Passage
+categories: [authentication]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.1password.com/'
+meta:
+  website: https://passage.1password.com
+  saas: true
+  pricing: [payg, recurring]
+  description: Passage, a feature provided by 1Password, enables easy implementation of passwordless authentication methods on websites and apps.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

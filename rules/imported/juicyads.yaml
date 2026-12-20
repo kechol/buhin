@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: juicyads
+name: JuicyAds
+categories: [advertising]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: juicyads-site-verification
+      exists: true
+    - id: js-0
+      in: js.global
+      path: adsbyjuicy
+      exists: true
+meta:
+  website: https://www.juicyads.com
+  saas: true
+  pricing: [payg]
+  description: JuicyAds is a legitimate advertising network that specializes in adult content.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

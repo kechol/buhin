@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: chative
+name: Chative
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.chative.io/'
+    - id: js-0
+      in: js.global
+      path: Chative.app_id
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ChativeApi
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ChativeEvents
+      exists: true
+meta:
+  website: https://chative.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Chative is a platform that provides live chat and chatbot solutions for real-time customer interactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

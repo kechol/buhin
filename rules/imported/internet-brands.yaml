@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: internet-brands
+name: Internet Brands
+categories: [advertising]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'footer > div > form'
+      contains: 'Internet Brands'
+meta:
+  website: https://www.internetbrands.com
+  saas: true
+  pricing: [poa, payg]
+  description: Internet Brands is a technology company that operates a variety of web portals and online communities, providing information and services to consumers and businesses across a range of industries.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

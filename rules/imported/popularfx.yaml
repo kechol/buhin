@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: popularfx
+name: PopularFX
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/popularfx/.+\?ver=([\d\.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link#popularfx-style-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://popularfx.com
+  pricing: [freemium, low, recurring]
+  description: PopularFX is a fully customizable responsive WordPress theme. It comes with drag and drop page builder.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

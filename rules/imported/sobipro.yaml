@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: sobipro
+name: SobiPro
+categories: [miscellaneous]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: SobiProUrl
+      exists: true
+relations:
+  implies:
+    - {id: joomla}
+meta:
+  website: https://sigsiu.net/sobipro.html
+  description: SobiPro is a directory and listing management extension for Joomla, used to create and manage directories, business listings, and other types of structured content on websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

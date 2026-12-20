@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: tumblr
+name: Tumblr
+categories: [blogs]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-tumblr-user
+      exists: true
+    - id: html-0
+      in: html.raw
+      regex: '<iframe src="[^>]+tumblr\.com'
+    - id: url-0
+      in: page.url
+      regex: '^https?://(?:www\.)?[^/]+\.tumblr\.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''tumblr.com'']'
+      exists: true
+meta:
+  website: https://www.tumblr.com
+  description: Tumblr is a microblogging and social networking website. The service allows users to post multimedia and other content to a short-form blog.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

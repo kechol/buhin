@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: elasticsearch
+name: Elasticsearch
+categories: [search-engines]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div#topsearchelastic_widget'
+      exists: true
+meta:
+  website: https://www.elastic.co
+  cpe: 'cpe:2.3:a:elastic:elasticsearch:*:*:*:*:*:*:*:*'
+  pricing: [mid, recurring]
+  description: Elasticsearch is a search engine based on the Lucene library. It provides a distributed, multitenant-capable full-text search engine with an HTTP web interface and schema-free JSON documents.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

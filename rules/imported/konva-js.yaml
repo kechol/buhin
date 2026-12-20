@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: konva-js
+name: Konva.js
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Konva
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Konva.version
+      regex: '^(.+)$'
+      version: '$1'
+meta:
+  website: https://konvajs.org
+  description: Konva.js is a JavaScript library for creating 2D canvas applications on both desktop and mobile platforms, utilising HTML5.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

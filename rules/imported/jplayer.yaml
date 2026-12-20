@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: jplayer
+name: jPlayer
+categories: [video-players, javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/jquery.jplayer.min.js'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'jquery.jplayer.min.js'
+    - id: js-0
+      in: js.global
+      path: jPlayerPlaylist
+      exists: true
+relations:
+  implies:
+    - {id: jquery}
+meta:
+  website: https://jplayer.org
+  oss: true
+  description: jPlayer is a cross-browser JavaScript library developed as a jQuery plugin which facilitates the embedding of web based media, notably HTML5 audio and video in addition to Adobe Flash based media.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

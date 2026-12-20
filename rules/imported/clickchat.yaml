@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: clickchat
+name: ClickChat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'script.click-chat.ru'
+meta:
+  website: https://click-chat.ru
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Click Chat is a web-based solution that enables chat installation on any website, facilitating real-time communication and customer engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

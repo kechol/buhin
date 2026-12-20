@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: amap
+name: Amap
+categories: [maps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'webapi.amap.com'
+    - id: js-0
+      in: js.global
+      path: AMap.ArrayBounds
+      exists: true
+meta:
+  website: https://amap.com
+  saas: true
+  description: Amap is a digital cartography platform providing detailed geographic data, navigation, and location-based services across Asian regions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

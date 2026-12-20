@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: clickfreeze
+name: ClickFreeze
+categories: [advertising]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'api.clickfreeze.io'
+meta:
+  website: https://www.clickfreeze.io
+  saas: true
+  pricing: [low, recurring]
+  description: ClickFreeze is a tool that detects and blocks click fraud in Google Ads campaigns to improve performance and reduce wasted ad spend.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

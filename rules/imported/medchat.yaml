@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: medchat
+name: Medchat
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget-ui.medchatapp.com/'
+    - id: js-0
+      in: js.global
+      path: MedChat
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MedChatApp
+      exists: true
+meta:
+  website: https://medchatapp.com
+  saas: true
+  description: Medchat is a HIPAA-compliant platform that provides patient chat services powered by AI agents.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

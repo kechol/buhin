@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: rock-content
+name: Rock Content
+categories: [content-curation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.rockcontent.com/'
+meta:
+  website: https://rockcontent.com
+  saas: true
+  description: Rock Content is a content marketing platform. It provides tools and resources for creating, distributing, and measuring content to help businesses engage their audience and achieve marketing goals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

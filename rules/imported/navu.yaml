@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: navu
+name: Navu
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'c.navu.co/'
+    - id: js-0
+      in: js.global
+      path: $_navuEmbedded
+      exists: true
+    - id: js-1
+      in: js.global
+      path: $navuContext
+      exists: true
+meta:
+  website: https://navu.co
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Navu is a platform that uses AI to enhance B2B websites by delivering targeted messages to visitors, helping improve lead conversion through personalized user engagement.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

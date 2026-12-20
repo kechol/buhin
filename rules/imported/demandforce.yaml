@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: demandforce
+name: Demandforce
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.demandforce.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.demandforce.com/'']'
+      exists: true
+meta:
+  website: https://www.demandforce.com
+  saas: true
+  pricing: [poa]
+  description: Demandforce is an AI-powered patient communication platform that helps healthcare practices attract and retain patients.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

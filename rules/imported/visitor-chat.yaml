@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: visitor-chat
+name: Visitor Chat
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: VisitorChatInit
+      exists: true
+    - id: js-1
+      in: js.global
+      path: VisitorChat_Close
+      exists: true
+    - id: js-2
+      in: js.global
+      path: VisitorChat_Init
+      exists: true
+    - id: js-3
+      in: js.global
+      path: VisitorChat_clearStore
+      exists: true
+meta:
+  website: https://visitor.chat
+  saas: true
+  description: Visitor Chat is a service that provides businesses with managed automotive live chat solutions to improve customer relationships.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

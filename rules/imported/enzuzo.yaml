@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: enzuzo
+name: Enzuzo
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-enzuzo-city
+      exists: true
+    - id: headers-1
+      in: http.header
+      name: x-enzuzo-country
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.enzuzo.com'
+    - id: js-0
+      in: js.global
+      path: __ENZUZO_STARTED__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: enzuzoGtmConsentObj
+      exists: true
+meta:
+  website: https://www.enzuzo.com
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Enzuzo is a data privacy management solution that helps organizations manage consent, comply with privacy regulations, and maintain control over personal data across digital platforms.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: proton-mail
+name: Proton Mail
+categories: [webmail]
+detect:
+  any:
+    - id: dns-0
+      in: dns.mx
+      contains: '.protonmail.ch'
+    - id: dns-1
+      in: dns.txt
+      contains: 'protonmail-verification='
+meta:
+  website: https://proton.me/mail
+  saas: true
+  description: Proton Mail is the world’s largest secure email service with over 70 million users. Available on Web, iOS, Android, and desktop. Protected by Swiss privacy law.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

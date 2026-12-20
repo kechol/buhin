@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: sveltekit
+name: SvelteKit
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'SvelteKit'
+    - id: dom-0
+      in: html.dom
+      select: '#svelte-announcer'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'a,body'
+      attr: data-sveltekit-preload-data
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'a,body'
+      attr: sveltekit:prefetch
+      exists: true
+relations:
+  implies:
+    - {id: svelte}
+    - {id: vite}
+meta:
+  website: https://kit.svelte.dev
+  cpe: 'cpe:2.3:a:svelte:sveltekit:*:*:*:*:*:*:*:*'
+  oss: true
+  description: SvelteKit is the official Svelte framework for building web applications with a flexible filesystem-based routing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

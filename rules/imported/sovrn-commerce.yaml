@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: sovrn-commerce
+name: Sovrn//Commerce
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:^[^/]*//[^/]*viglink\.com/api/|vglnk\.js)'
+    - id: js-0
+      in: js.global
+      path: vglnk
+      exists: true
+    - id: js-1
+      in: js.global
+      path: vl_cB
+      exists: true
+    - id: js-2
+      in: js.global
+      path: vl_disable
+      exists: true
+meta:
+  website: https://www.sovrn.com/publishers/commerce/
+  saas: true
+  pricing: [poa]
+  description: Sovrn//Commerce is  a content monetization tool for publishers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

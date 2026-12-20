@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: fever
+name: Fever
+categories: [ticket-booking]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'feverup.com'
+meta:
+  website: https://feverup.com
+  saas: true
+  description: Fever is a digital platform facilitating the discovery and booking of top events and experiences worldwide.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

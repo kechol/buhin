@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: commentsold
+name: CommentSold
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 's3.commentsold.com'
+meta:
+  website: https://try.commentsold.com
+  saas: true
+  pricing: [mid, recurring]
+  description: CommentSold is a platform that converts social media comments into sales by enabling automated purchase processing.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

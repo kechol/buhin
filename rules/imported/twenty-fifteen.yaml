@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: twenty-fifteen
+name: Twenty Fifteen
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/wp-content/themes/twentyfifteen/'
+    - id: dom-0
+      in: html.dom
+      select: 'link#twentyfifteen-style-css'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wordpress.org/themes/twentyfifteen
+  pricing: [freemium]
+  description: Twenty Fifteen is the default WordPress theme for 2015.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,40 @@
+schema: buhin.rule/v1
+id: adriver
+name: AdRiver
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.adriver.ru/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.adriver.ru''], img[src*=''.adriver.ru''], iframe[src*=''.adriver.ru'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: AdriverCounter
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AdriverPrebid
+      exists: true
+    - id: js-2
+      in: js.global
+      path: adfoxBiddersMap.adriver
+      exists: true
+    - id: js-3
+      in: js.global
+      path: adriver
+      exists: true
+meta:
+  website: https://adriver.ru
+  saas: true
+  pricing: [payg]
+  description: AdRiver is a company which provide internet advertising management and audit software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

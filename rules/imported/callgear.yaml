@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: callgear
+name: Callgear
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.callgear.com'
+    - id: js-0
+      in: js.global
+      path: CallGear.Captcha
+      exists: true
+meta:
+  website: https://callgear.com
+  saas: true
+  description: Callgear is a business communication platform that enables centralized management of voice calls and text messaging across organizational communication channels.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

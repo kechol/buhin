@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: amazon-cloudwatch-rum
+name: Amazon CloudWatch RUM
+categories: [rum]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: AwsRum
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AwsRumClient
+      exists: true
+    - id: js-2
+      in: js.global
+      path: AwsRumClient.v
+      regex: '([\d\.]+)'
+      version: '$1'
+    - id: js-3
+      in: js.global
+      path: AwsRumConfig
+      exists: true
+meta:
+  website: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-RUM.html
+  saas: true
+  pricing: [payg]
+  description: Amazon CloudWatch RUM is a real-user monitoring capability that helps you identify and debug issues in the client-side on web applications and enhance end user's digital experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

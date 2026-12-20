@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: digest
+name: Digest
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: www-authenticate
+      regex: '^Digest'
+meta:
+  website: https://tools.ietf.org/html/rfc7616
+  description: Digest is an authentication method based on a MD5 hash used by web servers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

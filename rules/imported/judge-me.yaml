@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: judge-me
+name: Judge.me
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.judge.me'
+    - id: js-0
+      in: js.global
+      path: judgeme
+      exists: true
+meta:
+  website: https://judge.me
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Judge.me is a reviews app that helps you collect and display product reviews and site reviews with photos, videos and Q&A.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

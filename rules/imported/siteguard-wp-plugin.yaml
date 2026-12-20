@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: siteguard-wp-plugin
+name: SiteGuard WP Plugin
+categories: [wordpress-plugins, security]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''/wp-content/plugins/siteguard/'']'
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.jp-secure.com/siteguard_wp_plugin_en
+  description: SiteGurad WP Plugin is the plugin specialised for the protection against the attack to the management page and login.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: graphicsflow
+name: GraphicsFlow
+categories: [digital-asset-management]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: set-cookie
+      contains: 'graphicsflowprodapi.azurewebsites.net'
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[src*=''app.graphicsflow.com'']'
+      exists: true
+meta:
+  website: https://www.graphicsflow.com
+  saas: true
+  pricing: [mid, recurring]
+  description: GraphicsFlow is an online tool that enables print shops to create, manage, and approve customer artwork.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

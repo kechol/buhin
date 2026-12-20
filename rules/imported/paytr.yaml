@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: paytr
+name: PAYTR
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.paytr.com'
+meta:
+  website: https://www.paytr.com
+  saas: true
+  description: PAYTR is a platform that enables secure remote management of all payment transactions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

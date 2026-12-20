@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: deardoc
+name: DearDoc
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'ai.getdeardoc.com'
+meta:
+  website: https://www.getdeardoc.com
+  saas: true
+  pricing: [poa]
+  description: DearDoc is an appointment scheduling system that organizes, manages, and tracks appointments to streamline booking processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

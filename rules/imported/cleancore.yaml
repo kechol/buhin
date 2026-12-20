@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: cleancore
+name: CleanCore
+categories: [crm]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.cleancore.io'
+meta:
+  website: https://cleancore.io
+  saas: true
+  pricing: [mid, recurring]
+  description: CleanCore is an AI-driven CRM designed to automate operations for cleaning companies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

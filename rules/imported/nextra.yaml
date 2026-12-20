@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: nextra
+name: Nextra
+categories: [static-site-generator]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      regex: 'nextra//.site/'
+    - id: dom-0
+      in: html.dom
+      select: 'div.nextra-container'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'div.nextra-nav-container'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'div.nextra-sidebar-container'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __nextra_internal__
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __nextra_pageContext__
+      exists: true
+relations:
+  requires: [next-js]
+meta:
+  website: https://nextra.site/
+  oss: true
+  description: Nextra is Next.js based static site generator.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

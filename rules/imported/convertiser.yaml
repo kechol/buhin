@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: convertiser
+name: Convertiser
+categories: [affiliate-programs]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.convertiser.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.convertiser.com'
+meta:
+  website: https://convertiser.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Convertiser is a website monetization platform from Poland that helps publishers and advertisers optimize revenue through performance-based marketing solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

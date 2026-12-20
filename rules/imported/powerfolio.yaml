@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: powerfolio
+name: Powerfolio
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[id=''elpt-portfolio-css-css''][href*=''portfolio-elementor'']'
+      attr: href
+      regex: 'ver=([\d\.]+)'
+      version: '$1'
+    - id: dom-1
+      in: html.dom
+      select: 'style#powerfolio-portfolio-block-style-inline-css'
+      exists: true
+relations:
+  requires: [elementor, wordpress]
+meta:
+  website: https://powerfoliowp.com
+  cpe: 'cpe:2.3:a:pwrplugins:powerfolio:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Powerfolio is a portfolio plugin for Elementor, offering various customization options for creating a tailored portfolio.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

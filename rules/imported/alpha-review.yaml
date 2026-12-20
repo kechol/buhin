@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: alpha-review
+name: Alpha Review
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/alpha_au.js'
+    - id: js-0
+      in: js.global
+      path: ALPHAREVIEW_FRONT_ALL
+      exists: true
+    - id: js-1
+      in: js.global
+      path: alpha_review_count_update
+      exists: true
+    - id: js-2
+      in: js.global
+      path: alpha_review_count_update_on
+      exists: true
+meta:
+  website: https://alph.kr
+  saas: true
+  description: Alpha Review is an in-store ecommerce review tool developed in Korea, designed to gather and display customer feedback directly within retail environments.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

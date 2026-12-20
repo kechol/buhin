@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: ocea
+name: Ocea
+categories: [paas]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.ocea.app/'']'
+      exists: true
+meta:
+  website: https://ocea.app
+  saas: true
+  pricing: [poa]
+  description: Ocea is a web service facilitating website and app creation, leveraging cloud infrastructure.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

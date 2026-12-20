@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: solidstart
+name: SolidStart
+categories: [web-frameworks, web-servers]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: _$HY.init
+      exists: true
+relations:
+  implies:
+    - {id: solidjs}
+meta:
+  website: https://start.solidjs.com
+  oss: true
+  description: SolidStart is the Solid app framework.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

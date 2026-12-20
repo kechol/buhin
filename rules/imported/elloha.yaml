@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: elloha
+name: Elloha
+categories: [ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-headers
+      contains: '.elloha.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.elloha.com'
+    - id: js-0
+      in: js.global
+      path: IsEllohaPointOfSale
+      exists: true
+meta:
+  website: https://elloha.com
+  saas: true
+  pricing: [low, recurring]
+  description: Elloha is an all-in-one platform designed to manage and increase tourism-related revenue.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

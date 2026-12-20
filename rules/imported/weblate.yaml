@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: weblate
+name: Weblate
+categories: [translation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.weblate.org'
+meta:
+  website: https://weblate.org
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Weblate is a web-based continuous localization platform that enables ongoing translation management and integration across software projects.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

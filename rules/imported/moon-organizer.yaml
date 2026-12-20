@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: moon-organizer
+name: Moon Organizer
+categories: [miscellaneous]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.moonorganizer.com'
+meta:
+  website: https://moonorganizer.com
+  saas: true
+  description: Moon Organizer is a platform that tracks lunar cycles, phases, and moon-related events to support planning and provide timely updates.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

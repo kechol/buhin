@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: radar
+name: Radar
+categories: [geolocation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'js\.radar\.com/v([\d.]+)/radar\.min\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: IsRadarInitialized
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Radar.autocomplete
+      exists: true
+meta:
+  website: https://radar.com
+  cpe: 'cpe:2.3:a:f-secure:radar:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [poa]
+  description: Radar is an all-in-one platform that integrates geofencing, maps, and geolocation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

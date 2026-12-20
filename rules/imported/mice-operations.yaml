@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: mice-operations
+name: MICE Operations
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'app\.miceoperations\.com/widget/widget\.js\?ver=([\d\.]+)'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: miceWidgetSettings
+      exists: true
+meta:
+  website: https://www.miceoperations.com
+  saas: true
+  pricing: [freemium, mid, recurring, poa]
+  description: MICE Operations is a software solution tailored for event venues, catering, and hospitality businesses, streamlining operational processes, sales, and client relationship management.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

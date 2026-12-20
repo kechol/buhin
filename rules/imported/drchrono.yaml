@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: drchrono
+name: DrChrono
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''drchrono.com/scheduling/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: DRCHRONO_REACT_BUNDLE_LOADED
+      exists: true
+    - id: js-1
+      in: js.global
+      path: dispatchDrChronoEvent
+      exists: true
+meta:
+  website: https://www.drchrono.com
+  saas: true
+  description: DrChrono is an electronic health record system that centralizes clinical documentation, scheduling, billing, and patient management to support healthcare operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

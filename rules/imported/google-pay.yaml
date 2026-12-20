@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: google-pay
+name: Google Pay
+categories: [payment-processors]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'pay\.google\.com/([a-z/]+)/pay\.js'
+    - id: dom-0
+      in: html.dom
+      select: '[aria-labelledby=''pi-google_pay''], ul[data-shopify-buttoncontainer] li'
+      exists: true
+meta:
+  website: https://pay.google.com
+  description: Google Pay is a digital wallet platform and online payment system developed by Google to power in-app and tap-to-pay purchases on mobile devices, enabling users to make payments with Android phones, tablets or watches.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

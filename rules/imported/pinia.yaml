@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: pinia
+name: Pinia
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/pinia/.+\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'script'
+      contains: '"pinia"'
+    - id: js-0
+      in: js.global
+      path: Pinia.createPinia
+      exists: true
+    - id: js-1
+      in: js.global
+      path: __NUXT__.pinia
+      exists: true
+    - id: js-2
+      in: js.global
+      path: mount_pinia
+      exists: true
+    - id: js-3
+      in: js.global
+      path: pinia.state
+      exists: true
+relations:
+  requires: [vue-js]
+meta:
+  website: https://pinia.vuejs.org
+  oss: true
+  description: Pinia is a state management library for Vue.js.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

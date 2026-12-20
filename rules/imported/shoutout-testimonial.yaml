@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: shoutout-testimonial
+name: Shoutout Testimonial
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'embed.shoutout.so'
+meta:
+  website: https://shoutout.io
+  saas: true
+  pricing: [onetime]
+  description: Shoutout Testimonial is a platform that enables businesses to collect customer testimonials and display them on their websites through a simple and streamlined process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

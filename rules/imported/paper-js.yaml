@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: paper-js
+name: Paper.js
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:((?:\d+\.)+\d+)\/)?paper(?:-full)?(?:-core)?(?:\.min)?(?:-[\d\w]{0,64})?\.js'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: paper
+      exists: true
+    - id: js-1
+      in: js.global
+      path: paper.PaperScope
+      exists: true
+meta:
+  website: https://paperjs.org
+  oss: true
+  description: Paper.js is an open-source vector graphics scripting framework that operates on the HTML5 Canvas.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

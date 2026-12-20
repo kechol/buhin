@@ -1,0 +1,56 @@
+schema: buhin.rule/v1
+id: mailchimp
+name: MailChimp
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 's3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      regex: 'cdn-images\.mailchimp\.com/[^>]*\.css'
+    - id: scriptSrc-2
+      in: html.script.src
+      contains: 'chimpstatic.com/mcjs-connected'
+    - id: html-0
+      in: html.raw
+      regex: '<input [^>]*id="mc-email"'
+      weight: 0.2
+    - id: html-1
+      in: html.raw
+      contains: '<!-- Begin MailChimp Signup Form -->'
+    - id: url-0
+      in: page.url
+      regex: '^https?://(?:www\.)?mailchi\.mp'
+    - id: dom-0
+      in: html.dom
+      select: 'form#mc-embedded-subscribe-form'
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'form[name*=''mc-embedded-subscribe-form'']'
+      exists: true
+    - id: dom-2
+      in: html.dom
+      select: 'form[class*=''mailchimp-ext-'']'
+      exists: true
+    - id: dom-3
+      in: html.dom
+      select: 'input#mc-email'
+      exists: true
+    - id: dns-0
+      in: dns.txt
+      contains: 'spf.mandrillapp.com'
+meta:
+  website: https://mailchimp.com
+  cpe: 'cpe:2.3:a:thinkshout:mailchimp:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Mailchimp is a marketing automation platform and email marketing service.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

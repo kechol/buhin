@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: uzerly
+name: Uzerly
+categories: [retargeting]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      regex: '\.u(?:s|z)erly\.net'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.userly.net/'
+meta:
+  website: https://uzerly.fr
+  saas: true
+  pricing: [poa, recurring]
+  description: Uzerly is a technology-focused company specializing in retargeting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

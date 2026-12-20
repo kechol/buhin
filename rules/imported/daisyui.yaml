@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: daisyui
+name: daisyUI
+categories: [ui-frameworks]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'daisyUI'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''npm/daisyui'']'
+      attr: href
+      regex: '/npm/daisyui@([\d\.]+)/dist/'
+      version: '$1'
+relations:
+  implies:
+    - {id: tailwind-css}
+meta:
+  website: https://daisyui.com
+  oss: true
+  description: daisyUI is a customisable Tailwind CSS component library that prevents verbose markup in frontend applications. With a focus on customising and creating themes for user interfaces, daisyUI uses pure CSS and Tailwind utility classes, allowing developers to write clean HTML.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

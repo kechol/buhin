@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: conversion-bear
+name: Conversion Bear
+categories: [shopify-themes]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.conversionbear.com'
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.conversionbear.com
+  saas: true
+  pricing: [low, recurring]
+  description: Conversion Bear is a Shopify app providing trust badges and sticky add-to-cart features to enhance store credibility and streamline the purchasing process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

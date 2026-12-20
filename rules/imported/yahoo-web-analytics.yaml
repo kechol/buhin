@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: yahoo-web-analytics
+name: Yahoo! Web Analytics
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'd.yimg.com/mi/ywa.js'
+    - id: js-0
+      in: js.global
+      path: YWA
+      exists: true
+meta:
+  website: https://web.analytics.yahoo.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

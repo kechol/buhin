@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: wask
+name: Wask
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: wask_analytics
+      exists: true
+meta:
+  website: https://www.wask.co
+  saas: true
+  pricing: [low, recurring]
+  description: Wask is a platform that offers businesses a dedicated library code to analyse website visitors, track visitor behaviour, monitor website events, and gather retention cohort data effectively.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

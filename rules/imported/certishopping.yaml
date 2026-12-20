@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: certishopping
+name: Certishopping
+categories: [marketing-automation]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: access-control-allow-origin
+      contains: 'business.certishopping.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.certishopping.com'
+meta:
+  website: https://www.certishopping.com
+  saas: true
+  pricing: [low, recurring]
+  description: Certishopping is an all-in-one marketing platform designed to accelerate business growth through integrated tools and automation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

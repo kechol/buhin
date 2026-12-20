@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: mod-jk
+name: mod_jk
+categories: [web-server-extensions]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'mod_jk(?:/([\d\.]+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: apache-tomcat}
+    - {id: apache-http-server}
+meta:
+  website: https://tomcat.apache.org/tomcat-3.3-doc/mod_jk-howto.html
+  description: Mod_jk is an Apache module used to connect the Tomcat servlet container with web servers such as Apache, iPlanet, Sun ONE (formerly Netscape) and even IIS using the Apache JServ Protocol. A web server waits for client HTTP requests.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

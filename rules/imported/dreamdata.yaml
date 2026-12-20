@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: dreamdata
+name: Dreamdata
+categories: [marketing-automation, analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.bizible.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.bizible.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: BizTrackingA
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Bizible
+      exists: true
+meta:
+  website: https://dreamdata.io
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Dreamdata is a B2B revenue attribution platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

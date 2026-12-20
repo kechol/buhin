@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: yourgpt
+name: YourGPT
+categories: [development]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'widget.yourgpt.ai'
+    - id: js-0
+      in: js.global
+      path: $yourgptChatbot
+      exists: true
+    - id: js-1
+      in: js.global
+      path: YOURGPT_WIDGET_UID
+      exists: true
+meta:
+  website: https://yourgpt.ai
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: YourGPT is a platform that provides customizable AI and GPT tools, enabling the integration of large language models for diverse operational needs and supporting more efficient business processes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

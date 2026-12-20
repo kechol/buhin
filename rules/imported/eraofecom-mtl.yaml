@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: eraofecom-mtl
+name: EraofEcom MTL
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'mtl.eraofecom.org'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://eraofecom.org/collections/tech/products/milk-the-leads
+  saas: true
+  pricing: [poa]
+  description: EraofEcom MTL is a Shopify pop up app that enables you to catch your website visitors.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

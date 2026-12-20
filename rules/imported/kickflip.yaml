@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: kickflip
+name: Kickflip
+categories: [ecommerce-frontends]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'gokickflip.com'
+    - id: js-0
+      in: js.global
+      path: kickflip.cart
+      exists: true
+meta:
+  website: https://gokickflip.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: Kickflip is a product customizer that enables visual customization of products on platforms like Shopify, WooCommerce, Wix, and via API integration.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

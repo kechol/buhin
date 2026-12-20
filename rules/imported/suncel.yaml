@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: suncel
+name: Suncel
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'img[srcset*=''assets.suncel.io'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: __NEXT_DATA__.props.pageProps.suncel
+      exists: true
+relations:
+  requires: [next-js]
+meta:
+  website: https://suncel.io
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Suncel is a powerful and versatile content platform with a simple visual builder for marketers and publishers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

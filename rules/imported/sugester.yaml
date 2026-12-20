@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: sugester
+name: Sugester
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.sugester.pl/'
+    - id: js-0
+      in: js.global
+      path: SUGESTER.ACCOUNT_ID
+      exists: true
+    - id: js-1
+      in: js.global
+      path: sugesterChatOptions
+      exists: true
+meta:
+  website: https://sugester.pl
+  saas: true
+  pricing: [freemium, low, recurring, poa]
+  description: Sugester is a platform that combines CRM, helpdesk, and project management features, offering an all-in-one solution for small and medium-sized businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

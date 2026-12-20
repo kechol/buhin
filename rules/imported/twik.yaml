@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: twik
+name: Twik
+categories: [personalisation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.twik.io'
+    - id: js-0
+      in: js.global
+      path: TWIK_ID
+      exists: true
+meta:
+  website: https://www.twik.io/
+  cpe: 'cpe:2.3:a:twiki:twiki:-:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Twik provides a automated, no-configuration business intelligence & personalization automation engine.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

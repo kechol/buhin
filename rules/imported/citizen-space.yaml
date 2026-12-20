@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: citizen-space
+name: Citizen Space
+categories: [cms]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/static/vendor/dlb-admin-ui/'
+    - id: dom-0
+      in: html.dom
+      select: 'a[href=''https://www.delib.net/citizen_space'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: cs_embedded_content
+      exists: true
+meta:
+  website: https://www.delib.net/citizen_space
+  saas: true
+  pricing: [poa]
+  description: Citizen Space is an engagement platform by Delib that enhances democratic processes globally.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: ktor
+name: Ktor
+categories: [web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      equals: 'Ktor/debug'
+    - id: headers-1
+      in: http.header
+      name: x-engine
+      equals: 'Ktor'
+meta:
+  website: https://ktor.io
+  cpe: 'cpe:2.3:a:jetbrains:ktor:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Ktor is a Kotlin framework that allow developers to write asynchronous clients and servers applications, in Kotlin.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

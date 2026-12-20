@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: omnisend-email-marketing-sms
+name: Omnisend Email Marketing & SMS
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'omnis(?:nippet1|rc)\.com/inShop/Embed/shopify\.js'
+relations:
+  implies:
+    - {id: omnisend}
+  requires: [shopify]
+meta:
+  website: https://apps.shopify.com/omnisend
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Omnisend Email Marketing & SMS is an omnichannel marketing automation channel that allows Shopify store owners to manage their SMS, web push notifications, WhatsApp, Facebook messenger, pop-ups, segmentation, and dynamic Facebook and Google ad integrations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

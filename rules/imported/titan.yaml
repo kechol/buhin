@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: titan
+name: Titan
+categories: [advertising]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: titan
+      exists: true
+    - id: js-1
+      in: js.global
+      path: titanEnabled
+      exists: true
+meta:
+  website: https://titan360.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

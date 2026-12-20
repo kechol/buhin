@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: ve-global
+name: Ve Global
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: veTagData.appsServicesUrl
+      contains: '.veinteractive.com'
+meta:
+  website: https://ve.com
+  description: Ve Global, formerly known as Ve Interactive, is a global technology company that provides ecommerce businesses with a managed-service of proprietary marketing software and digital advertising solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

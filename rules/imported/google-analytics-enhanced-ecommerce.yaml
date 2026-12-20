@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: google-analytics-enhanced-ecommerce
+name: Google Analytics Enhanced eCommerce
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'google-analytics\.com\/plugins\/ua\/(?:ec|ecommerce)\.js'
+    - id: js-0
+      in: js.global
+      path: gaplugins.EC
+      exists: true
+relations:
+  implies:
+    - {id: google-analytics}
+    - {id: cart-functionality}
+meta:
+  website: https://developers.google.com/analytics/devguides/collection/analyticsjs/enhanced-ecommerce
+  description: Google analytics enhanced ecommerce is a plug-in which enables the measurement of user interactions with products on ecommerce websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

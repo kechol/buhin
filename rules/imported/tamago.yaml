@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: tamago
+name: Tamago
+categories: [payment-processors]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<link [^>]*href="http://tamago\.temonalab\.com'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''tamago.temonalab.com'']'
+      exists: true
+meta:
+  website: https://tamago.temonalab.com
+  description: Tamago is a Japanese subscription management platform by Temonalab for optimizing recurring billing services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

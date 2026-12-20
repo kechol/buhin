@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: clym
+name: Clym
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: clym_compliance_sid
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.clym-sdk.net'
+meta:
+  website: https://clym.io
+  saas: true
+  pricing: [low, recurring, poa]
+  description: Clym is a data privacy tool designed to support compliance with data protection obligations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

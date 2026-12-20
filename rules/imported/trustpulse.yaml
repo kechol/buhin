@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: trustpulse
+name: TrustPulse
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.trstplse.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.trstplse.com'']'
+      exists: true
+meta:
+  website: https://trustpulse.com
+  saas: true
+  pricing: [low, recurring]
+  description: TrustPulse is a marketing tool that enables marketers to drive more conversions and sales by leveraging the power of social proof and fear of missing out.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

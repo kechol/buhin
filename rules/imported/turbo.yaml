@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: turbo
+name: Turbo
+categories: [performance]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Turbo
+      exists: true
+meta:
+  website: https://turbo.hotwired.dev/
+  oss: true
+  description: Turbo is a JavaScript framework for building fast web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

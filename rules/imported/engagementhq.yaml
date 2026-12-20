@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: engagementhq
+name: EngagementHQ
+categories: [cms]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''ehq-production-'']'
+      exists: true
+meta:
+  website: https://granicus.com/solution/govdelivery/engagementhq/
+  description: Essential software for changemakers. Facilitate, centralize, and analyze two-way conversations between you and your community.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

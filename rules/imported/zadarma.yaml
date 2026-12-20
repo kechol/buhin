@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: zadarma
+name: Zadarma
+categories: [webmail]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'my.zadarma.com'
+meta:
+  website: https://zadarma.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Zadarma is a VoIP service that provides cloud-based voice communications for businesses, supporting internet calling, virtual phone numbers, and call management features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: imunify360
+name: Imunify360
+categories: [security]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'imunify360-webshield/([\d\.]+)'
+      version: '$1'
+meta:
+  website: https://www.imunify360.com
+  saas: true
+  pricing: [low, recurring, payg]
+  description: Imunify360 is a comprehensive security platform for Linux web servers which utilises machine learning technology and other advanced techniques to provide protection against various types of cyber threats, such as malware, viruses, and other attacks.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

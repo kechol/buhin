@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: selldone
+name: Selldone
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: selldone-capi
+      exists: true
+    - id: meta-1
+      in: html.meta
+      name: selldone-cdn-id
+      exists: true
+    - id: meta-2
+      in: html.meta
+      name: selldone-cdn-images
+      exists: true
+    - id: meta-3
+      in: html.meta
+      name: selldone-iframe
+      exists: true
+    - id: js-0
+      in: js.global
+      path: webpackChunkselldone
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: vue-js}
+meta:
+  website: https://selldone.com
+  saas: true
+  pricing: [payg]
+  description: Selldone is an all-in-one, ready-to-use ecommerce platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

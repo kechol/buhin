@@ -1,0 +1,26 @@
+schema: buhin.rule/v1
+id: elasticpress
+name: ElasticPress
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-elasticpress-query
+      exists: true
+relations:
+  implies:
+    - {id: elasticsearch}
+  requires: [wordpress]
+meta:
+  website: https://www.elasticpress.io/
+  cpe: 'cpe:2.3:a:10up:elasticpress:*:*:*:*:*:wordpress:*:*'
+  saas: true
+  pricing: [recurring, freemium, mid]
+  description: ElasticPress is a hosting service that connects your WordPress site to search hosting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

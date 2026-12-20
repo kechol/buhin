@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: solodev
+name: Solodev
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: solodev_session
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.solodev.com/'
+    - id: html-0
+      in: html.raw
+      regex: '<div class=["'']dynamicDiv["''] id=["'']dd\.\d\.\d(?:\.\d)?["'']>'
+    - id: dom-0
+      in: html.dom
+      select: 'div[class*=''dynamicDiv'']'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.solodev.com
+  description: Solodev is a cloud-based content management system (CMS) and web experience platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

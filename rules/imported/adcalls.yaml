@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: adcalls
+name: AdCalls
+categories: [analytics]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: '.adcalls.nl'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.adcalls.nl'']'
+      exists: true
+meta:
+  website: https://adcalls.com
+  saas: true
+  description: AdCalls is a call tracking software designed to monitor and analyze inbound and outbound calls for performance and attribution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

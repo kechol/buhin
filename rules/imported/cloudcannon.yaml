@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: cloudcannon
+name: CloudCannon
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: cc-build-id
+      regex: '\d+'
+    - id: dom-0
+      in: html.dom
+      select: '[data-cms-editor-link*=''cloudcannon:''], a[href*=''cloudcannon:'']'
+      exists: true
+meta:
+  website: https://cloudcannon.com
+  saas: true
+  pricing: [recurring, mid]
+  description: CloudCannon is a web development platform and content management system (CMS).
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

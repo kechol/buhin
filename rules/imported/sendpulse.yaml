@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: sendpulse
+name: SendPulse
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.sendpulse.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.sendpulse.com'']'
+      exists: true
+meta:
+  website: https://sendpulse.com
+  saas: true
+  pricing: [freemium, payg, recurring]
+  description: 'SendPulse is an email marketing platform with additional channels: SMS, web push notifications, Facebook and WhatsApp chatbots.'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

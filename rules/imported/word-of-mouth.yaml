@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: word-of-mouth
+name: Word of Mouth
+categories: [reviews]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.womo.com.au/'
+meta:
+  website: https://www.wordofmouth.com.au
+  saas: true
+  description: Word of Mouth is a feedback platform that allows users to compare reviews and ratings for various services and businesses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

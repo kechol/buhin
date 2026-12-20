@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: zapnito
+name: Zapnito
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.zapnito.com'
+    - id: js-0
+      in: js.global
+      path: webpackChunkzapnito_web
+      exists: true
+    - id: js-1
+      in: js.global
+      path: zapnito.abilities
+      exists: true
+meta:
+  website: https://zapnito.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: Zapnito is a platform that enables B2B organizations to manage and scale digital engagement, education, and community-driven growth through integrated content and experience tools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: happy-meal-prep
+name: Happy Meal Prep
+categories: [ecommerce, reservations-delivery]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'div.footer-block > a[href*=''happymealprep.com'']'
+      exists: true
+meta:
+  website: https://happymealprep.com
+  saas: true
+  pricing: [poa]
+  description: Happy Meal Prep is a food order management system tailored for the food industry.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

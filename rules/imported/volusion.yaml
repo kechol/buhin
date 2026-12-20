@@ -1,0 +1,49 @@
+schema: buhin.rule/v1
+id: volusion
+name: Volusion
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/volusion\.js(?:\?([\d.]*))?'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '<link [^>]*href="[^"]*/vspfiles/'
+      version: '1'
+    - id: html-1
+      in: html.raw
+      regex: '<body [^>]*data-vn-page-name'
+      version: '2'
+    - id: dom-0
+      in: html.dom
+      select: 'body[data-vn-page-name], link[href*=''/vspfiles/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: VOLUSION.affixYourOrder
+      exists: true
+    - id: js-1
+      in: js.global
+      path: VOLUSION_HELPERS
+      exists: true
+    - id: js-2
+      in: js.global
+      path: VolusionChat
+      exists: true
+    - id: js-3
+      in: js.global
+      path: volusion
+      exists: true
+meta:
+  website: https://www.volusion.com
+  saas: true
+  pricing: [low, recurring]
+  description: Volusion is a cloud-based, hosted ecommerce solution.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

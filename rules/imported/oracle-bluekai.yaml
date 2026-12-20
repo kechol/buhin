@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: oracle-bluekai
+name: Oracle BlueKai
+categories: [segmentation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'tags\.(?:bluekai|bkrtx)\.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''tags.bluekai.com''],link[href*=''tags.bkrtx.com'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: bluekaiLoaded
+      exists: true
+meta:
+  website: https://www.oracle.com/cx/marketing/data-management-platform
+  saas: true
+  pricing: [poa]
+  description: Oracle BlueKai is a cloud-based big data platform that enables companies to personalise online, offline, and mobile marketing campaigns.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

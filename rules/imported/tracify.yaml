@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: tracify
+name: Tracify
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'scripting.tracify.ai'
+    - id: js-0
+      in: js.global
+      path: Tracify
+      exists: true
+meta:
+  website: https://www.tracify.ai
+  saas: true
+  pricing: [mid, recurring]
+  description: Tracify is a tracking solution that uses adblock-proof AI technology to help optimize performance and maximize profitability.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

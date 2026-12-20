@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: shopblocks
+name: Shopblocks
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.myshopblocks.com/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.myshopblocks.com/'']'
+      exists: true
+meta:
+  website: https://www.shopblocks.com
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Shopblocks is a B2B ecommerce partner that transforms complex commercial challenges into growth opportunities.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

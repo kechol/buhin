@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: spring
+name: Spring
+categories: [web-frameworks]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-application-context
+      exists: true
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://spring.io
+  cpe: 'cpe:2.3:a:vmware:spring_framework:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Spring is a comprehensive framework for building enterprise-level Java applications, providing tools and infrastructure for application development, including dependency injection, transaction management, and integration with various technologies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

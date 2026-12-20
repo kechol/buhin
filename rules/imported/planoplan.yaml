@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: planoplan
+name: Planoplan
+categories: [page-builders]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.planoplan.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: '.planoplan.com'
+meta:
+  website: https://planoplan.com
+  saas: true
+  pricing: [low, recurring]
+  description: Planoplan is a 3D interior design program that offers layouts, visualizations, and virtual tours for creating and exploring interior spaces.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

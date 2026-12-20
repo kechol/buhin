@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: byscuit
+name: Byscuit
+categories: [cookie-compliance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'api.byscuit.com/'
+    - id: js-0
+      in: js.global
+      path: onloadByscuit
+      exists: true
+meta:
+  website: https://www.byscuit.com
+  saas: true
+  pricing: [poa]
+  description: Byscuit is a tool for managing cookies on websites, allowing users to control and customise their cookie preferences for enhanced privacy and browsing experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

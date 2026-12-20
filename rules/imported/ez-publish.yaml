@@ -1,0 +1,30 @@
+schema: buhin.rule/v1
+id: ez-publish
+name: eZ Publish
+categories: [cms, ecommerce]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: '^eZ Publish'
+    - id: cookies-0
+      in: http.cookie
+      name: eZSESSID
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'eZ Publish'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://github.com/ezsystems/ezpublish-legacy
+  cpe: 'cpe:2.3:a:ez:ez_publish:*:*:*:*:*:*:*:*'
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: opencities
+name: OpenCities
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^Seamless\.?CMS'
+    - id: js-0
+      in: js.global
+      path: OpenCities
+      exists: true
+meta:
+  website: https://granicus.com/solution/govaccess/opencities/
+  description: OpenCities is a content management system built for government organizations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

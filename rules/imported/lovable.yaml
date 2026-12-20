@@ -1,0 +1,39 @@
+schema: buhin.rule/v1
+id: lovable
+name: Lovable
+categories: [page-builders, artificial-intelligence]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: lovable-preview-mode
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'lovable'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.lovable.app/'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/lovable-uploads/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: LOV_SELECTOR_SCRIPT_VERSION
+      regex: '^[\d\.]+$'
+    - id: dns-0
+      in: dns.txt
+      contains: 'lovable_verification='
+meta:
+  website: https://lovable.dev
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Lovable is an AI-powered collaborative page builder for generating UI components, projects, and templates in real time.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

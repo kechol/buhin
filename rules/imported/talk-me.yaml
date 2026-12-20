@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: talk-me
+name: Talk-Me
+categories: [live-chat]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: MeTalk
+      exists: true
+    - id: js-1
+      in: js.global
+      path: TalkMe
+      exists: true
+    - id: js-2
+      in: js.global
+      path: TalkMeIsInitialized
+      exists: true
+    - id: js-3
+      in: js.global
+      path: TalkMeSetup
+      exists: true
+meta:
+  website: https://talk-me.ru
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Talk-Me is a chat system designed to enhance sales growth by facilitating customer communication, offering a range of tools to help businesses find new clients through their websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

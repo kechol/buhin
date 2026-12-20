@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: quarto
+name: Quarto
+categories: [static-site-generator]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^quarto-([\d\.]+)$'
+      version: '$1'
+    - id: js-0
+      in: js.global
+      path: quartoOpenSearch
+      exists: true
+    - id: js-1
+      in: js.global
+      path: quartoToggleHeadroom
+      exists: true
+    - id: js-2
+      in: js.global
+      path: quartoToggleReader
+      exists: true
+meta:
+  website: https://quarto.org
+  oss: true
+  description: Quarto is an open-source technical publishing system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

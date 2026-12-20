@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: cmonsite
+name: CmonSite
+categories: [ecommerce]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BASEURL
+      contains: 'www.cmonsite.fr'
+    - id: js-1
+      in: js.global
+      path: CmonSite.CookieManagement
+      exists: true
+meta:
+  website: https://www.cmonsite.fr
+  saas: true
+  pricing: [low, recurring, poa]
+  description: CmonSite is a French-based platform for building websites and ecommerce stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: goanywhere
+name: GoAnywhere
+categories: [miscellaneous]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'goanywhere'
+    - id: js-0
+      in: js.global
+      path: appContainer
+      contains: 'GoAnywhereWebClientContainer'
+meta:
+  website: https://www.goanywhere.com/
+  description: GoAnywhere by HelpSystems is a Managed File Transfer (MFT) system with sharing and collaboration features
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

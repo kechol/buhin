@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: ellucian-crm-recruit
+name: Ellucian CRM Recruit
+categories: [crm, recruitment-staffing]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: ' a[href*=''.elluciancrmrecruit.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Ellucian.Recruit
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ellucianAddressChooseLabel
+      exists: true
+meta:
+  website: https://www.ellucian.com/solutions/ellucian-crm-recruit
+  pricing: [poa]
+  description: Ellucian CRM Recruit is a comprehensive solution that supports your entire recruiting and admissions lifecycle.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: mautic
+name: Mautic
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '[^a-z]mtc.*\.js'
+    - id: js-0
+      in: js.global
+      path: MauticFormValidations
+      exists: true
+    - id: js-1
+      in: js.global
+      path: MauticSDK
+      exists: true
+    - id: js-2
+      in: js.global
+      path: MauticTrackingObject
+      exists: true
+meta:
+  website: https://www.mautic.org/
+  cpe: 'cpe:2.3:a:mautic:mautic:*:*:*:*:*:*:*:*'
+  description: Mautic is a free and open-source marketing automation tool for Content Management, Social Media, Email Marketing, and can be used for the integration of social networks, campaign management, forms, questionnaires, reports, etc.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

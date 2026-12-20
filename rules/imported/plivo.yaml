@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: plivo
+name: Plivo
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.plivo.com/'
+meta:
+  website: https://www.plivo.com
+  saas: true
+  pricing: [payg, poa]
+  description: Plivo is a global platform that provides SMS and voice call services for businesses of all sizes to connect with customers worldwide.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

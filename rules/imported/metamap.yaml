@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: metamap
+name: MetaMap
+categories: [authentication]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'sdk.getmati.com'
+meta:
+  website: https://www.metamap.com
+  saas: true
+  description: MetaMap is an identity verification platform that provides customizable solutions for gaining customer insights and making informed decisions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

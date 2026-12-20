@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: weblium
+name: Weblium
+categories: [cms, ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'res2.weblium.site/common/core.min.js'
+    - id: url-0
+      in: page.url
+      contains: '.weblium.site'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''res2.weblium.site'']'
+      exists: true
+relations:
+  implies:
+    - {id: node-js}
+    - {id: openresty}
+    - {id: react}
+meta:
+  website: https://weblium.com
+  saas: true
+  pricing: [low, freemium, recurring]
+  description: Weblium let's you create a web site or online store without the need for a web developer or designer.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

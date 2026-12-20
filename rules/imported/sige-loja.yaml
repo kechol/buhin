@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: sige-loja
+name: SIGE Loja
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/shared/sige.loja.bundle.custom'
+meta:
+  website: https://sigeloja.com.br
+  saas: true
+  pricing: [poa]
+  description: SIGE Loja is a complete online store solution with integrated backoffice features for managing sales, inventory, and operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

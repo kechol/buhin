@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: witbooking
+name: Witbooking
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'www.witbooking.com'
+    - id: dom-0
+      in: html.dom
+      select: 'form[action*=''engine.witbooking.com'']'
+      exists: true
+meta:
+  website: https://www.witbooking.com
+  saas: true
+  pricing: [mid, recurring, payg]
+  description: Witbooking is a hotel booking engine that enables the management of reservations, availability, and pricing through an online platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

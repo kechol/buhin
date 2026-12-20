@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: proof-factor
+name: Proof Factor
+categories: [analytics]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.prooffactor.com'
+    - id: js-0
+      in: js.global
+      path: PROOF_FACTOR_ACCOUNT_ID
+      exists: true
+    - id: js-1
+      in: js.global
+      path: PROOF_FACTOR_ANALYTICS_SETUP
+      exists: true
+meta:
+  website: https://prooffactor.com
+  saas: true
+  description: Proof Factor is a social proof conversion optimization tool that aggregates and displays user activity data to provide objective insights for analyzing conversion performance.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

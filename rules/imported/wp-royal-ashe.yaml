@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: wp-royal-ashe
+name: WP-Royal Ashe
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/ashe(?:-pro-premium)?/'
+    - id: dom-0
+      in: html.dom
+      select: 'link#ashe-style-css'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: ashePreloader
+      exists: true
+    - id: js-1
+      in: js.global
+      path: asheStickySidebar
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://wp-royal.com/themes/item-ashe-free
+  pricing: [freemium, onetime]
+  description: WP-Royal Ashe is a personal and multi-author WordPress blog theme.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

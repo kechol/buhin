@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: w3-total-cache
+name: W3 Total Cache
+categories: [caching, wordpress-plugins]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: 'W3 Total Cache(?:/([\d.]+))?'
+      version: '$1'
+    - id: html-0
+      in: html.raw
+      regex: '<!--[^>]+W3 Total Cache'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.w3-edge.com/wordpress-plugins/w3-total-cache
+  description: W3 Total Cache (W3TC) improves the SEO and increases website performance and reducing load times by leveraging features like content delivery network (CDN) integration and the latest best practices.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

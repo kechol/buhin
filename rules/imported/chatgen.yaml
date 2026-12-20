@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: chatgen
+name: ChatGen
+categories: [live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.chatgen.ai/'
+    - id: js-0
+      in: js.global
+      path: ChatGen
+      exists: true
+    - id: js-1
+      in: js.global
+      path: loadChatgen
+      exists: true
+meta:
+  website: https://chatgen.ai
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: ChatGen is a hybrid chatbot platform designed to facilitate communication with prospects, customers, and internal employees, aiming to reduce turnaround time and improve productivity.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

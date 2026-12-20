@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: instantclick
+name: InstantClick
+categories: [javascript-libraries, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'instantclick.min.js'
+    - id: js-0
+      in: js.global
+      path: InstantClick
+      exists: true
+meta:
+  website: https://instantclick.io/
+  oss: true
+  description: InstantClick is a JavaScript library that speeds up your website, making navigation faster.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

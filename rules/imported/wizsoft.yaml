@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: wizsoft
+name: WizSoft
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.wizsoft.com/'
+meta:
+  website: https://www.wizsoft.com
+  saas: true
+  description: WizSoft is a search engine designed for embedding in ecommerce websites and other platforms where data are stored in records.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

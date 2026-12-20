@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: retisio
+name: Retisio
+categories: [ecommerce]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.retisio.io/retisio-sdk.js'
+meta:
+  website: https://www.retisio.com
+  saas: true
+  pricing: [low, recurring]
+  description: Retisio is a digital commerce platform that enables retailers to increase sales, reduce costs, and manage risk through ecommerce software solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

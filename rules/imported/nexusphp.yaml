@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: nexusphp
+name: NexusPHP
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      equals: 'NexusPHP'
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://nexusphp.org
+  cpe: 'cpe:2.3:a:nexusphp:nexusphp:*:*:*:*:*:*:*:*'
+  oss: true
+  description: NexusPHP is an open-sourced private tracker script written in PHP.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

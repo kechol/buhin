@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: asp-net-boilerplate
+name: ASP.NET Boilerplate
+categories: [web-frameworks]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: abp.aspnetboilerplate.version
+      regex: '(.*)'
+      version: '$1'
+    - id: js-1
+      in: js.global
+      path: abp.timing.utcClockProvider
+      exists: true
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://www.aspnetboilerplate.com
+  oss: true
+  description: ASP.NET Boilerplate is a general purpose application framework especially designed for new modern web applications. It uses already familiar tools and implements best practices around them to provide you a SOLID development experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: conjured
+name: Conjured
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'app.conjured.co/'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://conjured.co
+  saas: true
+  pricing: [recurring, mid]
+  description: Conjured provides Shopify brands with Shopify apps and custom development.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

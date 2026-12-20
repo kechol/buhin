@@ -1,0 +1,18 @@
+schema: buhin.rule/v1
+id: sectigo
+name: Sectigo
+categories: [ssl-tls-certificate-authorities]
+detect:
+  any:
+    - id: certIssuer-0
+      in: tls.cert.issuer
+      contains: 'Sectigo'
+meta:
+  website: https://sectigo.com/
+  description: Sectigo provides SSL certificate and computer security products.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

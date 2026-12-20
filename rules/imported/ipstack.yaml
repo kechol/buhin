@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: ipstack
+name: ipstack
+categories: [geolocation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ENV.ipStackAccessToken
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: 'api.ipstack.com'
+meta:
+  website: https://ipstack.com
+  saas: true
+  pricing: [low, freemium]
+  description: ipstack is a real-time IP to geolocation API capable of looking at location data and assessing security threats originating from risky IP addresses.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

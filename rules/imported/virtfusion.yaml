@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: virtfusion
+name: VirtFusion
+categories: [hosting-panels]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: virtfusion_session
+      exists: true
+meta:
+  website: https://virtfusion.com
+  saas: true
+  pricing: [low, recurring]
+  description: VirtFusion is a modern virtualization management platform designed for hosting providers to manage virtual machines, users, billing integrations, and infrastructure operations through a centralized interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

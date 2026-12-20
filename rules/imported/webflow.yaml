@@ -1,0 +1,34 @@
+schema: buhin.rule/v1
+id: webflow
+name: Webflow
+categories: [page-builders]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      contains: 'Webflow'
+    - id: dom-0
+      in: html.dom
+      select: 'html[data-wf-site]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Webflow
+      exists: true
+    - id: js-1
+      in: js.global
+      path: Webflow._.VERSION
+      regex: '([\d.]+)'
+      version: '$1'
+meta:
+  website: https://webflow.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Webflow is Software-as-a-Service (SaaS) for website building and hosting.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

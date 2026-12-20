@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: wordpress-com
+name: WordPress.com
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: host-header
+      contains: 'WordPress.com'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'ImportFromWordPressInsideMenu'
+    - id: js-0
+      in: js.global
+      path: WordPressPopularPosts
+      exists: true
+relations:
+  implies:
+    - {id: wordpress}
+meta:
+  website: https://wordpress.com
+  description: WordPress.com is a platform for self-publishing that is popular for blogging and other works.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

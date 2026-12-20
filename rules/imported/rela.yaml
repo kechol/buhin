@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: rela
+name: Rela
+categories: [marketing-automation]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: relaAjaxLink
+      exists: true
+    - id: js-1
+      in: js.global
+      path: relaAjaxPost
+      exists: true
+meta:
+  website: https://www.relahq.com
+  saas: true
+  pricing: [low, recurring]
+  description: Rela is a set of property marketing tools for real estate professionals to enhance listings, attract potential buyers, and streamline the sales process.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

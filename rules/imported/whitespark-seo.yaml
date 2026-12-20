@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: whitespark-seo
+name: Whitespark SEO
+categories: [seo]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script[data-gfspw*=''rb.whitespark.ca''], div[data-url*=''rb.whitespark.ca'']'
+      exists: true
+meta:
+  website: https://whitespark.ca/seo-services
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Aims to help improve rankings and drive business via Google Search.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

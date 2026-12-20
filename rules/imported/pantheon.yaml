@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: pantheon
+name: Pantheon
+categories: [paas]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^Pantheon'
+    - id: headers-1
+      in: http.header
+      name: x-pantheon-styx-hostname
+      exists: true
+    - id: headers-2
+      in: http.header
+      name: x-styx-req-id
+      exists: true
+relations:
+  implies:
+    - {id: php}
+    - {id: nginx}
+    - {id: fastly}
+meta:
+  website: https://pantheon.io/
+  description: Pantheon is a WebOps (Website Operations) and Management Platform for WordPress and Drupal.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

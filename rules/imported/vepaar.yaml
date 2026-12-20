@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: vepaar
+name: Vepaar
+categories: [crm]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'analytics.vepaar.com/'
+meta:
+  website: https://vepaar.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Vepaar is a software solution designed to help boost online businesses, providing features such as WhatsApp CRM, an online store, and a WhatsApp poll.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

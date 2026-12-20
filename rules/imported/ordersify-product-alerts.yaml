@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: ordersify-product-alerts
+name: Ordersify Product Alerts
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.ordersify.com/sdk/productalerts-shopify.js'
+    - id: js-0
+      in: js.global
+      path: ORDERSIFY_BIS.stockRemainingSetting
+      exists: true
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://ordersify.com/products/product-alerts
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Ordersify Product Alerts is a Shopify app which detects automatically product stock and send email alerts to contact immediately after your products are restocked.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

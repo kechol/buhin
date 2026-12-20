@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pinpoll
+name: Pinpoll
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.pinpoll.com'
+meta:
+  website: https://www.pinpoll.com
+  saas: true
+  pricing: [poa]
+  description: Pinpoll is a tool that collects contact data from users for analytics, marketing, or customer engagement purposes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

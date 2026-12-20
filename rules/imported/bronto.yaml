@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: bronto
+name: Bronto
+categories: [marketing-automation, email]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:snip|cdn)\.bronto\.com'
+    - id: js-0
+      in: js.global
+      path: BrontoShopify
+      exists: true
+    - id: js-1
+      in: js.global
+      path: bronto.versions.sca
+      regex: '(.+)'
+      version: '$1'
+    - id: js-2
+      in: js.global
+      path: brontoCookieConsent
+      exists: true
+meta:
+  website: https://bronto.com
+  saas: true
+  pricing: [poa]
+  description: Bronto is a cloud-based email marketing automation software.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

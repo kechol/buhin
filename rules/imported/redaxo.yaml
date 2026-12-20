@@ -1,0 +1,29 @@
+schema: buhin.rule/v1
+id: redaxo
+name: REDAXO
+categories: [cms]
+detect:
+  any:
+    - id: url-0
+      in: page.url
+      regex: '^https?://(?:www\.)?[\d\w\-]+\.[\w]+/redaxo/'
+      weight: 0.5
+    - id: js-0
+      in: js.global
+      path: redaxo
+      exists: true
+      weight: 0.5
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://redaxo.org
+  cpe: 'cpe:2.3:a:redaxo:redaxo:*:*:*:*:*:*:*:*'
+  oss: true
+  description: REDAXO is a content management system that provides business optimisation through web projects and output codes.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

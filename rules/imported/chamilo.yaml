@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: chamilo
+name: Chamilo
+categories: [lms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      regex: 'Chamilo ([\d.]+)'
+      version: '$1'
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Chamilo ([\d.]+)'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''chamilo.org/'']'
+      exists: true
+relations:
+  implies:
+    - {id: php}
+meta:
+  website: https://www.chamilo.org
+  cpe: 'cpe:2.3:a:chamilo:chamilo_lms:*:*:*:*:*:*:*:*'
+  description: Chamilo is an open-source learning management and collaboration system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

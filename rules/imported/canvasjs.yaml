@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: canvasjs
+name: CanvasJS
+categories: [javascript-graphics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: CanvasJS.Chart
+      exists: true
+    - id: js-1
+      in: js.global
+      path: CanvasJS.Chart.version
+      regex: '^v(.+)$'
+      version: '$1'
+meta:
+  website: https://canvasjs.com
+  description: CanvasJS charts is a data visualisation library that runs across multiple devices and browsers.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

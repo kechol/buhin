@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: addsearch
+name: Addsearch
+categories: [search-engines]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '//addsearch.com/js/'
+    - id: js-0
+      in: js.global
+      path: AddSearchClient
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AddSearchUI
+      exists: true
+meta:
+  website: https://www.addsearch.com/
+  saas: true
+  pricing: [mid, recurring]
+  description: Addsearch is a site search solution for small and large websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

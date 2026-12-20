@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: northstar-civic
+name: NorthStar Civic
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: cms
+      equals: 'NorthStar CMS'
+meta:
+  website: https://northstarcivic.com
+  saas: true
+  description: NorthStar Civic is a custom content and digital asset management system supporting news websites across the NorthStar Civic Media network.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

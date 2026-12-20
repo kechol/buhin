@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: eventlink
+name: Eventlink
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''.eventlink.com/''], iframe[src*=''.eventlink.com/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: eventlink.organizationID
+      exists: true
+meta:
+  website: https://eventlink.com
+  saas: true
+  description: Eventlink is a platform for managing events, offering tools for registration, communication, and collaboration in a unified interface.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

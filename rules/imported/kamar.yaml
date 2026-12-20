@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: kamar
+name: KAMAR
+categories: [lms]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: KAMAR.has_address_ben_found
+      exists: true
+meta:
+  website: https://kamar.nz
+  saas: true
+  pricing: [poa]
+  description: KAMAR is a Student Management System utilised by secondary schools.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

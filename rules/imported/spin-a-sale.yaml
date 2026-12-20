@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: spin-a-sale
+name: Spin-a-Sale
+categories: [shopify-apps, widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'client.spinasale.com/'
+relations:
+  requires: [shopify]
+meta:
+  website: https://spinasale.com
+  saas: true
+  pricing: [low, recurring]
+  description: Spin-a-Sale adds the intensity of gamification to your site. Spin-a-Sale overlay displays a special prize wheel for visitors that you can fully configure.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

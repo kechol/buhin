@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: returnflows
+name: Returnflows
+categories: [returns]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'static.returnflows.com'
+meta:
+  website: https://www.returnflows.com
+  saas: true
+  description: Returnflows is a platform that supports businesses in managing product returns and reducing revenue loss associated with refunds.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

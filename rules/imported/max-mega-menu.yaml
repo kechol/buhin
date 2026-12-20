@@ -1,0 +1,31 @@
+schema: buhin.rule/v1
+id: max-mega-menu
+name: Max Mega Menu
+categories: [widgets, wordpress-plugins]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '(?:max)?megamenu(?:-pro)?(?:\/assets)?(?:\/public)?\.js(?:\?v(?:er)?=((?:\d+\.)+\d+))?'
+      version: '$1'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/wp-content/uploads/maxmegamenu/''], link[href*=''/wp-content/plugins/megamenu-pro/''], link#megamenu-css, .mega-menu, .max-mega-menu, .mega-menu-megamenu, .mega-menu-primary, .mega-menu-item'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: megamenu
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://www.megamenu.com/
+  oss: true
+  pricing: [low, recurring]
+  description: Max Mega Menu is a popular WordPress plugin that enhances the menu functionality on WordPress websites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

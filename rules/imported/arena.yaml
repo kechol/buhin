@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: arena
+name: Arena
+categories: [widgets]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe[scr*=''//go.arena.im/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: arenaHub.arenaIdentify
+      exists: true
+    - id: js-1
+      in: js.global
+      path: arenaLiveblog
+      exists: true
+    - id: js-2
+      in: js.global
+      path: arenaim.initializeLiveblog
+      exists: true
+meta:
+  website: https://arena.im
+  saas: true
+  pricing: [freemium, mid, recurring]
+  description: Arena widget is an embeddable widget provided by the Arena platform, which allows users to embed live blogs directly on their website.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

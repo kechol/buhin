@@ -1,0 +1,22 @@
+schema: buhin.rule/v1
+id: breadcrumb-navxt
+name: Breadcrumb NavXT
+categories: [wordpress-plugins]
+detect:
+  any:
+    - id: html-0
+      in: html.raw
+      regex: '<!-- Breadcrumb NavXT ([\d\.]+)'
+      version: '$1'
+relations:
+  requires: [wordpress]
+meta:
+  website: https://github.com/mtekk/Breadcrumb-NavXT
+  oss: true
+  description: Breadcrumb NavXT is a WordPress plugin compatible with WordPress versions 4.9 and up.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

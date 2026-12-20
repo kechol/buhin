@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: pagefly
+name: PageFly
+categories: [page-builders]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-powered-by
+      contains: 'PageFly'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.pagefly.io'
+    - id: js-0
+      in: js.global
+      path: __pagefly_setting__
+      exists: true
+meta:
+  website: https://pagefly.io
+  saas: true
+  description: PageFly is an app for Shopify that allows you to build landing pages, product pages, blogs, and FAQs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

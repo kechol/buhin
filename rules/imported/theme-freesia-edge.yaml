@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: theme-freesia-edge
+name: Theme Freesia Edge
+categories: [wordpress-themes]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: '/wp-content/themes/edge(?:-plus)?/'
+    - id: js-0
+      in: js.global
+      path: edge_slider_value
+      exists: true
+relations:
+  requires: [wordpress]
+meta:
+  website: https://themefreesia.com/themes/edge
+  pricing: [freemium, onetime]
+  description: Edge is a responsive blogger WordPress theme by Theme Freesia.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

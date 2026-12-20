@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: elcom
+name: Elcom
+categories: [cms]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: '^elcomCMS'
+    - id: text-0
+      in: html.text
+      contains: 'Web CMS by Elcom'
+relations:
+  implies:
+    - {id: microsoft-asp-net}
+meta:
+  website: https://www.elcom.com.au/
+  saas: true
+  pricing: [poa]
+  description: The Elcom Platform is a web content management and intranet portal software written in Microsoft ASP.NET and SQL Server by Elcom Technology.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

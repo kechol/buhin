@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: webinaris
+name: Webinaris
+categories: [marketing-automation]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'webinaris_load'
+meta:
+  website: https://www.webinaris.com
+  saas: true
+  pricing: [mid, recurring]
+  description: Webinaris is a platform that automates customer acquisition, allowing businesses to attract more customers with significantly reduced effort.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

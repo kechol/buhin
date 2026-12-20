@@ -1,0 +1,35 @@
+schema: buhin.rule/v1
+id: locomotive-scroll
+name: Locomotive Scroll
+categories: [javascript-libraries]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'locomotive-scroll(?:\.min)?\.js'
+    - id: dom-0
+      in: html.dom
+      select: 'div[data-scroll-section]'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: LocomotiveScroll
+      exists: true
+    - id: js-1
+      in: js.global
+      path: locomotiveScrollVersion
+      regex: '([\d\.]+)'
+      version: '$1'
+relations:
+  implies:
+    - {id: lenis}
+meta:
+  website: https://github.com/locomotivemtl/locomotive-scroll
+  oss: true
+  description: Locomotive Scroll is an opinionated JavaScript library that provides smooth scrolling animations and advanced scroll interactions for web applications.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

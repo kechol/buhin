@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: qshop
+name: Qshop
+categories: [ecommerce]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'cdn.qshop.ai'
+meta:
+  website: https://qshop.ai
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Qshop is a Korean ecommerce platform that enables the creation of online stores.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

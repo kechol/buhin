@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: uk-mail
+name: UK Mail
+categories: [shipping-carriers]
+detect:
+  any:
+    - id: text-0
+      in: html.text
+      regex: '\bUK Mail\b'
+relations:
+  requires_category: [ecommerce]
+meta:
+  website: https://www.ukmail.com
+  description: UK Mail is a postal service company operating in the United Kingdom.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: tail
+name: Tail
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.tailtarget.com/'
+meta:
+  website: https://www.tail.digital
+  saas: true
+  pricing: [poa]
+  description: Tail is a customer data management platform.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

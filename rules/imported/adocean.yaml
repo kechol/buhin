@@ -1,0 +1,36 @@
+schema: buhin.rule/v1
+id: adocean
+name: AdOcean
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'adocean.pl/files/js/ado.js'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: 'adocean.pl'
+      weight: 0.8
+    - id: js-0
+      in: js.global
+      path: ado.master
+      exists: true
+    - id: js-1
+      in: js.global
+      path: ado.placement
+      exists: true
+    - id: js-2
+      in: js.global
+      path: ado.slave
+      exists: true
+relations:
+  implies:
+    - {id: gemius}
+meta:
+  website: https://adocean-global.com
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

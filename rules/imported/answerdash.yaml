@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: answerdash
+name: AnswerDash
+categories: [widgets]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.answerdash.com/'
+    - id: js-0
+      in: js.global
+      path: AnswerDash
+      exists: true
+    - id: js-1
+      in: js.global
+      path: AnswerDash.__plugin
+      exists: true
+meta:
+  website: https://www.answerdash.com
+  saas: true
+  pricing: [poa]
+  description: AnswerDash is a question and answer platform that serves business customers thereby reducing support costs and revealing customer needs.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

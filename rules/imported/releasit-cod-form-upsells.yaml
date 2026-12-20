@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: releasit-cod-form-upsells
+name: Releasit COD Form & Upsells
+categories: [shopify-apps]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'script#rsi-cod-form-product-cache'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: RSI_CSS_LOADER
+      exists: true
+relations:
+  requires: [shopify]
+meta:
+  website: https://www.releas.it/products/releasit-cod-form-upsells
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Releasit COD Form & Upsells is a Shopify app that replaces the standard checkout with a customizable cash-on-delivery order form and supports upsell features to increase average order value.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

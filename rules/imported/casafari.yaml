@@ -1,0 +1,27 @@
+schema: buhin.rule/v1
+id: casafari
+name: Casafari
+categories: [crm]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      contains: 'casafaricrm.com'
+    - id: meta-1
+      in: html.meta
+      name: publisher
+      equals: 'Casafari CRM'
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'admin.casafaricrm.com'
+meta:
+  website: https://casafaricrm.com
+  saas: true
+  description: Casafari is a real estate CRM platform designed for professionals to manage content, properties, tasks, and client relationships.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: format
+name: Format
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: x-format-path
+      exists: true
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'format.com'
+meta:
+  website: https://www.format.com
+  saas: true
+  pricing: [low, recurring]
+  description: Format is a portfolio CMS system designed for creating, managing, and showcasing digital portfolios.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: hypercorn
+name: Hypercorn
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      contains: 'hypercorn'
+relations:
+  implies:
+    - {id: python}
+meta:
+  website: https://pgjones.gitlab.io/hypercorn/
+  oss: true
+  description: Hypercorn is an ASGI web server that supports HTTP/1, HTTP/2, WebSockets, ASGI/2, and ASGI/3 specifications, and can utilize asyncio, uvloop, or trio for asynchronous operations.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

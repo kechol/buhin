@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: vinsuite
+name: vinSUITE
+categories: [ecommerce]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: author
+      equals: 'vinSUITE'
+meta:
+  website: https://vinsuite.com
+  saas: true
+  pricing: [poa]
+  description: vinSUITE is a DTC software platform designed specifically for wineries, enabling streamlined management of customer relationships, inventory, sales, and marketing operations in one centralized system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

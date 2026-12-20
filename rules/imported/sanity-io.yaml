@@ -1,0 +1,41 @@
+schema: buhin.rule/v1
+id: sanity-io
+name: Sanity.io
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: content-security-policy
+      contains: 'cdn.sanity.io'
+    - id: headers-1
+      in: http.header
+      name: x-sanity-shard
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'cdn.sanity.io'
+    - id: dom-0
+      in: html.dom
+      select: 'img[src*=''cdn.sanity.io''],img[srcset*=''cdn.sanity.io''],video[src*=''cdn.sanity.io''],source[src*=''cdn.sanity.io''],source[srcset*=''cdn.sanity.io''],track[src*=''cdn.sanity.io'']'
+      attr: src
+      exists: true
+    - id: dom-1
+      in: html.dom
+      select: 'img[src*=''cdn.sanity.io''],img[srcset*=''cdn.sanity.io''],video[src*=''cdn.sanity.io''],source[src*=''cdn.sanity.io''],source[srcset*=''cdn.sanity.io''],track[src*=''cdn.sanity.io'']'
+      attr: srcset
+      exists: true
+    - id: xhr-0
+      in: net.request
+      regex: 'api(?:cdn)?\.sanity\.io'
+meta:
+  website: https://www.sanity.io
+  saas: true
+  pricing: [freemium, recurring, payg]
+  description: Sanity is a platform for structured content. It comes with an open-source, headless CMS that can be customized with Javascript, a real-time hosted data store and an asset delivery pipeline.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

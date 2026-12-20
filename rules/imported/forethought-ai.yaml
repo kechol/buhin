@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: forethought-ai
+name: Forethought AI
+categories: [live-chat, crm]
+detect:
+  any:
+    - id: dom-0
+      in: html.dom
+      select: 'iframe#forethought-chat'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: Forethought
+      exists: true
+meta:
+  website: https://forethought.ai
+  saas: true
+  pricing: [poa]
+  description: Forethought is a customer support AI platform designed to lower support costs and enhance customer experience.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

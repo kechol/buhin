@@ -1,0 +1,33 @@
+schema: buhin.rule/v1
+id: blueconic
+name: BlueConic
+categories: [customer-data-platform]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: BlueConicEngagement
+      exists: true
+    - id: js-1
+      in: js.global
+      path: blueConicClient
+      exists: true
+    - id: js-2
+      in: js.global
+      path: blueConicPreListeners
+      exists: true
+    - id: js-3
+      in: js.global
+      path: loadValuesFromBlueConic
+      exists: true
+meta:
+  website: https://www.blueconic.com
+  saas: true
+  pricing: [poa]
+  description: BlueConic is the advanced customer data platform that liberates companies' first-party data from disparate systems.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

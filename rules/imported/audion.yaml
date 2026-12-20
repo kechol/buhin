@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: audion
+name: Audion
+categories: [advertising]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.360.audion.fm/'
+    - id: dom-0
+      in: html.dom
+      select: '#audion360-podcast-player-init, .audion-reader'
+      exists: true
+    - id: xhr-0
+      in: net.request
+      contains: '.audion.fm'
+meta:
+  website: https://www.audion.fm
+  description: Audion is a digital audio advertising company; its Audion360 podcast player is embedded on publisher pages and loads from 360.audion.fm.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

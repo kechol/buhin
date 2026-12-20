@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: sealmetrics
+name: SealMetrics
+categories: [analytics]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.sealmetrics.com/'
+    - id: js-0
+      in: js.global
+      path: sm.VERSION
+      regex: '^([\d\.]+)$'
+      version: '$1'
+meta:
+  website: https://sealmetrics.com
+  saas: true
+  pricing: [mid, recurring, poa]
+  description: SealMetrics is a cookieless analytics system that enables businesses to track website performance and user behaviour.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

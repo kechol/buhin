@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: findigs
+name: Findigs
+categories: [reservations-delivery]
+detect:
+  any:
+    - id: scripts-0
+      in: html.script.inline
+      contains: 'app.findigs.com'
+meta:
+  website: https://www.findigs.com
+  saas: true
+  description: Findigs is an all-in-one renting platform that streamlines the entire process from application to approval.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

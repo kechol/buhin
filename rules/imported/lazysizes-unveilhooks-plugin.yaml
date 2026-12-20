@@ -1,0 +1,19 @@
+schema: buhin.rule/v1
+id: lazysizes-unveilhooks-plugin
+name: LazySizes unveilhooks plugin
+categories: [javascript-libraries, performance]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      regex: 'ls\.unveilhooks(?:\.min)?\.js'
+meta:
+  website: https://github.com/aFarkas/lazysizes/tree/gh-pages/plugins/unveilhooks
+  oss: true
+  description: LazySizes unveilhooks plugin extends lazySizes to lazyload scripts/widgets, background images, styles and video/audio elements.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

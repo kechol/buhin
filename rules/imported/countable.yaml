@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: countable
+name: Countable
+categories: [message-boards]
+detect:
+  any:
+    - id: meta-0
+      in: html.meta
+      name: appleid-signin-client-id
+      contains: 'com.countable.signin'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'assets.countable.us/'
+meta:
+  website: https://www.countable.com
+  saas: true
+  description: Countable is a community platform designed to support discussion, collaboration, and engagement among members through shared content, forums, and interactive features.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

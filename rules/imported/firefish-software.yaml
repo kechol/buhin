@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: firefish-software
+name: Firefish Software
+categories: [recruitment-staffing]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: ffControlSystem
+      exists: true
+    - id: js-1
+      in: js.global
+      path: firefish
+      exists: true
+meta:
+  website: https://www.firefishsoftware.com
+  saas: true
+  description: Firefish Software is a recruitment CRM for professional recruiters and recruitment agencies.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

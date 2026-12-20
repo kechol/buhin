@@ -1,0 +1,52 @@
+schema: buhin.rule/v1
+id: f5-bigip
+name: F5 BigIP
+categories: [reverse-proxies]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: '^big-?ip$'
+    - id: cookies-0
+      in: http.cookie
+      name: F5_HT_shrinked
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: F5_ST
+      exists: true
+    - id: cookies-2
+      in: http.cookie
+      name: F5_fullWT
+      exists: true
+    - id: cookies-3
+      in: http.cookie
+      name: LastMRH_Session
+      exists: true
+    - id: cookies-4
+      in: http.cookie
+      name: MRHSHint
+      exists: true
+    - id: cookies-5
+      in: http.cookie
+      name: MRHSequence
+      exists: true
+    - id: cookies-6
+      in: http.cookie
+      name: MRHSession
+      exists: true
+    - id: cookies-7
+      in: http.cookie
+      name: TIN
+      exists: true
+meta:
+  website: https://www.f5.com/products/big-ip-services
+  cpe: 'cpe:2.3:a:f5:big-ip:*:*:*:*:*:*:*:*'
+  description: F5's BIG-IP is a family of products covering software and hardware designed around application availability, access control, and security solutions.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

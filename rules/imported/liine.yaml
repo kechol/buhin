@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: liine
+name: Liine
+categories: [crm]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: Liine.addURLChangeListener
+      exists: true
+meta:
+  website: https://www.liine.com
+  saas: true
+  pricing: [poa]
+  description: Liine is an all-in-one platform for monitoring, optimizing, and incentivizing the management of new patient calls.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

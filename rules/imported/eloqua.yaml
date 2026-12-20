@@ -1,0 +1,58 @@
+schema: buhin.rule/v1
+id: eloqua
+name: Eloqua
+categories: [marketing-automation]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: ELOQUA
+      exists: true
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: 'elqCfg.js'
+    - id: js-0
+      in: js.global
+      path: _elq
+      exists: true
+    - id: js-1
+      in: js.global
+      path: _elqQ
+      exists: true
+    - id: js-2
+      in: js.global
+      path: eloqContactData
+      exists: true
+    - id: js-3
+      in: js.global
+      path: eloquaActionSettings
+      exists: true
+    - id: js-4
+      in: js.global
+      path: elqCookieValue
+      exists: true
+    - id: js-5
+      in: js.global
+      path: elqCurESite
+      exists: true
+    - id: js-6
+      in: js.global
+      path: elqLoad
+      exists: true
+    - id: js-7
+      in: js.global
+      path: elqSiteID
+      exists: true
+    - id: js-8
+      in: js.global
+      path: elq_global
+      exists: true
+meta:
+  website: https://eloqua.com
+  description: Eloqua is a Software-as-a-Service (SaaS) platform for marketing automation offered that aims to help B2B marketers and organisations manage marketing campaigns and sales lead generation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

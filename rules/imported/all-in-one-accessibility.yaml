@@ -1,0 +1,28 @@
+schema: buhin.rule/v1
+id: all-in-one-accessibility
+name: All in One Accessibility
+categories: [accessibility]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.skynettechnologies.com/accessibility/'
+    - id: js-0
+      in: js.global
+      path: aiao_modal_footer_height
+      exists: true
+    - id: js-1
+      in: js.global
+      path: aioa_accessibility_profiles_STATUS
+      exists: true
+meta:
+  website: https://www.skynettechnologies.com/all-in-one-accessibility
+  saas: true
+  pricing: [low, recurring]
+  description: All in One Accessibility is a website accessibility widget developed by Skynet Technologies to enhance compliance with WCAG 2.0, 2.1, 2.2, and ADA accessibility standards.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

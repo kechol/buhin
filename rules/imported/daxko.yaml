@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: daxko
+name: Daxko
+categories: [cms]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: reporting-endpoints
+      contains: 'daxkosecurity.report-uri.com'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.daxko.com/'
+meta:
+  website: https://www.daxko.com
+  saas: true
+  description: Daxko is a member-based health and wellness management system.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

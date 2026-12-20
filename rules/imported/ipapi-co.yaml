@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: ipapi-co
+name: ipapi.co
+categories: [geolocation]
+detect:
+  any:
+    - id: xhr-0
+      in: net.request
+      regex: '(?:^|\.)ipapi\.co$'
+meta:
+  website: https://ipapi.co
+  saas: true
+  pricing: [freemium, low, payg]
+  description: ipapi.co is a web analytics provider with IP address lookup and location API.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

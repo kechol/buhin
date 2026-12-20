@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: bookafy
+name: Bookafy
+categories: [appointment-scheduling]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: bookafyPopup
+      exists: true
+    - id: js-1
+      in: js.global
+      path: openBookafyPopup
+      exists: true
+meta:
+  website: https://bookafy.com
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: Bookafy is a service that offers appointment scheduling and booking solutions for businesses and professionals.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

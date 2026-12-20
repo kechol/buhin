@@ -1,0 +1,45 @@
+schema: buhin.rule/v1
+id: kentico-cms
+name: Kentico CMS
+categories: [cms]
+detect:
+  any:
+    - id: cookies-0
+      in: http.cookie
+      name: CMSCookieLevel
+      exists: true
+    - id: cookies-1
+      in: http.cookie
+      name: CMSPreferredCulture
+      exists: true
+    - id: meta-0
+      in: html.meta
+      name: generator
+      regex: 'Kentico CMS ([\d.R]+ \(build [\d.]+\))'
+      version: '$1'
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '/CMSPages/GetResource.ashx'
+    - id: scriptSrc-1
+      in: html.script.src
+      contains: '/kentico.resource'
+    - id: dom-0
+      in: html.dom
+      select: 'link[href*=''/kentico/bundles/pageComponents/'']'
+      exists: true
+    - id: js-0
+      in: js.global
+      path: CMS.Application
+      exists: true
+meta:
+  website: https://www.kentico.com
+  cpe: 'cpe:2.3:a:kentico:xperience:*:*:*:*:*:*:*:*'
+  saas: true
+  pricing: [high, recurring, poa]
+  description: Kentico CMS is a web content management system for building websites, online stores, intranets, and Web 2.0 community sites.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

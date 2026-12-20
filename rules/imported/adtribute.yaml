@@ -1,0 +1,21 @@
+schema: buhin.rule/v1
+id: adtribute
+name: Adtribute
+categories: [analytics]
+detect:
+  any:
+    - id: js-0
+      in: js.global
+      path: adbq.0.referrer_url
+      exists: true
+meta:
+  website: https://www.adtribute.io
+  saas: true
+  pricing: [poa]
+  description: Adtribute is a tool designed to track users accurately and unify data, enhancing outcomes in marketing attribution, business intelligence, and data activation.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

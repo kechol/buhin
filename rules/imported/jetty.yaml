@@ -1,0 +1,25 @@
+schema: buhin.rule/v1
+id: jetty
+name: Jetty
+categories: [web-servers]
+detect:
+  any:
+    - id: headers-0
+      in: http.header
+      name: server
+      regex: 'Jetty(?:\(([\d\.]*\d+))?'
+      version: '$1'
+relations:
+  implies:
+    - {id: java}
+meta:
+  website: https://www.eclipse.org/jetty
+  cpe: 'cpe:2.3:a:eclipse:jetty:*:*:*:*:*:*:*:*'
+  oss: true
+  description: Jetty is an open-source web server and servlet container known for its scalability and efficiency, supporting protocols like HTTP and WebSocket for various applications from development tools to cloud services.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

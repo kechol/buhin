@@ -1,0 +1,23 @@
+schema: buhin.rule/v1
+id: reconvert
+name: ReConvert
+categories: [shopify-apps]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.stilyoapps.com/reconvert/assets/js/store_reconvert_node.js'
+relations:
+  implies:
+    - {id: shopify}
+meta:
+  website: https://www.reconvert.io
+  saas: true
+  pricing: [low, payg, freemium, recurring]
+  description: ReConvert is a post-purchase upsell & thank you page.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611

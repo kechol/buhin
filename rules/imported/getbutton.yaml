@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: getbutton
+name: GetButton
+categories: [widgets, live-chat]
+detect:
+  any:
+    - id: scriptSrc-0
+      in: html.script.src
+      contains: '.getbutton.io/'
+meta:
+  website: https://getbutton.io
+  saas: true
+  pricing: [freemium, low, recurring]
+  description: The chat button by GetButton takes website visitor directly to the messaging app such as Facebook Messenger or WhatsApp and allows them to initiate a conversation with you.
+provenance:
+  origin: imported
+  license: GPL-3.0
+  source:
+    repository: https://github.com/enthec/webappanalyzer
+    commit: b9c6f52d6dbfa9990cf733c54dc3a003e8c2b611
