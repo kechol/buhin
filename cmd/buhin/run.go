@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+package main
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"net/url"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/kechol/buhin/internal/collect"
+	"github.com/kechol/buhin/internal/detect"
+	"github.com/kechol/buhin/internal/evidence"
+	"github.com/kechol/buhin/internal/report"
+	"golang.org/x/net/html"
+)
+
+// run scans every target with -c in parallel and writes the results in
+// input order as they become available.
+func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) error {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	rs, err := loadRuleset()
+	if err != nil {
+		return err
+	}
+	for _, w := range rs.warnings {
+		fmt.Fprintf(s.err, "warning: %s\n", w)
+	}
+	dnsClient, dnsErr := collect.SystemDNS()
+	copts := collect.Options{
+		Fetcher: collect.NewFetcher(collect.HTTPOptions{
+			Version: version, Headers: o.headers, Insecure: o.insecure, AllowPrivate: o.allowPrivate,
+		}),
+		DNS: dnsClient, DNSError: dnsErr,
+	}
+	saveDirs := o.saveDirs(targets)
+	results := make([]*report.Result, len(targets))
+	done := make([]chan struct{}, len(targets))
+	for i := range done {
+		done[i] = make(chan struct{})
+	}
+	sem := make(chan struct{}, o.concurrency)
+	var wg sync.WaitGroup
+	for i, t := range targets {
+		wg.Go(func() {
+			defer close(done[i])
+			sem <- struct{}{}
+			defer func() { <-sem }()
+			results[i] = o.scanOne(ctx, t, saveDirs[i], rs, copts, s.err)
+		})
+	}
+	failed := false
+	color := o.colorOutput(s.out)
+	for i := range targets {
+		<-done[i]
+		r := results[i]
+		failed = failed || r.Status != report.StatusOK
+		var err error
+		if o.json {
+			err = report.WriteJSON(s.out, r)
+		} else {
+			if i > 0 {
+				fmt.Fprintln(s.out)
+			}
+			err = report.WriteText(s.out, r, report.TextOptions{Verbose: o.verbose, Color: color})
+		}
+		if err != nil {
+			return err
+		}
+	}
+	wg.Wait()
+	if failed {
+		return &exitError{code: exitPartial}
+	}
+	return nil
+}
+
+// scanOne produces the result of one target: a bundle directory is judged
+// again, anything else is collected first.
+func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *ruleset, copts collect.Options, stderr io.Writer) *report.Result {
+	start := time.Now()
+	var b *evidence.Bundle
+	var extra []string
+	if evidence.IsBundle(input) {
+		var err error
+		if b, err = evidence.Read(input); err != nil {
+			return errorResult(input, err, rs)
+		}
+	} else {
+		target, err := collect.NormalizeTarget(input)
+		if err != nil {
+			return errorResult(input, err, rs)
+		}
+		tctx, cancel := context.WithTimeout(ctx, o.timeout)
+		c := collect.Collect(tctx, target, copts)
+		cancel()
+		b = o.bundle(input, start, c)
+	}
+	if saveDir != "" {
+		if err := evidence.Write(saveDir, b); err != nil {
+			extra = append(extra, fmt.Sprintf("bundle not saved: %v", err))
+		} else {
+			fmt.Fprintf(stderr, "saved bundle of %s to %s\n", input, saveDir)
+		}
+	}
+	r := judgeBundle(b, rs, extra)
+	r.Input = input
+	r.Elapsed = time.Since(start)
+	return r
+}
+
+// bundle records a collection as a redacted bundle. Live scans are judged
+// from it too, so that judging a saved bundle again gives the same result.
+func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collection) *evidence.Bundle {
+	red := evidence.NewRedactor(o.headers)
+	b := &evidence.Bundle{
+		Manifest: evidence.Manifest{
+			Schema: evidence.BundleSchema, Input: input, Target: c.Target, FinalURL: c.FinalURL,
+			ScannedAt: start.UTC().Truncate(time.Second), Flags: o.flags(), Version: version,
+			Status: c.Status, Error: c.Error, StatusCode: c.StatusCode, Warnings: slices.Clone(c.Warnings),
+		},
+		Evidence: evidence.Finalize(c.Evidence, red),
+		HTML:     c.HTML,
+	}
+	red.Bundle(b)
+	return b
+}
+
+// judgeBundle evaluates html.dom against the stored HTML, numbers the
+// evidence and judges it (spec §5.2, §7).
+func judgeBundle(b *evidence.Bundle, rs *ruleset, extra []string) *report.Result {
+	m := b.Manifest
+	ev := b.Evidence
+	warnings := slices.Concat(m.Warnings, extra)
+	if b.HTML != "" {
+		if doc, err := html.Parse(strings.NewReader(b.HTML)); err == nil {
+			page := cmpOr(m.FinalURL, m.Target)
+			dom, w := collect.DOMEvidence(doc, rs.engine.DOMQueries(), page, evidence.FirstParty, evidence.Passive)
+			ev = append(slices.Clone(ev), dom...)
+			warnings = append(warnings, w...)
+		}
+	}
+	ev = evidence.Finalize(ev, nil)
+	modes := map[evidence.Mode]bool{evidence.Passive: true, evidence.Assets: true}
+	for _, f := range m.Flags {
+		modes[evidence.Mode(f)] = true
+	}
+	j := rs.engine.Judge(ev, modes)
+	j.Unexplain(ev)
+	return report.New(report.Meta{
+		Input: m.Input, Target: m.Target, Status: m.Status, Error: m.Error,
+		ScannedAt: m.ScannedAt, Flags: m.Flags, Rules: rs.version, StatusCode: m.StatusCode,
+	}, j, ev, warnings)
+}
+
+func errorResult(input string, err error, rs *ruleset) *report.Result {
+	return report.New(report.Meta{
+		Input: input, Target: input, Status: report.StatusError, Error: err.Error(),
+		ScannedAt: time.Now().UTC().Truncate(time.Second), Rules: rs.version,
+	}, &detect.Judgment{}, nil, nil)
+}
+
+// flags lists the depth flags of the run in result order.
+func (o *scanOptions) flags() []string {
+	var f []string
+	if o.render {
+		f = append(f, "render")
+	}
+	if o.active {
+		f = append(f, "active")
+	}
+	if o.ai {
+		f = append(f, "ai")
+	}
+	return f
+}
+
+// saveDirs gives each target its --save directory: dir itself for one
+// target, dir/<host>/ for several, with -2, -3 ... when a host repeats.
+func (o *scanOptions) saveDirs(targets []string) []string {
+	dirs := make([]string, len(targets))
+	if o.save == "" {
+		return dirs
+	}
+	if len(targets) == 1 {
+		dirs[0] = o.save
+		return dirs
+	}
+	seen := map[string]int{}
+	for i, t := range targets {
+		name := filepath.Base(filepath.Clean(t))
+		if !evidence.IsBundle(t) {
+			if n, err := collect.NormalizeTarget(t); err == nil {
+				u, _ := url.Parse(n)
+				name = u.Hostname()
+			}
+		}
+		name = strings.NewReplacer("/", "_", "\\", "_", ":", "_").Replace(name)
+		if name == "" || name == "." || name == ".." {
+			name = "target"
+		}
+		seen[name]++
+		if seen[name] > 1 {
+			name = fmt.Sprintf("%s-%d", name, seen[name])
+		}
+		dirs[i] = filepath.Join(o.save, name)
+	}
+	return dirs
+}
+
+// colorOutput colours text output on a terminal unless NO_COLOR is set.
+func (o *scanOptions) colorOutput(w io.Writer) bool {
+	f, ok := w.(*os.File)
+	if !ok || os.Getenv("NO_COLOR") != "" {
+		return false
+	}
+	st, err := f.Stat()
+	return err == nil && st.Mode()&os.ModeCharDevice != 0
+}
+
+func cmpOr(a, b string) string {
+	if a != "" {
+		return a
+	}
+	return b
+}

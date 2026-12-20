@@ -1,0 +1,177 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/kechol/buhin/internal/detect"
+	"github.com/kechol/buhin/internal/rules"
+)
+
+const testRule = `schema: buhin.rule/v1
+id: next-js
+name: Next.js
+categories: [javascript-framework]
+detect:
+  any:
+    - id: next-data
+      in: html.dom
+      select: 'script#__NEXT_DATA__'
+      exists: true
+    - id: static-path
+      in: html.script.src
+      contains: '/_next/static/'
+    - id: powered-by
+      in: http.header
+      name: x-powered-by
+      regex: '^Next\.js(?: (\d[\d.]*))?'
+      version: '$1'
+provenance:
+  origin: own
+  license: GPL-3.0
+`
+
+// useTestRules makes scans judge with testRule.
+func useTestRules(t *testing.T) {
+	t.Helper()
+	r, err := rules.ParseYAML("next-js.yaml", []byte(testRule))
+	if err != nil {
+		t.Fatal(err)
+	}
+	saved := loadRuleset
+	loadRuleset = func() (*ruleset, error) {
+		return &ruleset{engine: detect.NewEngine([]*rules.Rule{r}), version: "test"}, nil
+	}
+	t.Cleanup(func() { loadRuleset = saved })
+}
+
+func testSite(t *testing.T) *httptest.Server {
+	t.Helper()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/":
+			w.Header().Set("X-Powered-By", "Next.js 14.2.5")
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			http.SetCookie(w, &http.Cookie{Name: "session", Value: "abcDEF123"})
+			fmt.Fprint(w, `<html><head><script src="/_next/static/chunks/main.js"></script></head>`+
+				`<body><h1>Hi</h1><script id="__NEXT_DATA__" type="application/json">{}</script></body></html>`)
+		case "/_next/static/chunks/main.js":
+			fmt.Fprint(w, "console.log(1)")
+		case "/blocked":
+			w.WriteHeader(http.StatusForbidden)
+			fmt.Fprint(w, `<html><head><title>Just a moment...</title></head><body><div class="cf-turnstile"></div></body></html>`)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	t.Cleanup(srv.Close)
+	return srv
+}
+
+func decodeLines(t *testing.T, out string) []map[string]any {
+	t.Helper()
+	var list []map[string]any
+	for _, line := range strings.Split(strings.TrimSpace(out), "\n") {
+		var m map[string]any
+		if err := json.Unmarshal([]byte(line), &m); err != nil {
+			t.Fatalf("not JSON: %q", line)
+		}
+		list = append(list, m)
+	}
+	return list
+}
+
+func TestScanJSONEndToEnd(t *testing.T) {
+	useTestRules(t)
+	srv := testSite(t)
+	code, out, stderr := runCLI(t, "", srv.URL, "--json", "--allow-private")
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+	res := decodeLines(t, out)
+	if len(res) != 1 || res[0]["status"] != "ok" || res[0]["rules"] != "test" {
+		t.Fatalf("result %v", res)
+	}
+	techs := res[0]["technologies"].([]any)
+	if len(techs) != 1 {
+		t.Fatalf("technologies %v", techs)
+	}
+	next := techs[0].(map[string]any)
+	if next["id"] != "next-js" || next["version"] != "14.2.5" || len(next["evidence"].([]any)) != 3 {
+		t.Fatalf("next-js %v", next)
+	}
+	if strings.Contains(out, "abcDEF123") {
+		t.Fatal("cookie value not redacted")
+	}
+}
+
+func TestScanSavedBundleGivesSameResult(t *testing.T) {
+	useTestRules(t)
+	srv := testSite(t)
+	dir := filepath.Join(t.TempDir(), "bundle")
+	code, live, stderr := runCLI(t, "", srv.URL, "--json", "--allow-private", "--save", dir)
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "manifest.json")); err != nil {
+		t.Fatal(err)
+	}
+	code, again, stderr := runCLI(t, "", "scan", dir, "--json")
+	if code != exitOK {
+		t.Fatalf("exit %d: %s", code, stderr)
+	}
+	a, b := decodeLines(t, live)[0], decodeLines(t, again)[0]
+	for _, k := range []string{"input", "scanned_at"} {
+		delete(a, k)
+		delete(b, k)
+	}
+	ja, _ := json.Marshal(a)
+	jb, _ := json.Marshal(b)
+	if string(ja) != string(jb) {
+		t.Fatalf("results differ:\nlive  %s\nagain %s", ja, jb)
+	}
+}
+
+func TestScanPartialFailure(t *testing.T) {
+	useTestRules(t)
+	srv := testSite(t)
+	closed := httptest.NewServer(http.NotFoundHandler())
+	closed.Close()
+	code, out, _ := runCLI(t, "", closed.URL, srv.URL, srv.URL+"/blocked", "--json", "--allow-private")
+	if code != exitPartial {
+		t.Fatalf("exit %d", code)
+	}
+	res := decodeLines(t, out)
+	if len(res) != 3 {
+		t.Fatalf("%d results", len(res))
+	}
+	if res[0]["status"] != "error" || res[0]["error"] == "" || res[1]["status"] != "ok" || res[2]["status"] != "blocked" {
+		t.Fatalf("statuses %v / %v / %v", res[0]["status"], res[1]["status"], res[2]["status"])
+	}
+}
+
+func TestScanRefusesLoopbackByDefault(t *testing.T) {
+	useTestRules(t)
+	srv := testSite(t)
+	code, out, _ := runCLI(t, "", srv.URL, "--json")
+	if code != exitPartial || !strings.Contains(out, "destination refused") {
+		t.Fatalf("exit %d: %s", code, out)
+	}
+}
+
+func TestScanText(t *testing.T) {
+	useTestRules(t)
+	srv := testSite(t)
+	code, out, _ := runCLI(t, "", srv.URL, "--allow-private")
+	if code != exitOK || !strings.Contains(out, "Next.js 14.2.5") {
+		t.Fatalf("exit %d:\n%s", code, out)
+	}
+}

@@ -132,11 +132,16 @@ func (e *Evidence) key() [6]string {
 }
 
 // Finalize redacts, deduplicates, sorts and numbers evidence. The IDs depend
-// only on the set of evidence, never on the order it was collected in.
+// only on the set of evidence, never on the order it was collected in. A nil
+// Redactor skips redaction, for evidence that was redacted already (cookie
+// shapes are not idempotent).
 func Finalize(items []Evidence, r *Redactor) []Evidence {
 	out := make([]Evidence, len(items))
 	for i, e := range items {
-		out[i] = r.Evidence(e)
+		if r != nil {
+			e = r.Evidence(e)
+		}
+		out[i] = e
 	}
 	slices.SortFunc(out, func(a, b Evidence) int {
 		ka, kb := a.key(), b.key()

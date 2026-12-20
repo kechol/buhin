@@ -214,7 +214,7 @@ func checkSignalIDs(file string, r *Rule, at func([]string) *yaml.Node) error {
 }
 
 // LoadFile reads a rule file and checks that its id matches the file name
-// and that its categories exist.
+// and that its categories exist. A nil cats skips the category check.
 func LoadFile(path string, cats Categories) (*Rule, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -227,8 +227,10 @@ func LoadFile(path string, cats Categories) (*Rule, error) {
 	if want := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path)); r.ID != want {
 		return nil, errAt(path, at([]string{"id"}), "id %q does not match the file name %q", r.ID, want)
 	}
-	if err := cats.check(path, r, at); err != nil {
-		return nil, err
+	if cats != nil {
+		if err := cats.check(path, r, at); err != nil {
+			return nil, err
+		}
 	}
 	return r, nil
 }

@@ -144,7 +144,9 @@ collection → evidence → judgment (rule matching → relation resolution → 
 
 - One pipeline runs per target, with `-c` pipelines in parallel.
 - HTTP and DNS start at the same time. The TLS certificate is read from the connection that served the page. Assets are fetched after the HTML response. The `--render` browser starts independently.
-- If part of the collection fails, judgment continues with the remaining evidence and the failure is recorded in `warnings`.
+- If part of the collection fails, judgment continues with the remaining evidence and the failure is recorded in `warnings`. When the page itself cannot be fetched, the status is `error` and the DNS evidence is still judged.
+- A live scan is judged from the same redacted bundle that `--save` writes, with `html.dom` evaluated against its HTML, so judging a saved bundle again gives the same result apart from `input` and `scanned_at`.
+- Results are written in input order; each one is written as soon as it and every earlier target are done.
 - Matching runs in two passes. The first pass evaluates rules without `requires`; the second evaluates rules with `requires` / `requires_category`. `--active` probes are sent only for rules where another signal of the same technology matched in the first pass.
 
 ### 3.1 Package layout
@@ -207,6 +209,8 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 
 - Status 403 / 429 / 503 with a body that matches a bot-protection challenge page.
 - The response is only a CAPTCHA or a JavaScript challenge.
+- Markers that only appear on challenge pages (such as Cloudflare's `cf-chl-`, DataDome's `captcha-delivery.com`, Imperva's `_Incapsula_Resource`, PerimeterX's `px-captcha`, AWS WAF's `token.awswaf.com`, Akamai's `/_sec/cp_challenge/`) mean blocked at any status. Generic CAPTCHA widgets and challenge titles mean blocked only with 403 / 429 / 503, since ordinary pages also embed CAPTCHAs.
+- A blocked page is judged from what it returned (headers, cookies, HTML, DNS, certificate), so the blocking product is detected by the usual rules; its assets are not fetched.
 
 ### 4.4 Headless browser
 

@@ -44,8 +44,7 @@ func newScanCmd(s *streams) *cobra.Command {
 			if err := o.validate(); err != nil {
 				return err
 			}
-			_ = targets
-			return notImplemented("scan")
+			return o.run(cmd.Context(), targets, s)
 		},
 	}
 	f := cmd.Flags()
@@ -67,6 +66,14 @@ func newScanCmd(s *streams) *cobra.Command {
 }
 
 func (o *scanOptions) validate() error {
+	for _, f := range []struct {
+		name string
+		on   bool
+	}{{"--render", o.render}, {"--active", o.active}, {"--ai", o.ai}} {
+		if f.on {
+			return notImplemented(f.name)
+		}
+	}
 	if o.dryRun && !o.ai {
 		return usageError("--dry-run is used with --ai")
 	}

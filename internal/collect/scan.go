@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: GPL-3.0-only
+
+package collect
+
+import (
+	"context"
+	"fmt"
+	"net/url"
+	"strings"
+	"sync"
+
+	"github.com/kechol/buhin/internal/evidence"
+)
+
+// Statuses of a collection (spec §9.1).
+const (
+	StatusOK      = "ok"
+	StatusBlocked = "blocked"
+	StatusError   = "error"
+)
+
+// Options configures the collection of one run.
+type Options struct {
+	Fetcher *Fetcher
+	// DNS is nil when no resolver is configured; DNSError says why.
+	DNS      *DNSClient
+	DNSError error
+	Assets   AssetLimits
+}
+
+// Collection is everything collected from one target, before redaction.
+type Collection struct {
+	Target     string
+	FinalURL   string
+	Status     string
+	Error      string
+	StatusCode int
+	HTML       string
+	Evidence   []evidence.Evidence
+	Warnings   []string
+}
+
+// NormalizeTarget adds https:// to a target without a scheme.
+func NormalizeTarget(input string) (string, error) {
+	t := strings.TrimSpace(input)
+	if !strings.Contains(t, "://") {
+		t = "https://" + t
+	}
+	u, err := url.Parse(t)
+	if err != nil {
+		return "", err
+	}
+	if u.Scheme != "http" && u.Scheme != "https" || u.Host == "" {
+		return "", fmt.Errorf("%q is not an http or https URL", input)
+	}
+	if u.Path == "" {
+		u.Path = "/"
+	}
+	return u.String(), nil
+}
+
+// Collect runs the passive and assets collection of spec §4.1 on target, a
+// normalized URL. DNS runs alongside the page fetch; the assets follow the
+// HTML. A failed page fetch makes the status error, but the DNS evidence is
+// still returned.
+func Collect(ctx context.Context, target string, o Options) *Collection {
+	c := &Collection{Target: target, Status: StatusOK}
+	u, _ := url.Parse(target)
+	host := u.Hostname()
+	targetDomain := evidence.RegistrableDomain(host)
+
+	var dnsEv []evidence.Evidence
+	var dnsWarn []string
+	var wg sync.WaitGroup
+	if o.DNS != nil {
+		wg.Go(func() { dnsEv, dnsWarn = o.DNS.Evidence(ctx, host, targetDomain) })
+	} else if o.DNSError != nil {
+		dnsWarn = []string{fmt.Sprintf("DNS skipped: %v", o.DNSError)}
+	}
+
+	resp, err := o.Fetcher.Get(ctx, target)
+	if err != nil {
+		c.Status, c.Error = StatusError, err.Error()
+	} else {
+		c.collectPage(ctx, resp, o)
+	}
+	wg.Wait()
+	c.Evidence = append(c.Evidence, dnsEv...)
+	c.Warnings = append(c.Warnings, dnsWarn...)
+	return c
+}
+
+func (c *Collection) collectPage(ctx context.Context, resp *Response, o Options) {
+	c.FinalURL = resp.URL
+	c.StatusCode = resp.StatusCode
+	c.Warnings = append(c.Warnings, resp.Warnings...)
+	if Blocked(resp.StatusCode, resp.Body) {
+		c.Status = StatusBlocked
+	}
+	// Scope follows the site that served the page, which may differ from
+	// the target after a redirect.
+	final, _ := url.Parse(resp.URL)
+	domain := evidence.RegistrableDomain(final.Hostname())
+	c.Evidence = append(c.Evidence, HTTPEvidence(resp, evidence.FirstParty)...)
+	tlsEv, tlsWarn := TLSEvidence(resp, domain)
+	c.Evidence = append(c.Evidence, tlsEv...)
+	c.Warnings = append(c.Warnings, tlsWarn...)
+	if !isHTML(resp) {
+		return
+	}
+	page := ParseHTML(resp.Body, resp.Header.Get("Content-Type"), resp.URL, domain)
+	c.HTML = page.Source
+	c.Evidence = append(c.Evidence, page.Evidence...)
+	if c.Status == StatusBlocked {
+		return
+	}
+	assetEv, assetWarn := o.Fetcher.Assets(ctx, page, resp.URL, domain, o.Assets)
+	c.Evidence = append(c.Evidence, assetEv...)
+	c.Warnings = append(c.Warnings, assetWarn...)
+}
+
+func isHTML(resp *Response) bool {
+	ct := strings.ToLower(resp.Header.Get("Content-Type"))
+	if ct == "" {
+		return len(resp.Body) > 0
+	}
+	return strings.Contains(ct, "html")
+}
