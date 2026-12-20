@@ -425,7 +425,7 @@ Signal fields:
 | operator | Exactly one of 6.3 |
 | `case` | `true` makes matching case-sensitive (case-insensitive by default) |
 | `weight` | 0 to 1. When omitted, the per-selector default (7.2) |
-| `version` | `'$1'` to `'$9'` (captures), `'$value'` (the value itself) or a fixed string |
+| `version` | A template: `$1` to `$9` are replaced with captures, `$value` with the value itself, and other text is kept (`'$1'`, `'$1.$2'`, `'$value'`, a fixed string). A capture that did not participate is empty; an empty result means no version |
 | `version_map` | Table from value to version (used with `one_of`; for hashes) |
 
 ### 6.3 Operators
