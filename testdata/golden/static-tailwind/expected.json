@@ -1,0 +1,114 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/static-tailwind/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:15Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:52006/",
+  "technologies": [
+    {
+      "categories": [
+        "analytics"
+      ],
+      "confidence": 0.82,
+      "evidence": [
+        {
+          "id": "e13",
+          "in": "html.script.inline",
+          "rule": "google-analytics#scripts-1",
+          "value": "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-SAMPLE0000');"
+        },
+        {
+          "id": "e14",
+          "in": "html.script.src",
+          "rule": "google-analytics#scriptSrc-1",
+          "value": "https://www.googletagmanager.com/gtag/js?id=G-SAMPLE0000"
+        }
+      ],
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "GA4"
+    },
+    {
+      "categories": [
+        "ui-frameworks"
+      ],
+      "confidence": 0.82,
+      "evidence": [
+        {
+          "id": "e1",
+          "in": "css.rule",
+          "rule": "tailwind-css#css-0",
+          "value": "*,::before,::after{--tw-border-spacing-x:0;--tw-translate-x:0}.text-3xl{font-size:1.875rem}\n"
+        },
+        {
+          "id": "e2",
+          "in": "css.var",
+          "rule": "tailwind-css#own-css-var",
+          "value": "--tw-border-spacing-x"
+        },
+        {
+          "id": "e3",
+          "in": "css.var",
+          "rule": "tailwind-css#own-css-var",
+          "value": "--tw-translate-x"
+        }
+      ],
+      "id": "tailwind-css",
+      "name": "Tailwind CSS",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "tag-managers"
+      ],
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "id": "e14",
+          "in": "html.script.src",
+          "rule": "google-tag-manager#scriptSrc-1",
+          "value": "https://www.googletagmanager.com/gtag/js?id=G-SAMPLE0000"
+        }
+      ],
+      "id": "google-tag-manager",
+      "name": "Google Tag Manager",
+      "scope": "third-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "web-servers",
+        "reverse-proxies"
+      ],
+      "confidence": 0.7,
+      "cpe": "cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e18",
+          "in": "http.header",
+          "name": "server",
+          "rule": "nginx#headers-0",
+          "value": "nginx"
+        }
+      ],
+      "id": "nginx",
+      "name": "Nginx",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    }
+  ],
+  "unexplained": [],
+  "warnings": [
+    "asset https://www.googletagmanager.com/gtag/js?id=G-SAMPLE0000: network disabled for golden sites"
+  ]
+}

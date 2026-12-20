@@ -1,0 +1,84 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/drupal/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:02Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:51981/",
+  "technologies": [
+    {
+      "categories": [
+        "programming-languages"
+      ],
+      "confidence": 0.9983,
+      "cpe": "cpe:2.3:a:php:php:*:*:*:*:*:*:*:*:8.1.27",
+      "evidence": [
+        {
+          "id": "e22",
+          "in": "http.header",
+          "name": "x-powered-by",
+          "rule": "php#headers-1",
+          "value": "PHP/8.1.27"
+        }
+      ],
+      "id": "php",
+      "name": "PHP",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "8.1.27"
+    },
+    {
+      "categories": [
+        "cms"
+      ],
+      "confidence": 0.9942,
+      "cpe": "cpe:2.3:a:drupal:drupal:*:*:*:*:*:*:*:*:10",
+      "evidence": [
+        {
+          "id": "e12",
+          "in": "html.meta",
+          "name": "generator",
+          "rule": "drupal#meta-0",
+          "value": "Drupal 10 (https://www.drupal.org)"
+        },
+        {
+          "id": "e16",
+          "in": "html.script.src",
+          "rule": "drupal#scriptSrc-0",
+          "value": "http://127.0.0.1:51981/core/misc/drupal.js?v=10.1.6"
+        },
+        {
+          "id": "e20",
+          "in": "http.header",
+          "name": "x-drupal-cache",
+          "rule": "drupal#headers-1",
+          "value": "HIT"
+        },
+        {
+          "id": "e21",
+          "in": "http.header",
+          "name": "x-generator",
+          "rule": "drupal#headers-2",
+          "value": "Drupal 10 (https://www.drupal.org)"
+        }
+      ],
+      "id": "drupal",
+      "name": "Drupal",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "10"
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e13",
+      "in": "html.meta",
+      "name": "mobileoptimized",
+      "value": "width"
+    }
+  ],
+  "warnings": []
+}

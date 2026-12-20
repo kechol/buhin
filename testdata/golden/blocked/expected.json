@@ -1,0 +1,56 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/blocked/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:01Z",
+  "schema": "buhin/v1",
+  "status": "blocked",
+  "suppressed": [],
+  "target": "http://127.0.0.1:51975/",
+  "technologies": [
+    {
+      "categories": [
+        "cdn"
+      ],
+      "confidence": 0.9025,
+      "cpe": "cpe:2.3:a:cloudflare:cloudflare:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e12",
+          "in": "http.header",
+          "name": "cf-ray",
+          "rule": "cloudflare#headers-2",
+          "value": "8a1b2c3d4e5f6a7c-NRT"
+        },
+        {
+          "id": "e15",
+          "in": "http.header",
+          "name": "server",
+          "rule": "cloudflare#headers-0",
+          "value": "cloudflare"
+        }
+      ],
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e7",
+      "in": "html.meta",
+      "name": "refresh",
+      "value": "390"
+    },
+    {
+      "id": "e11",
+      "in": "http.header",
+      "name": "cf-mitigated",
+      "value": "challenge"
+    }
+  ],
+  "warnings": []
+}

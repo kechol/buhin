@@ -1,0 +1,13 @@
+{
+  "schema": "buhin.bundle/v1",
+  "input": "http://127.0.0.1:51994/",
+  "target": "http://127.0.0.1:51994/",
+  "final_url": "http://127.0.0.1:51994/",
+  "scanned_at": "2026-12-20T17:19:09Z",
+  "flags": null,
+  "version": "dev",
+  "status": "ok",
+  "status_code": 200,
+  "warnings": [],
+  "html": "9298a0e0c8bc4e00e22fa86cf686417dc8f675e3b9b06515e689429c658b521e"
+}

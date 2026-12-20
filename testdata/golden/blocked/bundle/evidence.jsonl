@@ -1,0 +1,10 @@
+{"id":"e1","in":"html.meta","name":"refresh","path":null,"select":null,"value":"390","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e2","in":"html.raw","name":null,"path":null,"select":null,"value":"<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title>\n<meta http-equiv=\"refresh\" content=\"390\"></head>\n<body><div class=\"main-wrapper\"><noscript>Enable JavaScript and cookies to continue</noscript></div>\n<script>(function(){window._cf_chl_opt={cvId:'3',cZone:'sample'};})();</script></body></html>\n","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e3","in":"html.script.inline","name":null,"path":null,"select":null,"value":"(function(){window._cf_chl_opt={cvId:'3',cZone:'sample'};})();","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e4","in":"html.text","name":null,"path":null,"select":null,"value":"Just a moment...","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e5","in":"http.header","name":"cf-mitigated","path":null,"select":null,"value":"challenge","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e6","in":"http.header","name":"cf-ray","path":null,"select":null,"value":"8a1b2c3d4e5f6a7c-NRT","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e7","in":"http.header","name":"content-length","path":null,"select":null,"value":"316","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e8","in":"http.header","name":"content-type","path":null,"select":null,"value":"text/html; charset=utf-8","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e9","in":"http.header","name":"server","path":null,"select":null,"value":"cloudflare","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}
+{"id":"e10","in":"page.url","name":null,"path":null,"select":null,"value":"http://127.0.0.1:51975/","url":"http://127.0.0.1:51975/","scope":"first-party","mode":"passive"}

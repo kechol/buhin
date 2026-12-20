@@ -1,0 +1,9 @@
+{
+  "description": "Nuxt 2 server-rendered page behind nginx",
+  "headers": {
+    "/": {
+      "Server": "nginx/1.25.3"
+    }
+  },
+  "status": {}
+}

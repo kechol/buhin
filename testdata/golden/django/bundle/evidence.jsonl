@@ -1,0 +1,8 @@
+{"id":"e1","in":"html.raw","name":null,"path":null,"select":null,"value":"<!doctype html><html><head><title>Sample Django</title></head>\n<body><form method=\"post\"><input type=\"hidden\" name=\"csrfmiddlewaretoken\" value=\"sample\"><button>Send</button></form></body></html>\n","url":"http://127.0.0.1:51977/","scope":"first-party","mode":"passive"}
+{"id":"e2","in":"html.text","name":null,"path":null,"select":null,"value":"Sample Django Send","url":"http://127.0.0.1:51977/","scope":"first-party","mode":"passive"}
+{"id":"e3","in":"http.cookie","name":"csrftoken","path":null,"select":null,"value":"[redacted len=6 chars=a]","url":"http://127.0.0.1:51977/","scope":"first-party","mode":"passive"}
+{"id":"e4","in":"http.header","name":"content-length","path":null,"select":null,"value":"195","url":"http://127.0.0.1:51977/","scope":"first-party","mode":"passive"}
+{"id":"e5","in":"http.header","name":"content-type","path":null,"select":null,"value":"text/html; charset=utf-8","url":"http://127.0.0.1:51977/","scope":"first-party","mode":"passive"}
+{"id":"e6","in":"http.header","name":"server","path":null,"select":null,"value":"gunicorn","url":"http://127.0.0.1:51977/","scope":"first-party","mode":"passive"}
+{"id":"e7","in":"http.header","name":"x-frame-options","path":null,"select":null,"value":"DENY","url":"http://127.0.0.1:51977/","scope":"first-party","mode":"passive"}
+{"id":"e8","in":"page.url","name":null,"path":null,"select":null,"value":"http://127.0.0.1:51977/","url":"http://127.0.0.1:51977/","scope":"first-party","mode":"passive"}

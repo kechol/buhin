@@ -1,0 +1,11 @@
+{
+  "description": "WordPress on Apache and PHP with jQuery",
+  "headers": {
+    "/": {
+      "Link": "<http://127.0.0.1/wp-json/>; rel=\"https://api.w.org/\"",
+      "Server": "Apache/2.4.58 (Debian)",
+      "X-Powered-By": "PHP/8.2.12"
+    }
+  },
+  "status": {}
+}

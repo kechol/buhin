@@ -1,0 +1,92 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/react-vite/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:13Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:52003/",
+  "technologies": [
+    {
+      "categories": [
+        "cdn"
+      ],
+      "confidence": 0.9439,
+      "cpe": "cpe:2.3:a:cloudflare:cloudflare:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e15",
+          "in": "http.header",
+          "name": "cf-cache-status",
+          "rule": "cloudflare#headers-1",
+          "value": "HIT"
+        },
+        {
+          "id": "e16",
+          "in": "http.header",
+          "name": "cf-ray",
+          "rule": "cloudflare#headers-2",
+          "value": "8a1b2c3d4e5f6a7b-NRT"
+        },
+        {
+          "id": "e19",
+          "in": "http.header",
+          "name": "server",
+          "rule": "cloudflare#headers-0",
+          "value": "cloudflare"
+        }
+      ],
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "ui-frameworks"
+      ],
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "id": "e3",
+          "in": "css.var",
+          "rule": "chakra-ui#own-css-var",
+          "value": "--chakra-colors-blue-500"
+        }
+      ],
+      "id": "chakra-ui",
+      "name": "Chakra UI",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "javascript-frameworks"
+      ],
+      "confidence": 0.7,
+      "cpe": "cpe:2.3:a:facebook:react:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "rule": "implied-by:chakra-ui"
+        }
+      ],
+      "id": "react",
+      "name": "React",
+      "scope": "first-party",
+      "source": "implied",
+      "version": null
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e13",
+      "in": "html.script.src",
+      "value": "http://127.0.0.1:52003/assets/index-a1b2c3.js"
+    }
+  ],
+  "warnings": []
+}

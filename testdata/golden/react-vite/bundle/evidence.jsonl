@@ -1,0 +1,12 @@
+{"id":"e1","in":"asset.bundle","name":null,"path":null,"select":null,"value":"var Kc=Symbol.for(\"react.element\");/** @license React react.production.min.js */\n","url":"http://127.0.0.1:52003/assets/index-a1b2c3.js","scope":"first-party","mode":"assets"}
+{"id":"e2","in":"css.rule","name":null,"path":null,"select":null,"value":":root{--chakra-colors-blue-500:#3182ce}\n","url":"http://127.0.0.1:52003/assets/index-d4e5f6.css","scope":"first-party","mode":"assets"}
+{"id":"e3","in":"css.var","name":null,"path":null,"select":null,"value":"--chakra-colors-blue-500","url":"http://127.0.0.1:52003/assets/index-d4e5f6.css","scope":"first-party","mode":"assets"}
+{"id":"e4","in":"html.raw","name":null,"path":null,"select":null,"value":"<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\" /><title>Sample SPA</title>\n<script type=\"module\" crossorigin src=\"/assets/index-a1b2c3.js\"></script>\n<link rel=\"stylesheet\" crossorigin href=\"/assets/index-d4e5f6.css\">\n</head><body><div id=\"root\"></div></body></html>\n","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}
+{"id":"e5","in":"html.script.src","name":null,"path":null,"select":null,"value":"http://127.0.0.1:52003/assets/index-a1b2c3.js","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}
+{"id":"e6","in":"html.text","name":null,"path":null,"select":null,"value":"Sample SPA","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}
+{"id":"e7","in":"http.header","name":"cf-cache-status","path":null,"select":null,"value":"HIT","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}
+{"id":"e8","in":"http.header","name":"cf-ray","path":null,"select":null,"value":"8a1b2c3d4e5f6a7b-NRT","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}
+{"id":"e9","in":"http.header","name":"content-length","path":null,"select":null,"value":"278","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}
+{"id":"e10","in":"http.header","name":"content-type","path":null,"select":null,"value":"text/html; charset=utf-8","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}
+{"id":"e11","in":"http.header","name":"server","path":null,"select":null,"value":"cloudflare","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}
+{"id":"e12","in":"page.url","name":null,"path":null,"select":null,"value":"http://127.0.0.1:52003/","url":"http://127.0.0.1:52003/","scope":"first-party","mode":"passive"}

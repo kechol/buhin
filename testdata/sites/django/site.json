@@ -1,0 +1,11 @@
+{
+  "description": "Django behind gunicorn",
+  "headers": {
+    "/": {
+      "Server": "gunicorn",
+      "Set-Cookie": "csrftoken=sample; Path=/; SameSite=Lax",
+      "X-Frame-Options": "DENY"
+    }
+  },
+  "status": {}
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Ruby on Rails with Turbo on Puma",
+  "headers": {
+    "/": {
+      "Server": "Puma",
+      "Set-Cookie": "_sample_session=sample; path=/; httponly; SameSite=Lax",
+      "X-Runtime": "0.012345"
+    }
+  },
+  "status": {}
+}

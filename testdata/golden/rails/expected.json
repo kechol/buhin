@@ -1,0 +1,77 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/rails/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:11Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:51997/",
+  "technologies": [
+    {
+      "categories": [
+        "programming-languages"
+      ],
+      "confidence": 0.5,
+      "cpe": "cpe:2.3:a:ruby-lang:ruby:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "rule": "implied-by:ruby-on-rails"
+        }
+      ],
+      "id": "ruby",
+      "name": "Ruby",
+      "scope": "first-party",
+      "source": "implied",
+      "version": null
+    },
+    {
+      "categories": [
+        "web-frameworks"
+      ],
+      "confidence": 0.5,
+      "cpe": "cpe:2.3:a:rubyonrails:rails:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e6",
+          "in": "html.meta",
+          "name": "csrf-param",
+          "rule": "ruby-on-rails#meta-0",
+          "value": "authenticity_token"
+        }
+      ],
+      "id": "ruby-on-rails",
+      "name": "Ruby on Rails",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e9",
+      "in": "html.script.src",
+      "value": "http://127.0.0.1:51997/assets/application-5c6d7e.js"
+    },
+    {
+      "id": "e11",
+      "in": "http.cookie",
+      "name": "_sample_session",
+      "value": "[redacted len=6 chars=a]"
+    },
+    {
+      "id": "e14",
+      "in": "http.header",
+      "name": "server",
+      "value": "Puma"
+    },
+    {
+      "id": "e15",
+      "in": "http.header",
+      "name": "x-runtime",
+      "value": "0.012345"
+    }
+  ],
+  "warnings": []
+}

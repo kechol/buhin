@@ -1,0 +1,11 @@
+{"id":"e1","in":"css.rule","name":null,"path":null,"select":null,"value":":root{--tw-ring-color:#3b82f6}.flex{display:flex}\n","url":"http://127.0.0.1:51985/build/assets/app-1a2b3c.css","scope":"first-party","mode":"assets"}
+{"id":"e2","in":"css.var","name":null,"path":null,"select":null,"value":"--tw-ring-color","url":"http://127.0.0.1:51985/build/assets/app-1a2b3c.css","scope":"first-party","mode":"assets"}
+{"id":"e3","in":"html.meta","name":"csrf-token","path":null,"select":null,"value":"sampletokensampletokensample00","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}
+{"id":"e4","in":"html.raw","name":null,"path":null,"select":null,"value":"<!DOCTYPE html><html lang=\"en\"><head>\n<meta charset=\"utf-8\"><meta name=\"csrf-token\" content=\"sampletokensampletokensample00\">\n<title>Sample Laravel</title><link rel=\"stylesheet\" href=\"/build/assets/app-1a2b3c.css\">\n</head><body><div id=\"app\"><h1>Dashboard</h1></div></body></html>\n","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}
+{"id":"e5","in":"html.text","name":null,"path":null,"select":null,"value":"Sample Laravel Dashboard","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}
+{"id":"e6","in":"http.cookie","name":"XSRF-TOKEN","path":null,"select":null,"value":"[redacted len=6 chars=a]","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}
+{"id":"e7","in":"http.cookie","name":"laravel_session","path":null,"select":null,"value":"[redacted len=6 chars=a]","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}
+{"id":"e8","in":"http.header","name":"content-length","path":null,"select":null,"value":"281","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}
+{"id":"e9","in":"http.header","name":"content-type","path":null,"select":null,"value":"text/html; charset=utf-8","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}
+{"id":"e10","in":"http.header","name":"x-powered-by","path":null,"select":null,"value":"PHP/8.3.0","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}
+{"id":"e11","in":"page.url","name":null,"path":null,"select":null,"value":"http://127.0.0.1:51985/","url":"http://127.0.0.1:51985/","scope":"first-party","mode":"passive"}

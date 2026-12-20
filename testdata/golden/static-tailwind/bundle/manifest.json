@@ -1,0 +1,15 @@
+{
+  "schema": "buhin.bundle/v1",
+  "input": "http://127.0.0.1:52006/",
+  "target": "http://127.0.0.1:52006/",
+  "final_url": "http://127.0.0.1:52006/",
+  "scanned_at": "2026-12-20T17:19:15Z",
+  "flags": null,
+  "version": "dev",
+  "status": "ok",
+  "status_code": 200,
+  "warnings": [
+    "asset https://www.googletagmanager.com/gtag/js?id=G-SAMPLE0000: network disabled for golden sites"
+  ],
+  "html": "bee58d22b3bb767cbbb6c09113aff1469bf828e00d14e5f3a553b06f3987c3f6"
+}

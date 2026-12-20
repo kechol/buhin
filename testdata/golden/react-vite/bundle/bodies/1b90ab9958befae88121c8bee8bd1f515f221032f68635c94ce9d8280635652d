@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>Sample SPA</title>
+<script type="module" crossorigin src="/assets/index-a1b2c3.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/index-d4e5f6.css">
+</head><body><div id="root"></div></body></html>

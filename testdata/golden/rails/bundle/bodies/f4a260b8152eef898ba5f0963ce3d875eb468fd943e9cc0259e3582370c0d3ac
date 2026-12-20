@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><title>Sample Rails</title>
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="sample" />
+<script src="/assets/application-5c6d7e.js" data-turbo-track="reload" defer="defer"></script>
+</head><body><h1>Hello</h1></body></html>

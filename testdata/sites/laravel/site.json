@@ -1,0 +1,13 @@
+{
+  "description": "Laravel with Tailwind CSS",
+  "headers": {
+    "/": {
+      "Set-Cookie": [
+        "XSRF-TOKEN=sample; Path=/; SameSite=Lax",
+        "laravel_session=sample; Path=/; HttpOnly; SameSite=Lax"
+      ],
+      "X-Powered-By": "PHP/8.3.0"
+    }
+  },
+  "status": {}
+}

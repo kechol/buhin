@@ -1,0 +1,104 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/nextjs/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:06Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:51989/",
+  "technologies": [
+    {
+      "categories": [
+        "miscellaneous"
+      ],
+      "confidence": 0.973,
+      "evidence": [
+        {
+          "id": "e1",
+          "in": "asset.bundle",
+          "rule": "webpack#own-bundle-chunk",
+          "value": "(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[179]]);\n"
+        },
+        {
+          "id": "e2",
+          "in": "asset.bundle",
+          "rule": "webpack#own-bundle-chunk",
+          "value": "(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[272]]);\n//# sourceMappingURL=webpack-0a1b2c3d.js.map\n"
+        }
+      ],
+      "id": "webpack",
+      "name": "Webpack",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "javascript-frameworks",
+        "web-frameworks",
+        "web-servers",
+        "static-site-generator"
+      ],
+      "confidence": 0.91,
+      "cpe": "cpe:2.3:a:vercel:next.js:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e3",
+          "in": "asset.sourcemap",
+          "rule": "next-js#own-sourcemap",
+          "value": "webpack://_N_E/./node_modules/next/dist/client/index.js"
+        },
+        {
+          "id": "e4",
+          "in": "asset.sourcemap",
+          "rule": "next-js#own-sourcemap",
+          "value": "webpack://_N_E/webpack/bootstrap"
+        },
+        {
+          "id": "e22",
+          "in": "http.header",
+          "name": "x-powered-by",
+          "rule": "next-js#headers-0",
+          "value": "Next.js"
+        }
+      ],
+      "id": "next-js",
+      "name": "Next.js",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "javascript-frameworks"
+      ],
+      "confidence": 0.91,
+      "cpe": "cpe:2.3:a:facebook:react:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "rule": "implied-by:next-js"
+        }
+      ],
+      "id": "react",
+      "name": "React",
+      "scope": "first-party",
+      "source": "implied",
+      "version": null
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e16",
+      "in": "html.script.src",
+      "value": "http://127.0.0.1:51989/_next/static/chunks/main-4e5f6a7b.js"
+    },
+    {
+      "id": "e17",
+      "in": "html.script.src",
+      "value": "http://127.0.0.1:51989/_next/static/chunks/webpack-0a1b2c3d.js"
+    }
+  ],
+  "warnings": []
+}

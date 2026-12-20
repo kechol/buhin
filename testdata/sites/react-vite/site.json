@@ -1,0 +1,11 @@
+{
+  "description": "React single-page app with Chakra UI behind Cloudflare",
+  "headers": {
+    "/": {
+      "CF-Cache-Status": "HIT",
+      "CF-RAY": "8a1b2c3d4e5f6a7b-NRT",
+      "Server": "cloudflare"
+    }
+  },
+  "status": {}
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Static page with Tailwind CSS and Google Analytics 4",
+  "headers": {
+    "/": {
+      "Server": "nginx"
+    }
+  },
+  "status": {}
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Drupal 10 with its cache headers",
+  "headers": {
+    "/": {
+      "X-Drupal-Cache": "HIT",
+      "X-Generator": "Drupal 10 (https://www.drupal.org)",
+      "X-Powered-By": "PHP/8.1.27"
+    }
+  },
+  "status": {}
+}

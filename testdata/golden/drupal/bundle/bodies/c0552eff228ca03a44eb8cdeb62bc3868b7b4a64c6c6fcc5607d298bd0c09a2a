@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_sample.css" />
+<script src="/core/misc/drupal.js?v=10.1.6"></script>
+<title>Sample Drupal</title>
+</head><body><div class="dialog-off-canvas-main-canvas"><h1>Welcome</h1></div>
+<script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"/"}}</script>
+</body></html>

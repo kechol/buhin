@@ -1,0 +1,107 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/nuxt/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:09Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:51994/",
+  "technologies": [
+    {
+      "categories": [
+        "javascript-frameworks",
+        "web-frameworks",
+        "static-site-generator"
+      ],
+      "confidence": 0.928,
+      "cpe": "cpe:2.3:a:nuxt:nuxt:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e5",
+          "in": "html.dom",
+          "rule": "nuxt-js#dom-0",
+          "select": "div[id^='__nuxt']",
+          "value": "Hello"
+        },
+        {
+          "id": "e13",
+          "in": "html.raw",
+          "rule": "nuxt-js#html-0",
+          "value": "\u003c!doctype html\u003e\u003chtml data-n-head-ssr\u003e\u003chead\u003e\u003ctitle\u003eSample Nuxt\u003c/title\u003e\n\u003clink rel=\"preload\" href=\"/_nuxt/app.3f2e1d.js\" as=\"script\"\u003e\n\u003c/head\u003e\u003cbody\u003e\u003cdiv id=\"__nuxt\"\u003e\u003cdiv id=\"__layout\"\u003e\u003ch1\u003eHello\u003c/h1\u003e\u003c/div…"
+        },
+        {
+          "id": "e15",
+          "in": "html.script.src",
+          "rule": "nuxt-js#scriptSrc-0",
+          "value": "http://127.0.0.1:51994/_nuxt/app.3f2e1d.js"
+        }
+      ],
+      "id": "nuxt-js",
+      "name": "Nuxt.js",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "javascript-frameworks"
+      ],
+      "confidence": 0.928,
+      "evidence": [
+        {
+          "rule": "implied-by:nuxt-js"
+        }
+      ],
+      "id": "vue-js",
+      "name": "Vue.js",
+      "scope": "first-party",
+      "source": "implied",
+      "version": null
+    },
+    {
+      "categories": [
+        "web-servers",
+        "reverse-proxies"
+      ],
+      "confidence": 0.7,
+      "cpe": "cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*:1.25.3",
+      "evidence": [
+        {
+          "id": "e19",
+          "in": "http.header",
+          "name": "server",
+          "rule": "nginx#headers-0",
+          "value": "nginx/1.25.3"
+        }
+      ],
+      "id": "nginx",
+      "name": "Nginx",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "1.25.3"
+    },
+    {
+      "categories": [
+        "miscellaneous"
+      ],
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "id": "e1",
+          "in": "asset.bundle",
+          "rule": "webpack#own-bundle-jsonp",
+          "value": "(window.webpackJsonp=window.webpackJsonp||[]).push([[0],{}]);\n"
+        }
+      ],
+      "id": "webpack",
+      "name": "Webpack",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    }
+  ],
+  "unexplained": [],
+  "warnings": []
+}

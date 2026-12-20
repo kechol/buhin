@@ -1,0 +1,10 @@
+{
+  "description": "Next.js static export with webpack chunks and a source map",
+  "headers": {
+    "/": {
+      "Cache-Control": "s-maxage=31536000, stale-while-revalidate",
+      "X-Powered-By": "Next.js"
+    }
+  },
+  "status": {}
+}

@@ -1,0 +1,89 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/laravel/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:05Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:51985/",
+  "technologies": [
+    {
+      "categories": [
+        "programming-languages"
+      ],
+      "confidence": 0.88,
+      "cpe": "cpe:2.3:a:php:php:*:*:*:*:*:*:*:*:8.3.0",
+      "evidence": [
+        {
+          "id": "e16",
+          "in": "http.header",
+          "name": "x-powered-by",
+          "rule": "php#headers-1",
+          "value": "PHP/8.3.0"
+        }
+      ],
+      "id": "php",
+      "name": "PHP",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "8.3.0"
+    },
+    {
+      "categories": [
+        "ui-frameworks"
+      ],
+      "confidence": 0.82,
+      "evidence": [
+        {
+          "id": "e1",
+          "in": "css.rule",
+          "rule": "tailwind-css#css-0",
+          "value": ":root{--tw-ring-color:#3b82f6}.flex{display:flex}\n"
+        },
+        {
+          "id": "e2",
+          "in": "css.var",
+          "rule": "tailwind-css#own-css-var",
+          "value": "--tw-ring-color"
+        }
+      ],
+      "id": "tailwind-css",
+      "name": "Tailwind CSS",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "web-frameworks"
+      ],
+      "confidence": 0.6,
+      "cpe": "cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e13",
+          "in": "http.cookie",
+          "name": "laravel_session",
+          "rule": "laravel#cookies-0",
+          "value": "[redacted len=6 chars=a]"
+        }
+      ],
+      "id": "laravel",
+      "name": "Laravel",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    }
+  ],
+  "unexplained": [
+    {
+      "id": "e12",
+      "in": "http.cookie",
+      "name": "XSRF-TOKEN",
+      "value": "[redacted len=6 chars=a]"
+    }
+  ],
+  "warnings": []
+}

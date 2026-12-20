@@ -93,6 +93,11 @@ var (
 	sixToFour     = netip.MustParsePrefix("2002::/16")
 )
 
+// HostResolver resolves host names to addresses; *net.Resolver is one.
+type HostResolver interface {
+	LookupNetIP(ctx context.Context, network, host string) ([]netip.Addr, error)
+}
+
 // HTTPOptions configures a Fetcher. Zero limits use the initial values of
 // spec §4.2.
 type HTTPOptions struct {
@@ -103,7 +108,7 @@ type HTTPOptions struct {
 	// Deny decides which destinations are refused; tests replace it.
 	Deny func(netip.AddrPort) bool
 	// Resolver resolves host names; nil means net.DefaultResolver.
-	Resolver *net.Resolver
+	Resolver HostResolver
 
 	MaxResponseBytes     int64
 	MaxDecompressedBytes int64

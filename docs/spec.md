@@ -178,7 +178,10 @@ buhin/
   rules/own/            in-house rules
   rules/categories.yaml category definitions
   schema/               rule.v1.schema.json, result.v1.schema.json
-  testdata/             evidence bundles and expected results
+  scripts/eval/         precision and recall against ground truth
+  testdata/sites/       local test sites the golden bundles are collected from
+  testdata/golden/      golden bundles and their expected results
+  testdata/bundles/     synthetic bundles for rule tests
 ```
 
 - No library API is published for external use (`internal/` only).
@@ -926,7 +929,7 @@ Go (the latest stable release). Dependencies are limited to licenses compatible 
 | Kind | Method |
 | --- | --- |
 | Unit | Table-driven tests for operators, confidence combination, relation resolution and the converter |
-| Golden | Run `scan` on the bundles in `testdata/` and compare with the expected JSON. No network, deterministic |
+| Golden | Run `scan` on the bundles in `testdata/golden/` and compare with the expected JSON. No network, deterministic. The bundles are collected with `--save` from the sites in `testdata/sites/`, served by `httptest` with name resolution disabled |
 | Rules | Run `rules check --no-fix` on every rule in CI |
 | AI | Exercise the validation logic with recorded LLM responses, and check resistance with evidence containing injections |
 | Fuzzing | HTML parser, rule loader, converter |
@@ -937,6 +940,7 @@ Notes on the ground truth:
 - Agreement between tools that share a rule set is not independent confirmation. Count one vote per lineage (Wappalyzer family, BuiltWith, WhatWeb and so on).
 - Technologies that existing tools can't detect never enter the ground truth. Add in-house test sites for evaluating AI judgment.
 - Check the terms of use of the existing tools and services beforehand.
+- Ground truth is JSON Lines, one target per line: `{"target": "...", "present": [ids], "ignore": [ids]}`. `ignore` lists technologies the truth cannot settle; detecting them counts neither way. `scripts/eval` reads it with the `--json` results and reports precision, recall and the false positives at each band of §7.2.
 
 Regular tests never access real sites. HTTP uses `httptest` servers and the browser uses local test pages.
 

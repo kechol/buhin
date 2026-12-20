@@ -21,6 +21,11 @@ import (
 	"golang.org/x/net/html"
 )
 
+// hostResolver resolves the host names scan connects to; nil is the
+// system resolver. Golden-site generation replaces it to stay off the
+// network.
+var hostResolver collect.HostResolver
+
 // run scans every target with -c in parallel and writes the results in
 // input order as they become available.
 func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) error {
@@ -38,6 +43,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 	copts := collect.Options{
 		Fetcher: collect.NewFetcher(collect.HTTPOptions{
 			Version: version, Headers: o.headers, Insecure: o.insecure, AllowPrivate: o.allowPrivate,
+			Resolver: hostResolver,
 		}),
 		DNS: dnsClient, DNSError: dnsErr,
 	}

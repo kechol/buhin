@@ -1,0 +1,6 @@
+<!doctype html><html data-n-head-ssr><head><title>Sample Nuxt</title>
+<link rel="preload" href="/_nuxt/app.3f2e1d.js" as="script">
+</head><body><div id="__nuxt"><div id="__layout"><h1>Hello</h1></div></div>
+<script>window.__NUXT__={layout:"default",data:[{}],state:{},serverRendered:true}</script>
+<script src="/_nuxt/app.3f2e1d.js" defer></script>
+</body></html>

@@ -1,0 +1,153 @@
+{
+  "flags": [],
+  "identifiers": [],
+  "input": "../../testdata/golden/wordpress/bundle",
+  "rules": "\u003cpack\u003e",
+  "scanned_at": "2026-12-20T17:19:16Z",
+  "schema": "buhin/v1",
+  "status": "ok",
+  "suppressed": [],
+  "target": "http://127.0.0.1:52010/",
+  "technologies": [
+    {
+      "categories": [
+        "programming-languages"
+      ],
+      "confidence": 0.9928,
+      "cpe": "cpe:2.3:a:php:php:*:*:*:*:*:*:*:*:8.2.12",
+      "evidence": [
+        {
+          "id": "e21",
+          "in": "http.header",
+          "name": "x-powered-by",
+          "rule": "php#headers-1",
+          "value": "PHP/8.2.12"
+        }
+      ],
+      "id": "php",
+      "name": "PHP",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "8.2.12"
+    },
+    {
+      "categories": [
+        "cms",
+        "blogs"
+      ],
+      "confidence": 0.976,
+      "cpe": "cpe:2.3:a:wordpress:wordpress:*:*:*:*:*:*:*:*:6.4.2",
+      "evidence": [
+        {
+          "id": "e5",
+          "in": "html.dom",
+          "rule": "wordpress#dom-0",
+          "select": "div[class*='wp-block-group'] \u003e div[class*='wp-block-']",
+          "value": "Sample Blog"
+        },
+        {
+          "id": "e13",
+          "in": "html.meta",
+          "name": "generator",
+          "rule": "wordpress#meta-0",
+          "value": "WordPress 6.4.2"
+        },
+        {
+          "id": "e19",
+          "in": "http.header",
+          "name": "link",
+          "rule": "wordpress#headers-1",
+          "value": "\u003chttp://127.0.0.1/wp-json/\u003e; rel=\"https://api.w.org/\""
+        }
+      ],
+      "id": "wordpress",
+      "name": "WordPress",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "6.4.2"
+    },
+    {
+      "categories": [
+        "web-servers"
+      ],
+      "confidence": 0.7,
+      "cpe": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*:2.4.58",
+      "evidence": [
+        {
+          "id": "e20",
+          "in": "http.header",
+          "name": "server",
+          "rule": "apache-http-server#headers-0",
+          "value": "Apache/2.4.58 (Debian)"
+        }
+      ],
+      "id": "apache-http-server",
+      "name": "Apache HTTP Server",
+      "scope": "first-party",
+      "source": "rule",
+      "version": "2.4.58"
+    },
+    {
+      "categories": [
+        "operating-systems"
+      ],
+      "confidence": 0.7,
+      "cpe": "cpe:2.3:o:debian:debian_linux:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e20",
+          "in": "http.header",
+          "name": "server",
+          "rule": "debian#headers-0",
+          "value": "Apache/2.4.58 (Debian)"
+        }
+      ],
+      "id": "debian",
+      "name": "Debian",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "javascript-libraries"
+      ],
+      "confidence": 0.7,
+      "cpe": "cpe:2.3:a:jquery:jquery:*:*:*:*:*:*:*:*",
+      "evidence": [
+        {
+          "id": "e15",
+          "in": "html.script.src",
+          "rule": "jquery#scriptSrc-0",
+          "value": "http://127.0.0.1:52010/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"
+        }
+      ],
+      "id": "jquery",
+      "name": "jQuery",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    },
+    {
+      "categories": [
+        "page-builders"
+      ],
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "id": "e14",
+          "in": "html.raw",
+          "rule": "wordpress-block-editor#html-0",
+          "value": "\u003c!doctype html\u003e\n\u003chtml lang=\"en\"\u003e\u003chead\u003e\n\u003cmeta charset=\"utf-8\"\u003e\n\u003cmeta name=\"generator\" content=\"WordPress 6.4.2\"\u003e\n\u003clink rel=\"https://api.w.org/\" href=\"/wp-json/\"\u003e\n\u003clink rel=\"stylesheet\" href=\"/wp-conte…"
+        }
+      ],
+      "id": "wordpress-block-editor",
+      "name": "WordPress Block Editor",
+      "scope": "first-party",
+      "source": "rule",
+      "version": null
+    }
+  ],
+  "unexplained": [],
+  "warnings": []
+}
