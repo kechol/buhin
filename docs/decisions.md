@@ -28,3 +28,4 @@
 - **D-009** (2026-12-21, Accepted) Limit dependencies to licenses compatible with GPL-3.0
 - **D-010** (2026-12-21, Accepted) Place config, data and cache files according to the XDG Base Directory specification
 - **D-011** (2026-12-21, Accepted) Regular tests never access real sites; use `httptest` servers and local test pages
+- **D-012** (2026-12-21, Proposed) Use `github.com/kechol/buhin` as the Go module path
