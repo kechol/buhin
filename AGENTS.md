@@ -121,3 +121,14 @@ artifacts as public.
 - Inspect staged changes before describing them as safe to publish. Don't rely on a developer's global
   ignore configuration.
 <!-- doc-setup:end -->
+
+## Development
+
+- `docs/spec.md` is the single specification. Don't add features it doesn't specify. When the implementation
+  needs to differ from it, update the spec first and give the reason in the commit message.
+- Define every value the spec marks as an "initial value" as a constant in `internal/config/defaults.go`.
+- For an item still open in spec §12, proceed with a provisional value and leave `TODO(spec§12)` where it is
+  used.
+- A task is done only when its acceptance criteria are met and both `go test ./...` and `go vet ./...` pass.
+- When a backlog task's note says `was B-NNN`, take its scope and acceptance criteria from the maintainer's
+  original plan `.output/backlog-original.md`, if it exists, and nest them under the task when starting it.

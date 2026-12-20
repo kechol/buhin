@@ -152,6 +152,7 @@ collection → evidence → judgment (rule matching → relation resolution → 
 ```
 buhin/
   cmd/buhin/            entry point, argument parsing, parallel execution, exit codes
+  internal/config/      defaults (the initial values), loading the configuration file and environment variables
   internal/collect/     fetching HTTP, HTML, assets, DNS, TLS, browser and probes, and turning them into evidence
   internal/evidence/    evidence ID assignment, deduplication, redaction, reading and writing bundles
   internal/rules/       loading rules, schema checks, patching, packs, import conversion
