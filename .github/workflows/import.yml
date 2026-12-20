@@ -1,0 +1,57 @@
+name: import
+
+# Converts enthec/webappanalyzer into rules/imported/ (spec §6.7) and proposes
+# the change as a pull request. Conversion output is never edited by hand.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: import
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: enthec/webappanalyzer
+          path: .upstream
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Convert and rebuild the pack
+        run: scripts/import-rules.sh .upstream
+      - name: Test
+        run: go test ./...
+      - name: Propose the change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- rules NOTICE && [ -z "$(git status --porcelain -- rules)" ]; then
+            echo "no change"
+            exit 0
+          fi
+          commit=$(git -C .upstream rev-parse HEAD)
+          date=$(git -C .upstream log -1 --format=%cs)
+          branch="import/webappanalyzer-${commit:0:7}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add rules NOTICE
+          git commit -F - <<MSG
+          chore(rules): import webappanalyzer ${commit:0:7}
+
+          Why: enthec/webappanalyzer changed upstream (commit $commit, $date).
+          How: Converted with scripts/import-rules.sh, which runs
+          buhin rules import, records the commit in NOTICE and rebuilds the pack.
+          MSG
+          git push --force origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base main --head "$branch" \
+            --title "chore(rules): import webappanalyzer ${commit:0:7}" \
+            --body "Conversion of enthec/webappanalyzer $commit ($date) by the import workflow. Review rules/imported/_quarantine.json for new quarantine entries."

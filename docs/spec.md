@@ -519,7 +519,7 @@ When the pack is 30 days old or more, a warning goes to standard error. `buhin v
 
 ### 6.7 Importing from the Wappalyzer format
 
-`buhin rules import --from wappalyzer` converts `src/technologies/*.json` and `src/categories.json` of enthec/webappanalyzer to the buhin format. The conversion is deterministic; CI runs it on every upstream update and updates `rules/imported/`. Conversion results are never edited by hand.
+`buhin rules import --from wappalyzer` converts `src/technologies/*.json` and `src/categories.json` of enthec/webappanalyzer to the buhin format. The conversion is deterministic. The `import` workflow runs `scripts/import-rules.sh` weekly and on demand: it converts the latest upstream commit, records it in `NOTICE`, rebuilds the pack (which also fails when a patch in `rules/patches/` no longer applies) and opens a pull request when the conversion changed. Conversion results are never edited by hand.
 
 | Wappalyzer format | buhin format |
 | --- | --- |
