@@ -539,10 +539,14 @@ When the pack is 30 days old or more, a warning goes to standard error. Scans ne
 
 During conversion:
 
-- **Operator downgrade**: a pattern without regular expression metacharacters becomes `contains`, a literal wrapped in `^...$` becomes `equals`, and an empty pattern becomes `exists: true`.
+- **JavaScript escapes**: a backslash before a letter that has no meaning in JavaScript (`\A`, `\z`, `\p` ...) stands for the letter itself there, so the converter removes the backslash before RE2 sees it.
+- **Operator downgrade**: a pattern without regular expression metacharacters (escaped punctuation counts as literal) becomes `contains`, such a literal wrapped in `^...$` becomes `equals`, and an empty pattern becomes `exists: true`.
 - **Regular expression routing**: patterns that compile with RE2 use RE2; those that fail use the fallback engine. Patterns that compile with neither are not imported and are recorded with a reason in the quarantine list (`rules/imported/_quarantine.json`).
-- **Signal IDs**: assigned deterministically from the original field name and position, such as `scriptSrc-0`.
-- **Technology IDs**: the technology name lowercased, with non-alphanumeric characters replaced by `-`. A collision makes the conversion fail.
+- **Ternary versions**: `\N?a:b` becomes two signals, `<id>-if` (the pattern restricted to matches where group N took part, version `a`) and `<id>-else` (where it did not, version `b`). A branch that cannot match is left out and the other keeps the plain ID. A pattern RE2 cannot parse, or a group inside a repetition, is quarantined.
+- **Signal IDs**: the original field name and the pattern's position in the field, such as `scriptSrc-0`. Object fields (`headers`, `meta`, `js`, `dom` ...) are taken in byte order of their keys. A quarantined pattern keeps its position, so the IDs of the others don't shift.
+- **Technology IDs**: the technology name lowercased, with each run of non-alphanumeric characters replaced by one `-` and leading and trailing `-` removed. Names that give the same ID are the same technology entered twice upstream (such as `WebSocket` and `Websocket`) and become one rule: its name and `meta` come from the first name in byte order, its signals are those of every entry numbered in that order, and categories and relations are merged.
+- **Not imported**: DNS record types that buhin doesn't collect (`SOA`), `dom` `properties` (they need a browser), relations to technologies that were not imported, and technologies left without any signal are recorded in the quarantine list.
+- **Categories**: `categories.json` becomes `categories.yaml`, written next to the output directory by default (`--categories` changes the path); each slug is derived from the category name like a technology ID.
 - **Provenance**: `provenance` records `origin: imported`, `license: GPL-3.0` and `source` (repository and commit).
 - After conversion, check that every target referenced from `rules/patches/` exists.
 

@@ -50,7 +50,7 @@ func newRulesCmd(s *streams) *cobra.Command {
 		sub("show <id>", "Show a technology's rule definition (after patches) and its origin", exactArgs(1), false),
 		sub("propose <bundle>", "Have AI propose rules from a bundle's unexplained evidence", exactArgs(1), false),
 		sub("review", "Approve, edit or reject validated proposals one by one", noArgs, false),
-		sub("import", "Convert Wappalyzer-format rules to the buhin format (maintainers)", noArgs, true),
+		newRulesImportCmd(s),
 		sub("build <rules-dir>", "Validate rules and compile them into a pack (maintainers)", exactArgs(1), true),
 	)
 	return cmd

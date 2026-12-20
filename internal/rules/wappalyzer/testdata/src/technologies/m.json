@@ -1,0 +1,9 @@
+{
+  "MySQL": {"cats": [34], "website": "https://mysql.com"},
+  "PHP": {
+    "cats": [27],
+    "website": "https://php.net",
+    "headers": {"X-Powered-By": "^php/?([\\d.]+)?\\;version:\\1"},
+    "js": {"phpVersion": "(?<=v)\\d+\\;version:\\1"}
+  }
+}

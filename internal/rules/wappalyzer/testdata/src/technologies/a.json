@@ -1,0 +1,22 @@
+{
+  "Acme CMS": {
+    "cats": [1],
+    "website": "https://acme.example",
+    "cpe": "cpe:2.3:a:acme:cms:*:*:*:*:*:*:*:*",
+    "oss": true,
+    "headers": {"X-Powered-By": "^Acme CMS ([\\d.]+)\\;version:\\1", "X-Acme": ""},
+    "cookies": {" acme_session": "\\;confidence:50"},
+    "meta": {"Generator": "^Acme$"},
+    "scriptSrc": ["/acme\\.js", "acme-(pro)?\\.js\\;version:\\1?Pro:Free", "\\APC\\b"],
+    "dom": ["div#acme"],
+    "dns": {"TXT": ["acme-verification="], "SOA": ["ns\\.acme\\.example"]},
+    "implies": ["PHP\\;confidence:80", "MySQL", "Nonexistent"],
+    "excludes": ["acme cms"]
+  },
+  "acme cms": {
+    "cats": [1],
+    "website": "https://acme.example/",
+    "html": ["<div class=\"acme\">"],
+    "dom": {"a[href*='acme']": {"attributes": {"href": "acme\\.example/(\\d+)\\;version:\\1"}}, "#x": {"properties": {"acme": ""}}, "#y": {"exists": "", "text": "Acme"}}
+  }
+}

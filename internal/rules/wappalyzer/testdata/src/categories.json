@@ -1,0 +1,6 @@
+{
+  "1": {"groups": [3], "name": "CMS", "priority": 1},
+  "12": {"groups": [9], "name": "JavaScript frameworks", "priority": 2},
+  "27": {"groups": [9], "name": "Programming languages", "priority": 5},
+  "34": {"groups": [9], "name": "Databases", "priority": 5}
+}
