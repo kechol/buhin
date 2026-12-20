@@ -6,6 +6,7 @@ go 1.27.4
 require (
 	github.com/andybalholm/cascadia v1.3.5
 	github.com/dlclark/regexp2 v1.12.0
+	github.com/go-rod/rod v0.116.2
 	github.com/miekg/dns v1.1.74
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/spf13/cobra v1.10.2
@@ -15,7 +16,6 @@ require (
 )
 
 require (
-	github.com/go-rod/rod v0.116.2 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/spf13/pflag v1.0.9 // indirect
 	github.com/ysmood/fetchup v0.2.3 // indirect
