@@ -23,6 +23,13 @@ const (
 	MaxAssetBytes            = 10 << 20
 	RenderWait               = 8 * time.Second
 
+	// §5.1 values longer than this are stored in bodies/ instead of inline.
+	InlineValueMaxBytes = 4096
+
+	// §5.3 a run of letters, digits, '_' or '-' at least this long that mixes
+	// letters and digits is redacted as a token.
+	TokenMinLength = 32
+
 	// §6.3 fallback regular expression engine.
 	FallbackMatchTimeout = 50 * time.Millisecond
 	FallbackMaxInput     = 1 << 20

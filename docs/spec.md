@@ -242,12 +242,15 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 | `in` | Selector (5.2) |
 | `name` | Header name, cookie name or meta name (lowercased) |
 | `path` | JS property path, or the path of a file or probe |
-| `value` | The observed value. Long bodies (such as `asset.bundle`) refer to a file in `bodies/` |
+| `select` | CSS selector (`html.dom` only) |
+| `attr` | Attribute read from the selected element (`html.dom` only; omitted when absent) |
+| `value` | The observed value. In a bundle, a value longer than 4096 bytes (initial value) is stored in `bodies/` and the record has `body` instead of `value` |
+| `body` | SHA-256 of the file in `bodies/` that holds the value (bundles only) |
 | `url` | The URL where it was observed |
 | `scope` | `first-party` (same registrable domain as the target) / `third-party` |
 | `mode` | `passive` / `assets` / `render` / `active` |
 
-- Evidence with the same (`in`, `name`, `path`, `value`) is merged into one record.
+- Evidence with the same (`in`, `name`, `path`, `select`, `attr`, `value`) is merged into one record. When the duplicates differ, the record keeps first-party scope, the least invasive mode (passive, assets, render, active) and the smallest URL.
 - A detection based only on evidence found inside a third-party iframe gets `scope: "third-party"`.
 
 ### 5.2 Selectors
@@ -282,18 +285,18 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 
 ### 5.3 Redaction
 
-The following are redacted when saving a bundle and when sending to an LLM.
+The following are redacted when evidence is recorded, before matching. Bundles, judging a bundle again and LLM requests therefore all see the same redacted values.
 
 - Cookie values, the `Authorization` header and values passed with `-H`
-- Token-like strings (long alphanumeric strings, JWT format) and email addresses
+- Token-like strings and email addresses. A token is a JWT, or a run of at least 32 (initial value) letters, digits, `_` or `-` that mixes letters and digits
 
-For cookies, only the name and the formal characteristics of the value (length, character classes) are kept.
+For cookies, only the name and the formal characteristics of the value (length, character classes) are kept, for example `[redacted len=32 chars=a0]`. Fetched bodies stored in `bodies/` are redacted the same way.
 
 ### 5.4 Bundle
 
 | File | Content |
 | --- | --- |
-| `manifest.json` | Target, final URL, date and time, flags used, buhin version |
+| `manifest.json` | Input, target, final URL, date and time, flags used, buhin version, and what judging the bundle again needs to reproduce the result: status, HTTP status code, warnings, and references to the fetched and rendered HTML in `bodies/` |
 | `evidence.jsonl` | Evidence records (one per line) |
 | `bodies/` | Fetched HTML, JS and CSS bodies (file names are SHA-256) |
 
