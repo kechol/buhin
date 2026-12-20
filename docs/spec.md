@@ -487,7 +487,7 @@ patch:
 - `disable`: array of signal IDs. Disables those signals.
 - `add`: signals added to `detect.any`.
 - `set`: overrides `name`, `categories`, `relations` and `meta`.
-- `rules check` reports an error when `disable` names a signal ID that doesn't exist.
+- `rules check` reports an error when `disable` names a signal ID that doesn't exist, when `add` repeats an existing signal ID, when the patch leaves `detect.any` empty, and when no rule has the patch's `id`. At scan time such a patch is skipped with a warning and the rule stays as it was.
 
 Order of application: `rules/imported/` or `rules/own/` → `rules/patches/` → user rules (a complete rule with the same `id` replaces the earlier one; a patch is layered on top).
 

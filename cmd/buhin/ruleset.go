@@ -22,10 +22,10 @@ type ruleset struct {
 // can supply rules.
 var loadRuleset = loadUserRules
 
-// loadUserRules reads the user rules (spec §6.6), not proposed/. Rules that
-// fail to load are skipped with a warning, so one broken file does not stop
-// a scan. Until a pack is embedded there are no categories to check against,
-// and patches have no rule to apply to.
+// loadUserRules reads the user rules (spec §6.6), not proposed/, and
+// layers them (spec §6.5). Rules that fail to load or apply are skipped with
+// a warning, so one broken file does not stop a scan. Until a pack is
+// embedded there are no categories to check against.
 func loadUserRules() (*ruleset, error) {
 	rs := &ruleset{version: "none"}
 	paths, err := filepath.Glob(filepath.Join(config.UserRulesDir(), "*.yaml"))
@@ -39,11 +39,11 @@ func loadUserRules() (*ruleset, error) {
 			rs.warnings = append(rs.warnings, fmt.Sprintf("user rule skipped: %v", err))
 			continue
 		}
-		if r.Patch != nil {
-			rs.warnings = append(rs.warnings, fmt.Sprintf("user patch %s skipped: no rule %q to apply it to", p, r.ID))
-			continue
-		}
 		list = append(list, r)
+	}
+	list, err = rules.Overlay(list)
+	if err != nil {
+		rs.warnings = append(rs.warnings, fmt.Sprintf("user rules: %v", err))
 	}
 	if len(list) > 0 {
 		rs.version = "user"
