@@ -35,3 +35,4 @@
 - **D-016** (2026-12-21, Accepted) Depend directly on golang.org/x/text, which santhosh-tekuri/jsonschema/v6 already requires, to render schema validation messages
 - **D-017** (2026-12-21, Accepted) Add an optional `identifier: {type, value}` to signals, where `value` is a template like `version`, to fill `identifiers` in results
 - **D-018** (2026-12-21, Accepted) A bundle manifest records only the collection flags `render` and `active`; a result has the `ai` flag only when AI judged it in that run
+- **D-019** (2026-12-21, Accepted) Keep the pipeline of one target (rule loading, collection, probes, bundle, judgment) in `internal/scan` and the AI step in `internal/ai`; `cmd/buhin` keeps only the command line
