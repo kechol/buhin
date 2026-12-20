@@ -45,16 +45,21 @@
 | band | One of the confidence ranges confirmed, likely and possible that decide how a detection is shown in text | - | level, tier, grade | - |
 | bundle | A directory that stores all evidence of one target so that a scan can be judged again without the network | `manifest.json`, `evidence.jsonl`, `bodies/` | snapshot, archive, dump | - |
 | category | A slug that classifies technologies, defined in `rules/categories.yaml` | `categories` | type, kind, tag | - |
+| claim | One technology the LLM names for unexplained evidence, with the evidence IDs it cites, which validation keeps or discards | `ai.Claim` | guess, AI finding, AI hit | - |
 | confidence | The number from 0 to 1 that combines the weights of the signals matched for one technology | `confidence` | score, probability, certainty | - |
 | depth flag | One of `--render`, `--active` and `--ai`, the flags that go beyond the default fetch | `flags` | scan level, deep mode | - |
 | detection | One technology reported for a target with its confidence and evidence | `technologies[]` | finding, hit, result | - |
 | evidence | One fact observed from a target, stored as a record with an ID that is unique within the target | `evidence.jsonl` | observation, artifact, finding | - |
+| evidence item | One line of the evidence block sent to the LLM, standing for one or more pieces of unexplained evidence or for a fragment | `ai.EvidenceItem` | prompt row, input record | - |
+| fragment | A short excerpt from inside a JavaScript bundle or source map, sent to the LLM as its own evidence item | `Selected.Fragments` | snippet, chunk, excerpt | - |
 | identifier | An account or container ID such as a GA4 measurement ID that a rule extracts from evidence and reports beside detections | `identifiers`, `identifier` | tracking ID, account ID, tag ID | - |
 | initial value | A number in the spec that may be tuned after evaluation, defined as a constant in `internal/config/defaults.go` | - | default setting, magic number | - |
 | mode | How a piece of evidence was obtained: passive, assets, render or active | `mode` | phase, level | - |
+| negative bundle | A local bundle of an unrelated site that a proposal must not detect | `negativeBundles`, `--negative` | negative example, counterexample | - |
 | pack | The distributable file that holds validated and compiled rules, as opposed to the YAML rule files | - | ruleset, signature database | - |
 | patch | A file with the same `id` as a distributed rule that disables, adds or overrides parts of it | `patch` | override file, diff | - |
 | probe | An active-mode request that buhin sends itself, to a path a rule names or to a nonexistent path for the error page | `probe.body`, `probe.header`, `collect.Probe` | check, scan request, active request | - |
+| proposal | A rule written by AI that passed the proposal checks and waits under `rules/proposed/` for review | `proposedDir`, `ai.ProposalRule` | suggestion, candidate rule, draft rule | - |
 | provenance | Where a rule came from and under which license | `provenance` | origin info, source info | - |
 | rule | The detection definition of one technology, written as one YAML file | `buhin.rule/v1` | fingerprint, signature | - |
 | scope | Whether evidence or a detection belongs to the target's registrable domain (first-party) or not (third-party) | `scope` | party, ownership | - |
