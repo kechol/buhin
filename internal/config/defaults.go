@@ -26,6 +26,9 @@ const (
 	// §5.1 values longer than this are stored in bodies/ instead of inline.
 	InlineValueMaxBytes = 4096
 
+	// §5.2 html.dom evidence kept per CSS selector.
+	MaxDOMMatches = 50
+
 	// §5.3 a run of letters, digits, '_' or '-' at least this long that mixes
 	// letters and digits is redacted as a token.
 	TokenMinLength = 32

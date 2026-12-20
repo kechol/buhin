@@ -279,7 +279,7 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 | `tls.jarm` | JARM hash | | active |
 | `probe.body` `probe.header` | Response to a GET on a specified path | `path`; `name` for headers | active |
 
-- `html.dom` doesn't keep every element as evidence; a rule's `select` is evaluated directly against the DOM. The bundle stores the HTML body, which is evaluated again when judging from the bundle.
+- `html.dom` doesn't keep every element as evidence. Every (`select`, `attr`) pair the loaded rules use is evaluated against the DOM, and each matched element becomes one evidence: its `attr` value when `attr` is given (elements without the attribute are skipped), otherwise its text with white space collapsed. At most 50 (initial value) elements are kept per pair. The bundle stores the HTML body, which is evaluated again when judging from the bundle.
 - A signal whose required mode produced no evidence is treated as "not evaluated", not as "not matched".
 - The favicon mmh3 is the signed 32-bit MurmurHash3 of the image encoded in base64 (a line break every 76 characters and at the end). buhin tries `/favicon.ico` first and otherwise follows the icon link in the HTML.
 
