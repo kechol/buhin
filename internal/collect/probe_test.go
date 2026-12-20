@@ -139,3 +139,31 @@ func TestProbeJARMFailureWarns(t *testing.T) {
 		t.Fatalf("no JARM warning: %v", warnings)
 	}
 }
+
+func TestProbeStaysOnOrigin(t *testing.T) {
+	srv, requested := probeSite(t, func(w http.ResponseWriter) {})
+	f := NewFetcher(HTTPOptions{Deny: noDeny})
+	_, _, warnings := Probe(context.Background(), f, srv.URL+"/", srv.URL+"/", []string{"@other.example/x", "x"})
+	if len(warnings) != 2 {
+		t.Errorf("warnings %v", warnings)
+	}
+	if got := requested(); len(got) != 2 || !strings.HasPrefix(got[1], "/buhin-") {
+		t.Fatalf("requested %v", got)
+	}
+}
+
+func TestRobotsNotKeptAfterCancel(t *testing.T) {
+	srv, requested := probeSite(t, func(w http.ResponseWriter) {})
+	f := NewFetcher(HTTPOptions{Deny: noDeny})
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if r := f.robots(ctx, srv.URL, srv.URL+"/"); r.err == nil {
+		t.Fatal("a cancelled fetch succeeded")
+	}
+	if r := f.robots(context.Background(), srv.URL, srv.URL+"/"); r.err != nil || r.status != http.StatusOK {
+		t.Fatalf("robots after cancel: %+v", r)
+	}
+	if got := requested(); len(got) != 1 {
+		t.Fatalf("requested %v", got)
+	}
+}

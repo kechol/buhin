@@ -141,7 +141,7 @@ func (p *browserProxy) tunnel(w http.ResponseWriter, r *http.Request) {
 }
 
 // tunnelVia asks an HTTP or HTTPS proxy for a tunnel to target.
-func tunnelVia(ctx context.Context, proxy *url.URL, target string) (net.Conn, error) {
+func tunnelVia(ctx context.Context, proxy *url.URL, target string, insecure bool) (net.Conn, error) {
 	c, err := dialer.DialContext(ctx, "tcp", hostPort(proxy))
 	if err != nil {
 		return nil, err
@@ -149,7 +149,7 @@ func tunnelVia(ctx context.Context, proxy *url.URL, target string) (net.Conn, er
 	switch proxy.Scheme {
 	case "http":
 	case "https":
-		tc := tls.Client(c, &tls.Config{ServerName: proxy.Hostname()})
+		tc := tls.Client(c, &tls.Config{ServerName: proxy.Hostname(), InsecureSkipVerify: insecure})
 		if err := tc.HandshakeContext(ctx); err != nil {
 			c.Close()
 			return nil, err

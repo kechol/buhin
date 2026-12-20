@@ -82,6 +82,9 @@ func (b *Browser) launch() error {
 		// no names itself; only the proxy's own address is left to it.
 		Set("force-webrtc-ip-handling-policy", "disable_non_proxied_udp").
 		Set("host-resolver-rules", "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1")
+	if b.f.o.Insecure {
+		b.launcher.Set("ignore-certificate-errors")
+	}
 	u, err := b.launcher.Launch()
 	if err != nil {
 		return err
@@ -142,17 +145,18 @@ const (
 // Render loads target in a fresh incognito context, waits for the network
 // and the DOM to settle without interacting, and records the requests made,
 // their response headers, the rendered DOM and the cookies (spec §4.4).
+// Scope follows pageURL, the URL the fetched page was served at.
 // Every request is checked like the HTTP fetcher's: denied destinations
 // fail, and -H values other than User-Agent go only to the target's origin.
-func (b *Browser) Render(ctx context.Context, target string, globals []string, dom [][2]string) (*Rendered, error) {
-	r, err := b.render(ctx, target, globals, dom)
+func (b *Browser) Render(ctx context.Context, target, pageURL string, globals []string, dom [][2]string) (*Rendered, error) {
+	r, err := b.render(ctx, target, pageURL, globals, dom)
 	if err != nil {
 		return nil, fmt.Errorf("browser: %w", err)
 	}
 	return r, nil
 }
 
-func (b *Browser) render(ctx context.Context, target string, globals []string, dom [][2]string) (*Rendered, error) {
+func (b *Browser) render(ctx context.Context, target, pageURL string, globals []string, dom [][2]string) (*Rendered, error) {
 	br, err := b.start()
 	if err != nil {
 		return nil, err
@@ -185,7 +189,11 @@ func (b *Browser) render(ctx context.Context, target string, globals []string, d
 	// mu guards out; once closed, late events no longer touch it.
 	var mu sync.Mutex
 	closed := false
-	domain := evidence.RegistrableDomain(tu.Hostname())
+	pu, err := url.Parse(pageURL)
+	if err != nil {
+		return nil, err
+	}
+	domain := evidence.RegistrableDomain(pu.Hostname())
 	// Event loops run until the page's context is cancelled on return.
 	ectx, stopEvents := context.WithCancel(ctx)
 	defer stopEvents()

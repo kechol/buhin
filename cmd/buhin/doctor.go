@@ -67,13 +67,14 @@ func runDoctor(s *streams) error {
 	case f.AI.Provider == "":
 		line("AI", "not configured (%s has no ai.provider)", config.FilePath())
 	default:
-		key := "not set"
-		if f.AI.APIKeyEnv == "" {
-			key = "no api_key_env"
-		} else if os.Getenv(f.AI.APIKeyEnv) != "" {
-			key = "set"
+		key := "no api_key_env"
+		if f.AI.APIKeyEnv != "" {
+			key = fmt.Sprintf("API key in %s: not set", f.AI.APIKeyEnv)
+			if os.Getenv(f.AI.APIKeyEnv) != "" {
+				key = fmt.Sprintf("API key in %s: set", f.AI.APIKeyEnv)
+			}
 		}
-		line("AI", "provider %s, model %s, API key in %s: %s", f.AI.Provider, f.AI.Model, f.AI.APIKeyEnv, key)
+		line("AI", "provider %s, model %s, %s", f.AI.Provider, f.AI.Model, key)
 	}
 	_, err = fmt.Fprint(s.out, b.String())
 	return err

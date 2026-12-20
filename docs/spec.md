@@ -73,7 +73,7 @@ How a target is interpreted:
 | `-c <n>` | 4 | Number of targets scanned in parallel |
 | `--timeout <duration>` | 30s | Time limit per target |
 | `--no-cache` | off | Neither read nor write the AI response cache |
-| `--insecure` | off | Skip TLS certificate verification. Certificate problems are recorded in `warnings` |
+| `--insecure` | off | Skip TLS certificate verification, in the browser for `--render` too. Certificate problems are recorded in `warnings` |
 | `--allow-private` | off | Allow private, loopback and link-local destinations |
 
 - The three depth flags (`--render`, `--active`, `--ai`) are independent and can be combined freely.
@@ -239,7 +239,7 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 - Prefer an installed Chrome / Chromium. Without one, rod's launcher downloads Chromium into the cache on the first `--render` and says so on standard error.
 - Share one browser process and use an isolated (incognito) context per target. Keep the sandbox enabled. Refuse downloads and permission requests.
 - Wait with `WaitRequestIdle` and `WaitStable`, for at most 10 seconds (initial value); a page that keeps polling is read as it is then, with a warning. Never click or scroll.
-- Record: the URL of every request (`net.request`) and its response headers (`http.header`), the rendered DOM (stored in the bundle and matched by `html.dom` when judging, as evidence with the mode `render`), `html.dom` matches inside frames down to 3 levels of nesting (initial value), scoped by each frame's URL, the values of JS globals referenced by rules, and the cookies of the browser context (`http.cookie`, redacted like any cookie). These evidence records have the mode `render`. Storage key names are not recorded until a selector for them is specified (12).
+- Record: the URL of every request (`net.request`) and its response headers (`http.header`), the rendered DOM (stored in the bundle and matched by `html.dom` when judging, as evidence with the mode `render`), `html.dom` matches inside frames down to 3 levels of nesting (initial value), scoped by each frame's URL (other evidence is scoped by the final URL of the fetched page), the values of JS globals referenced by rules, and the cookies of the browser context (`http.cookie`, redacted like any cookie). These evidence records have the mode `render`. Storage key names are not recorded until a selector for them is specified (12).
 - All browser traffic, loopback included and from every frame, worker and WebSocket, goes through a proxy inside buhin, and the browser resolves no names itself and sends no WebRTC UDP outside it. That proxy connects only to destinations the HTTP client's rule allows: directly, resolving the name itself, or through the proxy `HTTPS_PROXY` / `HTTP_PROXY` / `NO_PROXY` choose (HTTP or HTTPS proxies), after checking the destination as the HTTP client does.
 - Requests of the page are also paused: denied destinations fail there with a warning, the `User-Agent` comes from `-H` or the default, and other `-H` values are set only on requests on the target's origin that are not redirect hops, and removed from all others.
 - A failed render is a warning; the result is judged from what the HTTP collection gathered.
@@ -306,7 +306,7 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 | `js.global` | JS property value | `path` | render |
 | `net.request` | Request URLs made while rendering | | render |
 | `tls.jarm` | JARM hash | | active |
-| `probe.body` `probe.header` | Response to a GET on a specified path | `path`; `name` for headers | active |
+| `probe.body` `probe.header` | Response to a GET on a specified path | `path` (an absolute path on the same origin, starting with one `/`); `name` for headers | active |
 
 - `html.dom` doesn't keep every element as evidence. Every (`select`, `attr`) pair the loaded rules use is evaluated against the DOM, and each matched element becomes one evidence: its `attr` value when `attr` is given (elements without the attribute are skipped), otherwise its text with white space collapsed. At most 50 (initial value) elements are kept per pair. The bundle stores the HTML body, which is evaluated again when judging from the bundle.
 - A signal whose required mode produced no evidence is treated as "not evaluated", not as "not matched".

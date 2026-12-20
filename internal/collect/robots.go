@@ -17,6 +17,7 @@ type robotsRule struct {
 func robotsRules(body, agent string) []robotsRule {
 	var own, all []robotsRule
 	var agents []string
+	named := false
 	inRules := false
 	for line := range strings.Lines(body) {
 		if i := strings.IndexByte(line, '#'); i >= 0 {
@@ -33,6 +34,7 @@ func robotsRules(body, agent string) []robotsRule {
 				agents, inRules = nil, false
 			}
 			agents = append(agents, strings.ToLower(value))
+			named = named || strings.EqualFold(value, agent)
 		case "allow", "disallow":
 			inRules = true
 			if value == "" {
@@ -49,7 +51,7 @@ func robotsRules(body, agent string) []robotsRule {
 			}
 		}
 	}
-	if own != nil {
+	if named {
 		return own
 	}
 	return all

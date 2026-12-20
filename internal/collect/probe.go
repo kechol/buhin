@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"slices"
+	"strings"
 
 	"github.com/kechol/buhin/internal/evidence"
 )
@@ -64,6 +65,10 @@ func Probe(ctx context.Context, f *Fetcher, pageURL, targetURL string, paths []s
 	errorPath := "/buhin-" + hex.EncodeToString(nonce[:])
 	for _, p := range slices.Concat(paths, []string{errorPath}) {
 		target := origin + p
+		if t, err := url.Parse(target); !strings.HasPrefix(p, "/") || err != nil || t.Host != u.Host || t.User != nil {
+			note(fmt.Sprintf("probe path %q is not a path on %s; not sent", p, origin), fmt.Sprintf("skipped %q: not a path on %s", p, origin))
+			continue
+		}
 		if !robotsAllows(rules, p) {
 			note("", fmt.Sprintf("skipped %s: disallowed by robots.txt", target))
 			continue

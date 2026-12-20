@@ -81,6 +81,8 @@ func TestLoadErrors(t *testing.T) {
 		{"tag", "name: Demo", "name: !!str Demo", "tags"},
 		{"missing signal id", "    - id: gen\n      in", "    - in", "signal needs an id"},
 		{"bad selector", "in: html.meta", "in: html.nope", "/detect/any/0/in"},
+		{"probe path off the origin", "in: html.meta\n      name: generator", "in: probe.body\n      path: '@other.example/x'", "/detect/any/0/path"},
+		{"probe without path", "in: html.meta\n      name: generator", "in: probe.body", "/detect/any/0"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

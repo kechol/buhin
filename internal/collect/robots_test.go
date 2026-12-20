@@ -4,6 +4,13 @@ package collect
 
 import "testing"
 
+func TestRobotsEmptyOwnGroup(t *testing.T) {
+	rules := robotsRules("User-agent: buhin\nDisallow:\n\nUser-agent: *\nDisallow: /\n", "buhin")
+	if !robotsAllows(rules, "/x") {
+		t.Errorf("an empty group for buhin should allow everything, got %v", rules)
+	}
+}
+
 func TestRobotsAllows(t *testing.T) {
 	const body = `# comment
 User-agent: *

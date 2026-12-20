@@ -68,7 +68,7 @@ document.getElementById('app').innerHTML = '<span class="rendered">hi</span>';
 	defer b.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	r, err := b.Render(ctx, site.URL+"/", nil, nil)
+	r, err := b.Render(ctx, site.URL+"/", site.URL+"/", nil, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +111,7 @@ func TestRenderTimeoutLeavesNoProcess(t *testing.T) {
 	b := NewBrowser(NewFetcher(HTTPOptions{Deny: noDeny}), io.Discard)
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
-	if _, err := b.Render(ctx, site.URL+"/", nil, nil); err == nil {
+	if _, err := b.Render(ctx, site.URL+"/", site.URL+"/", nil, nil); err == nil {
 		t.Fatal("render of a page that never settles finished")
 	}
 	pid := b.PID()
@@ -147,7 +147,7 @@ Object.defineProperty(window, 'trap', {get() { throw new Error('no'); }});
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	paths := []string{"Acme.version", "Acme.init", "Acme.config", "flagged", "Missing.deep.path", "trap.x", "Acme.version.length"}
-	r, err := b.Render(ctx, site.URL+"/", paths, nil)
+	r, err := b.Render(ctx, site.URL+"/", site.URL+"/", paths, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -219,7 +219,7 @@ new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
 	defer b.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	if _, err := b.Render(ctx, site.URL+"/", nil, nil); err != nil {
+	if _, err := b.Render(ctx, site.URL+"/", site.URL+"/", nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	time.Sleep(500 * time.Millisecond)
@@ -338,7 +338,7 @@ func TestRenderFrameDOM(t *testing.T) {
 	defer b.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	r, err := b.Render(ctx, site.URL+"/", nil, [][2]string{{"#chat-widget", ""}, {"#own-panel", ""}})
+	r, err := b.Render(ctx, site.URL+"/", site.URL+"/", nil, [][2]string{{"#chat-widget", ""}, {"#own-panel", ""}})
 	if err != nil {
 		t.Fatal(err)
 	}

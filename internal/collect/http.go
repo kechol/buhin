@@ -161,7 +161,7 @@ type Fetcher struct {
 	client  *http.Client
 	proxy   func(*http.Request) (*url.URL, error)
 	hosts   sync.Map // host -> *hostLimit
-	// robotsTxt holds each origin's *robotsAnswer.
+	// robotsTxt holds each origin's *robotsEntry.
 	robotsTxt sync.Map
 }
 
@@ -320,7 +320,7 @@ func (f *Fetcher) connect(ctx context.Context, hostPort string) (net.Conn, error
 	if err := f.checkURL(req); err != nil {
 		return nil, err
 	}
-	return tunnelVia(ctx, up, hostPort)
+	return tunnelVia(ctx, up, hostPort, f.o.Insecure)
 }
 
 // allowed refuses what a request to u may not reach: schemes other than
@@ -371,7 +371,7 @@ func (l limited) RoundTrip(req *http.Request) (*http.Response, error) {
 	} else if p != nil {
 		next = l.proxied
 	}
-	release, err := l.f.wait(req.Context(), req.URL.Host)
+	release, err := l.f.wait(req.Context(), req.URL.Hostname())
 	if err != nil {
 		return nil, err
 	}
@@ -416,8 +416,8 @@ func (f *Fetcher) setHeaders(req *http.Request, target *url.URL, via []*http.Req
 	}
 }
 
-// wait applies the per-host concurrency and rate limits; release must be
-// called when the request is done.
+// wait applies the per-host concurrency and rate limits to host, a host
+// name without a port; release must be called when the request is done.
 func (f *Fetcher) wait(ctx context.Context, host string) (release func(), err error) {
 	v, _ := f.hosts.LoadOrStore(host, &hostLimit{sem: make(chan struct{}, f.o.MaxConnsPerHost)})
 	h := v.(*hostLimit)
@@ -583,24 +583,37 @@ func headerEvidence(in string, h http.Header, path, rawURL string, scope evidenc
 
 // robotsAnswer is what an origin answered for /robots.txt.
 type robotsAnswer struct {
-	once   sync.Once
 	body   string
 	status int
 	err    error
 }
 
+// robotsEntry caches one origin's robotsAnswer.
+type robotsEntry struct {
+	mu     sync.Mutex
+	done   bool
+	answer robotsAnswer
+}
+
 // robots fetches origin's /robots.txt once per run, for the assets step
-// and active probes alike.
-func (f *Fetcher) robots(ctx context.Context, origin, targetURL string) *robotsAnswer {
-	v, _ := f.robotsTxt.LoadOrStore(origin, &robotsAnswer{})
-	a := v.(*robotsAnswer)
-	a.once.Do(func() {
-		r, err := f.GetFor(ctx, origin+"/robots.txt", targetURL)
-		if err != nil {
-			a.err = err
-			return
-		}
+// and active probes alike. A fetch cut short by the caller's context is
+// not kept, since that context belongs to one target.
+func (f *Fetcher) robots(ctx context.Context, origin, targetURL string) robotsAnswer {
+	v, _ := f.robotsTxt.LoadOrStore(origin, &robotsEntry{})
+	e := v.(*robotsEntry)
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.done {
+		return e.answer
+	}
+	var a robotsAnswer
+	if r, err := f.GetFor(ctx, origin+"/robots.txt", targetURL); err != nil {
+		a.err = err
+	} else {
 		a.body, a.status = string(r.Body), r.StatusCode
-	})
+	}
+	if ctx.Err() == nil {
+		e.done, e.answer = true, a
+	}
 	return a
 }

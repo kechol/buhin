@@ -91,7 +91,7 @@ func Collect(ctx context.Context, target string, o Options) *Collection {
 		// Rendering needs only the target, so it runs while the page and
 		// its assets are collected; a blocked page is not rendered.
 		if o.Browser != nil && !Blocked(resp.StatusCode, resp.Body) {
-			wg.Go(func() { rendered, renderErr = o.Browser.Render(ctx, target, o.Globals, o.DOMQueries) })
+			wg.Go(func() { rendered, renderErr = o.Browser.Render(ctx, target, resp.URL, o.Globals, o.DOMQueries) })
 		}
 		c.collectPage(ctx, resp, o)
 	}
