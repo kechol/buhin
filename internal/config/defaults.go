@@ -12,6 +12,9 @@ const (
 	// §2.1 scan options.
 	Concurrency   = 4
 	TargetTimeout = 30 * time.Second
+	// §4.4 the longest a rendered page is waited on to settle; a page
+	// that keeps polling is read as it is then.
+	RenderSettleMax = 10 * time.Second
 
 	// §4.2 common limits.
 	MaxConnsPerHost          = 2

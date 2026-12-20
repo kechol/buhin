@@ -231,9 +231,10 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 - Use go-rod/rod. Don't use functions starting with `Must`; always use the variants that return errors.
 - Prefer an installed Chrome / Chromium. Without one, rod's launcher downloads Chromium into the cache on the first `--render` and says so on standard error.
 - Share one browser process and use an isolated (incognito) context per target. Keep the sandbox enabled. Refuse downloads and permission requests.
-- Wait with `WaitRequestIdle` and `WaitStable`. Never click or scroll.
+- Wait with `WaitRequestIdle` and `WaitStable`, for at most 10 seconds (initial value); a page that keeps polling is read as it is then, with a warning. Never click or scroll.
 - Record: the URL of every request (`net.request`) and its response headers (`http.header`), the rendered DOM (stored in the bundle), the values of JS globals referenced by rules, and the cookies of the browser context (`http.cookie`, redacted like any cookie). These evidence records have the mode `render`. Storage key names are not recorded until a selector for them is specified (12).
-- Every request the browser makes is paused and checked like the HTTP client's: denied destinations fail with a warning (the name is resolved for the check, and the browser resolves it again when connecting), the `User-Agent` comes from `-H` or the default, and other `-H` values are added only to requests on the target's origin that are not redirect hops.
+- All browser traffic, loopback included and from every frame, worker and WebSocket, goes through a proxy inside buhin that resolves names itself and connects only to destinations the HTTP client's rule allows, so the browser never resolves or reaches a denied address. `HTTPS_PROXY` / `HTTP_PROXY` do not apply to rendering.
+- Requests of the page are also paused: denied destinations fail there with a warning, the `User-Agent` comes from `-H` or the default, and other `-H` values are set only on requests on the target's origin that are not redirect hops, and removed from all others.
 - A failed render is a warning; the result is judged from what the HTTP collection gathered.
 - `js.global` collects, in one evaluation, the list of every `path` referenced by the loaded rules. Values are stringified; functions and objects are recorded only as present.
 

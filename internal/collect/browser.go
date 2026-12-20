@@ -4,7 +4,6 @@ package collect
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"io"
 	"net/url"
@@ -15,6 +14,7 @@ import (
 	"github.com/go-rod/rod"
 	"github.com/go-rod/rod/lib/launcher"
 	"github.com/go-rod/rod/lib/proto"
+	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/evidence"
 )
 
@@ -26,6 +26,7 @@ type Browser struct {
 	notice io.Writer
 
 	mu       sync.Mutex
+	proxy    *browserProxy
 	launcher *launcher.Launcher
 	browser  *rod.Browser
 	err      error
@@ -55,11 +56,19 @@ func (b *Browser) start() (*rod.Browser, error) {
 			return nil, b.err
 		}
 	}
-	l := launcher.New().Bin(bin).Headless(true).NoSandbox(false).Leakless(true)
+	px, err := startBrowserProxy(b.f)
+	if err != nil {
+		b.err = fmt.Errorf("browser: %w", err)
+		return nil, b.err
+	}
+	// All traffic, loopback included, goes through the checking proxy.
+	l := launcher.New().Bin(bin).Headless(true).NoSandbox(false).Leakless(true).
+		Proxy(px.URL()).Set("proxy-bypass-list", "<-loopback>")
 	u, err := l.Launch()
 	if err != nil {
 		l.Kill()
 		l.Cleanup()
+		px.Close()
 		b.err = fmt.Errorf("browser: %w", err)
 		return nil, b.err
 	}
@@ -67,10 +76,11 @@ func (b *Browser) start() (*rod.Browser, error) {
 	if err := br.Connect(); err != nil {
 		l.Kill()
 		l.Cleanup()
+		px.Close()
 		b.err = fmt.Errorf("browser: %w", err)
 		return nil, b.err
 	}
-	b.launcher, b.browser = l, br
+	b.proxy, b.launcher, b.browser = px, l, br
 	return br, nil
 }
 
@@ -85,7 +95,10 @@ func (b *Browser) Close() {
 		b.launcher.Kill()
 		b.launcher.Cleanup()
 	}
-	b.browser, b.launcher = nil, nil
+	if b.proxy != nil {
+		b.proxy.Close()
+	}
+	b.browser, b.launcher, b.proxy = nil, nil, nil
 }
 
 // PID returns the browser process id, or 0 when not running.
@@ -170,26 +183,35 @@ func (b *Browser) Render(ctx context.Context, target string) (*Rendered, error) 
 		defer mu.Unlock()
 		out.Evidence = append(out.Evidence, evidence.Evidence{In: "net.request", Value: r.URL, URL: target, Scope: scope, Mode: evidence.Render})
 		for name, v := range r.Headers {
-			out.Evidence = append(out.Evidence, evidence.Evidence{
-				In: "http.header", Name: strings.ToLower(name), Value: v.String(), URL: r.URL, Scope: scope, Mode: evidence.Render,
-			})
+			// The protocol joins repeated headers with line breaks.
+			for _, value := range strings.Split(v.String(), "\n") {
+				out.Evidence = append(out.Evidence, evidence.Evidence{
+					In: "http.header", Name: strings.ToLower(name), Value: value, URL: r.URL, Scope: scope, Mode: evidence.Render,
+				})
+			}
 		}
 	})()
 
 	p := page.Context(ctx)
-	idle := p.WaitRequestIdle(renderIdle, nil, nil, nil)
+	settle, stopSettle := context.WithTimeout(ctx, config.RenderSettleMax)
+	defer stopSettle()
+	waiting := page.Context(settle)
+	idle := waiting.WaitRequestIdle(renderIdle, nil, nil, nil)
 	if err := p.Navigate(target); err != nil {
 		return nil, fmt.Errorf("browser: %w", err)
 	}
-	if err := p.WaitLoad(); err != nil {
+	if err := waiting.WaitLoad(); err != nil && settle.Err() == nil {
 		return nil, fmt.Errorf("browser: %w", err)
 	}
 	idle()
-	if err := p.WaitStable(renderStable); err != nil && !errors.Is(err, context.DeadlineExceeded) {
+	if err := waiting.WaitStable(renderStable); err != nil && settle.Err() == nil {
 		return nil, fmt.Errorf("browser: %w", err)
 	}
 	if ctx.Err() != nil {
 		return nil, fmt.Errorf("browser: %w", ctx.Err())
+	}
+	if settle.Err() != nil {
+		out.Warnings = append(out.Warnings, fmt.Sprintf("page did not settle within %s; read as it was then", config.RenderSettleMax))
 	}
 	if out.HTML, err = p.HTML(); err != nil {
 		return nil, fmt.Errorf("browser: %w", err)
@@ -210,10 +232,12 @@ func (b *Browser) Render(ctx context.Context, target string) (*Rendered, error) 
 	return out, nil
 }
 
-// decide lets a paused browser request continue or fails it: denied
-// destinations fail, and -H values other than User-Agent are added only to
-// requests on the target's origin that are not redirect hops, since the
-// chain before a hop is not known here (see Fetcher.setHeaders).
+// decide lets a paused browser request continue or fails it. Denied
+// destinations fail here with a warning; the browser proxy refuses them
+// anyway, for requests this page-level interception does not see. -H values
+// other than User-Agent are set only on requests on the target's origin
+// that are not redirect hops, since the chain before a hop is not known
+// here (see Fetcher.setHeaders), and removed from every other request.
 func (b *Browser) decide(ctx context.Context, page *rod.Page, e *proto.FetchRequestPaused, target *url.URL, warn func(string)) {
 	u, err := url.Parse(e.Request.URL)
 	if err == nil {
@@ -230,7 +254,7 @@ func (b *Browser) decide(ctx context.Context, page *rod.Page, e *proto.FetchRequ
 	}
 	same := e.RedirectedRequestID == "" && sameOrigin(u, target)
 	for _, h := range b.f.headers {
-		if strings.EqualFold(h[0], "User-Agent") || !same {
+		if strings.EqualFold(h[0], "User-Agent") {
 			continue
 		}
 		for name := range headers {
@@ -238,7 +262,9 @@ func (b *Browser) decide(ctx context.Context, page *rod.Page, e *proto.FetchRequ
 				delete(headers, name)
 			}
 		}
-		headers[h[0]] = h[1]
+		if same {
+			headers[h[0]] = h[1]
+		}
 	}
 	entries := make([]*proto.FetchHeaderEntry, 0, len(headers))
 	for name, v := range headers {

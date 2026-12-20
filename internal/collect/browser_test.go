@@ -3,12 +3,15 @@
 package collect
 
 import (
+	"bufio"
 	"context"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/netip"
+	"net/url"
 	"os"
 	"slices"
 	"strings"
@@ -124,5 +127,70 @@ func TestRenderTimeoutLeavesNoProcess(t *testing.T) {
 			t.Fatalf("browser process %d still running after Close", pid)
 		}
 		time.Sleep(100 * time.Millisecond)
+	}
+}
+
+func TestBrowserProxyRefusesDeniedDestinations(t *testing.T) {
+	var hits atomic.Int32
+	internal := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { hits.Add(1) }))
+	defer internal.Close()
+	allowed := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "ok") }))
+	defer allowed.Close()
+	internalPort := netip.MustParseAddrPort(strings.TrimPrefix(internal.URL, "http://")).Port()
+	px, err := startBrowserProxy(NewFetcher(HTTPOptions{Deny: func(ap netip.AddrPort) bool { return ap.Port() == internalPort }}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer px.Close()
+	pu, _ := url.Parse(px.URL())
+	client := &http.Client{Transport: &http.Transport{Proxy: http.ProxyURL(pu)}}
+	if r, err := client.Get(allowed.URL); err != nil || r.StatusCode != http.StatusOK {
+		t.Fatalf("allowed through the proxy: %v %v", err, r)
+	}
+	if r, err := client.Get(internal.URL); err == nil && r.StatusCode == http.StatusOK {
+		t.Fatalf("denied destination served: %v", r.StatusCode)
+	}
+	// CONNECT, as used for HTTPS and WebSockets.
+	conn, err := net.Dial("tcp", strings.TrimPrefix(px.URL(), "http://"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	fmt.Fprintf(conn, "CONNECT %s HTTP/1.1\r\nHost: %[1]s\r\n\r\n", strings.TrimPrefix(internal.URL, "http://"))
+	status, _ := bufio.NewReader(conn).ReadString('\n')
+	if !strings.Contains(status, "403") {
+		t.Fatalf("CONNECT to a denied destination: %q", status)
+	}
+	if hits.Load() != 0 {
+		t.Fatalf("denied destination reached %d times", hits.Load())
+	}
+}
+
+func TestRenderWorkerRequestsAreChecked(t *testing.T) {
+	needBrowser(t)
+	var hits atomic.Int32
+	internal := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		hits.Add(1)
+	}))
+	defer internal.Close()
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, `<html><body><script>
+const src = 'fetch(%q).catch(() => {}); new WebSocket(%q);';
+new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
+</script></body></html>`, internal.URL+"/from-worker", strings.Replace(internal.URL, "http://", "ws://", 1)+"/ws")
+	}))
+	defer site.Close()
+	internalPort := netip.MustParseAddrPort(strings.TrimPrefix(internal.URL, "http://")).Port()
+	b := NewBrowser(NewFetcher(HTTPOptions{Deny: func(ap netip.AddrPort) bool { return ap.Port() == internalPort }}), io.Discard)
+	defer b.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	if _, err := b.Render(ctx, site.URL+"/"); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(500 * time.Millisecond)
+	if n := hits.Load(); n != 0 {
+		t.Fatalf("worker reached a denied destination %d times", n)
 	}
 }

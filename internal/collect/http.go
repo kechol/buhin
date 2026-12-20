@@ -189,7 +189,6 @@ func NewFetcher(o HTTPOptions) *Fetcher {
 		name, value, _ := strings.Cut(h, ":")
 		f.headers = append(f.headers, [2]string{strings.TrimSpace(name), strings.TrimSpace(value)})
 	}
-	dialer := &net.Dialer{Timeout: 10 * time.Second}
 	base := http.Transport{
 		DisableCompression:  true,
 		MaxConnsPerHost:     o.MaxConnsPerHost,
@@ -201,21 +200,7 @@ func NewFetcher(o HTTPOptions) *Fetcher {
 	}
 	// Direct requests refuse denied destinations when dialling.
 	direct := base.Clone()
-	direct.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
-		allowed, err := f.resolve(ctx, addr)
-		if err != nil {
-			return nil, err
-		}
-		var errs []error
-		for _, ap := range allowed {
-			c, err := dialer.DialContext(ctx, network, ap.String())
-			if err == nil {
-				return c, nil
-			}
-			errs = append(errs, err)
-		}
-		return nil, errors.Join(errs...)
-	}
+	direct.DialContext = f.dial
 	// Proxied requests dial only the proxy, infrastructure the user chose
 	// and usually on a private address; the destination behind it is
 	// checked in checkURL.
@@ -295,6 +280,26 @@ func (f *Fetcher) checkURL(req *http.Request) error {
 	}
 	_, err := f.resolve(req.Context(), hostPort(u))
 	return err
+}
+
+var dialer = &net.Dialer{Timeout: 10 * time.Second}
+
+// dial connects to host:port at an address the destination rule allows,
+// resolving the name itself so that the address checked is the one used.
+func (f *Fetcher) dial(ctx context.Context, network, addr string) (net.Conn, error) {
+	allowed, err := f.resolve(ctx, addr)
+	if err != nil {
+		return nil, err
+	}
+	var errs []error
+	for _, ap := range allowed {
+		c, err := dialer.DialContext(ctx, network, ap.String())
+		if err == nil {
+			return c, nil
+		}
+		errs = append(errs, err)
+	}
+	return nil, errors.Join(errs...)
 }
 
 // allowed refuses what a request to u may not reach: schemes other than
