@@ -16,6 +16,7 @@ import (
 	"os"
 	"slices"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"syscall"
 	"testing"
@@ -224,5 +225,94 @@ new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
 	time.Sleep(500 * time.Millisecond)
 	if n := hits.Load(); n != 0 {
 		t.Fatalf("worker reached a denied destination %d times", n)
+	}
+}
+
+func TestBrowserProxyUsesTheUserProxy(t *testing.T) {
+	var seen []string
+	var mu sync.Mutex
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		seen = append(seen, r.Method+" "+r.Host+" "+r.Header.Get("Proxy-Authorization"))
+		mu.Unlock()
+		if r.Method == http.MethodConnect {
+			c, err := net.Dial("tcp", r.Host)
+			if err != nil {
+				w.WriteHeader(http.StatusBadGateway)
+				return
+			}
+			w.WriteHeader(http.StatusOK)
+			client, buf, _ := w.(http.Hijacker).Hijack()
+			go io.Copy(c, buf)
+			io.Copy(client, c)
+			client.Close()
+			return
+		}
+		resp, err := http.DefaultTransport.RoundTrip(r)
+		if err != nil {
+			w.WriteHeader(http.StatusBadGateway)
+			return
+		}
+		defer resp.Body.Close()
+		w.WriteHeader(resp.StatusCode)
+		io.Copy(w, resp.Body)
+	}))
+	defer upstream.Close()
+	var internalHits atomic.Int32
+	internal := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { internalHits.Add(1) }))
+	defer internal.Close()
+	allowed := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "ok") }))
+	defer allowed.Close()
+	internalPort := netip.MustParseAddrPort(strings.TrimPrefix(internal.URL, "http://")).Port()
+	up, _ := url.Parse(upstream.URL)
+	up.User = url.UserPassword("user", "pass")
+	px, err := startBrowserProxy(NewFetcher(HTTPOptions{
+		Deny:  func(ap netip.AddrPort) bool { return ap.Port() == internalPort },
+		Proxy: func(*http.Request) (*url.URL, error) { return up, nil },
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer px.Close()
+	pu, _ := url.Parse(px.URL())
+	client := &http.Client{Transport: &http.Transport{Proxy: http.ProxyURL(pu)}}
+	if r, err := client.Get(allowed.URL); err != nil || r.StatusCode != http.StatusOK {
+		t.Fatalf("plain HTTP through the user proxy: %v %v", err, r)
+	}
+	tunnel := func(host string) string {
+		conn, err := net.Dial("tcp", pu.Host)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer conn.Close()
+		fmt.Fprintf(conn, "CONNECT %s HTTP/1.1\r\nHost: %[1]s\r\n\r\n", host)
+		br := bufio.NewReader(conn)
+		status, _ := br.ReadString('\n')
+		if !strings.Contains(status, "200") {
+			return status
+		}
+		br.ReadString('\n')
+		fmt.Fprintf(conn, "GET / HTTP/1.1\r\nHost: %s\r\nConnection: close\r\n\r\n", host)
+		body, _ := io.ReadAll(br)
+		return status + string(body)
+	}
+	allowedHost := strings.TrimPrefix(allowed.URL, "http://")
+	if got := tunnel(allowedHost); !strings.HasSuffix(got, "ok") {
+		t.Fatalf("tunnel through the user proxy: %q", got)
+	}
+	if got := tunnel(strings.TrimPrefix(internal.URL, "http://")); !strings.Contains(got, "403") {
+		t.Fatalf("tunnel to a denied destination: %q", got)
+	}
+	if r, err := client.Get(internal.URL); err == nil && r.StatusCode == http.StatusOK {
+		t.Fatal("plain HTTP to a denied destination served")
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	want := []string{"GET " + allowedHost + " Basic dXNlcjpwYXNz", "CONNECT " + allowedHost + " Basic dXNlcjpwYXNz"}
+	if !slices.Equal(seen, want) {
+		t.Fatalf("user proxy saw %q, want %q", seen, want)
+	}
+	if internalHits.Load() != 0 {
+		t.Fatal("denied destination reached")
 	}
 }

@@ -63,7 +63,11 @@ func (b *Browser) start() (*rod.Browser, error) {
 	}
 	// All traffic, loopback included, goes through the checking proxy.
 	l := launcher.New().Bin(bin).Headless(true).NoSandbox(false).Leakless(true).
-		Proxy(px.URL()).Set("proxy-bypass-list", "<-loopback>")
+		Proxy(px.URL()).Set("proxy-bypass-list", "<-loopback>").
+		// WebRTC may not send UDP past the proxy, and the browser resolves
+		// no names itself; only the proxy's own address is left to it.
+		Set("force-webrtc-ip-handling-policy", "disable_non_proxied_udp").
+		Set("host-resolver-rules", "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1")
 	u, err := l.Launch()
 	if err != nil {
 		l.Kill()
