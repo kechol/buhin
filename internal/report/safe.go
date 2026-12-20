@@ -6,30 +6,38 @@ import (
 	"fmt"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
-// safe escapes control characters and bidirectional overrides in text that
-// pages control, so that a scanned site cannot send escape sequences to the
-// user's terminal or reorder what it shows.
+// safe escapes control characters, invisible format characters and invalid
+// UTF-8 in text that pages control, so that a scanned site cannot send
+// escape sequences (including 8-bit C1 controls) to the user's terminal or
+// reorder what it shows.
 func safe(s string) string {
-	if !strings.ContainsFunc(s, unsafeRune) {
+	if utf8.ValidString(s) && !strings.ContainsFunc(s, unsafeRune) {
 		return s
 	}
 	var b strings.Builder
-	for _, r := range s {
-		if unsafeRune(r) {
-			if r <= 0xff {
-				fmt.Fprintf(&b, `\x%02x`, r)
-			} else {
-				fmt.Fprintf(&b, `\u%04x`, r)
-			}
-			continue
+	for i := 0; i < len(s); {
+		r, size := utf8.DecodeRuneInString(s[i:])
+		switch {
+		case r == utf8.RuneError && size == 1:
+			fmt.Fprintf(&b, `\x%02x`, s[i])
+		case unsafeRune(r) && r <= 0xff:
+			fmt.Fprintf(&b, `\x%02x`, r)
+		case unsafeRune(r):
+			fmt.Fprintf(&b, `\u%04x`, r)
+		default:
+			b.WriteRune(r)
 		}
-		b.WriteRune(r)
+		i += size
 	}
 	return b.String()
 }
 
+// unsafeRune covers C0 and C1 controls and the format characters that
+// change direction or hide text (bidi controls, zero-width characters,
+// line and paragraph separators, BOM).
 func unsafeRune(r rune) bool {
-	return unicode.IsControl(r) || r >= 0x202a && r <= 0x202e || r >= 0x2066 && r <= 0x2069 || r == 0x200e || r == 0x200f
+	return unicode.IsControl(r) || unicode.Is(unicode.Cf, r) || r == 0x2028 || r == 0x2029
 }

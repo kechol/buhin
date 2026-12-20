@@ -148,3 +148,17 @@ func TestTextEscapesControlCharacters(t *testing.T) {
 		t.Fatalf("escaped forms missing: %q", out)
 	}
 }
+
+func TestSafeInvalidUTF8(t *testing.T) {
+	cases := map[string]string{
+		"a\x9b2Jb":       `a\x9b2Jb`,
+		"a\u200bb":       `a\u200bb`,
+		"a\u061cb":       `a\u061cb`,
+		"plain café 日本": "plain café 日本",
+	}
+	for in, want := range cases {
+		if got := safe(in); got != want {
+			t.Errorf("safe(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
