@@ -62,7 +62,7 @@ func TestDownloadedPackPriority(t *testing.T) {
 func TestStalePackWarning(t *testing.T) {
 	embedded, _ := rules.DecodePack(rulepack.Pack)
 	built, _ := time.Parse(time.DateOnly, embedded.Built)
-	rs, err := loadPackRuleset()
+	rs, err := loadPackRules()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -79,7 +79,7 @@ func TestUserRuleThatDoesNotCompileIsReported(t *testing.T) {
 	dir := filepath.Join(cfg, "buhin", "rules")
 	os.MkdirAll(dir, 0o755)
 	os.WriteFile(filepath.Join(dir, "acme.yaml"), []byte("schema: buhin.rule/v1\nid: acme\nname: Acme\ncategories: [cms]\ndetect:\n  any:\n    - {id: html, in: html.raw, regex: 'acme('}\nprovenance: {origin: user, license: GPL-3.0-only}\n"), 0o644)
-	rs, err := loadPackRuleset()
+	rs, err := loadPackRules()
 	if err != nil {
 		t.Fatal(err)
 	}

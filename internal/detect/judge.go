@@ -73,7 +73,7 @@ func (e *Engine) Judge(ev []evidence.Evidence, modes map[evidence.Mode]bool) *Ju
 	direct := map[string]float64{}
 	for _, rm := range first.Rules {
 		if rm.Suppressed == nil {
-			direct[rm.Tech] = e.combine(rm.Hits)
+			direct[rm.Technology] = e.combine(rm.Hits)
 		}
 	}
 	satisfied := func(r *rules.Rule) bool {
@@ -105,7 +105,7 @@ func (e *Engine) Judge(ev []evidence.Evidence, modes map[evidence.Mode]bool) *Ju
 	for _, rm := range slices.Concat(first.Rules, second.Rules) {
 		d := e.detection(rm, byID)
 		if rm.Suppressed != nil {
-			j.Suppressed = append(j.Suppressed, Suppressed{Detection: *d, Reason: "none:" + rm.Tech + "#" + rm.Suppressed.Signal})
+			j.Suppressed = append(j.Suppressed, Suppressed{Detection: *d, Reason: "none:" + rm.Technology + "#" + rm.Suppressed.Signal})
 			continue
 		}
 		dets[d.ID] = d
@@ -152,7 +152,7 @@ func (j *Judgment) Unexplain(ev []evidence.Evidence) {
 }
 
 func (e *Engine) detection(rm RuleMatch, byID map[string]*evidence.Evidence) *Detection {
-	r := e.Rule(rm.Tech)
+	r := e.Rule(rm.Technology)
 	d := &Detection{ID: r.ID, Name: r.Name, Categories: r.Categories, Source: SourceRule, Scope: evidence.ThirdParty}
 	d.Confidence = e.combine(rm.Hits)
 	bestWeight := -1.0
@@ -225,7 +225,7 @@ func (e *Engine) hitWeight(h Hit) float64 {
 	if h.Weight != nil {
 		return *h.Weight
 	}
-	cr := e.byID[h.Tech]
+	cr := e.byID[h.Technology]
 	for _, it := range cr.any {
 		if it.id != h.Signal {
 			continue

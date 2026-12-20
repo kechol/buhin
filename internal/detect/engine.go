@@ -209,20 +209,20 @@ func (e *Engine) Rules() []*rules.Rule {
 
 // Hit is one signal (or all group) that matched.
 type Hit struct {
-	Tech     string
-	Signal   string
-	Selector string
-	Weight   *float64
-	Evidence []string
-	Version  string
+	Technology string
+	Signal     string
+	Selector   string
+	Weight     *float64
+	Evidence   []string
+	Version    string
 	// VersionWeight is the weight of the signal that produced Version.
 	VersionWeight *float64
 }
 
 // RuleMatch is the outcome of one rule.
 type RuleMatch struct {
-	Tech string
-	Hits []Hit
+	Technology string
+	Hits       []Hit
 	// Suppressed is set when a none signal matched (spec §6.4).
 	Suppressed *Hit
 	// Unevaluated lists signals whose mode did not run (spec §5.2).
@@ -283,7 +283,7 @@ func (e *Engine) Match(ev []evidence.Evidence, modes map[evidence.Mode]bool, inc
 		if !include(cr.rule) {
 			continue
 		}
-		rm := RuleMatch{Tech: cr.rule.ID}
+		rm := RuleMatch{Technology: cr.rule.ID}
 		for _, it := range cr.any {
 			h, ok := itemHit(it, hits)
 			if ok {
@@ -321,7 +321,7 @@ func (e *Engine) Match(ev []evidence.Evidence, modes map[evidence.Mode]bool, inc
 // itemHit reports whether every signal of an item matched, and collects
 // their evidence and the version of the first signal that gave one.
 func itemHit(it *item, hits map[*signal][]signalHit) (Hit, bool) {
-	h := Hit{Tech: it.signals[0].rule.ID, Signal: it.id, Selector: it.signals[0].sig.In, Weight: it.weight}
+	h := Hit{Technology: it.signals[0].rule.ID, Signal: it.id, Selector: it.signals[0].sig.In, Weight: it.weight}
 	for _, s := range it.signals {
 		got := hits[s]
 		if len(got) == 0 {

@@ -46,11 +46,11 @@ func useTestRules(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	saved := loadRuleset
-	loadRuleset = func() (*ruleset, error) {
-		return &ruleset{engine: detect.NewEngine([]*rules.Rule{r}), version: "test"}, nil
+	saved := loadRules
+	loadRules = func() (*loadedRules, error) {
+		return &loadedRules{engine: detect.NewEngine([]*rules.Rule{r}), version: "test"}, nil
 	}
-	t.Cleanup(func() { loadRuleset = saved })
+	t.Cleanup(func() { loadRules = saved })
 }
 
 func testSite(t *testing.T) *httptest.Server {

@@ -259,7 +259,7 @@ func (c *checker) run(files []string) error {
 		}
 		checked = append(checked, l.rule)
 	}
-	rs := &ruleset{engine: detect.NewEngine(full(checked))}
+	rs := &loadedRules{engine: detect.NewEngine(full(checked))}
 	tests, failed := 0, 0
 	for _, l := range list {
 		if l.rule == nil {
@@ -336,7 +336,7 @@ func (c *checker) checkFile(file string, cats rules.Categories) *rules.Rule {
 
 // runRuleTest judges a test bundle, resolved next to the rule file first
 // and then from the working directory, and compares the expectation.
-func runRuleTest(rs *ruleset, file, id string, t rules.Test) string {
+func runRuleTest(rs *loadedRules, file, id string, t rules.Test) string {
 	dir := filepath.Join(filepath.Dir(file), t.Bundle)
 	if !evidence.IsBundle(dir) {
 		dir = t.Bundle

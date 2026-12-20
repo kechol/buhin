@@ -29,7 +29,7 @@ var hostResolver collect.HostResolver
 // run scans every target with -c in parallel and writes the results in
 // input order as they become available.
 func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) error {
-	rs, err := loadRuleset()
+	rs, err := loadRules()
 	if err != nil {
 		return err
 	}
@@ -86,7 +86,7 @@ func (o *scanOptions) run(ctx context.Context, targets []string, s *streams) err
 
 // scanOne produces the result of one target: a bundle directory is judged
 // again, anything else is collected first.
-func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *ruleset, copts collect.Options, stderr io.Writer) *report.Result {
+func (o *scanOptions) scanOne(ctx context.Context, input, saveDir string, rs *loadedRules, copts collect.Options, stderr io.Writer) *report.Result {
 	start := time.Now()
 	var b *evidence.Bundle
 	var extra []string
@@ -138,7 +138,7 @@ func (o *scanOptions) bundle(input string, start time.Time, c *collect.Collectio
 
 // judgeBundle evaluates html.dom against the stored HTML, numbers the
 // evidence and judges it (spec §5.2, §7).
-func judgeBundle(b *evidence.Bundle, rs *ruleset, extra []string) *report.Result {
+func judgeBundle(b *evidence.Bundle, rs *loadedRules, extra []string) *report.Result {
 	m := b.Manifest
 	ev := b.Evidence
 	warnings := slices.Concat(m.Warnings, extra)
@@ -165,7 +165,7 @@ func judgeBundle(b *evidence.Bundle, rs *ruleset, extra []string) *report.Result
 
 // errorResult is the result of a target that could not be scanned, with
 // the input and error redacted like a bundle.
-func (o *scanOptions) errorResult(input string, err error, rs *ruleset) *report.Result {
+func (o *scanOptions) errorResult(input string, err error, rs *loadedRules) *report.Result {
 	red := evidence.NewRedactor(o.headers)
 	input = red.Text(input)
 	return report.New(report.Meta{
