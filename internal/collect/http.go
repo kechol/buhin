@@ -41,11 +41,65 @@ func UserAgent(version string) string {
 // link-local address and --allow-private is not set.
 var ErrRefused = errors.New("destination refused")
 
-// DenyPrivate reports whether an address is private, loopback, link-local or
-// unspecified (spec §4.2).
+// specialUse are non-public ranges beyond what netip classifies: "this
+// network", carrier-grade NAT, IETF protocol assignments, benchmarking,
+// reserved, and IPv6 discard and documentation ranges.
+var specialUse = []netip.Prefix{
+	netip.MustParsePrefix("0.0.0.0/8"),
+	netip.MustParsePrefix("100.64.0.0/10"),
+	netip.MustParsePrefix("192.0.0.0/24"),
+	netip.MustParsePrefix("198.18.0.0/15"),
+	netip.MustParsePrefix("240.0.0.0/4"),
+	netip.MustParsePrefix("100::/64"),
+	netip.MustParsePrefix("2001:db8::/32"),
+}
+
+// DenyPrivate reports whether an address is private, loopback, link-local,
+// multicast, unspecified or another non-public range (spec §4.2). IPv6
+// addresses that embed an IPv4 address (IPv4-mapped, IPv4-compatible,
+// NAT64, 6to4) are judged by the embedded address too.
 func DenyPrivate(a netip.AddrPort) bool {
 	ip := a.Addr().Unmap()
-	return ip.IsPrivate() || ip.IsLoopback() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() || ip.IsUnspecified()
+	if denied(ip) {
+		return true
+	}
+	if v4, ok := embeddedIPv4(ip); ok {
+		return denied(v4)
+	}
+	return false
+}
+
+func denied(ip netip.Addr) bool {
+	if ip.IsPrivate() || ip.IsLoopback() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
+		ip.IsInterfaceLocalMulticast() || ip.IsMulticast() || ip.IsUnspecified() {
+		return true
+	}
+	for _, p := range specialUse {
+		if p.Contains(ip) {
+			return true
+		}
+	}
+	return false
+}
+
+var (
+	nat64      = netip.MustParsePrefix("64:ff9b::/96")
+	sixToFour  = netip.MustParsePrefix("2002::/16")
+	compatible = netip.MustParsePrefix("::/96")
+)
+
+func embeddedIPv4(ip netip.Addr) (netip.Addr, bool) {
+	if !ip.Is6() {
+		return netip.Addr{}, false
+	}
+	b := ip.As16()
+	switch {
+	case nat64.Contains(ip), compatible.Contains(ip):
+		return netip.AddrFrom4([4]byte{b[12], b[13], b[14], b[15]}), true
+	case sixToFour.Contains(ip):
+		return netip.AddrFrom4([4]byte{b[2], b[3], b[4], b[5]}), true
+	}
+	return netip.Addr{}, false
 }
 
 // HTTPOptions configures a Fetcher. Zero limits use the initial values of
@@ -128,11 +182,19 @@ func NewFetcher(o HTTPOptions) *Fetcher {
 		IdleConnTimeout:     30 * time.Second,
 		TLSHandshakeTimeout: 10 * time.Second,
 		DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
-			ap, err := f.resolve(ctx, addr)
+			allowed, err := f.resolve(ctx, addr)
 			if err != nil {
 				return nil, err
 			}
-			return dialer.DialContext(ctx, network, ap.String())
+			var errs []error
+			for _, ap := range allowed {
+				c, err := dialer.DialContext(ctx, network, ap.String())
+				if err == nil {
+					return c, nil
+				}
+				errs = append(errs, err)
+			}
+			return nil, errors.Join(errs...)
 		},
 	}
 	if o.Insecure {
@@ -157,16 +219,16 @@ func verifyChain(cs *tls.ConnectionState, host string) error {
 	return err
 }
 
-// resolve returns the first allowed address of host:port, refusing denied
-// ones unless private destinations are allowed.
-func (f *Fetcher) resolve(ctx context.Context, hostport string) (netip.AddrPort, error) {
+// resolve returns the allowed addresses of host:port, refusing denied ones
+// unless private destinations are allowed.
+func (f *Fetcher) resolve(ctx context.Context, hostport string) ([]netip.AddrPort, error) {
 	host, portStr, err := net.SplitHostPort(hostport)
 	if err != nil {
-		return netip.AddrPort{}, err
+		return nil, err
 	}
 	port, err := strconv.Atoi(portStr)
 	if err != nil {
-		return netip.AddrPort{}, err
+		return nil, err
 	}
 	var addrs []netip.Addr
 	if a, err := netip.ParseAddr(host); err == nil {
@@ -174,17 +236,21 @@ func (f *Fetcher) resolve(ctx context.Context, hostport string) (netip.AddrPort,
 	} else {
 		ips, err := f.o.Resolver.LookupNetIP(ctx, "ip", host)
 		if err != nil {
-			return netip.AddrPort{}, err
+			return nil, err
 		}
 		addrs = ips
 	}
+	var allowed []netip.AddrPort
 	for _, a := range addrs {
 		ap := netip.AddrPortFrom(a.Unmap(), uint16(port))
 		if f.o.AllowPrivate || !f.o.Deny(ap) {
-			return ap, nil
+			allowed = append(allowed, ap)
 		}
 	}
-	return netip.AddrPort{}, fmt.Errorf("%w: %s resolves only to private, loopback or link-local addresses (use --allow-private)", ErrRefused, host)
+	if len(allowed) > 0 {
+		return allowed, nil
+	}
+	return nil, fmt.Errorf("%w: %s resolves only to private, loopback or link-local addresses (use --allow-private)", ErrRefused, host)
 }
 
 // checkURL refuses non-HTTP schemes and denied destinations before a
@@ -243,7 +309,20 @@ func (f *Fetcher) Get(ctx context.Context, rawURL string) (*Response, error) {
 	}
 	resp := &Response{}
 	client := *f.client
+	userHeaders := make([]string, 0, len(f.o.Headers))
+	for _, h := range f.o.Headers {
+		name, _, _ := strings.Cut(h, ":")
+		if name = strings.TrimSpace(name); !strings.EqualFold(name, "User-Agent") {
+			userHeaders = append(userHeaders, name)
+		}
+	}
 	client.CheckRedirect = func(req *http.Request, via []*http.Request) error {
+		// -H values may be credentials meant for the target only.
+		if req.URL.Host != u.Host {
+			for _, name := range userHeaders {
+				req.Header.Del(name)
+			}
+		}
 		if req.Response != nil {
 			resp.SetCookies = append(resp.SetCookies, req.Response.Header.Values("Set-Cookie")...)
 		}

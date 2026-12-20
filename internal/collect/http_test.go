@@ -49,9 +49,15 @@ func TestRedirectToRefusedDestination(t *testing.T) {
 	if r, err := allowed.Get(context.Background(), public.URL); err != nil || string(r.Body) != "secret" {
 		t.Fatalf("--allow-private: %v %v", r, err)
 	}
-	if !DenyPrivate(netip.MustParseAddrPort("127.0.0.1:80")) || !DenyPrivate(netip.MustParseAddrPort("[fe80::1]:80")) ||
-		!DenyPrivate(netip.MustParseAddrPort("10.1.2.3:80")) || DenyPrivate(netip.MustParseAddrPort("93.184.216.34:443")) {
-		t.Fatal("DenyPrivate classification")
+	for addr, want := range map[string]bool{
+		"127.0.0.1:80": true, "[fe80::1]:80": true, "10.1.2.3:80": true, "100.64.0.1:80": true,
+		"198.18.0.1:80": true, "0.1.2.3:80": true, "[64:ff9b::a00:1]:80": true, "[2002:7f00:1::]:80": true,
+		"[::ffff:192.168.0.1]:80": true, "[ff02::1]:80": true,
+		"93.184.216.34:443": false, "[2606:4700::1111]:443": false, "[64:ff9b::5db8:d822]:443": false,
+	} {
+		if got := DenyPrivate(netip.MustParseAddrPort(addr)); got != want {
+			t.Errorf("DenyPrivate(%s) = %v, want %v", addr, got, want)
+		}
 	}
 }
 
@@ -170,5 +176,23 @@ func TestInsecure(t *testing.T) {
 	r, err := NewFetcher(HTTPOptions{Deny: noDeny, Insecure: true}).Get(context.Background(), srv.URL)
 	if err != nil || !strings.Contains(strings.Join(r.Warnings, ""), "not verified") {
 		t.Fatalf("--insecure: %v %v", err, r)
+	}
+}
+
+func TestUserHeadersStayOnTheTargetHost(t *testing.T) {
+	var leaked string
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		leaked = r.Header.Get("X-Api-Key")
+	}))
+	defer other.Close()
+	// 127.0.0.1 and localhost are different hosts for the redirect check.
+	target := httptest.NewServer(http.RedirectHandler(strings.Replace(other.URL, "127.0.0.1", "localhost", 1), http.StatusFound))
+	defer target.Close()
+	f := NewFetcher(HTTPOptions{Deny: noDeny, Headers: []string{"X-Api-Key: s3cr3t"}, RequestsPerSecond: 1000})
+	if _, err := f.Get(context.Background(), target.URL); err != nil {
+		t.Fatal(err)
+	}
+	if leaked != "" {
+		t.Fatalf("X-Api-Key sent to another host: %q", leaked)
 	}
 }

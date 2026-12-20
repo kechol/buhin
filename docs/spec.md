@@ -854,6 +854,9 @@ live-chat
 | Leaking sensitive information | Redaction when saving bundles and when sending to the LLM. API keys never appear in logs |
 | Tampering with rule distribution | Verify checksums in `rules update` |
 
+- Values passed with `-H` are sent to the target's host only; they are removed when a redirect leads to another host.
+- The refused ranges also include carrier-grade NAT, benchmarking, reserved and multicast ranges, and IPv6 addresses that embed a refused IPv4 address.
+- With a proxy (`HTTPS_PROXY` / `HTTP_PROXY`), the proxy resolves names itself, so buhin's check of the resolved address cannot rule out a DNS answer that changes between the check and the proxy's lookup. The proxy is trusted infrastructure chosen by the user.
 - TLS certificate verification is on by default.
 - No usage data (telemetry) is sent.
 
