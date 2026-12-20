@@ -33,3 +33,4 @@
 - **D-014** (2026-12-21, Proposed) Adopt spf13/cobra, dlclark/regexp2, golang.org/x/net, andybalholm/cascadia, go.yaml.in/yaml/v3, santhosh-tekuri/jsonschema/v6, miekg/dns, go-rod/rod, hdm/jarm-go, anthropics/anthropic-sdk-go and modelcontextprotocol/go-sdk; do not adopt projectdiscovery/cdncheck
 - **D-015** (2026-12-21, Proposed) Allow a rule without `detect`; such a rule is detected only through `relations.implies` of other rules
 - **D-016** (2026-12-21, Proposed) Depend directly on golang.org/x/text, which santhosh-tekuri/jsonschema/v6 already requires, to render schema validation messages
+- **D-017** (2026-12-21, Proposed) Add an optional `identifier: {type, value}` to signals, where `value` is a template like `version`, to fill `identifiers` in results
