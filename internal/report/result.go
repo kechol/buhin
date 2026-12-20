@@ -112,6 +112,9 @@ func New(m Meta, j *detect.Judgment, ev []evidence.Evidence, warnings []string) 
 	for _, d := range j.Technologies {
 		r.Technologies = append(r.Technologies, technology(d, byID))
 	}
+	for _, x := range j.Identifiers {
+		r.Identifiers = append(r.Identifiers, Identifier{Type: x.Type, Value: x.Value, Evidence: x.Evidence})
+	}
 	for _, s := range j.Suppressed {
 		t := technology(s.Detection, byID)
 		t.Reason = s.Reason

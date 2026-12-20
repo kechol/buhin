@@ -1,0 +1,10 @@
+schema: buhin.rule/v1
+id: google-analytics
+patch:
+  add:
+    - id: own-measurement-id
+      in: html.script.src
+      regex: 'googletagmanager\.com/gtag/js\?(?:[^#]*&)?id=(G-[A-Z0-9]+)'
+      case: true
+      weight: 0
+      identifier: {type: ga4, value: '$1'}

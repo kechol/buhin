@@ -45,7 +45,14 @@ type Signal struct {
 	Weight     *float64          `json:"weight,omitempty"`
 	Version    string            `json:"version,omitempty"`
 	VersionMap map[string]string `json:"version_map,omitempty"`
+	Identifier *Identifier       `json:"identifier,omitempty"`
 	All        []Signal          `json:"all,omitempty"`
+}
+
+// Identifier names the account ID a signal's match carries (spec §6.2).
+type Identifier struct {
+	Type  string `json:"type"`
+	Value string `json:"value"`
 }
 
 // IsGroup reports whether s is an all group.

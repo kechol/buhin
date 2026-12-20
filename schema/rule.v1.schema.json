@@ -69,7 +69,16 @@
         "case": { "type": "boolean" },
         "weight": { "$ref": "#/$defs/weight" },
         "version": { "type": "string", "minLength": 1 },
-        "version_map": { "type": "object", "additionalProperties": { "type": "string" } }
+        "version_map": { "type": "object", "additionalProperties": { "type": "string" } },
+        "identifier": {
+          "type": "object",
+          "required": ["type", "value"],
+          "properties": {
+            "type": { "$ref": "#/$defs/slug" },
+            "value": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        }
       },
       "additionalProperties": false,
       "oneOf": [

@@ -64,6 +64,12 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 			}
 		}
 	}
+	if len(r.Identifiers) > 0 {
+		b.WriteString("\nidentifiers\n")
+		for _, x := range r.Identifiers {
+			fmt.Fprintf(&b, "  %s %s\n", safe(x.Type), safe(x.Value))
+		}
+	}
 	if o.Verbose && len(r.Unexplained) > 0 {
 		b.WriteString("\nunexplained evidence\n")
 		for _, e := range r.Unexplained {

@@ -1,0 +1,16 @@
+schema: buhin.rule/v1
+id: google-tag-manager
+patch:
+  add:
+    - id: own-container
+      in: html.script.src
+      regex: 'googletagmanager\.com/gtm\.js\?(?:[^#]*&)?id=(GTM-[A-Z0-9]+)'
+      case: true
+      weight: 0
+      identifier: {type: gtm, value: '$1'}
+    - id: own-noscript-container
+      in: html.raw
+      regex: 'googletagmanager\.com/ns\.html\?(?:[^"''#]*&)?id=(GTM-[A-Z0-9]+)'
+      case: true
+      weight: 0
+      identifier: {type: gtm, value: '$1'}

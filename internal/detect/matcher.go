@@ -26,11 +26,15 @@ type Matcher struct {
 	literal  string
 	version  string
 	versions map[string]string
+	ident    string
 }
 
 // Compile compiles the operator of one signal (not a group).
 func Compile(s *rules.Signal) (*Matcher, error) {
 	m := &Matcher{op: s.Operator(), fold: !s.Case, version: s.Version}
+	if s.Identifier != nil {
+		m.ident = s.Identifier.Value
+	}
 	norm := m.normalize
 	switch m.op {
 	case "exists":
@@ -113,7 +117,9 @@ func (m *Matcher) Literal() string {
 type Result struct {
 	OK      bool
 	Version string
-	Warning string
+	// Identifier is the expanded identifier value; empty means none.
+	Identifier string
+	Warning    string
 }
 
 // Match applies the operator to value. lower is strings.ToLower(value),
@@ -185,7 +191,7 @@ func (m *Matcher) matchFallback(value string) Result {
 }
 
 func (m *Matcher) result(value string, sub []string) Result {
-	return Result{OK: true, Version: ExpandVersion(m.version, value, sub)}
+	return Result{OK: true, Version: ExpandVersion(m.version, value, sub), Identifier: ExpandVersion(m.ident, value, sub)}
 }
 
 // ExpandVersion replaces $value with the matched value and $1 to $9 with

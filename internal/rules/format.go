@@ -13,10 +13,10 @@ import (
 
 // quotedKeys hold patterns and versions, which the canonical form always
 // writes in single quotes (spec §6.1).
-var quotedKeys = []string{"equals", "one_of", "prefix", "suffix", "contains", "regex", "version", "version_map", "select", "cpe", "verified"}
+var quotedKeys = []string{"equals", "one_of", "prefix", "suffix", "contains", "regex", "version", "version_map", "value", "select", "cpe", "verified"}
 
 // flowKeys hold short lists and objects written on one line.
-var flowKeys = []string{"categories", "requires", "requires_category", "excludes", "pricing", "disable", "expect"}
+var flowKeys = []string{"categories", "requires", "requires_category", "excludes", "pricing", "disable", "expect", "identifier"}
 
 // Format writes r in the canonical form: keys in schema order, two-space
 // indentation, patterns and versions single-quoted.

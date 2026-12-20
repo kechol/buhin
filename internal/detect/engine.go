@@ -238,6 +238,14 @@ type Hit struct {
 	Version    string
 	// VersionWeight is the weight of the signal that produced Version.
 	VersionWeight *float64
+	Identifiers   []Identifier
+}
+
+// Identifier is an account ID found by a signal's identifier (spec §6.2).
+type Identifier struct {
+	Type     string
+	Value    string
+	Evidence []string
 }
 
 // RuleMatch is the outcome of one rule.
@@ -258,8 +266,9 @@ type MatchResult struct {
 }
 
 type signalHit struct {
-	evidence string
-	version  string
+	evidence   string
+	version    string
+	identifier string
 }
 
 // Match evaluates the rules for which include returns true against the
@@ -286,7 +295,7 @@ func (e *Engine) Match(ev []evidence.Evidence, modes map[evidence.Mode]bool, inc
 				res.Warnings = append(res.Warnings, fmt.Sprintf("%s#%s: %s", s.rule.ID, s.item, r.Warning))
 			}
 			if r.OK {
-				hits[s] = append(hits[s], signalHit{evidence: x.ID, version: r.Version})
+				hits[s] = append(hits[s], signalHit{evidence: x.ID, version: r.Version, identifier: r.Identifier})
 			}
 		}
 		for _, s := range b.always {
@@ -353,6 +362,9 @@ func itemHit(it *item, hits map[*signal][]signalHit) (Hit, bool) {
 			if h.Version == "" && g.version != "" {
 				h.Version = g.version
 				h.VersionWeight = s.sig.Weight
+			}
+			if g.identifier != "" {
+				h.Identifiers = append(h.Identifiers, Identifier{Type: s.sig.Identifier.Type, Value: g.identifier, Evidence: []string{g.evidence}})
 			}
 		}
 	}

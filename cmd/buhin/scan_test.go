@@ -273,3 +273,35 @@ document.body.appendChild(s);
 		t.Fatalf("judged again from the bundle:\n%s\nwant\n%s", detections(again), detections(rendered))
 	}
 }
+
+func TestScanIdentifiersWithThePack(t *testing.T) {
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "text/html")
+		fmt.Fprint(w, `<html><head><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TEST123"></script></head>
+<body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TEST123" height="0" width="0"></iframe></noscript></body></html>`)
+	}))
+	defer srv.Close()
+	_, out, stderr := runCLI(t, "", srv.URL, "--json", "--allow-private")
+	var r struct {
+		Identifiers []struct {
+			Type, Value string
+			Evidence    []string
+		} `json:"identifiers"`
+	}
+	if err := json.Unmarshal([]byte(out), &r); err != nil {
+		t.Fatalf("%v: %s %s", err, out, stderr)
+	}
+	if len(r.Identifiers) != 1 || r.Identifiers[0].Type != "gtm" || r.Identifiers[0].Value != "GTM-TEST123" || len(r.Identifiers[0].Evidence) != 2 {
+		t.Fatalf("identifiers = %+v", r.Identifiers)
+	}
+	_, text, _ := runCLI(t, "", srv.URL, "--allow-private")
+	if !strings.Contains(text, "\nidentifiers\n  gtm GTM-TEST123\n") {
+		t.Fatalf("text output lacks the identifier:\n%s", text)
+	}
+}

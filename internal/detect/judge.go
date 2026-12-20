@@ -52,6 +52,7 @@ type Suppressed struct {
 // Judgment is the outcome of judging one target's evidence (spec §7).
 type Judgment struct {
 	Technologies []Detection
+	Identifiers  []Identifier
 	Suppressed   []Suppressed
 	Unexplained  []evidence.Evidence
 	Warnings     []string
@@ -106,6 +107,7 @@ func (e *Engine) Judge(ev []evidence.Evidence, modes map[evidence.Mode]bool) *Ju
 	j.Warnings = append(j.Warnings, second.Warnings...)
 
 	dets := map[string]*Detection{}
+	hitsOf := map[string][]Hit{}
 	for _, rm := range slices.Concat(first.Rules, second.Rules) {
 		d := e.detection(rm, byID)
 		if rm.Suppressed != nil {
@@ -113,9 +115,11 @@ func (e *Engine) Judge(ev []evidence.Evidence, modes map[evidence.Mode]bool) *Ju
 			continue
 		}
 		dets[d.ID] = d
+		hitsOf[d.ID] = rm.Hits
 	}
 	e.applyImplies(dets)
 	j.applyExcludes(e, dets)
+	j.identifiers(dets, hitsOf)
 	for _, d := range dets {
 		j.Technologies = append(j.Technologies, *d)
 	}
@@ -124,6 +128,31 @@ func (e *Engine) Judge(ev []evidence.Evidence, modes map[evidence.Mode]bool) *Ju
 	slices.Sort(j.Warnings)
 	j.Warnings = slices.Compact(j.Warnings)
 	return j
+}
+
+// identifiers gathers the identifiers of the hits of the detections that
+// remain, merging equal (type, value) pairs.
+func (j *Judgment) identifiers(dets map[string]*Detection, hitsOf map[string][]Hit) {
+	byKey := map[[2]string]*Identifier{}
+	for id := range dets {
+		for _, h := range hitsOf[id] {
+			for _, x := range h.Identifiers {
+				k := [2]string{x.Type, x.Value}
+				if byKey[k] == nil {
+					byKey[k] = &Identifier{Type: x.Type, Value: x.Value}
+				}
+				byKey[k].Evidence = append(byKey[k].Evidence, x.Evidence...)
+			}
+		}
+	}
+	for _, x := range byKey {
+		slices.SortFunc(x.Evidence, compareEvidenceID)
+		x.Evidence = slices.Compact(x.Evidence)
+		j.Identifiers = append(j.Identifiers, *x)
+	}
+	slices.SortFunc(j.Identifiers, func(a, b Identifier) int {
+		return cmp.Or(cmp.Compare(a.Type, b.Type), cmp.Compare(a.Value, b.Value))
+	})
 }
 
 // SortDetections orders by confidence, descending, then by name (§9.1).

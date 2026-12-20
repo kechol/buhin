@@ -173,3 +173,26 @@ func TestImpliedScopeAlongChains(t *testing.T) {
 		}
 	}
 }
+
+func TestIdentifiers(t *testing.T) {
+	gtm := rule(t, "gtm", []string{
+		"{id: src, in: html.script.src, regex: 'gtm\\.js\\?id=(GTM-[A-Z0-9]+)', case: true, identifier: {type: gtm, value: '$1'}}",
+		"{id: raw, in: html.raw, regex: 'ns\\.html\\?id=(GTM-[A-Z0-9]+)', case: true, weight: 0, identifier: {type: gtm, value: '$1'}}",
+	}, "")
+	hidden := rule(t, "hidden", []string{
+		"{id: src, in: html.script.src, regex: 'hidden\\.js\\?id=(H-[0-9]+)', identifier: {type: hidden, value: '$1'}}",
+	}, "  none:\n    - {id: off, in: html.meta, name: generator, exists: true}\n")
+	j := judge(t, []*rules.Rule{gtm, hidden},
+		ev("html.script.src", "", "https://www.googletagmanager.com/gtm.js?id=GTM-ABC123"),
+		ev("html.raw", "", `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-ABC123"></iframe>`),
+		ev("html.script.src", "", "https://cdn.example/hidden.js?id=H-1"),
+		ev("html.meta", "generator", "x"),
+	)
+	if len(j.Identifiers) != 1 {
+		t.Fatalf("identifiers = %+v, want one merged gtm entry and none from the suppressed rule", j.Identifiers)
+	}
+	x := j.Identifiers[0]
+	if x.Type != "gtm" || x.Value != "GTM-ABC123" || len(x.Evidence) != 2 {
+		t.Errorf("identifier = %+v", x)
+	}
+}

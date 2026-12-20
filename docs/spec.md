@@ -454,6 +454,7 @@ Signal fields:
 | `weight` | 0 to 1. When omitted, the per-selector default (7.2) |
 | `version` | A template: `$1` to `$9` are replaced with captures, `$value` with the value itself, and other text is kept (`'$1'`, `'$1.$2'`, `'$value'`, a fixed string). A capture that did not participate is empty; an empty result means no version |
 | `version_map` | Table from value to version (used with `one_of`; for hashes) |
+| `identifier` | An account ID the matched value carries: `type` (lowercase slug such as `gtm`, `ga4`) and `value`, a template expanded like `version`. Each match with a non-empty value adds it to `identifiers` (9.1) while the rule's detection is in the result |
 
 ### 6.3 Operators
 
@@ -838,7 +839,7 @@ Defined by `schema/result.v1.schema.json`. One target per line.
 | `rules` | string | Rule pack version |
 | `technologies[].source` | `rule` / `implied` / `ai` | How it was detected |
 | `technologies[].evidence[].rule` | `technology-id#signal-id` | Location of the matched rule. For `implied`, `implied-by:<technology-id>` |
-| `identifiers` | array | Account IDs such as GTM and GA4 (extracted with the same mechanism as a rule's `version`; v0.2 and later) |
+| `identifiers` | array | Account IDs such as GTM and GA4, from the `identifier` of matched signals (6.2): `type`, `value` and the evidence IDs, sorted by type and value |
 | `suppressed` | array of detections | Detections withdrawn by `none` or `excludes`, with the reason |
 | `unexplained` | array of evidence | Evidence that was not explained |
 | `ai` | object | Only when `--ai` was used |
@@ -860,10 +861,14 @@ cdn
 live-chat
   ○ ExampleChat        0.45  [AI] e17, e42
 
+identifiers
+  gtm GTM-XXXXXXX
+
 ● confirmed  ◐ likely  ○ possible    unexplained evidence: 2 (show with -v)
 ```
 
 - Group by each technology's first category; groups are ordered by their highest confidence. Attach the one or two highest-weight pieces of evidence with different selectors to each detection, and the count of the rest.
+- `identifiers` follow the detections, one `type value` per line.
 - The header shows the HTTP status code (or `blocked` / `error`), the depth flags used and the elapsed time.
 - Use colors only on a terminal, and respect `NO_COLOR`.
 - With several targets, separate targets with a blank line.

@@ -1,6 +1,14 @@
 {
   "flags": [],
-  "identifiers": [],
+  "identifiers": [
+    {
+      "evidence": [
+        "e14"
+      ],
+      "type": "ga4",
+      "value": "G-SAMPLE0000"
+    }
+  ],
   "input": "../../testdata/golden/static-tailwind/bundle",
   "rules": "\u003cpack\u003e",
   "scanned_at": "2026-12-20T17:19:15Z",
@@ -25,6 +33,12 @@
           "id": "e14",
           "in": "html.script.src",
           "rule": "google-analytics#scriptSrc-1",
+          "value": "https://www.googletagmanager.com/gtag/js?id=G-SAMPLE0000"
+        },
+        {
+          "id": "e14",
+          "in": "html.script.src",
+          "rule": "google-analytics#own-measurement-id",
           "value": "https://www.googletagmanager.com/gtag/js?id=G-SAMPLE0000"
         }
       ],
