@@ -150,8 +150,8 @@ func rawText(n *html.Node) string {
 	return b.String()
 }
 
-// visibleText is the text of the document outside script, style and
-// template elements, with runs of white space collapsed.
+// visibleText is the text of the document outside script, style,
+// template and noscript elements, with runs of white space collapsed.
 func visibleText(doc *html.Node) string {
 	var b strings.Builder
 	var walk func(*html.Node)
