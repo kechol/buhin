@@ -176,6 +176,12 @@ func (b *Browser) render(ctx context.Context, target, pageURL string, globals []
 	if err != nil {
 		return nil, err
 	}
+	// Granting an empty set rejects every permission request in the
+	// context; headless Chrome would otherwise leave them pending (spec §4.4).
+	err = proto.BrowserGrantPermissions{Permissions: []proto.BrowserPermissionType{}, BrowserContextID: inc.BrowserContextID}.Call(inc)
+	if err != nil {
+		return nil, err
+	}
 	page, err := inc.Page(proto.TargetCreateTarget{})
 	if err != nil {
 		return nil, err

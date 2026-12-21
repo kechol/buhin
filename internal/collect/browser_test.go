@@ -163,6 +163,40 @@ Object.defineProperty(window, 'trap', {get() { throw new Error('no'); }});
 	}
 }
 
+func TestRenderRefusesPermissions(t *testing.T) {
+	needBrowser(t)
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `<html><body><script>
+window.perm = {};
+for (const n of ['notifications', 'geolocation', 'camera', 'microphone', 'clipboard-read', 'midi']) {
+  navigator.permissions.query({name: n}).then(r => { window.perm[n] = r.state; });
+}
+Notification.requestPermission().then(v => { window.perm.request = v; });
+</script></body></html>`)
+	}))
+	defer site.Close()
+	b := NewBrowser(NewFetcher(HTTPOptions{Deny: noDeny}), io.Discard)
+	defer b.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	paths := []string{"perm.notifications", "perm.geolocation", "perm.camera", "perm.microphone", "perm.clipboard-read", "perm.midi", "perm.request"}
+	r, err := b.Render(ctx, site.URL+"/", site.URL+"/", paths, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, e := range r.Evidence {
+		if e.In == "js.global" {
+			got[e.Path] = e.Value
+		}
+	}
+	for _, p := range paths {
+		if got[p] != "denied" {
+			t.Errorf("%s = %q, want denied (all: %v)", p, got[p], got)
+		}
+	}
+}
+
 func TestBrowserProxyRefusesDeniedDestinations(t *testing.T) {
 	var hits atomic.Int32
 	internal := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { hits.Add(1) }))
