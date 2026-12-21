@@ -281,8 +281,10 @@ func (e *Engine) hitWeight(h Hit) float64 {
 // DefaultWeight is the weight of a signal without one (spec §7.2).
 func DefaultWeight(s *rules.Signal) float64 {
 	switch s.In {
-	case "asset.favicon.mmh3", "asset.favicon.md5", "dns.cname":
+	case "asset.favicon.mmh3", "asset.favicon.md5":
 		return config.WeightHash
+	case "dns.cname":
+		return config.WeightCNAME
 	case "js.global":
 		if s.Version != "" {
 			return config.WeightGlobalVersion

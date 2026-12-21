@@ -28,7 +28,6 @@ const (
 	MaxRedirects             = 10
 	MaxAssetFiles            = 20
 	MaxAssetBytes            = 10 << 20
-	RenderWait               = 8 * time.Second
 
 	// §5.1 values longer than this are stored in bodies/ instead of inline.
 	InlineValueMaxBytes = 4096

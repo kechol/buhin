@@ -218,7 +218,7 @@ buhin/
 | Decompressed size limit | 10MB after decompressing a compressed response |
 | Redirect limit | 10 |
 | Asset fetch limit | 20 files and 10MB in total across JS, CSS and source maps (the favicon and `/robots.txt` are not counted). Same-site files first, in page order |
-| Render wait | Until the network is idle or 8 seconds pass |
+| Render wait | Until the network is idle or 10 seconds pass (4.4) |
 
 - Private, loopback and link-local destinations are refused by default. Both the IP after name resolution and every redirect destination are checked when connecting; a request sent through a proxy has its destination checked before the request instead, and the connection to the proxy itself is not refused. `--allow-private` lifts this.
 - Responses are requested with `Accept-Encoding: gzip, deflate` and decompressed by buhin, so the response size limit applies to the bytes received and the decompressed size limit to the result. Cookies set along a redirect chain are sent on to the next hop and all become `http.cookie` evidence.
