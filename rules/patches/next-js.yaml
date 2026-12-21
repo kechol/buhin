@@ -5,3 +5,7 @@ patch:
     - id: own-sourcemap
       in: asset.sourcemap
       prefix: 'webpack://_N_E/'
+  set:
+    relations:
+      implies:
+        - {id: react}

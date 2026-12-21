@@ -11,31 +11,6 @@
   "technologies": [
     {
       "categories": [
-        "miscellaneous"
-      ],
-      "confidence": 0.973,
-      "evidence": [
-        {
-          "id": "e1",
-          "in": "asset.bundle",
-          "rule": "webpack#own-bundle-chunk",
-          "value": "(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[179]]);\n"
-        },
-        {
-          "id": "e2",
-          "in": "asset.bundle",
-          "rule": "webpack#own-bundle-chunk",
-          "value": "(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[272]]);\n//# sourceMappingURL=webpack-0a1b2c3d.js.map\n"
-        }
-      ],
-      "id": "webpack",
-      "name": "Webpack",
-      "scope": "first-party",
-      "source": "rule",
-      "version": null
-    },
-    {
-      "categories": [
         "javascript-frameworks",
         "web-frameworks",
         "web-servers",
@@ -85,6 +60,31 @@
       "name": "React",
       "scope": "first-party",
       "source": "implied",
+      "version": null
+    },
+    {
+      "categories": [
+        "miscellaneous"
+      ],
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "id": "e1",
+          "in": "asset.bundle",
+          "rule": "webpack#own-bundle-chunk",
+          "value": "(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[179]]);\n"
+        },
+        {
+          "id": "e2",
+          "in": "asset.bundle",
+          "rule": "webpack#own-bundle-chunk",
+          "value": "(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[272]]);\n//# sourceMappingURL=webpack-0a1b2c3d.js.map\n"
+        }
+      ],
+      "id": "webpack",
+      "name": "Webpack",
+      "scope": "first-party",
+      "source": "rule",
       "version": null
     }
   ],
