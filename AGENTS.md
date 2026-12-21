@@ -22,6 +22,7 @@ commits are linked by IDs such as `T-012` and `D-003`.
 | `docs/usage.md` | User-facing manual: scanning, reading results, depth flags, bundles, diff, AI setup, MCP, files, troubleshooting. Explains use and links to the spec for the full limits and values | yes |
 | `docs/usage.ja.md` | Japanese translation of `docs/usage.md`, kept in step with it | yes |
 | `docs/rules.md` | User-facing guide to writing rules and patches, testing them and reviewing AI proposals. The format itself is defined in spec §6 and `schema/rule.v1.schema.json` | yes |
+| `.claude/rules/*.md` | For agents: conventions for specific paths (`go.md`, `tests.md`, `cli.md`, `rule-files.md`, `docs.md`), each listing its paths in front matter. They add to this file and never override it | yes |
 | `docs/decisions.md` | Decisions (`D-NNN`) | yes |
 | `docs/glossary.md` | Terms and their names in code | yes |
 | `docs/backlog.md` | Tasks (`T-NNN`) | no, maintainer-local |
@@ -131,6 +132,8 @@ artifacts as public.
 
 ## Development
 
+- Before editing a file, read the `.claude/rules/` files whose `paths` match it. Claude Code loads them
+  automatically; other agents read them by hand.
 - `docs/spec.md` is the single specification. Don't add features it doesn't specify. When the implementation
   needs to differ from it, update the spec first and give the reason in the commit message.
 - A change to what users see (commands, flags, output, files, settings) updates, in the same commit, every
