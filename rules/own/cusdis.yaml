@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: cusdis
+name: Cusdis
+categories: [comment-systems]
+detect:
+  any:
+    - id: script
+      in: html.script.src
+      contains: 'cusdis.com/js/'
+    - id: thread
+      in: html.dom
+      select: '#cusdis_thread'
+      exists: true
+meta:
+  website: https://cusdis.com
+tests:
+  - bundle: testdata/bundles/blog-widgets
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

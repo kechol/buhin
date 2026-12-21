@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Sample Blog</title>
+<script defer src="https://tinylytics.app/embed/SampleCode0000000000.js"></script>
+<script id="counterscale-script" data-site-id="sample" src="/tracker.js" defer></script>
+<link rel="stylesheet" href="https://latest.cactus.chat/style.css" type="text/css">
+<script type="text/javascript" src="https://latest.cactus.chat/cactus.js"></script>
+</head><body><article><h1>Hello</h1><p>A sample post.</p></article>
+<div id="comment-section"></div>
+<script>
+initComments({
+  node: document.getElementById("comment-section"),
+  defaultHomeserverUrl: "https://matrix.cactus.chat:8448",
+  serverName: "cactus.chat",
+  siteName: "sample",
+  commentSectionId: "hello"
+})
+</script>
+<script>talkyardServerUrl = 'https://comments-for-sample.talkyard.net';</script>
+<script async defer src="https://c1.ty-cdn.net/-/talkyard-comments.min.js"></script>
+<div class="talkyard-comments" data-discussion-id="hello"></div>
+</body></html>

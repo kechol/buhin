@@ -1,0 +1,24 @@
+schema: buhin.rule/v1
+id: hyvor-talk
+name: Hyvor Talk
+categories: [comment-systems]
+detect:
+  any:
+    - id: script
+      in: html.script.src
+      prefix: 'https://talk.hyvor.com/embed/'
+    - id: element
+      in: html.dom
+      select: 'hyvor-talk-comments'
+      exists: true
+meta:
+  website: https://talk.hyvor.com
+tests:
+  - bundle: testdata/bundles/blog-widgets
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

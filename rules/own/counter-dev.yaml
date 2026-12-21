@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: counter-dev
+name: counter.dev
+categories: [analytics]
+detect:
+  any:
+    - id: script
+      in: html.script.src
+      contains: 'cdn.counter.dev/'
+meta:
+  website: https://counter.dev
+tests:
+  - bundle: testdata/bundles/blog-widgets
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

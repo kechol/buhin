@@ -1,0 +1,20 @@
+schema: buhin.rule/v1
+id: pirsch
+name: Pirsch
+categories: [analytics]
+detect:
+  any:
+    - id: script
+      in: html.script.src
+      contains: 'api.pirsch.io/'
+meta:
+  website: https://pirsch.io
+tests:
+  - bundle: testdata/bundles/blog-widgets
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

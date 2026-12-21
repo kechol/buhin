@@ -99,7 +99,7 @@ func claudeLLM(t *testing.T) *httptest.Server {
 // of their names.
 var (
 	liveBundle   = filepath.Join(goldenDir, "unlisted-services", "bundle")
-	liveExpected = []string{"cusdis", "hyvor", "remark42", "pirsch", "counter"}
+	liveExpected = []string{"talkyard", "cactus", "tinylytics", "counterscale"}
 )
 
 // TestEvalUnlistedLive runs the v0.3 loop with a real model on liveBundle:

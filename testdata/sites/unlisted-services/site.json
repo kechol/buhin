@@ -1,5 +1,5 @@
 {
-  "description": "Blog page using real services that no rule covers (Cusdis, Hyvor Talk, Remark42, Pirsch, counter.dev); the live evaluation set for --ai and rule proposals",
+  "description": "Blog page using real services that no rule covers (Talkyard, Cactus Comments, Tinylytics, Counterscale); the live evaluation set for --ai and rule proposals",
   "headers": {
     "/": {
       "Server": "nginx"

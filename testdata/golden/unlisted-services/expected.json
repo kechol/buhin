@@ -3,11 +3,11 @@
   "identifiers": [],
   "input": "../../testdata/golden/unlisted-services/bundle",
   "rules": "\u003cpack\u003e",
-  "scanned_at": "2026-12-20T22:31:25Z",
+  "scanned_at": "2026-12-21T13:14:30Z",
   "schema": "buhin/v1",
   "status": "ok",
   "suppressed": [],
-  "target": "http://127.0.0.1:53868/",
+  "target": "http://127.0.0.1:62998/",
   "technologies": [
     {
       "categories": [
@@ -18,7 +18,7 @@
       "cpe": "cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*",
       "evidence": [
         {
-          "id": "e21",
+          "id": "e24",
           "in": "http.header",
           "name": "server",
           "rule": "nginx#headers-0",
@@ -34,35 +34,30 @@
   ],
   "unexplained": [
     {
-      "id": "e13",
-      "in": "html.script.src",
-      "value": "http://127.0.0.1:53868/web/embed.js"
-    },
-    {
-      "id": "e14",
-      "in": "html.script.src",
-      "value": "https://api.pirsch.io/pa.js"
-    },
-    {
-      "id": "e15",
-      "in": "html.script.src",
-      "value": "https://cdn.counter.dev/script.js"
-    },
-    {
-      "id": "e16",
-      "in": "html.script.src",
-      "value": "https://cusdis.com/js/cusdis.es.js"
-    },
-    {
       "id": "e17",
       "in": "html.script.src",
-      "value": "https://talk.hyvor.com/embed/embed.js"
+      "value": "http://127.0.0.1:62998/tracker.js"
+    },
+    {
+      "id": "e18",
+      "in": "html.script.src",
+      "value": "https://c1.ty-cdn.net/-/talkyard-comments.min.js"
+    },
+    {
+      "id": "e19",
+      "in": "html.script.src",
+      "value": "https://latest.cactus.chat/cactus.js"
+    },
+    {
+      "id": "e20",
+      "in": "html.script.src",
+      "value": "https://tinylytics.app/embed/SampleCode0000000000.js"
     }
   ],
   "warnings": [
-    "asset https://api.pirsch.io/pa.js: Get \"https://api.pirsch.io/pa.js\": network disabled for golden sites",
-    "asset https://cdn.counter.dev/script.js: Get \"https://cdn.counter.dev/script.js\": network disabled for golden sites",
-    "asset https://cusdis.com/js/cusdis.es.js: Get \"https://cusdis.com/js/cusdis.es.js\": network disabled for golden sites",
-    "asset https://talk.hyvor.com/embed/embed.js: Get \"https://talk.hyvor.com/embed/embed.js\": network disabled for golden sites"
+    "asset https://c1.ty-cdn.net/-/talkyard-comments.min.js: Get \"https://c1.ty-cdn.net/-/talkyard-comments.min.js\": network disabled for golden sites",
+    "asset https://latest.cactus.chat/cactus.js: Get \"https://latest.cactus.chat/cactus.js\": network disabled for golden sites",
+    "asset https://latest.cactus.chat/style.css: Get \"https://latest.cactus.chat/style.css\": network disabled for golden sites",
+    "asset https://tinylytics.app/embed/SampleCode0000000000.js: Get \"https://tinylytics.app/embed/SampleCode0000000000.js\": network disabled for golden sites"
   ]
 }
