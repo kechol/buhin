@@ -191,7 +191,11 @@ func NewFetcher(o HTTPOptions) *Fetcher {
 		name, value, _ := strings.Cut(h, ":")
 		f.headers = append(f.headers, [2]string{strings.TrimSpace(name), strings.TrimSpace(value)})
 	}
+	// HTTP/2 must be enabled explicitly with a custom DialContext. Without
+	// it, the clones below still offer h2 in TLS and then read the server's
+	// HTTP/2 frames as an HTTP/1.1 response.
 	base := http.Transport{
+		ForceAttemptHTTP2:   true,
 		DisableCompression:  true,
 		MaxConnsPerHost:     o.MaxConnsPerHost,
 		IdleConnTimeout:     30 * time.Second,

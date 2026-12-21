@@ -185,6 +185,21 @@ func TestInsecure(t *testing.T) {
 	}
 }
 
+// Most sites negotiate HTTP/2 over TLS; the fetcher must speak it when the
+// server picks it.
+func TestHTTP2Server(t *testing.T) {
+	srv := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, r.Proto)
+	}))
+	srv.EnableHTTP2 = true
+	srv.StartTLS()
+	defer srv.Close()
+	r, err := NewFetcher(HTTPOptions{Deny: noDeny, Insecure: true}).Get(context.Background(), srv.URL)
+	if err != nil || string(r.Body) != "HTTP/2.0" {
+		t.Fatalf("%v %+v", err, r)
+	}
+}
+
 func TestUserHeadersStayOnTheTargetHost(t *testing.T) {
 	var leaked string
 	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

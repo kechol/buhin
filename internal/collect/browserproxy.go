@@ -35,7 +35,9 @@ func startBrowserProxy(f *Fetcher) (*browserProxy, error) {
 	if err != nil {
 		return nil, err
 	}
+	// HTTP/2 as in NewFetcher.
 	base := &http.Transport{
+		ForceAttemptHTTP2:   true,
 		DisableCompression:  true,
 		IdleConnTimeout:     30 * time.Second,
 		TLSHandshakeTimeout: 10 * time.Second,
