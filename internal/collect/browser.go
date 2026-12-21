@@ -401,8 +401,8 @@ func frameDOM(p *rod.Page, parentURL, domain string, queries [][2]string, depth 
 			continue
 		}
 		// Chrome runs some frames in a process of their own, such as those
-		// of always-isolated origins like accounts.google.com. Their element
-		// carries no document, and they cannot be read through it (spec §4.4).
+		// of always-isolated origins. Their element carries no document,
+		// and they cannot be read through it (spec §4.4).
 		if n.ContentDocument == nil {
 			src := ""
 			for i := 0; i+1 < len(n.Attributes); i += 2 {
