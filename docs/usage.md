@@ -124,7 +124,7 @@ give the same output apart from `scanned_at`.
 | Status | Meaning |
 | --- | --- |
 | `ok` | The page was fetched and judged |
-| `blocked` | The site answered with a bot challenge (a CAPTCHA or JavaScript challenge page). buhin reports the protection product when it can identify it and does not try to get around it |
+| `blocked` | The site answered with a bot challenge (a CAPTCHA or JavaScript challenge page), or reset the connection instead of answering. buhin reports the protection product when it can identify it and does not try to get around it |
 | `error` | The page could not be fetched. DNS evidence is still judged |
 
 | Exit code | Meaning |
@@ -350,7 +350,7 @@ The limits and their values are listed in [spec §4.2](spec.md#42-common-limits)
 
 | Symptom | What to do |
 | --- | --- |
-| A target is `blocked` | The site serves a bot challenge to buhin. buhin does not get around it; the protection product is reported when it can be identified |
+| A target is `blocked` | The site serves a bot challenge to buhin, or resets the connection. buhin does not get around it; the protection product is reported when it can be identified |
 | `warning: user rule skipped: ...` | One of your rules does not load. Run `buhin rules check` to see the error |
 | A warning that the rule pack is old | Run `buhin rules update` |
 | `--render` warns that rendering failed | The result is judged from what the ordinary fetch gathered. `buhin doctor` shows which browser is used |

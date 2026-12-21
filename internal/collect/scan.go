@@ -65,8 +65,8 @@ func NormalizeTarget(input string) (string, error) {
 
 // Collect runs the passive and assets collection of spec §4.1 on target, a
 // normalized URL. DNS runs alongside the page fetch; the assets follow the
-// HTML. A failed page fetch makes the status error, but the DNS evidence is
-// still returned.
+// HTML. A failed page fetch makes the status error, or blocked when the
+// server reset the request, but the DNS evidence is still returned.
 func Collect(ctx context.Context, target string, o Options) *Collection {
 	c := &Collection{Target: target, Status: evidence.StatusOK}
 	u, _ := url.Parse(target)
@@ -85,9 +85,13 @@ func Collect(ctx context.Context, target string, o Options) *Collection {
 	resp, err := o.Fetcher.Get(ctx, target)
 	var rendered *Rendered
 	var renderErr error
-	if err != nil {
+	switch {
+	case err != nil && resetByServer(err, target):
+		c.Status = evidence.StatusBlocked
+		c.Warnings = append(c.Warnings, fmt.Sprintf("the server reset the request: %v", err))
+	case err != nil:
 		c.Status, c.Error = evidence.StatusError, err.Error()
-	} else {
+	default:
 		// Rendering needs only the target, so it runs while the page and
 		// its assets are collected; a blocked page is not rendered.
 		if o.Browser != nil && !Blocked(resp.StatusCode, resp.Body) {

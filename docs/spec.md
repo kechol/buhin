@@ -266,6 +266,7 @@ The result is `status: "blocked"` in the following cases, and the blocking produ
 - Status 403 / 429 / 503 with a body that matches a bot-protection challenge page.
 - The response is only a CAPTCHA or a JavaScript challenge.
 - Markers that only appear on challenge pages (such as Cloudflare's `cf-chl-`, DataDome's `captcha-delivery.com`, Imperva's `Incapsula incident ID`, PerimeterX's `px-captcha`, AWS WAF's `token.awswaf.com`, Akamai's `/_sec/cp_challenge/`) mean blocked at any status. Generic CAPTCHA widgets and challenge titles mean blocked only with 403 / 429 / 503, since ordinary pages also embed CAPTCHAs; so does Imperva's `_Incapsula_Resource` script, which it also loads on ordinary pages.
+- The server resets the HTTP/2 stream of the request for the target URL, before any redirect, instead of answering. Some bot protection refuses a client this way; with no response, only the DNS evidence remains, and the reset is recorded in `warnings`.
 - A blocked page is judged from what it returned (headers, cookies, HTML, DNS, certificate), so the blocking product is detected by the usual rules; its assets are not fetched.
 
 ### 4.4 Headless browser

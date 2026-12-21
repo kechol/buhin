@@ -3,9 +3,13 @@
 package collect
 
 import (
+	"errors"
 	"net/http"
+	"net/url"
 	"slices"
 	"strings"
+
+	"golang.org/x/net/http2"
 )
 
 // challengeMarkers appear only on bot-protection challenge pages, so they
@@ -42,4 +46,15 @@ func Blocked(status int, body []byte) bool {
 		return has(captchaMarkers)
 	}
 	return false
+}
+
+// resetByServer reports whether err is the server resetting the HTTP/2
+// stream of the request for target itself, before any redirect (spec §4.3).
+func resetByServer(err error, target string) bool {
+	var ue *url.Error
+	var se http2.StreamError
+	// The sentinel marking a reset sent by the peer is unexported; its text
+	// tells it from a stream error the client raised itself.
+	return errors.As(err, &ue) && ue.URL == target &&
+		errors.As(err, &se) && se.Cause != nil && se.Cause.Error() == "received from peer"
 }
