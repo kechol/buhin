@@ -12,7 +12,7 @@ commits are linked by IDs such as `T-012` and `D-003`.
 
 | File | Contents | In git |
 | --- | --- | --- |
-| `README.md` | Overview for users | yes |
+| `README.md`, `README.ja.md` | Entry point for users: what buhin does, install, quick start, and links to the other documents. `README.ja.md` is the Japanese translation, kept in step | yes |
 | `AGENTS.md` | Instructions for coding agents (`CLAUDE.md` only imports it with `@AGENTS.md`) | yes |
 | `CONTRIBUTING.md` | For contributors: how behavior is decided, setup, the CI checks, regenerating test files, contributing rules, commits and licensing. Points to this file for the detailed rules | yes |
 | `SECURITY.md` | How to report a vulnerability privately, supported versions, and what counts as a security issue | yes |
