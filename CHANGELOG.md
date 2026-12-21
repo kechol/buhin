@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Rule pack update
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
 ### Added
 
 - `buhin scan` (and the shorthand `buhin <target>`) identifies the technologies of a site from one ordinary
@@ -24,3 +26,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Rule pack update
 - `buhin rules propose` and `buhin rules review` draft rules with AI, check them, and add them after review.
 - `buhin mcp` serves a `scan` tool to MCP clients.
 - `buhin doctor` checks the browser, the rule pack, user rules and the AI configuration.
+- Release archives for Linux, macOS and Windows with checksums and build attestations, and a Homebrew
+  cask: `brew install --cask kechol/tap/buhin`.
+
+[Unreleased]: https://github.com/kechol/buhin/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/kechol/buhin/releases/tag/v0.1.0
