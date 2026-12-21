@@ -147,6 +147,11 @@ func TestRulesShow(t *testing.T) {
 	if code, _, _ := runCLI(t, "", "rules", "show", "no-such-technology"); code != exitPartial {
 		t.Fatalf("missing rule: exit %d", code)
 	}
+	os.WriteFile(filepath.Join(cfg, "buhin", "rules", "acme.yaml"), []byte("schema: buhin.rule/v1\nid: acme\nname: Acme\ncategories: [cms]\ndetect:\n  any:\n    - {id: h, in: http.header, name: x-acme, exists: true}\nprovenance: {origin: user, license: GPL-3.0-only}\n"), 0o644)
+	code, out, _ = runCLI(t, "", "rules", "show", "acme")
+	if code != exitOK || !strings.Contains(out, "# user rule: ") || strings.Contains(out, "replaces") || strings.Contains(out, "# pack ") {
+		t.Fatalf("new user rule: exit %d:\n%s", code, out)
+	}
 }
 
 func TestRulesCheckRepositoryPatches(t *testing.T) {

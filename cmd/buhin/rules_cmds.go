@@ -404,9 +404,12 @@ func newRulesShowCmd(s *streams) *cobra.Command {
 					continue
 				}
 				user = append(user, r)
-				kind := "user rule (replaces the pack's)"
-				if r.Patch != nil {
+				kind := "user rule"
+				switch {
+				case r.Patch != nil:
 					kind = "user patch"
+				case base != nil:
+					kind = "user rule (replaces the pack's)"
 				}
 				origin = append(origin, fmt.Sprintf("# %s: %s", kind, path))
 			}
