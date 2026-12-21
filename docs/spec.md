@@ -124,7 +124,7 @@ Notes on `update`:
 
 Notes on `check`:
 
-- Paths may be files or directories (searched for `*.yaml`). Without paths it checks the user rules, skipping `proposed/`.
+- Paths may be files or directories (searched for `*.yaml`). Without paths it checks the user rules as scans load them: the `*.yaml` files directly in the user rules directory, not its subdirectories such as `proposed/`.
 - Formatting keeps comments. With `--no-fix`, it does not format and fails if formatting would change anything (for CI).
 - User rules are checked against the categories of the pack in use, and user patches against its rules. Files in the repository layout (`own/`, `patches/` or `imported/` beside `categories.yaml`) are checked against that directory instead: its categories, patches against `imported/` and `own/` before the distributed patches, and tests with every layer applied.
 - A test bundle path is resolved next to the rule file first, then from the working directory. Tests judge the bundle with the pack's rules plus the checked rules, so relations behave as in a scan.

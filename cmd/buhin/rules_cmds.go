@@ -126,8 +126,8 @@ func newRulesCheckCmd(s *streams) *cobra.Command {
 	return cmd
 }
 
-// ruleFiles expands directories to their *.yaml files; the default user
-// directory skips proposed/, which holds rules not yet approved.
+// ruleFiles expands directories to their *.yaml files. The user rules
+// directory gives only the files directly in it, the ones scans load.
 func ruleFiles(args []string) ([]string, error) {
 	var files []string
 	for _, a := range args {
@@ -142,12 +142,17 @@ func ruleFiles(args []string) ([]string, error) {
 			files = append(files, a)
 			continue
 		}
+		if a == config.UserRulesDir() {
+			paths, err := filepath.Glob(filepath.Join(a, "*.yaml"))
+			if err != nil {
+				return nil, err
+			}
+			files = append(files, slices.DeleteFunc(paths, func(p string) bool { return filepath.Base(p) == "categories.yaml" })...)
+			continue
+		}
 		err = filepath.WalkDir(a, func(p string, d fs.DirEntry, err error) error {
 			if err != nil {
 				return err
-			}
-			if d.IsDir() && p != a && a == config.UserRulesDir() && d.Name() == "proposed" {
-				return filepath.SkipDir
 			}
 			if !d.IsDir() && filepath.Ext(p) == ".yaml" && d.Name() != "categories.yaml" {
 				files = append(files, p)

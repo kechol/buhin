@@ -117,6 +117,23 @@ func TestRulesCheck(t *testing.T) {
 	}
 }
 
+func TestRulesCheckReadsUserRulesAsScansDo(t *testing.T) {
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
+	cfg := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", cfg)
+	dir := filepath.Join(cfg, "buhin", "rules")
+	rule := "schema: buhin.rule/v1\nid: %s\nname: Acme\ncategories: [cms]\ndetect:\n  any:\n    - {id: h, in: http.header, name: x-acme, exists: true}\nprovenance: {origin: user, license: GPL-3.0-only}\n"
+	for _, p := range []string{"acme.yaml", "sub/nested.yaml", "proposed/draft.yaml"} {
+		os.MkdirAll(filepath.Dir(filepath.Join(dir, p)), 0o755)
+		id := strings.TrimSuffix(filepath.Base(p), ".yaml")
+		os.WriteFile(filepath.Join(dir, p), []byte(fmt.Sprintf(rule, id)), 0o644)
+	}
+	code, out, stderr := runCLI(t, "", "rules", "check")
+	if code != exitOK || !strings.Contains(out, "checked 1 files") {
+		t.Fatalf("exit %d: %s %s", code, out, stderr)
+	}
+}
+
 func TestRulesShow(t *testing.T) {
 	t.Setenv("XDG_DATA_HOME", t.TempDir())
 	cfg := t.TempDir()
