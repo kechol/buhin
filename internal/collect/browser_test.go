@@ -363,6 +363,45 @@ func TestBrowserProxyUsesTheUserProxy(t *testing.T) {
 	}
 }
 
+// Headers of third-party responses describe the vendor's servers, not the
+// target's (spec §4.4); only the request URL is kept.
+func TestRenderKeepsOnlyFirstPartyHeaders(t *testing.T) {
+	needBrowser(t)
+	vendor := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Vendor-Edge", "nrt")
+		fmt.Fprint(w, `window.vendorLoaded = true`)
+	}))
+	defer vendor.Close()
+	vendorURL := strings.Replace(vendor.URL, "127.0.0.1", "localhost", 1) + "/tag.js"
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Own-Edge", "nrt")
+		fmt.Fprintf(w, `<html><body><script src="%s"></script></body></html>`, vendorURL)
+	}))
+	defer site.Close()
+	b := NewBrowser(NewFetcher(HTTPOptions{Deny: noDeny}), io.Discard)
+	defer b.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	r, err := b.Render(ctx, site.URL+"/", site.URL+"/", nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var requested, own, vendorHeader bool
+	for _, e := range r.Evidence {
+		switch {
+		case e.In == "net.request" && e.Value == vendorURL:
+			requested = true
+		case e.In == "http.header" && e.Name == "x-own-edge":
+			own = true
+		case e.In == "http.header" && e.Name == "x-vendor-edge":
+			vendorHeader = true
+		}
+	}
+	if !requested || !own || vendorHeader {
+		t.Fatalf("vendor requested %v, own header %v, vendor header %v (warnings %v)", requested, own, vendorHeader, r.Warnings)
+	}
+}
+
 func TestRenderFrameDOM(t *testing.T) {
 	needBrowser(t)
 	widget := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

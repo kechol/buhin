@@ -226,6 +226,11 @@ func (b *Browser) render(ctx context.Context, target, pageURL string, globals []
 			return
 		}
 		out.Evidence = append(out.Evidence, evidence.Evidence{In: "net.request", Value: r.URL, URL: target, Scope: scope, Mode: evidence.Render})
+		// Spec §4.4: a third-party response's headers describe the vendor's
+		// servers, not the target.
+		if scope != evidence.FirstParty {
+			return
+		}
 		h := http.Header{}
 		for name, v := range r.Headers {
 			// The protocol joins repeated headers with line breaks.

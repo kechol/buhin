@@ -38,3 +38,4 @@
 - **D-019** (2026-12-21, Accepted) Keep the pipeline of one target (rule loading, collection, probes, bundle, judgment) in `internal/scan` and the AI step in `internal/ai`; `cmd/buhin` keeps only the command line
 - **D-020** (2026-12-21, Accepted) Release everything implemented for v0.1–v0.3 as the first release, v0.1.0, after one evaluation; v0.2 and v0.3 are not released separately
 - **D-021** (2026-12-21, Accepted) Build the evaluation ground truth with WhatWeb, nuclei's technology templates and webanalyze run locally, one vote per lineage, present when two agree; do not use BuiltWith or the Wappalyzer service
+- **D-022** (2026-12-21, Accepted) With `--render`, record response headers only of first-party requests; third-party responses keep only their `net.request` URL
