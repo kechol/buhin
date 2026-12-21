@@ -32,7 +32,7 @@ import (
 // A site whose site.json lists flags (such as --render) is scanned with
 // them; regenerating it needs what they need, such as a browser.
 var (
-	update     = flag.Bool("update", false, "rewrite the expected results of golden tests")
+	update     = flag.Bool("update", false, "rewrite the expected results of golden tests and docs/cli.md")
 	regenerate = flag.Bool("regenerate", false, "collect the golden bundles again from testdata/sites")
 	onlySite   = flag.String("site", "", "with -regenerate, collect only this site")
 )

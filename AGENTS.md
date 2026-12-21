@@ -15,6 +15,7 @@ commits are linked by IDs such as `T-012` and `D-003`.
 | `README.md` | Overview for users | yes |
 | `AGENTS.md` | Instructions for coding agents (`CLAUDE.md` only imports it with `@AGENTS.md`) | yes |
 | `docs/spec.md` | Developer-facing: the single specification for buhin v0.1–v0.3 (commands, collection, evidence, rule format, judging, output). Read before implementing; update it before changing behavior | yes |
+| `docs/cli.md` | User-facing: every command and flag, generated from the command definitions by `go test ./cmd/buhin -run TestCLIReference -update`. Never edit by hand; the test fails when it is out of date | yes |
 | `docs/decisions.md` | Decisions (`D-NNN`) | yes |
 | `docs/glossary.md` | Terms and their names in code | yes |
 | `docs/backlog.md` | Tasks (`T-NNN`) | no, maintainer-local |
