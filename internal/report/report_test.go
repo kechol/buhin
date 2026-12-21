@@ -129,7 +129,7 @@ func TestText(t *testing.T) {
 	}
 	buf.Reset()
 	_ = WriteText(&buf, sample(t, time.Now()), TextOptions{Verbose: true, Color: true})
-	for _, s := range []string{"\x1b[32m●\x1b[0m", "e2 http.header x-edge-region = nrt", "e3 http.header x-powered-by = Next.js 14.2.5  [next-js#powered-by]"} {
+	for _, s := range []string{"\x1b[32m●\x1b[0m", "\nunexplained evidence\n  e2 http.header x-edge-region = nrt\n", "e3 http.header x-powered-by = Next.js 14.2.5  [next-js#powered-by]"} {
 		if !strings.Contains(buf.String(), s) {
 			t.Errorf("verbose output lacks %q:\n%s", s, buf.String())
 		}

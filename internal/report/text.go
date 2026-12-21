@@ -73,7 +73,7 @@ func WriteText(w io.Writer, r *Result, o TextOptions) error {
 	if o.Verbose && len(r.Unexplained) > 0 {
 		b.WriteString("\nunexplained evidence\n")
 		for _, e := range r.Unexplained {
-			fmt.Fprintf(&b, "  %s %s\n", e.ID, describe(e))
+			fmt.Fprintf(&b, "  %s\n", describe(e))
 		}
 	}
 	if o.Verbose {
