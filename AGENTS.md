@@ -16,6 +16,8 @@ commits are linked by IDs such as `T-012` and `D-003`.
 | `AGENTS.md` | Instructions for coding agents (`CLAUDE.md` only imports it with `@AGENTS.md`) | yes |
 | `docs/spec.md` | Developer-facing: the single specification for buhin v0.1–v0.3 (commands, collection, evidence, rule format, judging, output). Read before implementing; update it before changing behavior | yes |
 | `docs/cli.md` | User-facing: every command and flag, generated from the command definitions by `go test ./cmd/buhin -run TestCLIReference -update`. Never edit by hand; the test fails when it is out of date | yes |
+| `docs/usage.md` | User-facing manual: scanning, reading results, depth flags, bundles, diff, AI setup, MCP, files, troubleshooting. Explains use and links to the spec for the full limits and values | yes |
+| `docs/usage.ja.md` | Japanese translation of `docs/usage.md`, kept in step with it | yes |
 | `docs/decisions.md` | Decisions (`D-NNN`) | yes |
 | `docs/glossary.md` | Terms and their names in code | yes |
 | `docs/backlog.md` | Tasks (`T-NNN`) | no, maintainer-local |
@@ -127,6 +129,9 @@ artifacts as public.
 
 - `docs/spec.md` is the single specification. Don't add features it doesn't specify. When the implementation
   needs to differ from it, update the spec first and give the reason in the commit message.
+- A change to what users see (commands, flags, output, files, settings) updates, in the same commit, every
+  user-facing document in the table above that describes it, translations included. Those documents
+  explain use, mention only the values a reader needs to read the output, and link to the spec for the rest.
 - Define every value the spec marks as an "initial value" as a constant in `internal/config/defaults.go`.
 - For an item still open in spec §12, proceed with a provisional value and leave `TODO(spec§12)` where it is
   used.
