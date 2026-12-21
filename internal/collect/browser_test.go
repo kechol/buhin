@@ -241,9 +241,17 @@ func TestRenderWorkerRequestsAreChecked(t *testing.T) {
 		hits.Add(1)
 	}))
 	defer internal.Close()
+	// The worker reports to /done once both denied attempts have settled,
+	// so the test knows the worker ran before it counts what got through.
+	done := make(chan struct{})
+	var once sync.Once
 	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/done" {
+			once.Do(func() { close(done) })
+			return
+		}
 		fmt.Fprintf(w, `<html><body><script>
-const src = 'fetch(%q).catch(() => {}); new WebSocket(%q);';
+const src = 'Promise.allSettled([fetch(%q), new Promise(r => { const ws = new WebSocket(%q); ws.onerror = ws.onclose = r; })]).then(() => fetch(location.origin + "/done"));';
 new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
 </script></body></html>`, internal.URL+"/from-worker", strings.Replace(internal.URL, "http://", "ws://", 1)+"/ws")
 	}))
@@ -256,7 +264,11 @@ new Worker(URL.createObjectURL(new Blob([src], {type: 'text/javascript'})));
 	if _, err := b.Render(ctx, site.URL+"/", site.URL+"/", nil, nil); err != nil {
 		t.Fatal(err)
 	}
-	time.Sleep(500 * time.Millisecond)
+	select {
+	case <-done:
+	case <-ctx.Done():
+		t.Fatal("the worker never reported; its requests were not exercised")
+	}
 	if n := hits.Load(); n != 0 {
 		t.Fatalf("worker reached a denied destination %d times", n)
 	}
