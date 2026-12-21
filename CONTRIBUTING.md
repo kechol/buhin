@@ -46,6 +46,7 @@ Some tests compare against files you regenerate when a change is intended:
 | The output of a scan (golden results in `testdata/golden/`) | `go test ./cmd/buhin -run Golden -update` |
 | The sites the golden bundles come from (`testdata/sites/`) | `go test ./cmd/buhin -run Golden -regenerate` |
 | A command or flag ([`docs/cli.md`](docs/cli.md)) | `go test ./cmd/buhin -run TestCLIReference -update` |
+| An action used by a workflow in `.github/workflows/` (its lockfile `actions.lock`) | `gh actions-lock`, from the [gh-actions-lock](https://github.com/github/gh-actions-lock) extension |
 
 Review the regenerated files in the diff; they are part of the change.
 
