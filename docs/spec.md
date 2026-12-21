@@ -995,6 +995,7 @@ Go (the latest stable release). Dependencies are limited to licenses compatible 
 Notes on the ground truth:
 
 - Agreement between tools that share a rule set is not independent confirmation. Count one vote per lineage (Wappalyzer family, BuiltWith, WhatWeb and so on).
+- A technology is present when at least two lineages detect it. One lineage alone puts it in `ignore`.
 - Technologies that existing tools can't detect never enter the ground truth. Add in-house test sites for evaluating AI judgment.
 - Check the terms of use of the existing tools and services beforehand.
 - Ground truth is JSON Lines, one target per line: `{"target": "...", "present": [ids], "ignore": [ids]}`. `ignore` lists technologies the truth cannot settle; detecting them counts neither way. `scripts/eval` reads it with the `--json` results and reports precision, recall and the false positives at each band of §7.2.
@@ -1008,7 +1009,7 @@ Regular tests never access real sites. HTTP uses `httptest` servers and the brow
 | Question | Status |
 | --- | --- |
 | Conversion rate of upstream rules | Not measured. Check with a converter prototype |
-| Existing tools used for the ground truth | Not selected |
+| Existing tools used for the ground truth | WhatWeb, the technology templates of nuclei, and webanalyze for the Wappalyzer family, each run locally. Online services whose terms forbid automated lookups or benchmarking are not used |
 | Whether to import the additional rules of HTTPArchive/wappalyzer | Decide after comparing with webappanalyzer |
 | Name availability on Homebrew, pkg.go.dev, trademarks and domains | Not checked |
 | A selector for the key names of localStorage and sessionStorage (4.4) | Not specified; the key names are not recorded |

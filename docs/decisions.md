@@ -36,3 +36,5 @@
 - **D-017** (2026-12-21, Accepted) Add an optional `identifier: {type, value}` to signals, where `value` is a template like `version`, to fill `identifiers` in results
 - **D-018** (2026-12-21, Accepted) A bundle manifest records only the collection flags `render` and `active`; a result has the `ai` flag only when AI judged it in that run
 - **D-019** (2026-12-21, Accepted) Keep the pipeline of one target (rule loading, collection, probes, bundle, judgment) in `internal/scan` and the AI step in `internal/ai`; `cmd/buhin` keeps only the command line
+- **D-020** (2026-12-21, Accepted) Release everything implemented for v0.1–v0.3 as the first release, v0.1.0, after one evaluation; v0.2 and v0.3 are not released separately
+- **D-021** (2026-12-21, Accepted) Build the evaluation ground truth with WhatWeb, nuclei's technology templates and webanalyze run locally, one vote per lineage, present when two agree; do not use BuiltWith or the Wappalyzer service
