@@ -5,6 +5,7 @@ package rules
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"slices"
 	"strconv"
 
@@ -26,11 +27,27 @@ func Format(r *Rule) ([]byte, error) {
 		return nil, err
 	}
 	var doc yaml.Node
-	if err := yaml.Unmarshal(j, &doc); err != nil {
+	if err := yaml.Unmarshal(escapeForYAML(j), &doc); err != nil {
 		return nil, err
 	}
 	style(doc.Content[0], "")
 	return encodeNode(doc.Content[0])
+}
+
+// escapeForYAML writes as \u escapes the characters that encoding/json
+// leaves raw but the YAML reader rejects (DEL, C1 controls, U+FFFE, U+FFFF)
+// or reads as a line break (NEL). Raw, they make Format fail or change the
+// value; escaped, they survive inside JSON strings, the only place they occur.
+func escapeForYAML(j []byte) []byte {
+	var b bytes.Buffer
+	for _, r := range string(j) {
+		if r >= 0x7f && r <= 0x9f || r == 0xfffe || r == 0xffff {
+			fmt.Fprintf(&b, `\u%04x`, r)
+			continue
+		}
+		b.WriteRune(r)
+	}
+	return b.Bytes()
 }
 
 func encodeNode(n *yaml.Node) ([]byte, error) {

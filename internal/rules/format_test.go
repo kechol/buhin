@@ -62,3 +62,24 @@ func TestFormatFileKeepsComments(t *testing.T) {
 		t.Fatalf("not idempotent:\n%s\n---\n%s", out, again)
 	}
 }
+
+func TestFormatKeepsUnprintableCharacters(t *testing.T) {
+	for _, s := range []string{"a\x01b", "a\x7fb", "a\u0085b", "a\u0090b", "a\u00a0b", "a\u2028b", "a\u2029b", "a\ufeffb", "a\ufffeb", "a\uffffb"} {
+		r := &Rule{Schema: SchemaID, ID: "x", Name: s, Categories: []string{"cms"},
+			Detect:     &Detect{Any: []Signal{{ID: "a", In: "html.raw", Contains: s}}},
+			Provenance: &Provenance{Origin: "own", License: "GPL-3.0-only"}}
+		out, err := Format(r)
+		if err != nil {
+			t.Errorf("%q: %v", s, err)
+			continue
+		}
+		back, err := ParseYAML("x.yaml", out)
+		if err != nil {
+			t.Errorf("%q: canonical form does not load: %v\n%s", s, err, out)
+			continue
+		}
+		if back.Name != s || back.Detect.Any[0].Contains != s {
+			t.Errorf("%q came back as %q / %q:\n%s", s, back.Name, back.Detect.Any[0].Contains, out)
+		}
+	}
+}
