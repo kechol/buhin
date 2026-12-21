@@ -16,6 +16,7 @@ commits are linked by IDs such as `T-012` and `D-003`.
 | `AGENTS.md` | Instructions for coding agents (`CLAUDE.md` only imports it with `@AGENTS.md`) | yes |
 | `CONTRIBUTING.md` | For contributors: how behavior is decided, setup, the CI checks, regenerating test files, contributing rules, commits and licensing. Points to this file for the detailed rules | yes |
 | `SECURITY.md` | How to report a vulnerability privately, supported versions, and what counts as a security issue | yes |
+| `CHANGELOG.md` | User-visible changes per release. Changes land under `Unreleased`, which becomes the version heading when a release is tagged | yes |
 | `docs/spec.md` | Developer-facing: the single specification for buhin v0.1–v0.3 (commands, collection, evidence, rule format, judging, output). Read before implementing; update it before changing behavior | yes |
 | `docs/cli.md` | User-facing: every command and flag, generated from the command definitions by `go test ./cmd/buhin -run TestCLIReference -update`. Never edit by hand; the test fails when it is out of date | yes |
 | `docs/usage.md` | User-facing manual: scanning, reading results, depth flags, bundles, diff, AI setup, MCP, files, troubleshooting. Explains use and links to the spec for the full limits and values | yes |
@@ -135,6 +136,7 @@ artifacts as public.
 - A change to what users see (commands, flags, output, files, settings) updates, in the same commit, every
   user-facing document in the table above that describes it, translations included. Those documents
   explain use, mention only the values a reader needs to read the output, and link to the spec for the rest.
+  Add a line under `Unreleased` in `CHANGELOG.md` for the same change.
 - Define every value the spec marks as an "initial value" as a constant in `internal/config/defaults.go`.
 - For an item still open in spec §12, proceed with a provisional value and leave `TODO(spec§12)` where it is
   used.

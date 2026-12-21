@@ -64,6 +64,7 @@ Review the regenerated files in the diff; they are part of the change.
 A change users can see (a command, a flag, the output, a file or a setting) also updates the documents that
 describe it, in the same pull request: [README.md](README.md), [README.ja.md](README.ja.md),
 [docs/usage.md](docs/usage.md), [docs/usage.ja.md](docs/usage.ja.md) and [docs/rules.md](docs/rules.md).
+Add a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md) as well.
 If you cannot update the Japanese translations, say so in the pull request.
 
 ## Commits and pull requests
