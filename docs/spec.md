@@ -168,6 +168,38 @@ collection → evidence → judgment (rule matching → relation resolution → 
 
 ### 3.1 Package layout
 
+How the packages and the outside world connect (`internal/config` holds the initial values and settings every package reads, and is left out):
+
+```mermaid
+flowchart LR
+  user([CLI user]) --> cmd
+  client([MCP client]) -- stdio --> mcp
+  subgraph buhin
+    cmd["cmd/buhin<br/>commands, parallel runs, output order"]
+    mcp["internal/mcp<br/>the scan tool"]
+    scan["internal/scan<br/>pipeline of one target"]
+    collect["internal/collect<br/>HTTP, DNS, TLS, assets, browser, probes"]
+    evidence["internal/evidence<br/>IDs, redaction, bundles"]
+    rules["internal/rules<br/>pack, patches, user rules"]
+    detect["internal/detect<br/>matching, relations, confidence"]
+    ai["internal/ai<br/>unexplained evidence to the LLM"]
+    report["internal/report<br/>text, JSON, diff"]
+  end
+  cmd --> scan
+  cmd --> mcp
+  mcp -. scan function given by cmd/buhin .-> scan
+  scan --> collect --> evidence
+  scan --> rules --> detect
+  scan --> detect
+  scan --> ai
+  scan --> report
+  evidence <--> bundle[("bundle directory")]
+  collect --> site([target site])
+  ai --> llm([LLM provider])
+  ai --> npm([npm registry])
+  cmd -- rules update --> releases([GitHub releases])
+```
+
 ```
 buhin/
   cmd/buhin/            entry point, argument parsing, confirmations, parallel execution and output order, exit codes
