@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    # A new release waits a week, so a hijacked or broken version is more
+    # likely to be withdrawn before it reaches a pull request.
+    cooldown:
+      default-days: 7
+    groups:
+      go-modules:
+        patterns: ["*"]
+    ignore:
+      # go-rod v0.116.2 does not compile against fetchup v0.4.0 or later.
+      - dependency-name: github.com/ysmood/fetchup
+        versions: [">= 0.4.0"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # gh-actions-lock reads this cooldown too when it updates actions.lock.
+    cooldown:
+      default-days: 7
