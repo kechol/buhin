@@ -127,6 +127,29 @@ func TestBundleRoundTripWithoutSecrets(t *testing.T) {
 	}
 }
 
+func TestBundleRoundTripWithLongFields(t *testing.T) {
+	dir := t.TempDir()
+	// A page controls meta names and URLs, which stay inline however long.
+	long := strings.Repeat("x", 100_000)
+	b := &Bundle{
+		Manifest: Manifest{Target: "https://example.com/", Status: StatusOK},
+		Evidence: []Evidence{
+			{ID: "e1", In: "html.meta", Name: long, Value: "1", URL: "https://example.com/", Scope: FirstParty, Mode: Passive},
+			{ID: "e2", In: "html.script.src", Value: "https://example.com/a.js", URL: "https://example.com/?q=" + long, Scope: FirstParty, Mode: Passive},
+		},
+	}
+	if err := Write(dir, b); err != nil {
+		t.Fatal(err)
+	}
+	got, err := Read(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Evidence) != 2 || got.Evidence[0].Name != long || got.Evidence[1].URL != b.Evidence[1].URL {
+		t.Fatalf("long fields not read back: %d records", len(got.Evidence))
+	}
+}
+
 func TestScopeOf(t *testing.T) {
 	d := RegistrableDomain("www.example.co.uk")
 	if d != "example.co.uk" {

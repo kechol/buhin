@@ -3,12 +3,13 @@
 package evidence
 
 import (
-	"bufio"
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"time"
@@ -150,12 +151,15 @@ func Read(dir string) (*Bundle, error) {
 		return nil, err
 	}
 	defer f.Close()
-	sc := bufio.NewScanner(f)
-	sc.Buffer(make([]byte, 0, 64<<10), config.InlineValueMaxBytes*8)
-	for line := 1; sc.Scan(); line++ {
+	// A decoder, not a line scanner: Write inlines names, paths and URLs of
+	// any length, so a record has no line length limit.
+	dec := json.NewDecoder(f)
+	for n := 1; ; n++ {
 		var r record
-		if err := json.Unmarshal(sc.Bytes(), &r); err != nil {
-			return nil, fmt.Errorf("%s:%d: %w", filepath.Join(dir, "evidence.jsonl"), line, err)
+		if err := dec.Decode(&r); errors.Is(err, io.EOF) {
+			break
+		} else if err != nil {
+			return nil, fmt.Errorf("%s: record %d: %w", filepath.Join(dir, "evidence.jsonl"), n, err)
 		}
 		e := r.evidence()
 		if r.Body != "" {
@@ -164,9 +168,6 @@ func Read(dir string) (*Bundle, error) {
 			}
 		}
 		b.Evidence = append(b.Evidence, e)
-	}
-	if err := sc.Err(); err != nil {
-		return nil, err
 	}
 	return b, nil
 }
