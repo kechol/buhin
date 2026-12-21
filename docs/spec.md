@@ -15,7 +15,7 @@ buhin is a CLI that identifies the technologies a website uses, from external ac
 
 - It focuses on examining one site in depth, with evidence.
 - Judgment is based on deterministic rule matching. Generative AI is used only with `--ai`, and only for evidence the rules could not explain.
-- A single binary written in Go. Licensed under GPL-3.0.
+- A single binary written in Go. Licensed under GPL-3.0-only.
 
 ### 1.1 Design principles
 
@@ -424,7 +424,7 @@ tests:
 
 provenance:
   origin: own                      # own / imported / user / ai-proposed
-  license: GPL-3.0
+  license: GPL-3.0-only
   verified: '2026-12-01'
 ```
 
@@ -780,7 +780,7 @@ ai:
    5. The literal parts of its patterns are not too short (initial value: 6 characters or more) and don't consist only of common words. The literal of a signal is the fixed text every match contains: the value of a string operator, the shortest member of `one_of`, the name (or path) for `exists`, and for a regular expression its longest literal run outside optional parts, taking the weakest branch of an alternation.
 
    A proposal whose `id` is already a rule, or that names a category not in the pack, is rejected too. Each technology gets one line: `proposed <name>: <path>` or `rejected <name>: <reason>`. Without AI configuration, `propose` exits with code 2; when the identification call fails, it exits with code 1.
-4. `provenance.origin` is `ai-proposed` and `provenance.license` is `GPL-3.0`, the license of the rules it joins.
+4. `provenance.origin` is `ai-proposed` and `provenance.license` is `GPL-3.0-only`, the license of buhin's own rules.
 
 `buhin rules review` shows each proposal's file (rule body, originating evidence and the checks it passed at proposal time) and the result of loading it as a user rule now, and asks: approve (move it to `~/.config/buhin/rules/`), edit (open it in `$VISUAL`, else `$EDITOR`, else `vi`, then show it again), reject (delete it), skip, or quit. A proposal that does not load, or whose file name is already a user rule, is not approved; the user rule is never replaced. Off a terminal, `review` only lists each proposal's path and load result. A proposal is not used for judgment until approved.
 
@@ -944,7 +944,7 @@ Go (the latest stable release). Dependencies are limited to licenses compatible 
 
 ### 11.3 License
 
-- Both the code and the rules are GPL-3.0. The qualifier (`-only` / `-or-later`) is decided before publication after checking how the imported sources state theirs.
+- The code and buhin's own rules are `GPL-3.0-only`. Imported rules keep the license their source states (`GPL-3.0` for Wappalyzer-format rules).
 - The repository contains `LICENSE` (full text) and `NOTICE` (the origin of imported rules, the fact that they were converted, and the copyright notices of dependencies).
 - Every source file carries a license notice (SPDX identifier).
 
@@ -974,7 +974,6 @@ Regular tests never access real sites. HTTP uses `httptest` servers and the brow
 
 | Question | Status |
 | --- | --- |
-| GPL-3.0 qualifier | Decide after checking the imported sources |
 | Conversion rate of upstream rules | Not measured. Check with a converter prototype |
 | Existing tools used for the ground truth | Not selected |
 | Whether to import the additional rules of HTTPArchive/wappalyzer | Decide after comparing with webappanalyzer |

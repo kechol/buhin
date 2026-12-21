@@ -131,7 +131,7 @@ func ProposalRule(raw json.RawMessage) (*rules.Rule, error) {
 	}
 	r := map[string]any{
 		"schema": "buhin.rule/v1", "id": slug(p.ID), "name": p.Name, "categories": p.Categories,
-		"provenance": map[string]any{"origin": rules.OriginAIProposed, "license": "GPL-3.0"},
+		"provenance": map[string]any{"origin": rules.OriginAIProposed, "license": "GPL-3.0-only"},
 	}
 	var signals []map[string]any
 	for i, s := range p.Signals {
