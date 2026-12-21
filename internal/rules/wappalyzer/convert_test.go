@@ -194,3 +194,42 @@ func TestExpandTernaryRenumbersGroups(t *testing.T) {
 		}
 	}
 }
+
+// Upstream definitions are untrusted input: whatever technologies file
+// converts, every rule it produces must load as buhin writes it.
+func FuzzConvert(f *testing.F) {
+	for _, name := range []string{"a.json", "m.json"} {
+		data, err := os.ReadFile(filepath.Join("testdata", "src", "technologies", name))
+		if err != nil {
+			f.Fatal(err)
+		}
+		f.Add(data)
+	}
+	f.Add([]byte(`{"X":{"cats":[12],"js":{"x.y":"(a)?b\\;version:\\1?c:d"},"url":"^https?://x\\.example/(\\d)\\;version:\\1\\;confidence:20","requires":["Acme CMS"]}}`))
+	cats, err := os.ReadFile(filepath.Join("testdata", "src", "categories.json"))
+	if err != nil {
+		f.Fatal(err)
+	}
+	f.Fuzz(func(t *testing.T, data []byte) {
+		dir := t.TempDir()
+		src := filepath.Join(dir, "src")
+		os.MkdirAll(filepath.Join(src, "technologies"), 0o755)
+		os.WriteFile(filepath.Join(src, "categories.json"), cats, 0o644)
+		os.WriteFile(filepath.Join(src, "technologies", "f.json"), data, 0o644)
+		res, err := Convert(dir, "0123abc")
+		if err != nil {
+			return
+		}
+		out := filepath.Join(dir, "imported")
+		if err := Write(res, out, filepath.Join(dir, "categories.yaml")); err != nil {
+			t.Fatalf("write: %v", err)
+		}
+		loaded, err := rules.LoadDir(out, res.Categories)
+		if err != nil {
+			t.Fatalf("converted rules do not load: %v", err)
+		}
+		if len(loaded) != len(res.Rules) {
+			t.Fatalf("%d rules written, %d loaded", len(res.Rules), len(loaded))
+		}
+	})
+}

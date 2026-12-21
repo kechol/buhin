@@ -125,3 +125,41 @@ func TestParseJSON(t *testing.T) {
 		t.Fatalf("%v %+v", err, r)
 	}
 }
+
+// A rule that loads must format to canonical YAML that loads again and
+// formats to the same bytes: `rules check` rewrites files in place, and
+// rule files and AI proposals are untrusted input.
+func FuzzParseRule(f *testing.F) {
+	for _, name := range []string{"testdata/next-js.yaml", "testdata/wordpress.yaml"} {
+		data, err := os.ReadFile(name)
+		if err != nil {
+			f.Fatal(err)
+		}
+		f.Add(data, false)
+	}
+	f.Add([]byte("schema: buhin.rule/v1\nid: x\npatch:\n  disable: [a]\n  add:\n    - {id: b, in: html.raw, matches: '(?i)x(\\d+)', version: $1}\n"), false)
+	f.Add([]byte(`{"schema":"buhin.rule/v1","id":"x","name":"X","categories":["cms"],"detect":{"any":[{"id":"a","in":"page.url","contains":"/x/"}]},"provenance":{"origin":"ai-proposed","license":"GPL-3.0"}}`), true)
+	f.Add([]byte(`{"schema":"buhin.rule/v1","id":"x","name":"X\u0085\u007f","categories":["cms"],"detect":{"any":[{"id":"a","in":"page.url","contains":"/x/"}]},"provenance":{"origin":"ai-proposed","license":"GPL-3.0"}}`), true)
+	f.Fuzz(func(t *testing.T, data []byte, asJSON bool) {
+		parse := ParseYAML
+		if asJSON {
+			parse = ParseJSON
+		}
+		r, err := parse("f", data)
+		if err != nil {
+			return
+		}
+		canon, err := Format(r)
+		if err != nil {
+			t.Fatalf("format: %v", err)
+		}
+		again, err := ParseYAML("f", canon)
+		if err != nil {
+			t.Fatalf("canonical form does not load: %v\n%s", err, canon)
+		}
+		twice, err := Format(again)
+		if err != nil || string(twice) != string(canon) {
+			t.Fatalf("formatting is not stable: %v\n%s\n---\n%s", err, canon, twice)
+		}
+	})
+}
