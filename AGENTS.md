@@ -144,5 +144,3 @@ artifacts as public.
 - For an item still open in spec §12, proceed with a provisional value and leave `TODO(spec§12)` where it is
   used.
 - A task is done only when its acceptance criteria are met and both `go test ./...` and `go vet ./...` pass.
-- When a backlog task's note says `was B-NNN`, take its scope and acceptance criteria from the maintainer's
-  original plan `.output/backlog-original.md`, if it exists, and nest them under the task when starting it.
