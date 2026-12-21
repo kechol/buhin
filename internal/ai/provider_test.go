@@ -111,8 +111,15 @@ func TestOpenAI(t *testing.T) {
 	}
 	var sent chatRequest
 	json.Unmarshal(bodies()[0], &sent)
-	if sent.ResponseFormat.Type != "json_schema" || len(sent.ResponseFormat.JSONSchema.Schema) == 0 || sent.Temperature != 0 {
+	if sent.ResponseFormat.Type != "json_schema" || len(sent.ResponseFormat.JSONSchema.Schema) == 0 {
 		t.Errorf("request %s", bodies()[0])
+	}
+	var keys map[string]any
+	json.Unmarshal(bodies()[0], &keys)
+	for _, key := range []string{"temperature", "top_p"} {
+		if _, ok := keys[key]; ok {
+			t.Errorf("request sends %s", key)
+		}
 	}
 }
 

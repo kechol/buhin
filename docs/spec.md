@@ -664,7 +664,7 @@ Evidence passed to the LLM:
 
 1. **Selection and compression**: merge duplicates in the unexplained evidence, truncate values to 200 characters (initial value) and apply the redaction of 5.3. URLs are sent without their query and fragment. Fragments are taken from `asset.bundle` and `html.script.inline` (license comments, error message literals, global property names), from `html.raw` (HTML comments) and from the error page's visible text, at most 10 of each kind per body; a fragment's ID is its record's ID with a suffix (`e7.2` comes from `e7`).
 2. **Budget**: select in priority order to fit the input token limit (initial value 8,000), estimating one token per three bytes. The priority is "third-party hosts > non-standard headers > cookies > JS globals > bundle fragments > others".
-3. **Query**: enforce a JSON schema and query once, at temperature 0 where the provider accepts a temperature (current Claude models reject sampling parameters, so `anthropic` sends none).
+3. **Query**: enforce a JSON schema and query once. Neither provider sends sampling parameters such as `temperature`: current Claude models reject them, and an OpenAI-compatible server may reject them for reasoning models, so each provider's defaults apply.
 4. **Validation** (8.4)
 5. **Integration**: add the accepted claims as detections with `source: "ai"`. When rule-based evidence exists for the same technology, add to the probabilistic combination (`source` is then `rule`).
 

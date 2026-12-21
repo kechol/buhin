@@ -30,7 +30,6 @@ type chatRequest struct {
 	Model          string         `json:"model"`
 	Messages       []chatMessage  `json:"messages"`
 	MaxTokens      int            `json:"max_tokens"`
-	Temperature    float64        `json:"temperature"`
 	ResponseFormat responseFormat `json:"response_format"`
 }
 
@@ -72,7 +71,6 @@ func (p *openAIProvider) Complete(ctx context.Context, req Request) (Response, e
 			{Role: "user", Content: userText(req)},
 		},
 		MaxTokens:      req.MaxTokens,
-		Temperature:    0, // spec §8.2: temperature 0 where the provider accepts one
 		ResponseFormat: responseFormat{Type: "json_schema", JSONSchema: jsonSchema{Name: "answer", Strict: true, Schema: req.Schema}},
 	})
 	if err != nil {
