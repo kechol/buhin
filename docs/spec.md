@@ -220,6 +220,7 @@ buhin/
 | Asset fetch limit | 20 files and 10MB in total across JS, CSS and source maps (the favicon and `/robots.txt` are not counted). Same-site files first, in page order |
 | Render wait | Until the network is idle or 10 seconds pass (4.4) |
 
+- The per-host limits count buhin's own requests: the page, assets, probes and JARM handshakes. Requests the rendering browser makes through buhin's proxy (4.4) are not counted; the render wait bounds them.
 - Private, loopback and link-local destinations are refused by default. Both the IP after name resolution and every redirect destination are checked when connecting; a request sent through a proxy has its destination checked before the request instead, and the connection to the proxy itself is not refused. `--allow-private` lifts this.
 - Responses are requested with `Accept-Encoding: gzip, deflate` and decompressed by buhin, so the response size limit applies to the bytes received and the decompressed size limit to the result. Cookies set along a redirect chain are sent on to the next hop and all become `http.cookie` evidence.
 - Active mode respects `Disallow` in `robots.txt` (RFC 9309): the groups for the product token `buhin`, else those for `*`; the longest matching pattern decides and `Allow` wins a tie. `robots.txt` is requested once per origin in a run and shared with the assets step; a server error or no response sends no probes, with a warning. It never bypasses authentication, attempts vulnerabilities or brute-forces paths.
