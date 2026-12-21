@@ -37,6 +37,7 @@ go vet ./...
 scripts/check-spdx.sh                                    # every Go file starts with the SPDX identifier
 go run ./cmd/buhin rules check --no-fix rules/own rules/patches
 go test -race ./...
+gh actions-lock --verify                                 # workflows match .github/workflows/actions.lock
 ```
 
 Some tests compare against files you regenerate when a change is intended:
