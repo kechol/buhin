@@ -70,7 +70,9 @@ There is no public library API: new packages go under `internal/`.
 ## Dependencies
 
 A new module needs, before any code uses it: a `Proposed` line in `docs/decisions.md` (accepted before
-use), a license compatible with GPL-3.0, and its copyright notice in `NOTICE`. Prefer the standard
+use), a license compatible with GPL-3.0, and its copyright notice in `NOTICE`. `NOTICE` covers every
+module compiled into the binary, indirect ones included:
+`go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}}{{end}}{{end}}' ./cmd/buhin | sort -u` lists them. Prefer the standard
 library and the modules already in `go.mod` (spec §11.1). Never copy code from GPL projects such as
 WhatWeb or wappalyzer-next.
 

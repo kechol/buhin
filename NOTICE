@@ -16,6 +16,99 @@ under GPL-3.0. The rules were converted to the buhin.rule/v1 format by
 
 Third-party dependencies
 ------------------------
-The copyright notices of the Go modules compiled into buhin are listed below.
+The Go modules compiled into buhin, their licenses and their copyright notices.
+The full license texts are in each module's source.
 
-  (recorded when dependencies are added)
+  github.com/andybalholm/cascadia (BSD-2-Clause)
+    Copyright (c) 2011 Andy Balholm. All rights reserved.
+
+  github.com/anthropics/anthropic-sdk-go (Apache-2.0)
+    Copyright 2023 Anthropic, PBC.
+
+  github.com/bahlo/generic-list-go (BSD-3-Clause)
+    Copyright (c) 2009 The Go Authors. All rights reserved.
+
+  github.com/buger/jsonparser (MIT)
+    Copyright (c) 2016 Leonid Bugaev
+
+  github.com/dlclark/regexp2 (MIT)
+    Copyright (c) Doug Clark
+
+  github.com/go-logr/logr (Apache-2.0)
+    Copyright 2019 The logr Authors.
+    Copyright 2020 The logr Authors.
+    Copyright 2021 The logr Authors.
+    Copyright 2023 The logr Authors.
+
+  github.com/go-logr/stdr (Apache-2.0)
+    Copyright 2019 The logr Authors.
+
+  github.com/go-rod/rod (MIT)
+    Copyright 2019 Yad Smood
+
+  github.com/google/jsonschema-go (MIT)
+    Copyright (c) 2025 JSON Schema Go Project Authors
+
+  github.com/hdm/jarm-go (BSD-3-Clause)
+    Copyright (c) 2020, Rumble, Inc. All rights reserved.
+
+  github.com/invopop/jsonschema (MIT)
+    Copyright (C) 2014 Alec Thomas
+
+  github.com/miekg/dns (BSD-3-Clause)
+    Copyright (c) 2009, The Go Authors. Extensions copyright (c) 2011, Miek Gieben.
+
+  github.com/modelcontextprotocol/go-sdk (MIT and Apache-2.0)
+    Copyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC.
+
+  github.com/pb33f/ordered-map (Apache-2.0)
+    (the license names no copyright holder)
+
+  github.com/santhosh-tekuri/jsonschema (Apache-2.0)
+    (the license names no copyright holder)
+
+  github.com/segmentio/asm (MIT)
+    Copyright (c) 2021 Segment
+
+  github.com/segmentio/encoding (MIT)
+    Copyright (c) 2019 Segment.io, Inc.
+
+  github.com/spf13/cobra (Apache-2.0)
+    Copyright 2013-2023 The Cobra Authors
+
+  github.com/spf13/pflag (BSD-3-Clause)
+    Copyright (c) 2012 Alex Ogier. All rights reserved.
+    Copyright (c) 2012 The Go Authors. All rights reserved.
+
+  github.com/standard-webhooks/standard-webhooks/libraries (MIT)
+    Copyright (c) 2023 Svix (https://www.svix.com)
+
+  github.com/tidwall/gjson, match, sjson (MIT)
+    Copyright (c) 2016 Josh Baker
+
+  github.com/tidwall/pretty (MIT)
+    Copyright (c) 2017 Josh Baker
+
+  github.com/yosida95/uritemplate (BSD-3-Clause)
+    Copyright (C) 2016, Kohei YOSHIDA <https://yosida95.com/>. All rights reserved.
+
+  github.com/ysmood/goob, leakless (MIT)
+    Copyright 2019 Yad Smood
+
+  github.com/ysmood/got, gson (MIT)
+    Copyright 2020 Yad Smood
+
+  github.com/ysmood/fetchup (MIT)
+    Copyright (c) 2023 Yad Smood
+
+  go.opentelemetry.io/auto/sdk, otel, otel/metric, otel/trace (Apache-2.0)
+    Copyright The OpenTelemetry Authors
+
+  go.yaml.in/yaml/v3, v4 (MIT and Apache-2.0)
+    Copyright (c) 2006-2010 Kirill Simonov
+    Copyright (c) 2006-2011 Kirill Simonov
+    Copyright (c) 2011-2019 Canonical Ltd
+    Copyright 2011-2016 Canonical Ltd.
+
+  golang.org/x/net, oauth2, sync, sys, text, time (BSD-3-Clause)
+    Copyright 2009 The Go Authors.
