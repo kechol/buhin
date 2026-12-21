@@ -17,12 +17,17 @@ buhin は、Web サイトが使っている技術を、外からのアクセス�
 
 ## インストール
 
-GitHub のリリースから手元の環境のバイナリーをダウンロードするか、Go でソースからビルドします。
+macOS と Linux では Homebrew でインストールできます。Go でソースからビルドすることもできます。
 
 ```sh
+brew install --cask kechol/tap/buhin
+# または
 go install github.com/kechol/buhin/cmd/buhin@latest
 buhin version
 ```
+
+Windows を含む各環境のアーカイブは[リリース](https://github.com/kechol/buhin/releases)からもダウンロードでき、
+`checksums.txt` と照合できます。
 
 `--render` は、インストール済みの Chrome か Chromium を使います。どちらもなければ、最初に使うときに
 Chromium をダウンロードします。

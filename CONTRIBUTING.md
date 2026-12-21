@@ -87,6 +87,23 @@ If you cannot update the Japanese translations, say so in the pull request.
 - This repository is public. Use reserved example domains (`example.com`, `.example`) in tests and
   documentation, and never add credentials, private hosts or personal data.
 
+## Releases
+
+A maintainer releases by updating `CHANGELOG.md` (`Unreleased` becomes the version heading) and pushing a signed
+tag on `main`: `git tag -s vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z`.
+
+Pushing the tag runs `.github/workflows/release.yml` (D-023): the tests, then GoReleaser, which builds `linux`,
+`darwin` and `windows` binaries for `amd64` and `arm64`, attaches the archives, `checksums.txt` and the rule pack
+(`pack.json.gz` and its checksum, which `buhin rules update` downloads) to a GitHub release, and updates the
+Homebrew cask in `kechol/homebrew-tap`. The release notes list the commits since the previous tag under Breaking
+changes, Features, Bug fixes and Performance; other commit types are left out. Last, `actions/attest` attests every
+archive in `checksums.txt`, so a download can be checked with `gh attestation verify <archive> --repo kechol/buhin`.
+
+The job runs in the `release` environment, which admits only `v*` tags. It pushes the cask with a short-lived token
+from a GitHub App installed on `kechol/homebrew-tap` with contents write access: the App's Client ID is the
+environment variable `HOMEBREW_TAP_APP_CLIENT_ID` and its private key the environment secret
+`HOMEBREW_TAP_APP_PRIVATE_KEY`.
+
 ## Security issues
 
 Do not report vulnerabilities in public issues. See [SECURITY.md](SECURITY.md).

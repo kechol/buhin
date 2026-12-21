@@ -6,10 +6,16 @@ on:
 
 permissions:
   contents: write
+  # For actions/attest: the OIDC token that signs the attestation, and storing it.
+  id-token: write
+  attestations: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    # The tap's GitHub App key is an environment secret; the environment only
+    # admits v* tags.
+    environment: release
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -23,10 +29,24 @@ jobs:
           sum="$RUNNER_TEMP/pack.json.gz.sha256"
           (cd rules && sha256sum pack.json.gz) > "$sum"
           echo "PACK_SHA256_FILE=$sum" >> "$GITHUB_ENV"
+      - name: Token for the Homebrew tap
+        id: tap-token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ vars.HOMEBREW_TAP_APP_CLIENT_ID }}
+          private-key: ${{ secrets.HOMEBREW_TAP_APP_PRIVATE_KEY }}
+          owner: kechol
+          repositories: homebrew-tap
+          permission-contents: write
       - uses: goreleaser/goreleaser-action@v7.3.0
         with:
           distribution: goreleaser
-          version: '~> v2'
+          version: v2.20.6
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_TAP_GITHUB_TOKEN: ${{ steps.tap-token.outputs.token }}
+      - name: Attest the release archives
+        uses: actions/attest@v4.2.2
+        with:
+          subject-checksums: ./dist/checksums.txt

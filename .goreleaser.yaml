@@ -1,4 +1,11 @@
+# GoReleaser configuration (D-023). The release workflow runs it on v* tags.
 version: 2
+
+project_name: buhin
+
+before:
+  hooks:
+    - go mod tidy -diff
 
 builds:
   - id: buhin
@@ -15,22 +22,61 @@ builds:
 
 archives:
   - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     format_overrides:
       - goos: windows
         formats: [zip]
     files:
       - LICENSE
       - NOTICE
-      - README.md
+      - README*.md
 
 checksum:
   name_template: checksums.txt
 
+# Named here so the release does not depend on how the clone's remote is set.
 release:
+  github:
+    owner: kechol
+    name: buhin
   # rules update downloads these two from the latest release (spec §2.3).
   extra_files:
     - glob: rules/pack.json.gz
     - glob: "{{ .Env.PACK_SHA256_FILE }}"
 
 changelog:
-  use: git
+  use: github
+  sort: asc
+  abbrev: 7
+  format: "{{ .SHA }} {{ .Message }}"
+  # Conventional Commits; the first matching group wins, and commits of other
+  # types (docs, refactor, test, build, ci, chore) are left out.
+  groups:
+    - title: Breaking changes
+      regexp: '^[a-z]+(\([^)]*\))?!:.+$'
+      order: 0
+    - title: Features
+      regexp: '^feat(\([^)]*\))?:.+$'
+      order: 1
+    - title: Bug fixes
+      regexp: '^fix(\([^)]*\))?:.+$'
+      order: 2
+    - title: Performance
+      regexp: '^perf(\([^)]*\))?:.+$'
+      order: 3
+
+homebrew_casks:
+  - repository:
+      owner: kechol
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/kechol/buhin
+    description: Identifies the technologies a website uses, from external access alone
+    license: GPL-3.0-only
+    # The binary is not notarized; without this, macOS refuses to run it.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/{{ .ProjectName }}"]
+          end

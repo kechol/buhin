@@ -17,12 +17,17 @@ buhin identifies the technologies a website uses, from external access alone.
 
 ## Install
 
-Download a binary for your platform from the GitHub releases, or build from source with Go:
+Install with Homebrew on macOS or Linux, or build from source with Go:
 
 ```sh
+brew install --cask kechol/tap/buhin
+# or
 go install github.com/kechol/buhin/cmd/buhin@latest
 buhin version
 ```
+
+You can also download an archive for your platform, Windows included, from the
+[releases](https://github.com/kechol/buhin/releases) and check it against `checksums.txt`.
 
 `--render` uses an installed Chrome or Chromium, and downloads Chromium on first use when there is none.
 
