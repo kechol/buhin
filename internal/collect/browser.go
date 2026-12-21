@@ -15,6 +15,7 @@ import (
 
 	"github.com/go-rod/rod"
 	"github.com/go-rod/rod/lib/launcher"
+	"github.com/go-rod/rod/lib/launcher/flags"
 	"github.com/go-rod/rod/lib/proto"
 	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/evidence"
@@ -33,6 +34,10 @@ type Browser struct {
 	launcher *launcher.Launcher
 	browser  *rod.Browser
 	err      error
+	// launchFlags are added to the browser's command line; tests use them
+	// to reproduce what Chrome does on real sites, such as running a frame
+	// in a process of its own.
+	launchFlags map[string]string
 }
 
 // NewBrowser creates a Browser whose requests follow the destination and
@@ -84,6 +89,9 @@ func (b *Browser) launch() error {
 		Set("host-resolver-rules", "MAP * ~NOTFOUND, EXCLUDE 127.0.0.1")
 	if b.f.o.Insecure {
 		b.launcher.Set("ignore-certificate-errors")
+	}
+	for name, value := range b.launchFlags {
+		b.launcher.Set(flags.Flag(name), value)
 	}
 	u, err := b.launcher.Launch()
 	if err != nil {
@@ -388,6 +396,23 @@ func frameDOM(p *rod.Page, parentURL, domain string, queries [][2]string, depth 
 		return
 	}
 	for _, el := range frames {
+		n, err := el.Describe(1, true)
+		if err != nil {
+			continue
+		}
+		// Chrome runs some frames in a process of their own, such as those
+		// of always-isolated origins like accounts.google.com. Their element
+		// carries no document, and they cannot be read through it (spec §4.4).
+		if n.ContentDocument == nil {
+			src := ""
+			for i := 0; i+1 < len(n.Attributes); i += 2 {
+				if n.Attributes[i] == "src" {
+					src = n.Attributes[i+1]
+				}
+			}
+			out.Warnings = append(out.Warnings, fmt.Sprintf("frame %q in %s runs in another process; not read", src, parentURL))
+			continue
+		}
 		f, err := el.Frame()
 		if err != nil {
 			continue

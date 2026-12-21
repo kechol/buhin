@@ -438,3 +438,31 @@ func TestRenderFrameDOM(t *testing.T) {
 		t.Fatalf("frame html.dom scopes = %v, want %v (warnings %v)", scopes, want, r.Warnings)
 	}
 }
+
+// A frame that Chrome runs in a process of its own is skipped with a warning,
+// and the page is still read (spec §4.4).
+func TestRenderOutOfProcessFrame(t *testing.T) {
+	needBrowser(t)
+	widget := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprint(w, `<html><body><div id="chat-widget"></div></body></html>`)
+	}))
+	defer widget.Close()
+	widgetURL := strings.Replace(widget.URL, "127.0.0.1", "localhost", 1) + "/"
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, `<html><body><div id="own-panel"></div><iframe src="%s"></iframe></body></html>`, widgetURL)
+	}))
+	defer site.Close()
+	b := NewBrowser(NewFetcher(HTTPOptions{Deny: noDeny}), io.Discard)
+	// Every cross-site frame then runs in its own process.
+	b.launchFlags = map[string]string{"site-per-process": ""}
+	defer b.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	r, err := b.Render(ctx, site.URL+"/", site.URL+"/", nil, [][2]string{{"#chat-widget", ""}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.ContainsFunc(r.Warnings, func(w string) bool { return strings.Contains(w, widgetURL) && strings.Contains(w, "another process") }) {
+		t.Fatalf("no warning about the out-of-process frame: %v", r.Warnings)
+	}
+}
