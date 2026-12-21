@@ -31,6 +31,9 @@ The full license texts are in each module's source.
   github.com/buger/jsonparser (MIT)
     Copyright (c) 2016 Leonid Bugaev
 
+  github.com/cespare/xxhash/v2 (MIT)
+    Copyright (c) 2016 Caleb Spare
+
   github.com/dlclark/regexp2 (MIT)
     Copyright (c) Doug Clark
 
@@ -60,6 +63,11 @@ The full license texts are in each module's source.
 
   github.com/modelcontextprotocol/go-sdk (MIT and Apache-2.0)
     Copyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC.
+
+  github.com/pb33f/go-yaml (MIT and Apache-2.0)
+    Copyright 2006-2010 Kirill Simonov
+    Copyright 2011-2019 Canonical Ltd
+    Copyright 2025 The go-yaml Project Contributors
 
   github.com/pb33f/ordered-map (Apache-2.0)
     (the license names no copyright holder)
@@ -101,10 +109,10 @@ The full license texts are in each module's source.
   github.com/ysmood/fetchup (MIT)
     Copyright (c) 2023 Yad Smood
 
-  go.opentelemetry.io/auto/sdk, otel, otel/metric, otel/trace (Apache-2.0)
+  go.opentelemetry.io/auto/sdk, otel, otel/log, otel/metric, otel/trace (Apache-2.0)
     Copyright The OpenTelemetry Authors
 
-  go.yaml.in/yaml/v3, v4 (MIT and Apache-2.0)
+  go.yaml.in/yaml/v3 (MIT and Apache-2.0)
     Copyright (c) 2006-2010 Kirill Simonov
     Copyright (c) 2006-2011 Kirill Simonov
     Copyright (c) 2011-2019 Canonical Ltd
