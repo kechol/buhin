@@ -1,0 +1,4 @@
+schema: buhin.rule/v1
+id: bidmatic
+patch:
+  disable: [js-0]

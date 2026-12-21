@@ -1,0 +1,8 @@
+schema: buhin.rule/v1
+id: dreamdata
+patch:
+  disable: [scriptSrc-0, dom-0, js-0, js-1]
+  add:
+    - id: own-script
+      in: html.script.src
+      contains: '.dreamdata.cloud/'

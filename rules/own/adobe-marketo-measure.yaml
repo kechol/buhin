@@ -1,0 +1,32 @@
+schema: buhin.rule/v1
+id: adobe-marketo-measure
+name: Adobe Marketo Measure
+categories: [marketing-automation, analytics]
+detect:
+  any:
+    - id: script
+      in: html.script.src
+      contains: '.bizible.com/'
+    - id: link
+      in: html.dom
+      select: 'link[href*=''.bizible.com'']'
+      exists: true
+    - id: tracking-global
+      in: js.global
+      path: BizTrackingA
+      exists: true
+    - id: global
+      in: js.global
+      path: Bizible
+      exists: true
+meta:
+  website: https://business.adobe.com/products/marketo/measure.html
+tests:
+  - bundle: testdata/bundles/marketing
+    expect: {detected: true}
+  - bundle: testdata/bundles/plain
+    expect: {detected: false}
+provenance:
+  origin: own
+  license: GPL-3.0-only
+  verified: '2026-12-21'

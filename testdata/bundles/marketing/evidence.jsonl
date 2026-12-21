@@ -1,0 +1,2 @@
+{"id": "e1", "in": "html.script.src", "name": null, "path": null, "select": null, "attr": null, "value": "https://cdn.bizible.com/scripts/bizible.js", "url": "https://www.example.com/", "scope": "third-party", "mode": "passive"}
+{"id": "e2", "in": "html.script.src", "name": null, "path": null, "select": null, "attr": null, "value": "https://cdn.dreamdata.cloud/scripts/analytics/v1/dreamdata.min.js", "url": "https://www.example.com/", "scope": "third-party", "mode": "passive"}
