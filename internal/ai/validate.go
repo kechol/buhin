@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/kechol/buhin/internal/config"
+	"github.com/kechol/buhin/internal/rules"
 )
 
 // Answer is the response of spec §8.3.
@@ -83,7 +84,7 @@ func Validate(ctx context.Context, raw json.RawMessage, sel *Selected, categorie
 		if d.Version != nil {
 			c.Version = majorVersion.FindString(*d.Version)
 		}
-		if k := slices.IndexFunc(known, func(k Known) bool { return strings.EqualFold(k.Name, name) || k.ID == slug(name) }); k >= 0 {
+		if k := slices.IndexFunc(known, func(k Known) bool { return strings.EqualFold(k.Name, name) || k.ID == rules.Slug(name) }); k >= 0 {
 			c.Existing = known[k].ID
 		}
 		key := strings.ToLower(name)
@@ -134,20 +135,13 @@ func mergeIDs(a, b []string) []string {
 	return a
 }
 
-// slug turns a name into the form of a rule ID.
-func slug(name string) string {
-	return strings.Trim(nonSlug.ReplaceAllString(strings.ToLower(name), "-"), "-")
-}
-
-var nonSlug = regexp.MustCompile(`[^a-z0-9]+`)
-
 // packageName is the npm package a library name most likely refers to: the
 // name itself when it is a valid package name, else its slug.
 func packageName(name string) string {
 	if validPackage.MatchString(name) {
 		return name
 	}
-	return slug(name)
+	return rules.Slug(name)
 }
 
 var validPackage = regexp.MustCompile(`^(@[a-z0-9][a-z0-9._~-]*/)?[a-z0-9][a-z0-9._~-]*$`)

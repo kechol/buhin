@@ -91,14 +91,6 @@ type category struct {
 	Name string `json:"name"`
 }
 
-var nonAlnum = regexp.MustCompile(`[^a-z0-9]+`)
-
-// Slug is the ID of a technology or category name: lower-cased, with runs
-// of other characters replaced by one '-'.
-func Slug(name string) string {
-	return strings.Trim(nonAlnum.ReplaceAllString(strings.ToLower(name), "-"), "-")
-}
-
 // Convert reads src/technologies/*.json and src/categories.json under dir.
 func Convert(dir, commit string) (*Result, error) {
 	techs := map[string]technology{}
@@ -131,7 +123,7 @@ func Convert(dir, commit string) (*Result, error) {
 		if err != nil {
 			return nil, fmt.Errorf("categories.json: category id %q is not a number", id)
 		}
-		slug := Slug(cat.Name)
+		slug := rules.Slug(cat.Name)
 		if _, dup := c.res.Categories[slug]; dup || slug == "" {
 			return nil, fmt.Errorf("categories.json: category %q has a duplicate or empty slug %q", cat.Name, slug)
 		}
@@ -170,7 +162,7 @@ func (c *converter) convert(techs map[string]technology, commit string) {
 	c.res.Stats.Technologies = len(techs)
 	groups := map[string][]string{}
 	for name := range techs {
-		groups[Slug(name)] = append(groups[Slug(name)], name)
+		groups[rules.Slug(name)] = append(groups[rules.Slug(name)], name)
 	}
 	ids := make([]string, 0, len(groups))
 	for id, names := range groups {
@@ -449,7 +441,7 @@ func (c *converter) relations(r *rules.Rule, name string, t technology, built ma
 			c.quarantine(name, fieldName, raw, err.Error())
 			return "", nil, false
 		}
-		id := Slug(p.expr)
+		id := rules.Slug(p.expr)
 		if built[id] == nil || id == r.ID {
 			c.quarantine(name, fieldName, raw, "technology not imported")
 			return "", nil, false

@@ -2,8 +2,22 @@
 
 package rules
 
+import (
+	"regexp"
+	"strings"
+)
+
 // SchemaID is the value of the schema key of every rule (spec §6.2).
 const SchemaID = "buhin.rule/v1"
+
+var nonAlnum = regexp.MustCompile(`[^a-z0-9]+`)
+
+// Slug is the ID form of a name (spec §6.7): lower-cased, each run of
+// other characters replaced by one '-', with no '-' at either end. It
+// gives technology IDs and category slugs.
+func Slug(name string) string {
+	return strings.Trim(nonAlnum.ReplaceAllString(strings.ToLower(name), "-"), "-")
+}
 
 // Rule is one technology's detection definition, or a patch when Patch is
 // set (spec §6.2, §6.5).
