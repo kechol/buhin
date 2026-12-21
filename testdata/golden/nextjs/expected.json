@@ -16,7 +16,7 @@
         "web-servers",
         "static-site-generator"
       ],
-      "confidence": 0.91,
+      "confidence": 0.973,
       "cpe": "cpe:2.3:a:vercel:next.js:*:*:*:*:*:*:*:*",
       "evidence": [
         {
@@ -30,6 +30,18 @@
           "in": "asset.sourcemap",
           "rule": "next-js#own-sourcemap",
           "value": "webpack://_N_E/webpack/bootstrap"
+        },
+        {
+          "id": "e16",
+          "in": "html.script.src",
+          "rule": "next-js#own-script",
+          "value": "http://127.0.0.1:51989/_next/static/chunks/main-4e5f6a7b.js"
+        },
+        {
+          "id": "e17",
+          "in": "html.script.src",
+          "rule": "next-js#own-script",
+          "value": "http://127.0.0.1:51989/_next/static/chunks/webpack-0a1b2c3d.js"
         },
         {
           "id": "e22",
@@ -49,7 +61,7 @@
       "categories": [
         "javascript-frameworks"
       ],
-      "confidence": 0.91,
+      "confidence": 0.973,
       "cpe": "cpe:2.3:a:facebook:react:*:*:*:*:*:*:*:*",
       "evidence": [
         {
@@ -88,17 +100,6 @@
       "version": null
     }
   ],
-  "unexplained": [
-    {
-      "id": "e16",
-      "in": "html.script.src",
-      "value": "http://127.0.0.1:51989/_next/static/chunks/main-4e5f6a7b.js"
-    },
-    {
-      "id": "e17",
-      "in": "html.script.src",
-      "value": "http://127.0.0.1:51989/_next/static/chunks/webpack-0a1b2c3d.js"
-    }
-  ],
+  "unexplained": [],
   "warnings": []
 }

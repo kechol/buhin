@@ -5,6 +5,9 @@ patch:
     - id: own-sourcemap
       in: asset.sourcemap
       prefix: 'webpack://_N_E/'
+    - id: own-script
+      in: html.script.src
+      contains: '/_next/static/'
   set:
     relations:
       implies:
