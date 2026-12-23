@@ -1,9 +1,9 @@
 # Writing rules
 
 buhin detects a technology when a rule's signals match the evidence it collected. This guide shows how to
-write your own rules, how to change distributed rules with patches, and how to test both. The complete
-format is in [spec §6](spec.md#6-rule-format-buhinrulev1) and
-[`schema/rule.v1.schema.json`](../schema/rule.v1.schema.json).
+write your own rules, how to change distributed rules with patches, and how to test both. Every field,
+selector and category is listed in [the rule format reference](rule-reference.md); how buhin judges them is
+in [spec §6](spec.md#6-rule-format-buhinrulev1).
 
 ## Where rules live
 
@@ -65,14 +65,14 @@ live-chat
 | `schema` | Always `buhin.rule/v1` |
 | `id` | Lowercase letters, digits and `-`. Must equal the file name without `.yaml`, and never changes |
 | `name` | The name shown in results |
-| `categories` | Category slugs, such as `cms`, `analytics` or `live-chat`. The list is [`rules/categories.yaml`](../rules/categories.yaml); `rules check` rejects an unknown one |
+| `categories` | Category slugs, such as `cms`, `analytics` or `live-chat`. The list is in [the reference](rule-reference.md#categories); `rules check` rejects an unknown one |
 | `detect.any` | The signals; the technology is detected when any of them matches |
 | `tests` | Bundles and what judging them should give (optional, but recommended) |
 | `provenance` | `origin` is `user` for your own rules; `license` is the license you share the rule under |
 
 Optional fields: `detect.none` (signals that cancel the detection), `relations` (other technologies this one
 implies, requires or excludes) and `meta` (`website`, `cpe`, `description` and so on, not used for
-detection).
+detection). [The reference](rule-reference.md) lists every field.
 
 ## Signals
 
@@ -86,8 +86,8 @@ A signal names a kind of evidence with `in`, and tests its value with exactly on
   weight: 0.8 # optional; how much this match counts
 ```
 
-Commonly used selectors (the full list, with the mode each needs, is in
-[spec §5.2](spec.md#52-selectors)):
+Commonly used selectors (the full list, with when each is collected, is in
+[the reference](rule-reference.md#selectors)):
 
 | Selector | Matched against | Extra field |
 | --- | --- | --- |
