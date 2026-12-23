@@ -19,7 +19,8 @@ import (
 // fakeCLI puts on PATH an executable named exe that prints the recorded
 // events of fixture and exits with code, keeping its arguments, standard
 // input and working directory in the returned directory. script, when
-// set, replaces the body that prints the fixture, which is in $EVENTS.
+// set, replaces the body that prints the fixture, which is in $EVENTS;
+// it may record more in $REC.
 func fakeCLI(t *testing.T, exe, fixture string, code int, script string) string {
 	t.Helper()
 	if runtime.GOOS == "windows" {
@@ -34,7 +35,7 @@ func fakeCLI(t *testing.T, exe, fixture string, code int, script string) string 
 		script = `cat "$EVENTS"`
 	}
 	body := "#!/bin/sh\n" +
-		"EVENTS='" + events + "'\n" +
+		"EVENTS='" + events + "'\nREC='" + rec + "'\n" +
 		"if [ \"$1\" = --version ]; then echo '9.9.9 (Fake)'; exit 0; fi\n" +
 		"for a in \"$@\"; do printf '%s\\n' \"$a\"; done > '" + rec + "/args'\n" +
 		"pwd > '" + rec + "/pwd'\n" +

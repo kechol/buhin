@@ -123,9 +123,11 @@ func (p *cliProvider) Complete(ctx context.Context, req Request) (Response, erro
 	if err != nil {
 		return Response{}, err
 	}
+	ownGroup(cmd)
 	if err := cmd.Start(); err != nil {
 		return Response{}, fmt.Errorf("%s: %w", p.exe, err)
 	}
+	defer relayInterrupts(cmd)()
 	parser := p.parser()
 	sc := bufio.NewScanner(stdout)
 	sc.Buffer(nil, 16<<20)
