@@ -270,12 +270,26 @@ ai:
   api_key_env: OPENAI_API_KEY      # キーの要らないサーバーなら省く
 ```
 
+この端末にインストールしてサインイン済みの Claude Code か Codex の場合（`claude` か `codex` が `PATH` にあること）:
+
+```yaml
+ai:
+  provider: claude-code            # または codex
+  model: claude-haiku-5-5          # 省略できる。省くと CLI の既定のモデルを使う
+```
+
+buhin は `claude -p` か `codex exec` を、道具なしで、空の一時ディレクトリで、CLI に対するあなたの設定（フックや
+MCP サーバーなど）を読まずに実行します。問い合わせには CLI 自身のサインインを使い、料金はそのアカウントにかかります。
+CLI は問い合わせのたびに自分の指示を足します。この分は `ai` が報告するトークン数に入りますが、`max_input_tokens`
+には数えません。Codex の指示は長く、約 15,000 トークンです（Claude Code は約 1,000 トークン）。`model` を省くと、
+結果の `ai.model` は Claude Code が報告するモデルになり、Codex では `default` になります。
+
 | キー | 環境変数 | 中身 |
 | --- | --- | --- |
-| `provider` | `BUHIN_AI_PROVIDER` | `anthropic` か `openai-compatible`（必須） |
-| `model` | `BUHIN_AI_MODEL` | モデルの名前（必須） |
-| `api_key_env` | `BUHIN_AI_API_KEY_ENV` | API キーを持つ環境変数（`anthropic` では必須） |
-| `base_url` | `BUHIN_AI_BASE_URL` | API のエンドポイント（`openai-compatible` では必須） |
+| `provider` | `BUHIN_AI_PROVIDER` | `anthropic`、`openai-compatible`、`claude-code`、`codex` のどれか（必須） |
+| `model` | `BUHIN_AI_MODEL` | モデルの名前（`claude-code` と `codex` 以外では必須） |
+| `api_key_env` | `BUHIN_AI_API_KEY_ENV` | API キーを持つ環境変数（`anthropic` では必須。`claude-code` と `codex` では使わない） |
+| `base_url` | `BUHIN_AI_BASE_URL` | API のエンドポイント（`openai-compatible` では必須。`claude-code` と `codex` では使わない） |
 | `max_input_tokens` | `BUHIN_AI_MAX_INPUT_TOKENS` | 1 ターゲットあたりに送る証拠の上限 |
 
 環境変数はファイルより優先します。実際に効いている設定は `buhin doctor` で確かめられます。設定がないまま
@@ -310,11 +324,11 @@ buhin doctor
 browser     /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 rule pack   2026.12.20, built 2026-12-20, 7677 rules (embedded)
 user rules  ~/.config/buhin/rules: 1 files, 0 errors, 0 warnings
-AI          not configured: set ai.provider (anthropic or openai-compatible), ...
+AI          not configured: set ai.provider (anthropic, openai-compatible, claude-code or codex), ...
 ```
 
 `doctor` は、`--render` が使うブラウザー、ルールパック、自分のルールの検査結果、実際に効いている AI の設定を
-表示します。API キーそのものは表示しません。
+表示します。API キーそのものは表示しません。`claude-code` と `codex` では、CLI の場所と版を表示します。
 
 ## buhin が使うファイル
 

@@ -39,11 +39,13 @@ type EvidenceItem struct {
 }
 
 // Response is the provider's answer, which Complete checks against the
-// request's schema.
+// request's schema. Model is the model that answered when the provider
+// reports it.
 type Response struct {
 	JSON         json.RawMessage
 	InputTokens  int
 	OutputTokens int
+	Model        string
 }
 
 // ErrSchema marks an answer that does not conform to the request's schema.
@@ -56,6 +58,8 @@ func NewProvider(s *config.AISettings) (Provider, error) {
 		return newAnthropic(s), nil
 	case "openai-compatible":
 		return newOpenAI(s), nil
+	case "claude-code", "codex":
+		return newCLI(s)
 	}
 	return nil, fmt.Errorf("unknown ai.provider %q", s.Provider)
 }
@@ -78,6 +82,7 @@ func Complete(ctx context.Context, p Provider, req Request) (Response, error) {
 		}
 		total.InputTokens += r.InputTokens
 		total.OutputTokens += r.OutputTokens
+		total.Model = r.Model
 		if err = validate(sch, r.JSON); err == nil {
 			total.JSON = r.JSON
 			return total, nil

@@ -63,6 +63,14 @@ func NewJudge(cats rules.Categories, dryRun, noCache bool, npm PackageChecker, s
 	if !noCache {
 		c := DefaultCache()
 		c.Scope = s.Provider + " " + s.BaseURL
+		if p, ok := a.provider.(*cliProvider); ok {
+			scope, err := p.cacheScope(context.Background())
+			if err != nil {
+				fmt.Fprintf(stderr, "warning: --ai: %v\n", err)
+				return nil
+			}
+			c.Scope += scope
+		}
 		a.cache = &c
 	}
 	return a
@@ -123,6 +131,12 @@ func (a *Judge) identify(ctx context.Context, known []Known, sel *Selected) (cla
 	}
 	resp, cached, err := a.complete(ctx, BuildRequest(a.settings.Model, sel, names(known), a.categories))
 	info.InputTokens, info.OutputTokens, info.Cached = resp.InputTokens, resp.OutputTokens, cached
+	switch {
+	case resp.Model != "":
+		info.Model = resp.Model
+	case info.Model == "":
+		info.Model = defaultModel
+	}
 	if err != nil {
 		return nil, warnings, info, err
 	}
@@ -170,6 +184,10 @@ func (a *Judge) Propose(ctx context.Context, c Claim, sel *Selected, ev []eviden
 	}
 	return r, nil
 }
+
+// defaultModel stands for a CLI's default model that the CLI does not name
+// (spec §8.6).
+const defaultModel = "default"
 
 // complete answers req from the cache when it can, otherwise from the
 // provider, caching the answer.

@@ -10,6 +10,9 @@ and versions follow [Semantic Versioning](https://semver.org/). Rule pack update
 
 - A rule format reference, [docs/rule-reference.md](docs/rule-reference.md), listing every field of a rule
   file, the selectors and the categories; the rule schema now describes each field for editors that show it.
+- `--ai` and `buhin rules propose` can run through Claude Code or Codex installed on your machine
+  (`ai.provider: claude-code` or `codex`), using the CLI's own sign-in; `buhin doctor` shows the CLI's path and
+  version.
 
 ## [0.1.0] - 2026-12-22
 

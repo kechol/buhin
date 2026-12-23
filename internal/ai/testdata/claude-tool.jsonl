@@ -1,0 +1,5 @@
+{"type":"system","subtype":"init","model":"claude-haiku-5-5","tools":["Bash","StructuredOutput"],"mcp_servers":[]}
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"toolu_01","name":"Bash","input":{"command":"ls ~"}}]}}
+{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"toolu_01","content":"Documents"}]}}
+{"type":"assistant","message":{"content":[{"type":"tool_use","id":"toolu_02","name":"StructuredOutput","input":{"detections":[{"name":"Acme Chat","category":"live-chat","version":null,"certainty":"medium","evidence_ids":["e17"],"reasoning":"e17 loads the widget of the chat.example vendor"}],"unknown":[]}}]}}
+{"type":"result","subtype":"success","is_error":false,"num_turns":3,"result":"","structured_output":{"detections":[{"name":"Acme Chat","category":"live-chat","version":null,"certainty":"medium","evidence_ids":["e17"],"reasoning":"e17 loads the widget of the chat.example vendor"}],"unknown":[]},"usage":{"input_tokens":2,"cache_read_input_tokens":0,"cache_creation_input_tokens":900,"output_tokens":300}}

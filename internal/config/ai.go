@@ -6,11 +6,19 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
+	"strings"
 )
 
 // Providers are the values ai.provider accepts (spec §8.6).
-var Providers = []string{"anthropic", "openai-compatible"}
+var Providers = []string{"anthropic", "openai-compatible", "claude-code", "codex"}
+
+// IsCLIProvider reports whether provider runs a coding agent's CLI, which
+// signs in on its own and may use its default model (spec §8.6).
+func IsCLIProvider(provider string) bool {
+	return provider == "claude-code" || provider == "codex"
+}
 
 // AISettings is the AI configuration in effect: each BUHIN_AI_*
 // environment variable over the configuration file over the defaults
@@ -28,8 +36,8 @@ var ErrAINotConfigured = errors.New("AI is not configured")
 
 // AISetupHint tells the user how to configure AI.
 func AISetupHint() string {
-	return fmt.Sprintf("set ai.provider (%s or %s), ai.model and ai.api_key_env in %s, or the BUHIN_AI_* environment variables; check with buhin doctor",
-		Providers[0], Providers[1], FilePath())
+	return fmt.Sprintf("set ai.provider (%s), ai.model and ai.api_key_env in %s, or the BUHIN_AI_* environment variables; check with buhin doctor",
+		providerList(), FilePath())
 }
 
 // LoadAI resolves the AI settings. Without a provider it returns
@@ -68,11 +76,11 @@ func (s *AISettings) check() error {
 	switch s.Provider {
 	case "":
 		return ErrAINotConfigured
-	case Providers[0], Providers[1]:
-	default:
-		return fmt.Errorf("unknown ai.provider %q (use %s or %s)", s.Provider, Providers[0], Providers[1])
 	}
-	if s.Model == "" {
+	if !slices.Contains(Providers, s.Provider) {
+		return fmt.Errorf("unknown ai.provider %q (use %s)", s.Provider, providerList())
+	}
+	if s.Model == "" && !IsCLIProvider(s.Provider) {
 		return errors.New("ai.model is not set")
 	}
 	if s.Provider == "anthropic" && s.APIKeyEnv == "" {
@@ -85,6 +93,10 @@ func (s *AISettings) check() error {
 		return fmt.Errorf("ai.max_input_tokens must be positive, not %d", s.MaxInputTokens)
 	}
 	return nil
+}
+
+func providerList() string {
+	return strings.Join(Providers[:len(Providers)-1], ", ") + " or " + Providers[len(Providers)-1]
 }
 
 // APIKey reads the API key from the variable named by APIKeyEnv; it is

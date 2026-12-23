@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","model":"claude-haiku-5-5","tools":["StructuredOutput"],"mcp_servers":[]}
+{"type":"result","subtype":"error_max_structured_output_retries","is_error":true,"num_turns":5,"usage":{"input_tokens":2,"cache_read_input_tokens":0,"cache_creation_input_tokens":900,"output_tokens":300}}

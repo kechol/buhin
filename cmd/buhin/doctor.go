@@ -3,6 +3,8 @@
 package main
 
 import (
+	"cmp"
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -11,6 +13,7 @@ import (
 
 	"github.com/go-rod/rod/lib/launcher"
 
+	"github.com/kechol/buhin/internal/ai"
 	"github.com/kechol/buhin/internal/collect"
 	"github.com/kechol/buhin/internal/config"
 	"github.com/kechol/buhin/internal/scan"
@@ -66,6 +69,8 @@ func runDoctor(s *streams) error {
 		line("AI", "not configured: %s", config.AISetupHint())
 	case err != nil:
 		line("AI", "error: %v", err)
+	case config.IsCLIProvider(a.Provider):
+		line("AI", "provider %s, model %s, %s", a.Provider, cmp.Or(a.Model, "the CLI's default"), cliStatus(a.Provider))
 	default:
 		key := "no api_key_env"
 		if a.APIKeyEnv != "" {
@@ -78,6 +83,20 @@ func runDoctor(s *streams) error {
 	}
 	_, err = fmt.Fprint(s.out, b.String())
 	return err
+}
+
+// cliStatus shows where a CLI provider's executable is and its version;
+// the CLI's sign-in is its own and is not checked.
+func cliStatus(provider string) string {
+	path, err := ai.CLIPath(provider)
+	if err != nil {
+		return err.Error()
+	}
+	v, err := ai.CLIVersion(context.Background(), path)
+	if err != nil {
+		return fmt.Sprintf("%s: %v", path, err)
+	}
+	return fmt.Sprintf("%s (%s)", path, v)
 }
 
 func fileExists(path string) bool {

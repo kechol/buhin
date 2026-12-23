@@ -272,12 +272,27 @@ ai:
   api_key_env: OPENAI_API_KEY      # omit when the server needs no key
 ```
 
+Claude Code or Codex, installed and signed in on this machine (`claude` or `codex` on your `PATH`):
+
+```yaml
+ai:
+  provider: claude-code            # or codex
+  model: claude-haiku-5-5          # optional; omit to use the CLI's default model
+```
+
+buhin runs `claude -p` or `codex exec` with no tools, in an empty temporary directory and without your
+settings for the CLI (such as hooks and MCP servers). The query uses the CLI's own sign-in and is billed to
+that account. The CLI adds its own instructions to every query: they count in the tokens `ai` reports but not
+against `max_input_tokens`, and Codex's are much longer (about 15,000 tokens, against about 1,000 for
+Claude Code). Without `model`, the result's `ai.model` is the model Claude Code reports, or `default` for
+Codex.
+
 | Key | Environment variable | Content |
 | --- | --- | --- |
-| `provider` | `BUHIN_AI_PROVIDER` | `anthropic` or `openai-compatible` (required) |
-| `model` | `BUHIN_AI_MODEL` | Model name (required) |
-| `api_key_env` | `BUHIN_AI_API_KEY_ENV` | The variable that holds the API key (required for `anthropic`) |
-| `base_url` | `BUHIN_AI_BASE_URL` | API endpoint (required for `openai-compatible`) |
+| `provider` | `BUHIN_AI_PROVIDER` | `anthropic`, `openai-compatible`, `claude-code` or `codex` (required) |
+| `model` | `BUHIN_AI_MODEL` | Model name (required, except for `claude-code` and `codex`) |
+| `api_key_env` | `BUHIN_AI_API_KEY_ENV` | The variable that holds the API key (required for `anthropic`; not used by `claude-code` and `codex`) |
+| `base_url` | `BUHIN_AI_BASE_URL` | API endpoint (required for `openai-compatible`; not used by `claude-code` and `codex`) |
 | `max_input_tokens` | `BUHIN_AI_MAX_INPUT_TOKENS` | Upper limit of evidence sent per target |
 
 Environment variables take precedence over the file. Run `buhin doctor` to see the settings in effect.
@@ -314,11 +329,12 @@ buhin doctor
 browser     /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 rule pack   2026.12.20, built 2026-12-20, 7677 rules (embedded)
 user rules  ~/.config/buhin/rules: 1 files, 0 errors, 0 warnings
-AI          not configured: set ai.provider (anthropic or openai-compatible), ...
+AI          not configured: set ai.provider (anthropic, openai-compatible, claude-code or codex), ...
 ```
 
 `doctor` shows the browser `--render` will use, the rule pack, the check results of your own rules and the
-AI settings in effect. It never shows the API key itself.
+AI settings in effect. It never shows the API key itself; for `claude-code` and `codex` it shows where the
+CLI is and its version.
 
 ## Files buhin uses
 

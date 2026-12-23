@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"00000000-0000-0000-0000-000000000000"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"reasoning","text":"Matching the evidence"}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"{\"detections\":[{\"name\":\"Acme Chat\",\"category\":\"live-chat\",\"version\":null,\"certainty\":\"medium\",\"evidence_ids\":[\"e17\"],\"reasoning\":\"e17 loads the widget of the chat.example vendor\"}],\"unknown\":[]}"}}
+{"type":"turn.completed","usage":{"input_tokens":15101,"cached_input_tokens":0,"output_tokens":115,"reasoning_output_tokens":22}}

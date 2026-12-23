@@ -84,3 +84,14 @@ func TestLoadAIErrors(t *testing.T) {
 		}
 	}
 }
+
+// A CLI provider signs in on its own and may use its default model, so it
+// needs neither a model nor a key (spec §8.6).
+func TestLoadAICLIProviders(t *testing.T) {
+	for _, p := range []string{"claude-code", "codex"} {
+		writeConfig(t, "ai:\n  provider: "+p+"\n")
+		if _, err := LoadAI(); err != nil {
+			t.Errorf("%s without model or key: %v", p, err)
+		}
+	}
+}
