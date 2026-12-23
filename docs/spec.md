@@ -144,7 +144,7 @@ Notes on `show`:
 
 ### 2.5 doctor
 
-Checks and shows: whether Chrome/Chromium is present and its path, the rule pack's version and date, the check results of user rules, and the AI configuration (provider, model, and whether the environment variable for the API key is set; the key's value is never shown).
+Checks and shows: whether Chrome/Chromium is present and its path, the rule pack's version and date, the check results of user rules, and the AI configuration (provider and model; for `anthropic` and `openai-compatible`, whether the environment variable for the API key is set, never the key's value; for `claude-code` and `codex`, the path and version of the CLI).
 
 - One labelled line per item: `browser` (an installed Chrome/Chromium, else a Chromium `--render` downloaded, else that it will download one), `rule pack` (version, build date, rule count, embedded or downloaded), `user rules` (the summary of `rules check --no-fix` on the user rules directory, followed by its errors and warnings) and `AI` (the settings in effect after 8.6's precedence; a configuration-file key not in 8.6 is an error).
 - The exit code is 0 unless doctor itself cannot write its output.
@@ -697,7 +697,7 @@ Evidence passed to the LLM:
 
 1. **Selection and compression**: merge duplicates in the unexplained evidence, truncate values to 200 characters (initial value) and apply the redaction of 5.3. URLs are sent without their query and fragment. Fragments are taken from `asset.bundle` and `html.script.inline` (license comments, error message literals, global property names), from `html.raw` (HTML comments) and from the error page's visible text, at most 10 of each kind per body; a fragment's ID is its record's ID with a suffix (`e7.2` comes from `e7`).
 2. **Budget**: select in priority order to fit the input token limit (initial value 8,000), estimating one token per three bytes. The priority is "third-party hosts > non-standard headers > cookies > JS globals > bundle fragments > others".
-3. **Query**: enforce a JSON schema and query once. Neither provider sends sampling parameters such as `temperature`: current Claude models reject them, and an OpenAI-compatible server may reject them for reasoning models, so each provider's defaults apply.
+3. **Query**: enforce a JSON schema and query once. No provider sends sampling parameters such as `temperature`: current Claude models reject them, and an OpenAI-compatible server may reject them for reasoning models, so the model's defaults apply.
 4. **Validation** (8.4)
 5. **Integration**: add the accepted claims as detections with `source: "ai"`. When rule-based evidence exists for the same technology, add to the probabilistic combination (`source` is then `rule`).
 
@@ -778,13 +778,24 @@ type Request struct {
 | --- | --- | --- |
 | `anthropic` | Anthropic API | Structured outputs: the schema in `output_config.format` (current Claude models reject a forced tool call) |
 | `openai-compatible` | OpenAI-compatible APIs, internal gateways, local inference servers | Response format with a JSON schema |
+| `claude-code` | The installed Claude Code CLI (`claude -p`), signed in on its own | `--json-schema`; the answer is the `structured_output` of the result event |
+| `codex` | The installed Codex CLI (`codex exec`), signed in on its own | `--output-schema`; the answer is the last agent message |
+
+`claude-code` and `codex` run a CLI as a subprocess:
+
+- The executable is `claude` or `codex` found on `PATH`. It runs in a new empty temporary directory, removed afterwards, with the prompt on standard input. `claude` takes the system text in `--system-prompt`; `codex` has no place for it, so it precedes the evidence block in the prompt.
+- The CLI runs with no tools and without the user's settings for it: `claude -p --output-format stream-json --verbose --json-schema <schema> --system-prompt <system> --tools "" --strict-mcp-config --disable-slash-commands --no-session-persistence --setting-sources ""` and `codex exec --json --output-schema <file> --sandbox read-only --ephemeral --skip-git-repo-check --ignore-user-config --ignore-rules --disable shell_tool --disable unified_exec -`, with `--model` or `-m` when `model` is set.
+- buhin reads the CLI's JSON events. A tool call other than Claude Code's structured answer (`StructuredOutput`), or a Codex item other than `agent_message` and `reasoning`, makes the query an error, whatever the answer.
+- A non-zero exit status, an error result (`is_error` from `claude`, `turn.failed` from `codex`) or the AI time limit ends the query with an error; the time limit stops the process.
+- Token counts are the CLI's: for `claude` the input is `input_tokens` plus `cache_read_input_tokens` and `cache_creation_input_tokens`, for `codex` the `usage` of `turn.completed`. They include the CLI's own instructions, which buhin cannot shorten and the evidence budget does not count.
+- Without `model`, the CLI's default model answers. The cache then keys the model as `default` and the CLI's version (the output of `--version`), and the `ai` field's `model` is the model the CLI reports (`claude` does), otherwise `default`.
 
 Configuration file (needed only when using AI):
 
 ```yaml
 # ~/.config/buhin/config.yaml
 ai:
-  provider: anthropic                 # or openai-compatible
+  provider: anthropic                 # or openai-compatible, claude-code, codex
   model: claude-haiku-5-5             # example; never hard-code it
   api_key_env: ANTHROPIC_API_KEY
   max_input_tokens: 8000
@@ -792,7 +803,7 @@ ai:
 ```
 
 - Precedence: command-line arguments > environment variables (`BUHIN_*`) > configuration file > defaults. The variables are `BUHIN_AI_PROVIDER`, `BUHIN_AI_MODEL`, `BUHIN_AI_API_KEY_ENV`, `BUHIN_AI_BASE_URL` and `BUHIN_AI_MAX_INPUT_TOKENS`; no command-line argument sets these values.
-- `provider` and `model` are required. `api_key_env` is required for `anthropic` and optional for `openai-compatible` (a local server may need no key). `base_url` is required for `openai-compatible`, which has no default endpoint; for `anthropic` it overrides the API's. Any other provider, or a `max_input_tokens` that is not a positive number, is an error.
+- `provider` is required, and so is `model` except for `claude-code` and `codex`. `api_key_env` is required for `anthropic` and optional for `openai-compatible` (a local server may need no key). `base_url` is required for `openai-compatible`, which has no default endpoint; for `anthropic` it overrides the API's. `claude-code` and `codex` use the CLI's own sign-in and endpoint and ignore `api_key_env` and `base_url`. Any other provider, or a `max_input_tokens` that is not a positive number, is an error.
 - The API key is never written in the configuration file; it is read from the environment variable named by `api_key_env`. It never appears in logs.
 - When `--ai` is given without configuration, buhin warns with instructions for setting it up and outputs only the rule-based judgment.
 - The AI layer's time limit is 60 seconds (initial value), counted separately from the scan's `--timeout`.
@@ -959,7 +970,7 @@ Go (the latest stable release). Dependencies are limited to licenses compatible 
 | DNS | miekg/dns |
 | Headless browser | go-rod/rod |
 | JARM | hdm/jarm-go |
-| LLM | Anthropic's Go SDK. OpenAI-compatible APIs through the standard HTTP client |
+| LLM | Anthropic's Go SDK. OpenAI-compatible APIs through the standard HTTP client. The Claude Code and Codex CLIs as subprocesses |
 | MCP | The MCP Go SDK |
 | Release | GoReleaser |
 
