@@ -42,6 +42,7 @@ code under test ran, protects nothing.
 | Scan output (`testdata/golden/*/expected.json`) | `go test ./cmd/buhin -run Golden -update` | Read the diff: every changed line must follow from the change |
 | A site in `testdata/sites/` | `go test ./cmd/buhin -run Golden -regenerate [-site <name>]` | Sites with `--render` in `site.json` need a browser |
 | A command or flag (`docs/cli.md`) | `go test ./cmd/buhin -run TestCLIReference -update` | |
+| The rule schema, a selector's mode or `rules/categories.yaml` (`docs/rule-reference.md`) | `go test ./cmd/buhin -run TestRuleReference -update` | |
 | The rule pack (`rules/pack.json.gz`) | see `.claude/rules/rule-files.md` | Golden results usually change too |
 
 Commit regenerated files with the change that caused them.

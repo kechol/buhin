@@ -6,8 +6,8 @@ paths:
 
 # Rule files in the repository
 
-The rule format is spec §6 and `schema/rule.v1.schema.json`; `docs/rules.md` is the user's guide. This file
-covers the repository's own rule files.
+The rule format is spec §6 and `schema/rule.v1.schema.json`; `docs/rules.md` is the user's guide and
+`docs/rule-reference.md` lists every field. This file covers the repository's own rule files.
 
 ## Which directory
 

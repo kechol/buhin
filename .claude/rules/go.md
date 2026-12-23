@@ -89,14 +89,17 @@ WhatWeb or wappalyzer-next.
 Adding a selector:
 
 1. Spec §5.2 (and §7.2 for its default weight, §7.1 if it is a whole-body selector).
-2. `schema/rule.v1.schema.json`: the selector enum.
+2. `schema/rule.v1.schema.json`: the selector enum, and its description at the same position in
+   `enumDescriptions`.
 3. `internal/detect/engine.go`: the selector's mode; `internal/detect/judge.go`: its default weight, from a
    constant in `internal/config/defaults.go`; `internal/detect/exclusions.go` if it is whole-body.
 4. `internal/collect`: produce the evidence, with tests.
 5. `internal/ai/propose.go` if a bundle keeps it as matched evidence; the Wappalyzer converter if an
    upstream field maps to it.
-6. `docs/rules.md` if rule authors will commonly use it.
+6. `go test ./cmd/buhin -run TestRuleReference -update` to regenerate `docs/rule-reference.md`, and
+   `docs/rules.md` if rule authors will commonly use it.
 
 Adding a command or flag: see `.claude/rules/cli.md`. Changing the result or rule format: update spec §9.1 or
-§6 and the matching schema in `schema/`; the bundle format: spec §5.4 and `evidence.BundleSchema`. Then
+§6 and the matching schema in `schema/` (a new rule field gets a `description`, and
+`docs/rule-reference.md` is regenerated); the bundle format: spec §5.4 and `evidence.BundleSchema`. Then
 regenerate the golden results (`.claude/rules/tests.md`).

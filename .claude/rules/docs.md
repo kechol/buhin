@@ -20,7 +20,8 @@ follow the rules at their top. This file covers how the other documents are writ
 | Behavior, limits, formats, initial values | `docs/spec.md` | Link to the spec section |
 | Commands and flags | The command definitions, rendered into `docs/cli.md` | Link to `docs/cli.md`; never edit it by hand |
 | How to use buhin | `docs/usage.md` | The README gives a quick start and links here |
-| How to write rules | `docs/rules.md` | Format details link to spec §6 |
+| Rule fields and selectors, for rule authors | The descriptions in `schema/rule.v1.schema.json`, rendered into `docs/rule-reference.md` | Link to `docs/rule-reference.md`; never edit it by hand |
+| How to write rules | `docs/rules.md` | Field lists link to `docs/rule-reference.md`, what the fields mean to spec §6 |
 | How to contribute | `CONTRIBUTING.md` (people), `AGENTS.md` (agents) | |
 
 User documents mention a value only when a reader needs it to read the output (such as the band thresholds)

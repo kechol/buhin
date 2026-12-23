@@ -7,9 +7,20 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/kechol/buhin/internal/detect"
 	"github.com/kechol/buhin/internal/evidence"
 	"github.com/kechol/buhin/internal/rules"
 )
+
+// The rule schema and detect.SelectorMode are kept equal by
+// TestRuleReference in cmd/buhin.
+func TestProposalSelectorsExist(t *testing.T) {
+	for _, s := range proposalSelectors {
+		if _, ok := detect.SelectorMode[s]; !ok {
+			t.Errorf("proposalSelectors has %s, which is not a selector", s)
+		}
+	}
+}
 
 func proposalJSON(signals string) json.RawMessage {
 	return json.RawMessage(`{"id":"Example Chat","name":"ExampleChat","categories":["live-chat"],"signals":[` + signals + `]}`)

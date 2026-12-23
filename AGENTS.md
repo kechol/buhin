@@ -22,6 +22,7 @@ commits are linked by IDs such as `T-012` and `D-003`.
 | `docs/usage.md` | User-facing manual: scanning, reading results, depth flags, bundles, diff, AI setup, MCP, files, troubleshooting. Explains use and links to the spec for the full limits and values | yes |
 | `docs/usage.ja.md` | Japanese translation of `docs/usage.md`, kept in step with it | yes |
 | `docs/rules.md` | User-facing guide to writing rules and patches, testing them and reviewing AI proposals. The format itself is defined in spec §6 and `schema/rule.v1.schema.json` | yes |
+| `docs/rule-reference.md` | User-facing: every field of a rule file, the selectors and the categories, generated from `schema/rule.v1.schema.json` (its descriptions), the selector modes in `internal/detect` and `rules/categories.yaml` by `go test ./cmd/buhin -run TestRuleReference -update`. Never edit by hand; the test fails when it is out of date | yes |
 | `.claude/rules/*.md` | For agents: conventions for specific paths (`go.md`, `tests.md`, `cli.md`, `rule-files.md`, `docs.md`), each listing its paths in front matter. They add to this file and never override it | yes |
 | `docs/decisions.md` | Decisions (`D-NNN`) | yes |
 | `docs/glossary.md` | Terms and their names in code | yes |

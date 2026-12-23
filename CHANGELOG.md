@@ -6,6 +6,11 @@ and versions follow [Semantic Versioning](https://semver.org/). Rule pack update
 
 ## [Unreleased]
 
+### Added
+
+- A rule format reference, [docs/rule-reference.md](docs/rule-reference.md), listing every field of a rule
+  file, the selectors and the categories; the rule schema now describes each field for editors that show it.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added

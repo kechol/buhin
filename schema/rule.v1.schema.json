@@ -77,7 +77,7 @@
         "contains": { "type": "string", "minLength": 1, "description": "Matches when the value contains this text." },
         "regex": { "type": "string", "minLength": 1, "description": "Matches when the value matches this regular expression (RE2 syntax)." },
         "case": { "type": "boolean", "description": "`true` makes matching case-sensitive." },
-        "weight": { "$ref": "#/$defs/weight", "description": "How much a match counts toward confidence, from 0 to 1. Defaults to the selector's default weight." },
+        "weight": { "$ref": "#/$defs/weight", "description": "How much a match counts toward confidence. Defaults to the selector's default weight." },
         "version": { "type": "string", "minLength": 1, "description": "A template for the version: `$1` to `$9` are the regular expression's captures, `$value` the matched value." },
         "version_map": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Versions by matched value, for `one_of` lists such as file hashes." },
         "identifier": {
@@ -139,7 +139,7 @@
             "required": ["id"],
             "properties": {
               "id": { "$ref": "#/$defs/slug", "description": "The implied technology." },
-              "weight": { "$ref": "#/$defs/weight", "description": "The factor applied to this technology's confidence. Defaults to 1." }
+              "weight": { "$ref": "#/$defs/weight", "description": "Multiplies this technology's confidence to give the implied one's. Defaults to 1." }
             },
             "additionalProperties": false
           },
