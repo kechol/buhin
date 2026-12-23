@@ -6,16 +6,16 @@
   "type": "object",
   "required": ["schema", "id"],
   "properties": {
-    "schema": { "const": "buhin.rule/v1" },
-    "id": { "$ref": "#/$defs/slug" },
-    "name": { "type": "string", "minLength": 1 },
-    "categories": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" } },
-    "detect": { "$ref": "#/$defs/detect" },
-    "relations": { "$ref": "#/$defs/relations" },
-    "meta": { "$ref": "#/$defs/meta" },
-    "tests": { "type": "array", "items": { "$ref": "#/$defs/test" } },
-    "provenance": { "$ref": "#/$defs/provenance" },
-    "patch": { "$ref": "#/$defs/patch" }
+    "schema": { "const": "buhin.rule/v1", "description": "The format of the file." },
+    "id": { "$ref": "#/$defs/slug", "description": "The technology's ID. Must equal the file name without `.yaml`, and never changes." },
+    "name": { "type": "string", "minLength": 1, "description": "The name shown in results." },
+    "categories": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/slug" }, "description": "Category slugs from `rules/categories.yaml`." },
+    "detect": { "$ref": "#/$defs/detect", "description": "The signals that detect the technology." },
+    "relations": { "$ref": "#/$defs/relations", "description": "How the technology relates to others." },
+    "meta": { "$ref": "#/$defs/meta", "description": "Facts about the technology. Not used for detection." },
+    "tests": { "type": "array", "items": { "$ref": "#/$defs/test" }, "description": "Bundles and what judging them should give; `buhin rules check` runs them." },
+    "provenance": { "$ref": "#/$defs/provenance", "description": "Where the rule comes from and its license." },
+    "patch": { "$ref": "#/$defs/patch", "description": "Changes to the rule with the same `id`. A patch file has only `schema`, `id` and `patch`." }
   },
   "additionalProperties": false,
   "if": { "required": ["patch"] },
@@ -47,37 +47,48 @@
         "asset.bundle", "asset.sourcemap", "asset.favicon.mmh3", "asset.favicon.md5", "asset.file",
         "js.global", "net.request",
         "probe.body", "probe.header"
+      ],
+      "enumDescriptions": [
+        "A response header's value; `name` names the header.", "A cookie's value, kept only as its shape; `name` names the cookie.", "The final URL after redirects.",
+        "A meta tag's content; `name` names the tag.", "The URL of a script element.", "The body of an inline script.", "Elements matching the CSS selector in `select`: their text, or the attribute named by `attr`.", "The page's text.", "The whole HTML source. Prefer a narrower selector.",
+        "The target host's A records.", "The target host's AAAA records.", "The target host's CNAME records, including the chain in A and AAAA answers.", "TXT records of the target host and its registrable domain.", "MX records of the target host and its registrable domain.", "NS records of the target host and its registrable domain.", "CAA records of the target host and its registrable domain, as `<flag> <tag> \"<value>\"`.",
+        "The certificate issuer's distinguished name, such as `CN=R11,O=Let's Encrypt,C=US`.", "Each DNS name or IP address in the certificate's subject alternative names.", "The JARM hash of the server's TLS configuration.",
+        "The name of a CSS custom property.", "The body of a stylesheet.",
+        "The body of a JavaScript file the page loads.", "The `sources` paths of a source map.", "The favicon's hash: the signed 32-bit MurmurHash3 of its base64 encoding.", "The favicon's MD5 hash.", "The body of a well-known file named by `path`; only `/robots.txt` is fetched by default.",
+        "The value of the JavaScript property named by `path`, such as `next.version`.", "The URLs the page requested while rendering.",
+        "The body of the response to a GET on `path`.", "A header, named by `name`, of the response to a GET on `path`."
       ]
     },
     "signal": {
       "type": "object",
       "required": ["in"],
       "properties": {
-        "id": { "$ref": "#/$defs/signalId" },
-        "in": { "$ref": "#/$defs/selector" },
-        "name": { "type": "string", "minLength": 1 },
-        "path": { "type": "string", "minLength": 1 },
-        "select": { "type": "string", "minLength": 1 },
-        "attr": { "type": "string", "minLength": 1 },
-        "exists": { "const": true },
-        "equals": { "type": "string" },
-        "one_of": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-        "prefix": { "type": "string", "minLength": 1 },
-        "suffix": { "type": "string", "minLength": 1 },
-        "contains": { "type": "string", "minLength": 1 },
-        "regex": { "type": "string", "minLength": 1 },
-        "case": { "type": "boolean" },
-        "weight": { "$ref": "#/$defs/weight" },
-        "version": { "type": "string", "minLength": 1 },
-        "version_map": { "type": "object", "additionalProperties": { "type": "string" } },
+        "id": { "$ref": "#/$defs/signalId", "description": "The signal's ID, unique within the rule. Patches and results refer to it; may be omitted inside an `all` group." },
+        "in": { "$ref": "#/$defs/selector", "description": "The selector: which kind of evidence the signal tests." },
+        "name": { "type": "string", "minLength": 1, "description": "The header, cookie or meta tag to test, for the selectors that take one." },
+        "path": { "type": "string", "minLength": 1, "description": "The JavaScript property for `js.global`, or the path on the target's origin for `asset.file` and `probe.*`." },
+        "select": { "type": "string", "minLength": 1, "description": "The CSS selector for `html.dom`." },
+        "attr": { "type": "string", "minLength": 1, "description": "For `html.dom`, the attribute whose value is tested instead of the element's text." },
+        "exists": { "const": true, "description": "Matches when the evidence is present at all." },
+        "equals": { "type": "string", "description": "Matches when the value is exactly this text." },
+        "one_of": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Matches when the value is exactly one of these texts." },
+        "prefix": { "type": "string", "minLength": 1, "description": "Matches when the value starts with this text." },
+        "suffix": { "type": "string", "minLength": 1, "description": "Matches when the value ends with this text." },
+        "contains": { "type": "string", "minLength": 1, "description": "Matches when the value contains this text." },
+        "regex": { "type": "string", "minLength": 1, "description": "Matches when the value matches this regular expression (RE2 syntax)." },
+        "case": { "type": "boolean", "description": "`true` makes matching case-sensitive." },
+        "weight": { "$ref": "#/$defs/weight", "description": "How much a match counts toward confidence, from 0 to 1. Defaults to the selector's default weight." },
+        "version": { "type": "string", "minLength": 1, "description": "A template for the version: `$1` to `$9` are the regular expression's captures, `$value` the matched value." },
+        "version_map": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Versions by matched value, for `one_of` lists such as file hashes." },
         "identifier": {
           "type": "object",
           "required": ["type", "value"],
           "properties": {
-            "type": { "$ref": "#/$defs/slug" },
-            "value": { "type": "string", "minLength": 1 }
+            "type": { "$ref": "#/$defs/slug", "description": "The kind of ID, such as `gtm` or `ga4`." },
+            "value": { "type": "string", "minLength": 1, "description": "A template for the ID, expanded like `version`." }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "description": "An account ID the matched value carries, reported in the result's `identifiers`."
         }
       },
       "additionalProperties": false,
@@ -98,9 +109,9 @@
       "type": "object",
       "required": ["all"],
       "properties": {
-        "id": { "$ref": "#/$defs/signalId" },
-        "weight": { "$ref": "#/$defs/weight" },
-        "all": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/signal" } }
+        "id": { "$ref": "#/$defs/signalId", "description": "The group's ID, unique within the rule." },
+        "weight": { "$ref": "#/$defs/weight", "description": "How much the group counts when it holds. Defaults to the largest default weight of its signals." },
+        "all": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/signal" }, "description": "Signals that must all match for the group to hold." }
       },
       "additionalProperties": false
     },
@@ -113,8 +124,8 @@
       "type": "object",
       "required": ["any"],
       "properties": {
-        "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/anyItem" } },
-        "none": { "type": "array", "items": { "$ref": "#/$defs/signal" } }
+        "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/anyItem" }, "description": "Signals and `all` groups; the technology is detected when any of them matches." },
+        "none": { "type": "array", "items": { "$ref": "#/$defs/signal" }, "description": "Signals that cancel the detection when one of them matches." }
       },
       "additionalProperties": false
     },
@@ -126,25 +137,29 @@
           "items": {
             "type": "object",
             "required": ["id"],
-            "properties": { "id": { "$ref": "#/$defs/slug" }, "weight": { "$ref": "#/$defs/weight" } },
+            "properties": {
+              "id": { "$ref": "#/$defs/slug", "description": "The implied technology." },
+              "weight": { "$ref": "#/$defs/weight", "description": "The factor applied to this technology's confidence. Defaults to 1." }
+            },
             "additionalProperties": false
-          }
+          },
+          "description": "Technologies detected whenever this one is."
         },
-        "requires": { "type": "array", "items": { "$ref": "#/$defs/slug" } },
-        "requires_category": { "type": "array", "items": { "$ref": "#/$defs/slug" } },
-        "excludes": { "type": "array", "items": { "$ref": "#/$defs/slug" } }
+        "requires": { "type": "array", "items": { "$ref": "#/$defs/slug" }, "description": "The rule is matched only after all of these technologies are detected." },
+        "requires_category": { "type": "array", "items": { "$ref": "#/$defs/slug" }, "description": "The rule is matched only after a technology in one of these categories is detected." },
+        "excludes": { "type": "array", "items": { "$ref": "#/$defs/slug" }, "description": "Technologies withdrawn when this one is detected with at least their confidence." }
       },
       "additionalProperties": false
     },
     "meta": {
       "type": "object",
       "properties": {
-        "website": { "type": "string" },
-        "cpe": { "type": "string", "pattern": "^cpe:2\\.3:" },
-        "oss": { "type": "boolean" },
-        "saas": { "type": "boolean" },
-        "pricing": { "type": "array", "items": { "type": "string" } },
-        "description": { "type": "string" }
+        "website": { "type": "string", "description": "The technology's website." },
+        "cpe": { "type": "string", "pattern": "^cpe:2\\.3:", "description": "A CPE 2.3 name; results fill in the detected version." },
+        "oss": { "type": "boolean", "description": "Whether the technology is open source." },
+        "saas": { "type": "boolean", "description": "Whether the technology is offered as a hosted service." },
+        "pricing": { "type": "array", "items": { "type": "string" }, "description": "Pricing tags, such as `freemium` or `recurring`." },
+        "description": { "type": "string", "description": "A short description of the technology." }
       },
       "additionalProperties": false
     },
@@ -152,12 +167,16 @@
       "type": "object",
       "required": ["bundle", "expect"],
       "properties": {
-        "bundle": { "type": "string", "minLength": 1 },
+        "bundle": { "type": "string", "minLength": 1, "description": "The bundle directory, looked up next to the rule file first, then from the working directory." },
         "expect": {
           "type": "object",
           "required": ["detected"],
-          "properties": { "detected": { "type": "boolean" }, "version": { "type": "string" } },
-          "additionalProperties": false
+          "properties": {
+            "detected": { "type": "boolean", "description": "Whether judging the bundle detects the technology." },
+            "version": { "type": "string", "description": "The version judging should report." }
+          },
+          "additionalProperties": false,
+          "description": "What judging the bundle should give."
         }
       },
       "additionalProperties": false
@@ -166,14 +185,18 @@
       "type": "object",
       "required": ["origin", "license"],
       "properties": {
-        "origin": { "enum": ["own", "imported", "user", "ai-proposed"] },
-        "license": { "type": "string", "minLength": 1 },
-        "verified": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "origin": { "enum": ["own", "imported", "user", "ai-proposed"], "description": "`own` for buhin's rules, `imported` for converted ones, `user` for yours and `ai-proposed` for AI proposals." },
+        "license": { "type": "string", "minLength": 1, "description": "The license the rule is shared under, such as `GPL-3.0-only`." },
+        "verified": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The day the rule was written or last checked, as `YYYY-MM-DD`." },
         "source": {
           "type": "object",
           "required": ["repository", "commit"],
-          "properties": { "repository": { "type": "string" }, "commit": { "type": "string" } },
-          "additionalProperties": false
+          "properties": {
+            "repository": { "type": "string", "description": "The repository of the imported definition." },
+            "commit": { "type": "string", "description": "The commit of the imported definition." }
+          },
+          "additionalProperties": false,
+          "description": "Where an imported rule was converted from."
         }
       },
       "additionalProperties": false
@@ -182,18 +205,19 @@
       "type": "object",
       "minProperties": 1,
       "properties": {
-        "disable": { "type": "array", "items": { "$ref": "#/$defs/signalId" } },
-        "add": { "type": "array", "items": { "$ref": "#/$defs/anyItem" } },
+        "disable": { "type": "array", "items": { "$ref": "#/$defs/signalId" }, "description": "IDs of signals to turn off." },
+        "add": { "type": "array", "items": { "$ref": "#/$defs/anyItem" }, "description": "Signals and `all` groups to add to `detect.any`." },
         "set": {
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "name": { "type": "string", "minLength": 1 },
-            "categories": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/slug" } },
-            "relations": { "$ref": "#/$defs/relations" },
-            "meta": { "$ref": "#/$defs/meta" }
+            "name": { "type": "string", "minLength": 1, "description": "Replaces `name`." },
+            "categories": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/slug" }, "description": "Replaces `categories`." },
+            "relations": { "$ref": "#/$defs/relations", "description": "Replaces `relations`." },
+            "meta": { "$ref": "#/$defs/meta", "description": "Replaces `meta`." }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "description": "Fields that replace the rule's own."
         }
       },
       "additionalProperties": false
