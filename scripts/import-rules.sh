@@ -1,6 +1,7 @@
 #!/bin/sh
 # Convert a webappanalyzer checkout into rules/imported/ and rules/categories.yaml,
-# record the source commit in NOTICE and rebuild the embedded pack (spec §6.6, §6.7).
+# record the source commit in NOTICE, rebuild the embedded pack (spec §6.6, §6.7) and
+# regenerate docs/rule-reference.md, which lists the categories.
 # Usage: scripts/import-rules.sh <webappanalyzer-checkout>
 # Exits with 0 and changes nothing else when the conversion is unchanged.
 set -eu
@@ -25,4 +26,5 @@ rm -f "$tmp"
 
 # The build also fails when a patch in rules/patches/ no longer applies.
 go run ./cmd/buhin rules build rules --out rules/pack.json.gz
+go test ./cmd/buhin -run TestRuleReference -update
 echo "imported rules updated to $commit ($date)"

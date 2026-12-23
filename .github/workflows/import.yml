@@ -33,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- rules NOTICE && [ -z "$(git status --porcelain -- rules)" ]; then
+          if git diff --quiet -- rules NOTICE docs/rule-reference.md && [ -z "$(git status --porcelain -- rules)" ]; then
             echo "no change"
             exit 0
           fi
@@ -43,13 +43,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add rules NOTICE
+          git add rules NOTICE docs/rule-reference.md
           git commit -F - <<MSG
           chore(rules): import webappanalyzer ${commit:0:7}
 
           Why: enthec/webappanalyzer changed upstream (commit $commit, $date).
           How: Converted with scripts/import-rules.sh, which runs
-          buhin rules import, records the commit in NOTICE and rebuilds the pack.
+          buhin rules import, records the commit in NOTICE, rebuilds the pack and
+          regenerates docs/rule-reference.md.
           MSG
           git push --force origin "$branch"
           gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base main --head "$branch" \
