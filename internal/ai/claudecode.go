@@ -37,9 +37,10 @@ func claudeArgs(req Request, model, _ string) ([]string, string, error) {
 const claudeStructuredTool = "StructuredOutput"
 
 type claudeEvent struct {
-	Type    string `json:"type"`
-	Subtype string `json:"subtype"`
-	Model   string `json:"model"`
+	Type    string   `json:"type"`
+	Subtype string   `json:"subtype"`
+	Model   string   `json:"model"`
+	Tools   []string `json:"tools"`
 	Message struct {
 		Content []struct {
 			Type string `json:"type"`
@@ -56,29 +57,43 @@ type claudeEvent struct {
 	} `json:"usage"`
 }
 
-func parseClaude(events []json.RawMessage) (Response, error) {
-	var r Response
-	var result *claudeEvent
-	for _, raw := range events {
-		var e claudeEvent
-		if err := json.Unmarshal(raw, &e); err != nil {
-			return Response{}, errors.New("malformed event")
-		}
-		switch e.Type {
-		case "system":
-			if e.Subtype == "init" {
-				r.Model = e.Model
-			}
-		case "assistant":
-			for _, c := range e.Message.Content {
-				if c.Type == "tool_use" && c.Name != claudeStructuredTool {
-					return Response{}, fmt.Errorf("%w: %s", errToolCall, c.Name)
+type claudeParser struct {
+	model  string
+	result *claudeEvent
+}
+
+// event stops the run when the session offers a tool besides the
+// structured answer, before the model can call it, and when the model
+// calls one.
+func (p *claudeParser) event(raw json.RawMessage) error {
+	var e claudeEvent
+	if err := json.Unmarshal(raw, &e); err != nil {
+		return errors.New("malformed event")
+	}
+	switch e.Type {
+	case "system":
+		if e.Subtype == "init" {
+			for _, t := range e.Tools {
+				if t != claudeStructuredTool {
+					return fmt.Errorf("%w: %s is offered", errToolCall, t)
 				}
 			}
-		case "result":
-			result = &e
+			p.model = e.Model
 		}
+	case "assistant":
+		for _, c := range e.Message.Content {
+			if c.Type == "tool_use" && c.Name != claudeStructuredTool {
+				return fmt.Errorf("%w: %s", errToolCall, c.Name)
+			}
+		}
+	case "result":
+		p.result = &e
 	}
+	return nil
+}
+
+func (p *claudeParser) answer() (Response, error) {
+	result := p.result
 	switch {
 	case result == nil:
 		return Response{}, errors.New("no result event")
@@ -88,8 +103,10 @@ func parseClaude(events []json.RawMessage) (Response, error) {
 		return Response{}, errors.New("no structured answer")
 	}
 	u := result.Usage
-	r.JSON = result.StructuredOutput
-	r.InputTokens = u.InputTokens + u.CacheReadInputTokens + u.CacheCreationInputTokens
-	r.OutputTokens = u.OutputTokens
-	return r, nil
+	return Response{
+		JSON:         result.StructuredOutput,
+		InputTokens:  u.InputTokens + u.CacheReadInputTokens + u.CacheCreationInputTokens,
+		OutputTokens: u.OutputTokens,
+		Model:        p.model,
+	}, nil
 }

@@ -19,7 +19,7 @@ import (
 // fakeCLI puts on PATH an executable named exe that prints the recorded
 // events of fixture and exits with code, keeping its arguments, standard
 // input and working directory in the returned directory. script, when
-// set, replaces the body that prints the fixture.
+// set, replaces the body that prints the fixture, which is in $EVENTS.
 func fakeCLI(t *testing.T, exe, fixture string, code int, script string) string {
 	t.Helper()
 	if runtime.GOOS == "windows" {
@@ -31,9 +31,10 @@ func fakeCLI(t *testing.T, exe, fixture string, code int, script string) string 
 		t.Fatal(err)
 	}
 	if script == "" {
-		script = "cat '" + events + "'"
+		script = `cat "$EVENTS"`
 	}
 	body := "#!/bin/sh\n" +
+		"EVENTS='" + events + "'\n" +
 		"if [ \"$1\" = --version ]; then echo '9.9.9 (Fake)'; exit 0; fi\n" +
 		"for a in \"$@\"; do printf '%s\\n' \"$a\"; done > '" + rec + "/args'\n" +
 		"pwd > '" + rec + "/pwd'\n" +
@@ -140,7 +141,9 @@ func TestCodexProvider(t *testing.T) {
 	args := strings.Split(strings.TrimSuffix(readRec(t, rec, "args"), "\n"), "\n")
 	for _, want := range [][]string{
 		{"exec", "--json"}, {"--sandbox", "read-only"}, {"--ephemeral"}, {"--ignore-user-config"},
-		{"--ignore-rules"}, {"--disable", "shell_tool"}, {"--disable", "unified_exec"}, {"-m", "test-model"},
+		{"--ignore-rules"}, {"--disable", "shell_tool"}, {"--disable", "unified_exec"}, {"--disable", "apps"},
+		{"--disable", "plugins"}, {"--disable", "browser_use"}, {"--disable", "in_app_browser"},
+		{"-c", `web_search="disabled"`}, {"-m", "test-model"},
 	} {
 		if !hasArgs(args, want...) {
 			t.Errorf("arguments lack %q: %q", want, args)
@@ -175,14 +178,23 @@ func TestCLIProviderDefaultModel(t *testing.T) {
 	}
 }
 
-// A tool call in the events rejects the answer, however valid it is
-// (spec §8.5, §8.6).
+// A tool in the events stops the CLI at once and rejects the answer,
+// however valid it is (spec §8.5, §8.6). The fake CLI goes on running
+// after the events, as a CLI running the tool would.
 func TestCLIProviderRejectsToolCalls(t *testing.T) {
-	for provider, fixture := range map[string]string{"claude-code": "claude-tool.jsonl", "codex": "codex-tool.jsonl"} {
-		fakeCLI(t, cliExes[provider], fixture, 0, "")
-		_, err := Complete(context.Background(), cliProviderFor(t, provider, "m"), testRequest())
-		if !errors.Is(err, errToolCall) {
-			t.Errorf("%s: error %v, want a rejected tool call", provider, err)
+	for _, c := range []struct{ provider, fixture, want string }{
+		{"claude-code", "claude-tool.jsonl", "tool: Bash"},
+		{"claude-code", "claude-tools-offered.jsonl", "Bash is offered"},
+		{"codex", "codex-tool.jsonl", "tool: command_execution"},
+	} {
+		fakeCLI(t, cliExes[c.provider], c.fixture, 0, `cat "$EVENTS"; exec sleep 30`)
+		start := time.Now()
+		_, err := Complete(context.Background(), cliProviderFor(t, c.provider, "m"), testRequest())
+		if !errors.Is(err, errToolCall) || !strings.Contains(err.Error(), c.want) {
+			t.Errorf("%s: error %v, want a rejected tool call (%s)", c.fixture, err, c.want)
+		}
+		if d := time.Since(start); d > 10*time.Second {
+			t.Errorf("%s: the CLI ran on for %v after the tool call", c.fixture, d)
 		}
 	}
 }

@@ -283,7 +283,7 @@ ai:
 buhin runs `claude -p` or `codex exec` with no tools, in an empty temporary directory and without your
 settings for the CLI (such as hooks and MCP servers). The query uses the CLI's own sign-in and is billed to
 that account. The CLI adds its own instructions to every query: they count in the tokens `ai` reports but not
-against `max_input_tokens`, and Codex's are much longer (about 15,000 tokens, against about 1,000 for
+against `max_input_tokens`, and Codex's are much longer (about 12,000 tokens, against about 1,000 for
 Claude Code). Without `model`, the result's `ai.model` is the model Claude Code reports, or `default` for
 Codex.
 

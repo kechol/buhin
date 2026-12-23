@@ -29,6 +29,11 @@ func codexArgs(req Request, model, tmp string) ([]string, string, error) {
 		"--ignore-rules",
 		"--disable", "shell_tool",
 		"--disable", "unified_exec",
+		"--disable", "apps",
+		"--disable", "plugins",
+		"--disable", "browser_use",
+		"--disable", "in_app_browser",
+		"-c", `web_search="disabled"`,
 	}
 	if model != "" {
 		args = append(args, "-m", model)
@@ -56,36 +61,44 @@ type codexEvent struct {
 	Message string `json:"message"`
 }
 
-func parseCodex(events []json.RawMessage) (Response, error) {
-	var r Response
-	var answer string
-	completed := false
-	for _, raw := range events {
-		var e codexEvent
-		if err := json.Unmarshal(raw, &e); err != nil {
-			return Response{}, errors.New("malformed event")
-		}
-		switch e.Type {
-		case "item.started", "item.updated", "item.completed":
-			if !codexAllowedItems[e.Item.Type] {
-				return Response{}, fmt.Errorf("%w: %s", errToolCall, e.Item.Type)
-			}
-			if e.Type == "item.completed" && e.Item.Type == "agent_message" {
-				answer = e.Item.Text
-			}
-		case "turn.completed":
-			completed = true
-			r.InputTokens += e.Usage.InputTokens
-			r.OutputTokens += e.Usage.OutputTokens
-		case "turn.failed":
-			return Response{}, fmt.Errorf("the turn failed: %s", firstLine(e.Error.Message))
-		case "error":
-			return Response{}, fmt.Errorf("error: %s", firstLine(e.Message))
-		}
+type codexParser struct {
+	r         Response
+	text      string
+	completed bool
+}
+
+// event stops the run at the first item that is a tool, which an item
+// reports when it starts, before the tool's work is done.
+func (p *codexParser) event(raw json.RawMessage) error {
+	var e codexEvent
+	if err := json.Unmarshal(raw, &e); err != nil {
+		return errors.New("malformed event")
 	}
-	if !completed || answer == "" {
+	switch e.Type {
+	case "item.started", "item.updated", "item.completed":
+		if !codexAllowedItems[e.Item.Type] {
+			return fmt.Errorf("%w: %s", errToolCall, e.Item.Type)
+		}
+		if e.Type == "item.completed" && e.Item.Type == "agent_message" {
+			p.text = e.Item.Text
+		}
+	case "turn.completed":
+		p.completed = true
+		p.r.InputTokens += e.Usage.InputTokens
+		p.r.OutputTokens += e.Usage.OutputTokens
+	case "turn.failed":
+		return fmt.Errorf("the turn failed: %s", firstLine(e.Error.Message))
+	case "error":
+		return fmt.Errorf("error: %s", firstLine(e.Message))
+	}
+	return nil
+}
+
+func (p *codexParser) answer() (Response, error) {
+	if !p.completed || p.text == "" {
 		return Response{}, errors.New("no answer")
 	}
-	r.JSON = json.RawMessage(answer)
+	r := p.r
+	r.JSON = json.RawMessage(p.text)
 	return r, nil
 }

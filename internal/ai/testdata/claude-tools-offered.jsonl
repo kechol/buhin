@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","model":"claude-haiku-5-5","tools":["Bash","StructuredOutput"],"mcp_servers":[]}
+{"type":"result","subtype":"success","is_error":false,"num_turns":2,"result":"","structured_output":{"detections":[],"unknown":[]},"usage":{"input_tokens":2,"cache_read_input_tokens":0,"cache_creation_input_tokens":900,"output_tokens":30}}

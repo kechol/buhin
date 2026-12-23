@@ -27,8 +27,16 @@ type cliProvider struct {
 	// args returns the arguments and standard input for req; tmp is a
 	// directory for files the CLI reads, apart from its working directory.
 	args func(req Request, model, tmp string) ([]string, string, error)
-	// parse reads the answer from the CLI's JSON events, one per line.
-	parse func(events []json.RawMessage) (Response, error)
+	// parser reads the CLI's JSON events of one query.
+	parser func() eventParser
+}
+
+// eventParser reads a CLI's JSON events as they arrive. event fails as
+// soon as an event shows a tool, so that the CLI is stopped before the
+// tool runs (spec §8.5, §8.6); answer gives the answer once the CLI exits.
+type eventParser interface {
+	event(raw json.RawMessage) error
+	answer() (Response, error)
 }
 
 // cliVersionTimeout bounds `--version`, which prints and exits.
@@ -44,9 +52,9 @@ func newCLI(s *config.AISettings) (*cliProvider, error) {
 	}
 	p := &cliProvider{exe: cliExes[s.Provider], path: path, model: s.Model}
 	if s.Provider == "claude-code" {
-		p.args, p.parse = claudeArgs, parseClaude
+		p.args, p.parser = claudeArgs, func() eventParser { return &claudeParser{} }
 	} else {
-		p.args, p.parse = codexArgs, parseCodex
+		p.args, p.parser = codexArgs, func() eventParser { return &codexParser{} }
 	}
 	return p, nil
 }
@@ -103,32 +111,47 @@ func (p *cliProvider) Complete(ctx context.Context, req Request) (Response, erro
 	if err != nil {
 		return Response{}, err
 	}
-	cmd := exec.CommandContext(ctx, p.path, args...)
+	run, stop := context.WithCancel(ctx)
+	defer stop()
+	cmd := exec.CommandContext(run, p.path, args...)
 	cmd.Dir = work
 	cmd.Stdin = strings.NewReader(stdin)
-	var stdout, stderr bytes.Buffer
-	cmd.Stdout, cmd.Stderr = &stdout, &stderr
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
 	cmd.WaitDelay = time.Second
-	if err := cmd.Run(); err != nil {
-		if ctx.Err() != nil {
-			return Response{}, fmt.Errorf("%s: %w", p.exe, ctx.Err())
-		}
-		return Response{}, fmt.Errorf("%s: %v: %s", p.exe, err, firstLine(stderr.String()))
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return Response{}, err
 	}
-	var events []json.RawMessage
-	sc := bufio.NewScanner(&stdout)
-	sc.Buffer(nil, 16<<20)
-	for sc.Scan() {
-		line := bytes.TrimSpace(sc.Bytes())
-		if len(line) == 0 || line[0] != '{' {
-			continue
-		}
-		events = append(events, json.RawMessage(bytes.Clone(line)))
-	}
-	if err := sc.Err(); err != nil {
+	if err := cmd.Start(); err != nil {
 		return Response{}, fmt.Errorf("%s: %w", p.exe, err)
 	}
-	r, err := p.parse(events)
+	parser := p.parser()
+	sc := bufio.NewScanner(stdout)
+	sc.Buffer(nil, 16<<20)
+	var eventErr error
+	for eventErr == nil && sc.Scan() {
+		line := bytes.TrimSpace(sc.Bytes())
+		if len(line) > 0 && line[0] == '{' {
+			eventErr = parser.event(json.RawMessage(line))
+		}
+	}
+	if eventErr == nil {
+		eventErr = sc.Err()
+	}
+	if eventErr != nil {
+		stop()
+	}
+	waitErr := cmd.Wait()
+	switch {
+	case eventErr != nil:
+		return Response{}, fmt.Errorf("%s: %w", p.exe, eventErr)
+	case ctx.Err() != nil:
+		return Response{}, fmt.Errorf("%s: %w", p.exe, ctx.Err())
+	case waitErr != nil:
+		return Response{}, fmt.Errorf("%s: %v: %s", p.exe, waitErr, firstLine(stderr.String()))
+	}
+	r, err := parser.answer()
 	if err != nil {
 		return Response{}, fmt.Errorf("%s: %w", p.exe, err)
 	}
