@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning](https://semver.org/). Rule pack update
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
 ### Added
 
 - A rule format reference, [docs/rule-reference.md](docs/rule-reference.md), listing every field of a rule
@@ -37,5 +39,6 @@ and versions follow [Semantic Versioning](https://semver.org/). Rule pack update
 - Release archives for Linux, macOS and Windows with checksums and build attestations, and a Homebrew
   cask: `brew install --cask kechol/tap/buhin`.
 
-[Unreleased]: https://github.com/kechol/buhin/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/kechol/buhin/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/kechol/buhin/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kechol/buhin/releases/tag/v0.1.0
